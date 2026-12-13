@@ -115,7 +115,7 @@ export function CsvViewer({
     fetch(file, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) {
-          throw new Error(`CSV 请求失败：${String(response.status)}`);
+          throw new Error(`CSV request failed: ${String(response.status)}`);
         }
         return response.text();
       })
@@ -149,8 +149,8 @@ export function CsvViewer({
   if (state.status === 'error') {
     return (
       <EmptyState
-        title="数据表加载失败"
-        description="这个文件暂时取不到，可以稍后重试或直接下载原始 CSV。"
+        title="Failed to load the data table"
+        description="The file is unavailable right now. Retry later, or download the raw CSV."
         className={className}
       />
     );

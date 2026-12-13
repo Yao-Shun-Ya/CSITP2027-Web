@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Download } from 'lucide-react';
@@ -15,6 +17,7 @@ import { getFolioByHref } from '@/lib/folio';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import type { Locale } from '@/lib/i18n/config';
 import { CopyField } from './_components/CopyField';
+import { ManifestScope } from './_components/ManifestScope';
 import { PackageTree, type TreeNode } from './_components/PackageTree';
 import { ARTIFACTS_COPY } from './_components/labels';
 
@@ -106,6 +109,57 @@ function toTreeNodes(nodes: readonly LocalizedTreeNode[], locale: Locale): TreeN
     note: node.note?.[locale],
     children: node.children === undefined ? undefined : toTreeNodes(node.children, locale),
   }));
+}
+
+interface SiteFigureManifest {
+  figures?: { src: string; sha256: string }[];
+}
+
+interface SiteDataManifest {
+  csv?: { file: string; sha256: string }[];
+  images?: {
+    stem: string;
+    layers: { image: string; gland: string; eyelid: string };
+    sha256: { image: string; gland: string; eyelid: string };
+  }[];
+}
+
+async function readSiteJson<T>(file: string): Promise<T | null> {
+  try {
+    return JSON.parse(await readFile(path.join(process.cwd(), 'public', file), 'utf8')) as T;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * 站内素材清单的条目数。口径与 /verify 的 loadEntries 一致：
+ * 图表一条、CSV 一条、每条演示影像按「原图 + 两层掩膜」各一条哈希展开。
+ * 这里只数条数，所以从同一份 public JSON 现算，不把条目数写进文案。
+ * 若 /verify 的 loadEntries 改了展开方式，这里要同步（交付说明里已列出，建议后续抽到 lib/ 共享）。
+ */
+async function countSiteAssetEntries(): Promise<number> {
+  const [figures, data] = await Promise.all([
+    readSiteJson<SiteFigureManifest>('figures/manifest.json'),
+    readSiteJson<SiteDataManifest>('data/manifest.json'),
+  ]);
+
+  const figureCount = figures?.figures?.length ?? 0;
+  const csvCount = data?.csv?.length ?? 0;
+  const imageCount = (data?.images ?? []).reduce((sum, image) => {
+    const layers = [image.sha256.image, image.sha256.gland, image.sha256.eyelid].filter(
+      (hash) => typeof hash === 'string' && hash.length > 0,
+    );
+
+    return sum + layers.length;
+  }, 0);
+
+  return figureCount + csvCount + imageCount;
+}
+
+/** 把文案里的 {releaseEntries} / {siteEntries} 换成页面现算的数字。 */
+function fillManifestTokens(template: string, values: Record<string, string>): string {
+  return Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{${key}}`, value), template);
 }
 
 /** cxr_trust 模块职责，语义取自各模块 docstring，不做功能外推。 */
@@ -237,7 +291,12 @@ const LEDGER_IDS: readonly ClaimId[] = [
 ];
 
 export default async function ArtifactsPage(): Promise<React.ReactElement> {
-  const [locale, t, site] = await Promise.all([getLocale(), getServerDictionary(), getSite()]);
+  const [locale, t, site, siteEntries] = await Promise.all([
+    getLocale(),
+    getServerDictionary(),
+    getSite(),
+    countSiteAssetEntries(),
+  ]);
 
   const copy = ARTIFACTS_COPY[locale];
   const num = (id: ClaimId): number => Number(getClaim(id, locale).value);
@@ -322,7 +381,14 @@ export default async function ArtifactsPage(): Promise<React.ReactElement> {
               >
                 <span className="label-num text-fg-subtle">{String(index + 1).padStart(2, '0')}</span>
                 <span className="font-medium text-fg">{step.title}</span>
-                <span className="flex-1 text-xs leading-relaxed text-fg-muted">{step.body}</span>
+                <span className="flex flex-1 flex-col gap-2 text-xs leading-relaxed text-fg-muted">
+                  <span>{fillManifestTokens(step.body, { releaseEntries: totalDisplay, siteEntries: String(siteEntries) })}</span>
+                  {step.command === undefined ? null : (
+                    <code className="label-num w-fit max-w-full rounded-sm border border-line bg-surface-2 px-2 py-1 text-xs text-fg">
+                      {step.command}
+                    </code>
+                  )}
+                </span>
                 {link === undefined ? null : link.external ? (
                   <a
                     href={link.href}
@@ -344,6 +410,7 @@ export default async function ArtifactsPage(): Promise<React.ReactElement> {
             );
           })}
         </ol>
+        <ManifestScope copy={copy.manifestScope} siteEntries={siteEntries} releaseEntries={totalDisplay} />
       </section>
 
       <Section index="01" id="s1" eyebrow={t['artifacts.license']} title={copy.tableTitle}>

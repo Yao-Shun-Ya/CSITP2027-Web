@@ -22,33 +22,69 @@
       },
       "evidence": [
         {
-          "label": { "zh": "对 1,500 幅不同胸片的不同答案数", "en": "Distinct answers across 1,500 images" },
+          "label": {
+            "zh": "对 1,500 幅不同胸片的不同答案数",
+            "en": "Distinct answers across 1,500 images"
+          },
           "value": "1–20",
-          "unit": { "zh": "个", "en": "answers" },
-          "note": { "zh": "5/6 模型落入该区间", "en": "5 of 6 models fall in this range" }
+          "unit": {
+            "zh": "个",
+            "en": "answers"
+          },
+          "note": {
+            "zh": "5/6 模型落入该区间",
+            "en": "5 of 6 models fall in this range"
+          }
         },
         {
-          "label": { "zh": "空白对照下逐字节相同回复占比", "en": "Byte-identical replies under the blank control" },
+          "label": {
+            "zh": "空白对照下逐字节相同回复占比",
+            "en": "Byte-identical replies under the blank control"
+          },
           "value": "89–100%",
-          "unit": { "zh": "", "en": "" }
+          "unit": {
+            "zh": "",
+            "en": ""
+          }
         },
         {
-          "label": { "zh": "限定到 265 例有病标签研究后的不同答案数", "en": "Distinct answers when restricted to 265 studies with positive labels" },
+          "label": {
+            "zh": "限定到 265 例有病标签研究后的不同答案数",
+            "en": "Distinct answers when restricted to 265 studies with positive labels"
+          },
           "value": "1–8",
-          "unit": { "zh": "个", "en": "answers" }
+          "unit": {
+            "zh": "个",
+            "en": "answers"
+          }
         },
         {
-          "label": { "zh": "唯一保持可变的模型（MedGemma-1.5）", "en": "The only model that stays variable (MedGemma-1.5)" },
-          "value": "91 种答案 / 众数 34.7%",
-          "unit": { "zh": "", "en": "" },
-          "note": { "zh": "其余模型的众数占比在 89.4%–100%", "en": "The other models' modal share ranges from 89.4% to 100%" }
+          "label": {
+            "zh": "唯一保持可变的模型（MedGemma-1.5）",
+            "en": "The only model that stays variable (MedGemma-1.5)"
+          },
+          "value": {
+            "zh": "91 种答案 / 众数 34.7%",
+            "en": "91 distinct answers / modal share 34.7%"
+          },
+          "unit": {
+            "zh": "",
+            "en": ""
+          },
+          "note": {
+            "zh": "其余模型的众数占比在 89.4%–100%",
+            "en": "The other models' modal share ranges from 89.4% to 100%"
+          }
         }
       ],
       "scope": {
         "zh": "全六模型验证：六个开源检查点全部覆盖。",
         "en": "Validated across all six models: every one of the six open-weight checkpoints is covered."
       },
-      "source": "resolve §1 p.2-3 / §4 / Table 2；01_申报书事实核验表.md F04",
+      "source": {
+        "zh": "resolve §1 p.2-3 / §4 / Table 2；01_申报书事实核验表.md F04",
+        "en": "resolve §1 p.2-3 / §4 / Table 2; fact-check table F04"
+      },
       "relatedClaims": [
         "reversal.r1_distinct_answers_min",
         "reversal.r1_distinct_answers_max",
@@ -61,12 +97,18 @@
       "interactive": {
         "kind": "slider",
         "control": {
-          "label": { "zh": "图像数", "en": "Image count" },
+          "label": {
+            "zh": "图像数",
+            "en": "Image count"
+          },
           "min": 0,
           "max": 1500,
           "step": 1,
           "default": 1500,
-          "unit": { "zh": "张", "en": "images" },
+          "unit": {
+            "zh": "张",
+            "en": "images"
+          },
           "hint": {
             "zh": "把图像数从 0 拖到 1,500，观察不同答案数与逐字节相同回复占比如何变化：分母越大，答案空间越不随之扩张。",
             "en": "Drag the image count from 0 to 1,500 and watch how the number of distinct answers and the share of byte-identical replies evolve: as the denominator grows, the answer space does not expand with it."
@@ -76,8 +118,14 @@
           {
             "id": "distinct_answers",
             "mode": "linear",
-            "label": { "zh": "不同答案数", "en": "Distinct answers" },
-            "unit": { "zh": "个", "en": "answers" },
+            "label": {
+              "zh": "不同答案数",
+              "en": "Distinct answers"
+            },
+            "unit": {
+              "zh": "个",
+              "en": "answers"
+            },
             "from": 1,
             "to": 20,
             "note": {
@@ -88,8 +136,14 @@
           {
             "id": "identical_share",
             "mode": "linear",
-            "label": { "zh": "逐字节相同回复占比", "en": "Byte-identical reply share" },
-            "unit": { "zh": "%", "en": "%" },
+            "label": {
+              "zh": "逐字节相同回复占比",
+              "en": "Byte-identical reply share"
+            },
+            "unit": {
+              "zh": "%",
+              "en": "%"
+            },
             "from": 100,
             "to": 89,
             "note": {
@@ -121,33 +175,66 @@
       },
       "evidence": [
         {
-          "label": { "zh": "Qwen3-VL 空白对照 Jaccard", "en": "Qwen3-VL blank-control Jaccard" },
+          "label": {
+            "zh": "Qwen3-VL 空白对照 Jaccard",
+            "en": "Qwen3-VL blank-control Jaccard"
+          },
           "value": "0.091",
-          "unit": { "zh": "", "en": "" }
+          "unit": {
+            "zh": "",
+            "en": ""
+          }
         },
         {
-          "label": { "zh": "Qwen3-VL real-vs-real 零模型", "en": "Qwen3-VL real-vs-real null" },
+          "label": {
+            "zh": "Qwen3-VL real-vs-real 零模型",
+            "en": "Qwen3-VL real-vs-real null"
+          },
           "value": "0.740",
-          "unit": { "zh": "", "en": "" }
+          "unit": {
+            "zh": "",
+            "en": ""
+          }
         },
         {
-          "label": { "zh": "Qwen3-VL Δnull", "en": "Qwen3-VL delta-null" },
+          "label": {
+            "zh": "Qwen3-VL Δnull",
+            "en": "Qwen3-VL delta-null"
+          },
           "value": "+0.648",
-          "unit": { "zh": "", "en": "" },
-          "note": { "zh": "由单一拒答模板产生", "en": "produced by a single refusal template" }
+          "unit": {
+            "zh": "",
+            "en": ""
+          },
+          "note": {
+            "zh": "由单一拒答模板产生",
+            "en": "produced by a single refusal template"
+          }
         },
         {
-          "label": { "zh": "Qwen2.5-VL 空白 / real-vs-real / Δnull", "en": "Qwen2.5-VL blank / real-vs-real / delta-null" },
+          "label": {
+            "zh": "Qwen2.5-VL 空白 / real-vs-real / Δnull",
+            "en": "Qwen2.5-VL blank / real-vs-real / delta-null"
+          },
           "value": "0.576 / 0.770 / +0.193",
-          "unit": { "zh": "", "en": "" },
-          "note": { "zh": "第二家族复现，幅度更小", "en": "second-family replication, smaller in magnitude" }
+          "unit": {
+            "zh": "",
+            "en": ""
+          },
+          "note": {
+            "zh": "第二家族复现，幅度更小",
+            "en": "second-family replication, smaller in magnitude"
+          }
         }
       ],
       "scope": {
         "zh": "全六模型验证：空白对照协议覆盖全部六个检查点。",
         "en": "Validated across all six models: the blank-control protocol covers all six checkpoints."
       },
-      "source": "resolve §1 p.2-3 / §4 / Table 2；01_申报书事实核验表.md F04",
+      "source": {
+        "zh": "resolve §1 p.2-3 / §4 / Table 2；01_申报书事实核验表.md F04",
+        "en": "resolve §1 p.2-3 / §4 / Table 2; fact-check table F04"
+      },
       "relatedClaims": [
         "reversal.r2_qwen3_blank_jaccard",
         "reversal.r2_qwen3_real_real_jaccard",
@@ -160,12 +247,18 @@
       "interactive": {
         "kind": "slider",
         "control": {
-          "label": { "zh": "Jaccard 阈值", "en": "Jaccard threshold" },
+          "label": {
+            "zh": "Jaccard 阈值",
+            "en": "Jaccard threshold"
+          },
           "min": 0,
           "max": 1,
           "step": 0.001,
           "default": 0.5,
-          "unit": { "zh": "", "en": "" },
+          "unit": {
+            "zh": "",
+            "en": ""
+          },
           "hint": {
             "zh": "拖动阈值，比较空白对照 0.091 与 real-vs-real 零模型 0.740：只有把两者放进同一把尺子，差值才可解释。",
             "en": "Drag the threshold to compare the blank control at 0.091 with the real-vs-real null at 0.740: only when both sit on the same ruler does the gap become interpretable."
@@ -175,8 +268,14 @@
           {
             "id": "blank_jaccard",
             "mode": "constant",
-            "label": { "zh": "空白对照 Jaccard", "en": "Blank-control Jaccard" },
-            "unit": { "zh": "", "en": "" },
+            "label": {
+              "zh": "空白对照 Jaccard",
+              "en": "Blank-control Jaccard"
+            },
+            "unit": {
+              "zh": "",
+              "en": ""
+            },
             "value": 0.091,
             "note": {
               "zh": "单一拒答模板造成的低值。",
@@ -186,8 +285,14 @@
           {
             "id": "real_real_jaccard",
             "mode": "constant",
-            "label": { "zh": "real-vs-real 零模型", "en": "real-vs-real null" },
-            "unit": { "zh": "", "en": "" },
+            "label": {
+              "zh": "real-vs-real 零模型",
+              "en": "real-vs-real null"
+            },
+            "unit": {
+              "zh": "",
+              "en": ""
+            },
             "value": 0.74,
             "note": {
               "zh": "同一度量空间里的正确零模型。",
@@ -218,32 +323,62 @@
       },
       "evidence": [
         {
-          "label": { "zh": "合并阳性召回变化", "en": "Pooled positive recall change" },
+          "label": {
+            "zh": "合并阳性召回变化",
+            "en": "Pooled positive recall change"
+          },
           "value": "+4.69 pp",
-          "unit": { "zh": "", "en": "" },
-          "note": { "zh": "95% 置信区间 [3.75, 5.56]", "en": "95% confidence interval [3.75, 5.56]" }
+          "unit": {
+            "zh": "",
+            "en": ""
+          },
+          "note": {
+            "zh": "95% 置信区间 [3.75, 5.56]",
+            "en": "95% confidence interval [3.75, 5.56]"
+          }
         },
         {
-          "label": { "zh": "阳性判读率变化", "en": "Positive-prediction rate change" },
+          "label": {
+            "zh": "阳性判读率变化",
+            "en": "Positive-prediction rate change"
+          },
           "value": "+4.06 pp",
-          "unit": { "zh": "", "en": "" }
+          "unit": {
+            "zh": "",
+            "en": ""
+          }
         },
         {
-          "label": { "zh": "精确率变化", "en": "Precision change" },
+          "label": {
+            "zh": "精确率变化",
+            "en": "Precision change"
+          },
           "value": "−1.38 pp",
-          "unit": { "zh": "", "en": "" }
+          "unit": {
+            "zh": "",
+            "en": ""
+          }
         },
         {
-          "label": { "zh": "假阳性绝对计数", "en": "Absolute false-positive count" },
+          "label": {
+            "zh": "假阳性绝对计数",
+            "en": "Absolute false-positive count"
+          },
           "value": "1,646 → 1,905",
-          "unit": { "zh": "个", "en": "cases" }
+          "unit": {
+            "zh": "个",
+            "en": "cases"
+          }
         }
       ],
       "scope": {
         "zh": "部分检查点验证：仅覆盖 2 个模型家族，另加 1 个 CNN 对照，不是四家族六检查点。",
         "en": "Validated on a subset of checkpoints: it covers only 2 model families plus 1 CNN control, not four families across six checkpoints."
       },
-      "source": "resolve §1 p.2-3 / §4 / Table 2；01_申报书事实核验表.md F04",
+      "source": {
+        "zh": "resolve §1 p.2-3 / §4 / Table 2；01_申报书事实核验表.md F04",
+        "en": "resolve §1 p.2-3 / §4 / Table 2; fact-check table F04"
+      },
       "relatedClaims": [
         "reversal.r3_delta_recall_pp",
         "reversal.r3_delta_recall_ci_lo",
@@ -257,12 +392,18 @@
       "interactive": {
         "kind": "slider",
         "control": {
-          "label": { "zh": "对比度降低", "en": "Contrast reduction" },
+          "label": {
+            "zh": "对比度降低",
+            "en": "Contrast reduction"
+          },
           "min": 0,
           "max": 100,
           "step": 1,
           "default": 100,
-          "unit": { "zh": "%", "en": "%" },
+          "unit": {
+            "zh": "%",
+            "en": "%"
+          },
           "hint": {
             "zh": "把对比度降低从 0% 拖到 100%，观察召回增益与假阳性同步上升：两个读数必须一起看，只看其中一个就会得出相反结论。",
             "en": "Drag the contrast reduction from 0% to 100% and watch the recall gain and the false-positive count rise together: both readouts must be read together, because either one alone yields the opposite conclusion."
@@ -272,8 +413,14 @@
           {
             "id": "delta_recall",
             "mode": "linear",
-            "label": { "zh": "Δrecall", "en": "Delta recall" },
-            "unit": { "zh": "pp", "en": "pp" },
+            "label": {
+              "zh": "Δrecall",
+              "en": "Delta recall"
+            },
+            "unit": {
+              "zh": "pp",
+              "en": "pp"
+            },
             "from": 0,
             "to": 4.69,
             "note": {
@@ -284,8 +431,14 @@
           {
             "id": "false_positives",
             "mode": "linear",
-            "label": { "zh": "假阳性", "en": "False positives" },
-            "unit": { "zh": "个", "en": "cases" },
+            "label": {
+              "zh": "假阳性",
+              "en": "False positives"
+            },
+            "unit": {
+              "zh": "个",
+              "en": "cases"
+            },
             "from": 1646,
             "to": 1905,
             "note": {
@@ -317,33 +470,69 @@
       },
       "evidence": [
         {
-          "label": { "zh": "VRS（4-bit → bf16）", "en": "VRS (4-bit to bf16)" },
+          "label": {
+            "zh": "VRS（4-bit → bf16）",
+            "en": "VRS (4-bit to bf16)"
+          },
           "value": "0.129 → 0.284",
-          "unit": { "zh": "", "en": "" },
-          "note": { "zh": "倍数 2.21×", "en": "a factor of 2.21x" }
+          "unit": {
+            "zh": "",
+            "en": ""
+          },
+          "note": {
+            "zh": "倍数 2.21×",
+            "en": "a factor of 2.21x"
+          }
         },
         {
-          "label": { "zh": "真实图像推理通道率", "en": "Reasoning-channel rate on real images" },
+          "label": {
+            "zh": "真实图像推理通道率",
+            "en": "Reasoning-channel rate on real images"
+          },
           "value": "0.13% → 99.07%",
-          "unit": { "zh": "", "en": "" }
+          "unit": {
+            "zh": "",
+            "en": ""
+          }
         },
         {
-          "label": { "zh": "空白图 no_finding 阳性率", "en": "no_finding positive rate on blank images" },
+          "label": {
+            "zh": "空白图 no_finding 阳性率",
+            "en": "no_finding positive rate on blank images"
+          },
           "value": "0% → 100%",
-          "unit": { "zh": "", "en": "" }
+          "unit": {
+            "zh": "",
+            "en": ""
+          }
         },
         {
-          "label": { "zh": "对照模型 MedGemma-4B 通道率", "en": "Control model MedGemma-4B channel rate" },
-          "value": "两种精度下均为 0",
-          "unit": { "zh": "", "en": "" },
-          "note": { "zh": "排除量化效应", "en": "rules out a quantisation effect" }
+          "label": {
+            "zh": "对照模型 MedGemma-4B 通道率",
+            "en": "Control model MedGemma-4B channel rate"
+          },
+          "value": {
+            "zh": "两种精度下均为 0",
+            "en": "0 under both precisions"
+          },
+          "unit": {
+            "zh": "",
+            "en": ""
+          },
+          "note": {
+            "zh": "排除量化效应",
+            "en": "rules out a quantisation effect"
+          }
         }
       ],
       "scope": {
         "zh": "部分检查点验证：只落在 2–3 个检查点上，不是六检查点全量。",
         "en": "Validated on a subset of checkpoints: it lands on only 2-3 checkpoints, not all six."
       },
-      "source": "resolve §1 p.2-3 / §4 / Table 2；01_申报书事实核验表.md F04",
+      "source": {
+        "zh": "resolve §1 p.2-3 / §4 / Table 2；01_申报书事实核验表.md F04",
+        "en": "resolve §1 p.2-3 / §4 / Table 2; fact-check table F04"
+      },
       "relatedClaims": [
         "reversal.r4_vrs_4bit",
         "reversal.r4_vrs_bf16",
@@ -356,10 +545,25 @@
       "interactive": {
         "kind": "toggle",
         "control": {
-          "label": { "zh": "数值精度", "en": "Numeric precision" },
+          "label": {
+            "zh": "数值精度",
+            "en": "Numeric precision"
+          },
           "options": [
-            { "value": "4bit", "label": { "zh": "4-bit", "en": "4-bit" } },
-            { "value": "bf16", "label": { "zh": "bf16", "en": "bf16" } }
+            {
+              "value": "4bit",
+              "label": {
+                "zh": "4-bit",
+                "en": "4-bit"
+              }
+            },
+            {
+              "value": "bf16",
+              "label": {
+                "zh": "bf16",
+                "en": "bf16"
+              }
+            }
           ],
           "default": "4bit",
           "hint": {
@@ -371,9 +575,18 @@
           {
             "id": "vrs",
             "mode": "step",
-            "label": { "zh": "VRS", "en": "VRS" },
-            "unit": { "zh": "", "en": "" },
-            "values": { "4bit": 0.129, "bf16": 0.284 },
+            "label": {
+              "zh": "VRS",
+              "en": "VRS"
+            },
+            "unit": {
+              "zh": "",
+              "en": ""
+            },
+            "values": {
+              "4bit": 0.129,
+              "bf16": 0.284
+            },
             "note": {
               "zh": "变化倍数 2.21×。",
               "en": "A change factor of 2.21x."
@@ -382,9 +595,18 @@
           {
             "id": "reasoning_rate",
             "mode": "step",
-            "label": { "zh": "推理通道率", "en": "Reasoning-channel rate" },
-            "unit": { "zh": "%", "en": "%" },
-            "values": { "4bit": 0.13, "bf16": 99.07 },
+            "label": {
+              "zh": "推理通道率",
+              "en": "Reasoning-channel rate"
+            },
+            "unit": {
+              "zh": "%",
+              "en": "%"
+            },
+            "values": {
+              "4bit": 0.13,
+              "bf16": 99.07
+            },
             "note": {
               "zh": "真实图像上的输出模式指标。",
               "en": "An output-mode metric measured on real images."

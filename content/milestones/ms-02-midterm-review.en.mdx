@@ -1,0 +1,35 @@
+---
+title: "Preparing the 2027-04 university-level midterm review"
+date: 2026-12-07
+summary: "The university-level midterm review in month 4 of the execution period; the artifact inventory, the criteria and the recomputable material all have to be fixed in advance."
+category: 里程碑
+lang: en
+status: published
+targetDate: 2027-04-01
+tags:
+  - midterm review
+  - milestone
+  - reproducibility
+---
+
+## Goal
+
+At the university-level midterm review in April 2027, check the work split and the schedule in the application item by item, and present an artifact inventory that a third party can recompute.
+
+## Preparation checklist
+
+1. **Freeze the prediction-file inventory and checksums.** The benchmark paper's own harness holds {{claim:bench.frozen_files}}, totalling {{claim:bench.frozen_files_gib}}; the denominator census covers a wider scope, {{claim:bench.census_files}}, totalling {{claim:bench.census_gib}}. The two must not be mixed.
+2. **Lock the pre-declared criteria.** The C1 threshold is {{claim:prereg.c1_min_delta_qwk}}, the C2 threshold is {{claim:prereg.c2_max_dice_drop}} and the C3 threshold is {{claim:prereg.c3_min_flip_drop_pp}}; all three are hard-coded in the code, and the source locations are shown at the midterm review.
+3. **Curate the figures and the derived data tables.** 7 in the main paper, 3 in the benchmark paper, 10 in stage two and 2 in the MGD paper, 22 figures in total; 16 derived data tables.
+4. **Recompute the split and audit for leakage.** The patient-level split is {{claim:mgd.split_images}} and {{claim:mgd.split_patients}}; a third party can recompute it from the CSV files in the repository.
+5. **Quality-gate report.** {{claim:artifact.mgd_quality_gates}}, measured at {{claim:artifact.mgd_quality_checks}} in the current audit.
+
+## Negative results that must be stated at the same time
+
+- The selective-trust framework failed validation: {{claim:selective.coverage_at_5pct_risk_max_pct}}.
+- MGD pre-declared criteria: C1 not met / C2 met / C3 not met, H0 is not rejected.
+
+## Schedule
+
+- 2027-01 — 2027-03: outputs frozen (months 1-3 of the execution period).
+- 2027-04: midterm review.

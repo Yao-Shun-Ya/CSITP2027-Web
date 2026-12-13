@@ -46,7 +46,7 @@ export function MetricTile({
       </p>
 
       {trend === undefined ? null : (
-        <Sparkline data={trend} tone={tone} showArea ariaLabel={`${label} 趋势`} />
+        <Sparkline data={trend} tone={tone} showArea ariaLabel={`${label} · trend`} />
       )}
 
       {note === undefined ? null : (

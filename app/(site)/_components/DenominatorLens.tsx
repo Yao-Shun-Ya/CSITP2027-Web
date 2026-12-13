@@ -127,14 +127,22 @@ export function DenominatorLens({ ids, locale, className }: DenominatorLensProps
             <span className="flex flex-wrap items-center gap-1.5 pt-1">
               {active.claim.forbidden.map((word) => (
                 <Badge key={word} variant="danger">
-                  {locale === 'en' ? `Forbidden: ${word}` : `禁写：${word}`}
+                  {locale === 'en' ? (
+                    <>
+                      Forbidden: <span lang="zh-CN">{word}</span>
+                    </>
+                  ) : (
+                    <>禁写：{word}</>
+                  )}
                 </Badge>
               ))}
             </span>
           )}
           <p className="label-num text-fg-subtle">
             {locale === 'en' ? 'Source: ' : '出处：'}
-            {active.claim.source}
+            {/* 出处定位指向中文文档（申报书 / 论文摘要与章节），
+                英文页保留中文原名并显式标注语言，读者才知道这是原文引用。 */}
+            <span lang="zh-CN">{active.claim.source}</span>
           </p>
         </div>
       )}

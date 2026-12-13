@@ -50,11 +50,11 @@ function describe(drawable: readonly RiskCoverageSeries[], riskBudget: number | 
     const first = sorted[0];
     const last = sorted[sorted.length - 1];
 
-    return `${item.label}：${String(item.points.length)} 点，风险 ${formatNumber(first?.risk ?? 0, 2)}–${formatNumber(last?.risk ?? 0, 2)}，覆盖率 ${formatNumber(first?.coverage ?? 0, 2)}–${formatNumber(last?.coverage ?? 0, 2)}`;
+    return `${item.label} · n=${String(item.points.length)} · risk ${formatNumber(first?.risk ?? 0, 2)}–${formatNumber(last?.risk ?? 0, 2)}，覆盖率 ${formatNumber(first?.coverage ?? 0, 2)}–${formatNumber(last?.coverage ?? 0, 2)}`;
   });
 
   if (riskBudget !== undefined) {
-    parts.push(`风险预算 ${formatNumber(riskBudget, 2)}`);
+    parts.push(`risk budget ${formatNumber(riskBudget, 2)}`);
   }
 
   return parts.join('；');
@@ -65,7 +65,7 @@ export function RiskCoverage({
   riskBudget,
   highlightCoverage,
   className,
-  ariaLabel = 'risk–coverage 曲线',
+  ariaLabel = 'Risk–coverage curve',
 }: RiskCoverageProps): ReactNode {
   const reduced = useReducedMotion() === true;
   const drawable = series.filter((item) => item.points.length > 0);

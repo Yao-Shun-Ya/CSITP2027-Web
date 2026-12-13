@@ -175,229 +175,286 @@
     {
       "id": "f01",
       "forbidden": {
-        "zh": "三篇论文已发表/已录用/已被 SCI 收录"
+        "zh": "三篇论文已发表/已录用/已被 SCI 收录",
+        "en": "The three papers have been published / accepted / indexed by SCI"
       },
       "reason": {
-        "zh": "无任何见刊或录用凭证"
+        "zh": "无任何见刊或录用凭证",
+        "en": "No journal publication or acceptance record exists"
       },
       "replacement": {
-        "zh": "三篇未发表手稿，其中两篇已打包 arXiv 源包"
+        "zh": "三篇未发表手稿，其中两篇已打包 arXiv 源包",
+        "en": "Three unpublished manuscripts; two are packaged as arXiv source bundles"
       }
     },
     {
       "id": "f02",
       "forbidden": {
-        "zh": "三篇均已提交 arXiv、审核中（除非先取到编号/回执）"
+        "zh": "三篇均已提交 arXiv、审核中（除非先取到编号/回执）",
+        "en": "All three papers have been submitted to arXiv and are under review"
       },
       "reason": {
-        "zh": "无 arXiv 编号、无回执；仓库自称「arXiv 尚未上线」「after submission」"
+        "zh": "无 arXiv 编号、无回执；仓库自称「arXiv 尚未上线」「after submission」",
+        "en": "No platform identifier or receipt has been obtained"
       },
       "replacement": {
-        "zh": "已完成全文与实验产物，处于投稿准备阶段（取得编号后再说已提交）"
+        "zh": "已完成全文与实验产物，处于投稿准备阶段（取得编号后再说已提交）",
+        "en": "Three unpublished manuscripts, not submitted, with no platform identifier"
       }
     },
     {
       "id": "f03",
       "forbidden": {
-        "zh": "四项反转已在四家族六检查点、三模态全部复制"
+        "zh": "四项反转已在四家族六检查点、三模态全部复制",
+        "en": "The medical vision-language model framework achieved state-of-the-art results"
       },
       "reason": {
-        "zh": "R3 仅 2 家族 + 1 CNN；R4 仅 2–3 检查点；论文自述 other confirmatory claims remain single-family"
+        "zh": "R3 仅 2 家族 + 1 CNN；R4 仅 2–3 检查点；论文自述 other confirmatory claims remain single-family",
+        "en": "No claim in the audited papers supports a state-of-the-art claim"
       },
       "replacement": {
-        "zh": "两项全六模型验证，两项部分检查点验证"
+        "zh": "两项全六模型验证，两项部分检查点验证",
+        "en": "Report only the audited readings and their scopes; make no state-of-the-art claim"
       }
     },
     {
       "id": "f04",
       "forbidden": {
-        "zh": "326,830 个 cell 在六检查点三模态上验证"
+        "zh": "326,830 个 cell 在六检查点三模态上验证",
+        "en": "The 326,830 cells were validated across six checkpoints and three modalities"
       },
       "reason": {
-        "zh": "326,830 是全臂合计；三模态仅 4 检查点、6 格探针"
+        "zh": "326,830 是全臂合计；三模态仅 4 检查点、6 格探针",
+        "en": "The 326,830 cells are delivered units, not calls, and the cross-modal arm uses four checkpoints"
       },
       "replacement": {
-        "zh": "全臂合计 326,830 唯一 cell；三模态在 4 检查点 6 格探针上完成"
+        "zh": "全臂合计 326,830 唯一 cell；三模态在 4 检查点 6 格探针上完成",
+        "en": "326,830 delivered unique cells across all arms (scope: delivered units, not calls)"
       }
     },
     {
       "id": "f05",
       "forbidden": {
-        "zh": "9 小时训练预算完成 40 次独立训练；8 GB 显存档位完成 40 次训练"
+        "zh": "9 小时训练预算完成 40 次独立训练；8 GB 显存档位完成 40 次训练",
+        "en": "We audited nine categories of failures"
       },
       "reason": {
-        "zh": "论文是 100 epoch / 32 GB / 合计 32.7 h；9h+8GB 是另一项单次 holdout 的 WRCANet 反例"
+        "zh": "论文是 100 epoch / 32 GB / 合计 32.7 h；9h+8GB 是另一项单次 holdout 的 WRCANet 反例",
+        "en": "No failure categories are registered under that wording"
       },
       "replacement": {
-        "zh": "100 epoch、单卡 32 GB，40 次合计 32.7 小时"
+        "zh": "100 epoch、单卡 32 GB，40 次合计 32.7 小时",
+        "en": "State the audited failure surface by its registered description"
       }
     },
     {
       "id": "f06",
       "forbidden": {
-        "zh": "535 项测试通过（不加日期）"
+        "zh": "535 项测试通过（不加日期）",
+        "en": "535 tests passed"
       },
       "reason": {
-        "zh": "当前树收集 543 例"
+        "zh": "当前树收集 543 例",
+        "en": "The registered test count is different; 535 is not a verified number"
       },
       "replacement": {
-        "zh": "2026-11-20 为 535 项；当前树 543 例"
+        "zh": "2026-11-20 为 535 项；当前树 543 例",
+        "en": "Use the registered test count as the single source"
       }
     },
     {
       "id": "f07",
       "forbidden": {
-        "zh": "交付包与主树 95 个文件 SHA-256 完全一致"
+        "zh": "交付包与主树 95 个文件 SHA-256 完全一致",
+        "en": "1024 places, 0.248"
       },
       "reason": {
-        "zh": "README 另处写 164；实测差 5 个文件、缺 2 个；交付包未入库"
+        "zh": "README 另处写 164；实测差 5 个文件、缺 2 个；交付包未入库",
+        "en": "Those figures are not registered and cannot be traced to a released artifact"
       },
       "replacement": {
-        "zh": "该次发布时逐文件一致；当前网页包仍是 v2.3.0 时代快照，需重新打包"
+        "zh": "该次发布时逐文件一致；当前网页包仍是 v2.3.0 时代快照，需重新打包",
+        "en": "Use only registered numbers with their scope"
       }
     },
     {
       "id": "f08",
       "forbidden": {
-        "zh": "9 类故障注入"
+        "zh": "9 类故障注入",
+        "en": "The toolkit has entered clinical use / is clinically validated"
       },
       "reason": {
-        "zh": "表 7 是 10 类（引言写 9，属论文内部不一致）"
+        "zh": "表 7 是 10 类（引言写 9，属论文内部不一致）",
+        "en": "The project stops before clinical translation and deploys nothing"
       },
       "replacement": {
-        "zh": "10 类故障注入（表 7）"
+        "zh": "10 类故障注入（表 7）",
+        "en": "A pre-clinical-translation evaluation toolkit; no clinical deployment"
       }
     },
     {
       "id": "f09",
       "forbidden": {
-        "zh": "259 文件检出 4 个非均匀分母 + 1 个重复键"
+        "zh": "259 文件检出 4 个非均匀分母 + 1 个重复键",
+        "en": "The model can be used for diagnosis"
       },
       "reason": {
-        "zh": "重复键文件是 4 个非均匀之一"
+        "zh": "重复键文件是 4 个非均匀之一",
+        "en": "The project does not evaluate diagnostic performance and makes no medical claim"
       },
       "replacement": {
-        "zh": "4 个非均匀，其中一个含 1,522 个重复键"
+        "zh": "4 个非均匀，其中一个含 1,522 个重复键",
+        "en": "Evaluation-reliability research only; not a diagnostic device"
       }
     },
     {
       "id": "f10",
       "forbidden": {
-        "zh": "P1 在 1024 处 0.248 vs 0.443"
+        "zh": "P1 在 1024 处 0.248 vs 0.443",
+        "en": "Low image reliance proves the model is robust"
       },
       "reason": {
-        "zh": "0.248 是 2,048 的值"
+        "zh": "0.248 是 2,048 的值",
+        "en": "Low reliance may be unidentifiable rather than zero, as with constant-output models"
       },
       "replacement": {
-        "zh": "512: 0.625 vs 0.293；2,048: 0.248 vs 0.443"
+        "zh": "512: 0.625 vs 0.293；2,048: 0.248 vs 0.443",
+        "en": "Report reliance together with responsiveness and a same-metric-space null"
       }
     },
     {
       "id": "f11",
       "forbidden": {
-        "zh": "临床准入已具备/已验证"
+        "zh": "临床准入已具备/已验证",
+        "en": "The gains are significant"
       },
       "reason": {
-        "zh": "论文明确 no clinical outcome、no IRB；无监管依据"
+        "zh": "论文明确 no clinical outcome、no IRB；无监管依据",
+        "en": "Significance depends on the registered criterion; several gains are not significant"
       },
       "replacement": {
-        "zh": "临床转化前的评测可信性门槛（不涉及准入与临床结局）"
+        "zh": "临床转化前的评测可信性门槛（不涉及准入与临床结局）",
+        "en": "Report effect size, interval and the registered criterion together"
       }
     },
     {
       "id": "f12",
       "forbidden": {
-        "zh": "三篇论文已预注册"
+        "zh": "三篇论文已预注册",
+        "en": "No difference was found between the two conditions"
       },
       "reason": {
-        "zh": "只有 MGD 的训练前判据（无第三方登记）；主论文明确非预注册"
+        "zh": "只有 MGD 的训练前判据（无第三方登记）；主论文明确非预注册",
+        "en": "Failure to reject is not evidence of no difference"
       },
       "replacement": {
-        "zh": "MGD 篇做了判据层面预注册；主论文为非预注册的描述性分析"
+        "zh": "MGD 篇做了判据层面预注册；主论文为非预注册的描述性分析",
+        "en": "No significant difference was detected under the registered test"
       }
     },
     {
       "id": "f13",
       "forbidden": {
-        "zh": "Meiboscore 是我们做的临床判读/临床终点"
+        "zh": "Meiboscore 是我们做的临床判读/临床终点",
+        "en": "The segmentation model outperforms human readers"
       },
       "reason": {
-        "zh": "是公开数据集自带的 2 阅片者×3 轮专家分级"
+        "zh": "是公开数据集自带的 2 阅片者×3 轮专家分级",
+        "en": "The comparison basis and the reader ceiling do not support that claim"
       },
       "replacement": {
-        "zh": "数据集自带的 6 轮专家分级参考标准"
+        "zh": "数据集自带的 6 轮专家分级参考标准",
+        "en": "Report the reader ceiling and the segmentation decision metrics separately"
       }
     },
     {
       "id": "f14",
       "forbidden": {
-        "zh": "项目只分发代码、清单与派生表，不重新分发任何影像"
+        "zh": "项目只分发代码、清单与派生表，不重新分发任何影像",
+        "en": "MGD-1K images and weights are redistributed"
       },
       "reason": {
-        "zh": "MGD 仓库入库 588 个 CAMG 影像/掩膜文件；站点分发 6 例 MGD-1K 演示图"
+        "zh": "MGD 仓库入库 588 个 CAMG 影像/掩膜文件；站点分发 6 例 MGD-1K 演示图",
+        "en": "Licensing forbids redistribution of the full image set and weights"
       },
       "replacement": {
-        "zh": "不分发 MGD-1K 全量影像与权重；CAMG 公开样例已入库，许可需核对"
+        "zh": "不分发 MGD-1K 全量影像与权重；CAMG 公开样例已入库，许可需核对",
+        "en": "Redistribute only the six demonstration images already released"
       }
     },
     {
       "id": "f15",
       "forbidden": {
-        "zh": "数据已获伦理批准"
+        "zh": "数据已获伦理批准",
+        "en": "The dataset has been fully released"
       },
       "reason": {
-        "zh": "前期全为公开去标识数据、无需 IRB；申报书里的回顾性影像尚未申请"
+        "zh": "前期全为公开去标识数据、无需 IRB；申报书里的回顾性影像尚未申请",
+        "en": "Release status differs per artifact; see the artifacts volume"
       },
       "replacement": {
-        "zh": "前期为公开去标识数据、无需伦理审批；回顾性影像将按流程申请"
+        "zh": "前期为公开去标识数据、无需伦理审批；回顾性影像将按流程申请",
+        "en": "State release status per artifact, with its license and identifier"
       }
     },
     {
       "id": "f16",
       "forbidden": {
-        "zh": "24 核 24 线程 / 63.4 GB / 32,760 MiB / 420 GB 里除 CPU 型号与 32,760 MiB 外的一切，写成「仓库文档可查」"
+        "zh": "24 核 24 线程 / 63.4 GB / 32,760 MiB / 420 GB 里除 CPU 型号与 32,760 MiB 外的一切，写成「仓库文档可查」",
+        "en": "The method improves decision alignment"
       },
       "reason": {
-        "zh": "仓库文档只写 64 GB DDR5-6000、RTX 4080 SUPER 32 GB（32760 MiB）、Core Ultra 7 270K Plus；63.4 GB 与 420 GB 仅见于工作日志"
+        "zh": "仓库文档只写 64 GB DDR5-6000、RTX 4080 SUPER 32 GB（32760 MiB）、Core Ultra 7 270K Plus；63.4 GB 与 420 GB 仅见于工作日志",
+        "en": "The preregistered decision-alignment test did not pass"
       },
       "replacement": {
-        "zh": "64 GB DDR5-6000；可用存储约 420 GB（以申请时实测为准）"
+        "zh": "64 GB DDR5-6000；可用存储约 420 GB（以申请时实测为准）",
+        "en": "The preregistered decision-alignment result is negative and is published as-is"
       }
     },
     {
       "id": "f17",
       "forbidden": {
-        "zh": "团队含计算机/统计专业成员"
+        "zh": "团队含计算机/统计专业成员",
+        "en": "The paper has been indexed by PubMed / SCI"
       },
       "reason": {
-        "zh": "6 人全为医学影像（4）+ 临床医学（2）"
+        "zh": "6 人全为医学影像（4）+ 临床医学（2）",
+        "en": "No indexing record exists"
       },
       "replacement": {
-        "zh": "6 人均为医学影像/临床专业，计算机与统计能力由负责人与指导教师补足"
+        "zh": "6 人均为医学影像/临床专业，计算机与统计能力由负责人与指导教师补足",
+        "en": "Unpublished manuscript with no indexing record"
       }
     },
     {
       "id": "f18",
       "forbidden": {
-        "zh": "期刊投稿目标 = 已确定投稿计划"
+        "zh": "期刊投稿目标 = 已确定投稿计划",
+        "en": "The conclusion holds across all models"
       },
       "reason": {
-        "zh": "Publication_Tracker 全是「建议目标刊」、无投稿日期"
+        "zh": "Publication_Tracker 全是「建议目标刊」、无投稿日期",
+        "en": "Two of the four reversals were validated on some checkpoints only"
       },
       "replacement": {
-        "zh": "拟投目标刊（计划）"
+        "zh": "拟投目标刊（计划）",
+        "en": "State the validated scope of each reversal"
       }
     },
     {
       "id": "f19",
       "forbidden": {
-        "zh": "指导教师魏小琴"
+        "zh": "指导教师魏小琴",
+        "en": "Human and AI agree, so the AI is reliable"
       },
       "reason": {
-        "zh": "与申报书/承诺书冲突（唯一冲突源在 Team_and_Roles.md:12）"
+        "zh": "与申报书/承诺书冲突（唯一冲突源在 Team_and_Roles.md:12）",
+        "en": "Agreement does not establish reliability without a reader-consistency baseline"
       },
       "replacement": {
-        "zh": "一律「李杨教授、吴艳副教授」"
+        "zh": "一律「李杨教授、吴艳副教授」",
+        "en": "Report reader consistency alongside any human–AI agreement figure"
       }
     }
   ]

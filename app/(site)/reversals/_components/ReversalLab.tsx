@@ -20,6 +20,7 @@ import {
   type MotionValue,
 } from 'motion/react';
 import { GridBackdrop } from '@/components/art/GridBackdrop';
+import { readToken } from '@/components/art/readToken';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ProgressRing } from '@/components/ui/progress';
@@ -508,11 +509,17 @@ function AnswerGrid({
     }
 
     // 颜色只能从 CSS 变量解析：Canvas 不认 var()，也不能写裸色值。
-    const palette = Array.from({ length: distinctMax }, (_, index) => {
-      const token = index % 2 === 0 ? '--data-1' : index % 3 === 0 ? '--data-2' : '--data-3';
-      return getComputedStyle(document.documentElement).getPropertyValue(token).trim();
-    });
-    const idle = getComputedStyle(document.documentElement).getPropertyValue('--surface-3').trim();
+    // 用 readToken()（按 <html> 的 class 缓存）而不是直接 getComputedStyle：
+    // 主题切换时 class 会变，缓存随之失效；下面再挂一个 MutationObserver，
+    // 保证「切到暗色」之后画布立即按新主题重绘，而不是留一屏浅色格子。
+    const readPalette = (): string[] =>
+      Array.from({ length: distinctMax }, (_, index) => {
+        const token = index % 2 === 0 ? '--data-1' : index % 3 === 0 ? '--data-2' : '--data-3';
+        return readToken(token);
+      });
+
+    let palette = readPalette();
+    let idle = readToken('--surface-3');
 
     let width = 0;
     let height = 0;
@@ -567,10 +574,21 @@ function AnswerGrid({
     });
     observer.observe(wrap);
 
+    // 主题切换 = <html> 的 class 变化 → 重新取色并重绘（否则暗色下会留一屏浅色格）。
+    const themeObserver = new MutationObserver(() => {
+      palette = readPalette();
+      idle = readToken('--surface-3');
+      window.requestAnimationFrame(() => {
+        draw(progress.get());
+      });
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
     const unsubscribe = progress.on('change', draw);
 
     return () => {
       observer.disconnect();
+      themeObserver.disconnect();
       unsubscribe();
     };
   }, [progress, totalImages, distinctMax, describe]);

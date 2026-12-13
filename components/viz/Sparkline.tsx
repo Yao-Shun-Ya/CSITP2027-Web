@@ -35,7 +35,7 @@ function describe(data: readonly number[], unit?: string): string {
   const max = Math.max(...data);
   const suffix = unit === undefined || unit.length === 0 ? '' : ` ${unit}`;
 
-  return `共 ${String(data.length)} 个点；首值 ${formatNumber(first, 2)}${suffix}，末值 ${formatNumber(last, 2)}${suffix}；最低 ${formatNumber(min, 2)}${suffix}，最高 ${formatNumber(max, 2)}${suffix}`;
+  return `n=${String(data.length)} · first ${formatNumber(first, 2)}${suffix} · last ${formatNumber(last, 2)}${suffix}；最低 ${formatNumber(min, 2)}${suffix}，最高 ${formatNumber(max, 2)}${suffix}`;
 }
 
 export function Sparkline({
@@ -44,7 +44,7 @@ export function Sparkline({
   height = 32,
   showArea = false,
   className,
-  ariaLabel = '趋势',
+  ariaLabel = 'Trend',
   summary,
   unit,
 }: SparklineProps): ReactNode {

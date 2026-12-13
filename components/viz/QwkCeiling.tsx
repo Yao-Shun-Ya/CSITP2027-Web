@@ -20,6 +20,8 @@ export interface QwkCeilingProps {
   reference?: { value: number; label: string };
   className?: string;
   ariaLabel?: string;
+  emptyTitle?: string;
+  emptyDescription?: string;
 }
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -31,12 +33,18 @@ export function QwkCeiling({
   decimals = 3,
   reference,
   className,
-  ariaLabel = 'QWK 天花板',
+  ariaLabel = 'QWK ceiling',
+  emptyTitle,
+  emptyDescription,
 }: QwkCeilingProps): ReactNode {
   const reduced = useReducedMotion() === true;
 
   if (ceilings.length === 0) {
-    return <EmptyState title="暂无天花板" description="这一组还没有可展示的一致性上限。" className={className} />;
+    return <EmptyState
+        title={emptyTitle ?? 'No ceiling yet'}
+        description={emptyDescription ?? 'Nothing to show here.'}
+        className={className}
+      />;
   }
 
   const [min, max] = range;
@@ -44,9 +52,9 @@ export function QwkCeiling({
   const toPercent = (value: number): number =>
     Math.min(100, Math.max(0, ((value - min) / span) * 100));
   // 结论式描述：给出量纲与参考线，不替读者下「够不够用」的判断。
-  const description = `${ariaLabel}：量程 ${formatNumber(min, decimals)}–${formatNumber(max, decimals)}；${ceilings
+  const description = `${ariaLabel} · range ${formatNumber(min, decimals)}–${formatNumber(max, decimals)} · ${ceilings
     .map((item) => `${item.label} ${formatNumber(item.value, decimals)}`)
-    .join('；')}${reference === undefined ? '' : `；参考线 ${reference.label} ${formatNumber(reference.value, decimals)}`}`;
+    .join(' · ')}${reference === undefined ? '' : ` · ref ${reference.label} ${formatNumber(reference.value, decimals)}`}`;
 
   return (
     <div className={cn('flex flex-col gap-3', className)}>

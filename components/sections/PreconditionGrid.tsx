@@ -10,6 +10,12 @@ export interface PreconditionItem {
   title: string;
   description: string;
   failureExample?: string;
+  /**
+   * 「失败示例」这个前缀的本地化文案。
+   * 组件是 client 组件、拿不到服务端字典，语言只能由调用方传进来；
+   * 不传时保留中文默认值（既有页面零改动），en 页由调用方传 'Failure example: '。
+   */
+  failureLabel?: string;
   tone?: VizTone;
 }
 
@@ -46,7 +52,8 @@ export function PreconditionGrid({ items, onSelect, className }: PreconditionGri
               <span className="text-sm leading-relaxed text-fg-muted">{item.description}</span>
               {item.failureExample === undefined ? null : (
                 <span className="mt-1 rounded-sm border border-danger/40 bg-surface-2 px-2 py-1 text-xs leading-relaxed text-fg-muted">
-                  失败示例：{item.failureExample}
+                  {item.failureLabel ?? '失败示例：'}
+                  {item.failureExample}
                 </span>
               )}
             </span>

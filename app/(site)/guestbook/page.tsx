@@ -73,6 +73,10 @@ const COPY = {
     zh: '必填。提交后进入审核队列，通过后才会公开。',
     en: 'Required. Entries go into a moderation queue and are published only after approval.',
   },
+  asideTitle: { zh: '边注', en: 'Marginalia' },
+  asideIndependenceTerm: { zh: '独立性', en: 'Independence' },
+  asideRuleTerm: { zh: '规则', en: 'Rules' },
+  asideScopeTerm: { zh: '口径', en: 'Scope' },
   asideIndependence: {
     zh: '本卷自成一份，不依赖其他卷。',
     en: 'This volume stands on its own and does not depend on the others.',
@@ -162,10 +166,20 @@ export default async function GuestbookPage({ searchParams }: PageProps): Promis
       : text(COPY.pendingHint).replace('{count}', String(wall.pending));
 
   const aside = (
-    <Marginalia title="边注">
-      <MarginalNote term="独立性">{text(COPY.asideIndependence)}</MarginalNote>
-      <MarginalNote term="规则">{text(COPY.asideRule)}</MarginalNote>
-      <MarginalNote term="口径">页面上的数字全部经 <code className="label-num">lib/claims</code> 输出，并带出处。</MarginalNote>
+    <Marginalia title={text(COPY.asideTitle)}>
+      <MarginalNote term={text(COPY.asideIndependenceTerm)}>{text(COPY.asideIndependence)}</MarginalNote>
+      <MarginalNote term={text(COPY.asideRuleTerm)}>{text(COPY.asideRule)}</MarginalNote>
+      <MarginalNote term={text(COPY.asideScopeTerm)}>
+        {locale === 'zh' ? (
+          <>
+            关键数字经 <code className="label-num">lib/claims</code> 输出，带口径与禁止用法。
+          </>
+        ) : (
+          <>
+            Every number is emitted through <code className="label-num">lib/claims</code> with its source.
+          </>
+        )}
+      </MarginalNote>
     </Marginalia>
   );
 

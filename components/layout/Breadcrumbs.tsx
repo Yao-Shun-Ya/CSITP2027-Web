@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '@/components/ui/cn';
+import { getServerDictionary } from '@/lib/i18n/server';
 
 export interface BreadcrumbItem {
   label: string;
@@ -18,11 +19,13 @@ export interface BreadcrumbsProps {
  * JSON-LD 用 children 传字符串而不是 dangerouslySetInnerHTML：
  * React 对 <script> 的文本内容走内联脚本专用转义，语义等价且不触发 react/no-danger。
  */
-export function Breadcrumbs({
+export async function Breadcrumbs({
   items,
   className,
-  ariaLabel = '面包屑导航',
-}: BreadcrumbsProps): ReactNode {
+  ariaLabel,
+}: BreadcrumbsProps): Promise<ReactNode> {
+  // 默认导航名必须随语言走：13 个页面都只传 items，不传 ariaLabel。
+  const label = ariaLabel ?? (await getServerDictionary())['a11y.breadcrumb'];
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -36,7 +39,7 @@ export function Breadcrumbs({
 
   return (
     <>
-      <nav aria-label={ariaLabel} className={cn('flex items-center', className)}>
+      <nav aria-label={label} className={cn('flex items-center', className)}>
         <ol className="flex flex-wrap items-center gap-1 text-sm text-fg-muted">
           {items.map((item, index) => {
             const last = index === items.length - 1;

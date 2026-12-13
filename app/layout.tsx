@@ -15,54 +15,90 @@ import { THEME_COLORS } from '@/lib/shared/theme-colors';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
 /** 站点短名：长标题做 SEO，导航与页脚用短名，两处都必须稳定可读。 */
-const SHORT_NAME = '契约化审计与决策对齐';
 const ORCID_HREF = 'https://orcid.org/0009-0006-1226-8145';
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: SHORT_NAME,
-    template: `%s · ${SHORT_NAME}`,
-  },
-  description:
-    '当一个评测数字被写进论文、或用于临床决策时，它的分母、对照、操作点和输出契约是否可复现、可审计？本项目用可证伪的检验替代不可证伪的自报。',
-  applicationName: SHORT_NAME,
-  authors: [{ name: '黄宇普', url: ORCID_HREF }],
-  keywords: [
-    '医学影像人工智能',
-    '评测可审计',
-    '分母口径',
-    '契约化审计',
-    '决策对齐',
-    '睑板腺分割',
-    '可复现性',
-  ],
-  openGraph: {
-    type: 'website',
-    locale: 'zh_CN',
-    alternateLocale: ['en_US'],
-    url: siteUrl,
-    siteName: SHORT_NAME,
-    title: SHORT_NAME,
+/**
+ * 文案按语言分包：`<title>`、description、keywords、OpenGraph 都要跟着 locale 走。
+ *
+ * 早前这些是模块级常量、写死中文 —— 英文页的浏览器标签页标题是
+ * 「Milestones · 契约化审计与决策对齐」，分享卡片与搜索结果也全是中文。
+ * 根 layout 本来就能读到 locale，所以改成 generateMetadata()。
+ */
+const BRAND = {
+  zh: {
+    short: '契约化审计与决策对齐',
     description:
       '当一个评测数字被写进论文、或用于临床决策时，它的分母、对照、操作点和输出契约是否可复现、可审计？本项目用可证伪的检验替代不可证伪的自报。',
-    images: [`/api/og?title=${encodeURIComponent(SHORT_NAME)}`],
+    keywords: [
+      '医学影像人工智能',
+      '评测可审计',
+      '分母口径',
+      '契约化审计',
+      '决策对齐',
+      '睑板腺分割',
+      '可复现性',
+    ],
+    author: '黄宇普',
+    ogLocale: 'zh_CN',
   },
-  twitter: {
-    card: 'summary_large_image',
+  en: {
+    short: 'Contractual Auditing for Medical Imaging AI',
+    description:
+      'When an evaluation number is written into a paper or used for a clinical decision, are its denominator, controls, operating point and output contract reproducible and auditable? This project replaces unfalsifiable self-reports with falsifiable checks.',
+    keywords: [
+      'medical imaging AI',
+      'auditable evaluation',
+      'denominator scope',
+      'contractual auditing',
+      'decision alignment',
+      'meibomian gland segmentation',
+      'reproducibility',
+    ],
+    author: 'Koshun Huang',
+    ogLocale: 'en_US',
   },
-  alternates: {
-    canonical: '/',
-    languages: {
-      'zh-CN': '/',
-      'en-US': '/',
+} as const;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const brand = BRAND[locale];
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: brand.short,
+      template: `%s · ${brand.short}`,
     },
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+    description: brand.description,
+    applicationName: brand.short,
+    authors: [{ name: brand.author, url: ORCID_HREF }],
+    keywords: [...brand.keywords],
+    openGraph: {
+      type: 'website',
+      locale: brand.ogLocale,
+      alternateLocale: [locale === 'zh' ? 'en_US' : 'zh_CN'],
+      url: siteUrl,
+      siteName: brand.short,
+      title: brand.short,
+      description: brand.description,
+      images: [`/api/og?title=${encodeURIComponent(brand.short)}`],
+    },
+    twitter: {
+      card: 'summary_large_image',
+    },
+    alternates: {
+      canonical: '/',
+      languages: {
+        'zh-CN': '/',
+        'en-US': '/',
+      },
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+  };
+}
 
 export const viewport: Viewport = {
   colorScheme: 'light dark',
@@ -90,9 +126,9 @@ export default async function RootLayout({
   const website = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: SHORT_NAME,
+    name: BRAND[locale].short,
     url: siteUrl,
-    description: site.description.zh,
+    description: site.description[locale],
     inLanguage: LOCALE_TAGS[locale],
   };
 

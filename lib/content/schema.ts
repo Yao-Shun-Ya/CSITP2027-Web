@@ -18,8 +18,6 @@ export type {
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, '日期必须为 YYYY-MM-DD');
 
-const zhOnlyText = z.object({ zh: z.string().min(1) });
-
 // ---------- site.json ----------
 
 export const navItemSchema = z.object({
@@ -87,7 +85,8 @@ export const figureSchema = z.object({
   src: z.string().min(1),
   pdf: z.string().min(1).optional(),
   alt: localizedTextSchema,
-  source: z.string().min(1),
+  // source 可能是纯字符串（保留兼容），也可能是 {zh,en}（英文站要能读）。
+  source: z.union([z.string().min(1), localizedTextSchema]),
   relatedClaims: z.array(z.string().min(1)),
 });
 
@@ -111,7 +110,8 @@ export const datasetSchema = z.object({
   description: localizedTextSchema,
   file: z.string().min(1),
   columns: z.array(datasetColumnSchema).min(1),
-  source: z.string().min(1),
+  // source 可能是纯字符串（保留兼容），也可能是 {zh,en}（英文站要能读）。
+  source: z.union([z.string().min(1), localizedTextSchema]),
   relatedClaims: z.array(z.string().min(1)),
 });
 
@@ -177,7 +177,8 @@ const toggleInteractiveSchema = z.object({
     options: z
       .array(
         z.object({
-          value: z.string().min(1),
+          // 可能是纯字符串，也可能是 {zh,en}（英文站要能读复合文字量）。
+  value: z.union([z.string().min(1), localizedTextSchema]),
           label: localizedTextSchema,
         }),
       )
@@ -195,7 +196,8 @@ export const interactiveSchema = z.discriminatedUnion('kind', [
 
 export const evidenceSchema = z.object({
   label: localizedTextSchema,
-  value: z.string().min(1),
+  // 可能是纯字符串，也可能是 {zh,en}（英文站要能读「91 种答案 / 众数 34.7%」这类复合文字量）。
+  value: z.union([z.string().min(1), localizedTextSchema]),
   unit: localizedUnitSchema,
   note: localizedTextSchema.optional(),
 });
@@ -209,7 +211,7 @@ export const reversalSchema = z.object({
   auditedConclusion: localizedTextSchema,
   evidence: z.array(evidenceSchema).min(1),
   scope: localizedTextSchema,
-  source: z.string().min(1),
+  source: z.union([z.string().min(1), localizedTextSchema]),
   relatedClaims: z.array(z.string().min(1)).min(1),
   interactive: interactiveSchema,
 });
@@ -283,9 +285,11 @@ export const complianceStatementSchema = z.object({
 
 export const forbiddenItemSchema = z.object({
   id: z.string().min(1),
-  forbidden: zhOnlyText,
-  reason: zhOnlyText,
-  replacement: zhOnlyText,
+  // 这三条以前是 zhOnlyText：数据层虽然写了 en，zod 会在 loader 里把它剥掉，
+  // 于是英文站的「不可写清单」整表中文。改成 localizedTextSchema 后，数据补 en 即生效。
+  forbidden: localizedTextSchema,
+  reason: localizedTextSchema,
+  replacement: localizedTextSchema,
 });
 
 export const complianceSchema = z.object({

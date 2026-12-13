@@ -11,6 +11,11 @@ export interface IndexCardProps {
   audience: string;
   minutes: string;
   href: string;
+  /**
+   * 卷号的量词（zh「卷」/ en「Vol」）。IndexCard 是 client 组件、拿不到服务端字典，
+   * 语言只能由调用方传进来；不传时沿用中文默认值。
+   */
+  volumeLabel?: string;
   className?: string;
 }
 
@@ -30,6 +35,7 @@ export function IndexCard({
   audience,
   minutes,
   href,
+  volumeLabel = '卷',
   className,
 }: IndexCardProps): ReactNode {
   const onPointerMove = (event: PointerEvent<HTMLAnchorElement>): void => {
@@ -66,7 +72,7 @@ export function IndexCard({
     >
       <span className="flex items-center gap-2">
         <span className="label-num text-fg-subtle transition-colors duration-base group-hover:text-accent">
-          卷 {no}
+          {volumeLabel} {no}
         </span>
         <span
           aria-hidden="true"

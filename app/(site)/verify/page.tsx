@@ -1,9 +1,12 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Section } from '@/components/layout/Section';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { formatClaim } from '@/lib/claims';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import type { Locale } from '@/lib/i18n/config';
 import { HashVerifier, type HashVerifierLabels, type ManifestEntry } from './_components/HashVerifier';
@@ -74,21 +77,13 @@ async function loadEntries(): Promise<ManifestEntry[]> {
   return entries;
 }
 
-/** 十条铁律逐字来自 D:\Paper\README.md 第 8 节，不改写、不补充、不翻译。 */
-const TEN_RULES: readonly string[] = [
-  '数据、PHI、报告文本、token 与密钥永不入库。',
-  '正式结果只能由脚本产生，不能来自 notebook 里的手工路径。',
-  '所有模型输出解析为统一 JSON；解析失败率与标签完整度单独报告。',
-  '所有切分在患者或病灶层面不交叉。',
-  '报告判别力时必须同时报告校准与操作点。',
-  '关键比较给聚类 bootstrap 区间；配对比较用配对子集。',
-  '先预检后全量；预检不通过不启动长跑。',
-  '任何一个数字都必须能回到冻结产物，且能由第三方重算。',
-  '图表由脚本从冻结 CSV 重生成，不允许手改数据点。',
-  '负性结果与失败模式必须报告，不得只保留显著项。',
-];
-
-/** 页面级文案：新增部分按 WORK_RULES 第四节内联，中英各一份。 */
+/**
+ * 页面级文案：新增部分按 WORK_RULES 第四节内联，中英各一份。
+ *
+ * 十条铁律的正文也进了这份常量：原文逐字来自 D:\Paper\README.md 第 8 节，
+ * 中文页仍然逐字引用（不改写、不补充）；英文页给同等约束力的译文，
+ * 并在 rulesNote 里写明「中文原文为准」——英文模式不再整段中文。
+ */
 interface VerifyCopy {
   toc: { verifier: string; steps: string; limits: string; local: string; rules: string };
   s1Title: string;
@@ -113,6 +108,10 @@ interface VerifyCopy {
   rulesTitle: string;
   rulesDesc: string;
   rulesNote: string;
+  /** 十条铁律：中文页逐字引用原文，英文页给译文；条数与顺序两边一致。 */
+  tenRules: readonly string[];
+  /** 验证器只管站内素材清单：这句话在 A-5 里是防止 /artifacts 的读者把两份清单读混。 */
+  boundary: { text: string; link: string };
   aside: { independence: string; privacy: string; scope: string; keyboard: string };
   /** 传给 HashVerifier 的全部标签（含新增的无障碍标签）。 */
   labels: HashVerifierLabels;
@@ -122,21 +121,21 @@ const COPY: Record<Locale, VerifyCopy> = {
   zh: {
     toc: { verifier: '拖进来试一下', steps: '三步验证', limits: '两条限制', local: '文件不离开本机', rules: '十条铁律' },
     s1Title: '拖进来试一下',
-    s1Desc: '在浏览器里算 SHA-256，与公开清单逐行比对。不上传任何文件。',
+    s1Desc: '在浏览器里算 SHA-256，与站内素材清单逐行比对。不上传任何文件。',
     stepsTitle: '三步验证',
-    stepsDesc: '清单里的每个文件都能被第三方独立复算。',
+    stepsDesc: '站内素材清单里的每个文件都能被第三方独立复算。',
     steps: [
       {
         title: '取文件',
-        body: '从公开清单里挑一个条目，把对应文件下载到本机。文件名需与清单一致，验证器按文件名匹配。',
+        body: '从站内素材清单里挑一个条目，把对应文件下载到本机。文件名需与清单一致，验证器按文件名匹配。',
       },
       {
         title: '在浏览器里算 SHA-256',
         body: '把文件拖进上面的区域，或用键盘选中文件。计算在 Web Worker 里完成，文件内容不离开你的浏览器。',
       },
       {
-        title: '与公开清单逐行比对',
-        body: '一致就标绿，不一致就标红；清单里没有的文件会标为「清单里没有这个文件」，不会算作失败。',
+        title: '与站内素材清单逐行比对',
+        body: '一致就标绿，不一致就标红；站内素材清单里没有的文件会标为「清单里没有这个文件」，不会算作失败。',
       },
     ],
     limitsTitle: '两条必须说清楚的限制',
@@ -148,7 +147,7 @@ const COPY: Record<Locale, VerifyCopy> = {
     limitSizeTitle: '隐私与体积上限',
     limitSizeBody:
       '文件只在你自己的浏览器里读取与计算，不上传任何服务器。超过 64 MB 的文件会被直接拒绝，因为 SHA-256 的浏览器实现不支持流式计算。',
-    limitSizeFoot: '清单共 {count} 个条目，全部可试跑。',
+    limitSizeFoot: '站内素材清单共 {count} 个条目，全部可试跑。',
     localTitle: '文件不离开本机',
     localDesc: '这一句不是承诺，是代码事实。下面是验证器实际用到的那几个接口。',
     localPoints: [
@@ -175,6 +174,22 @@ const COPY: Record<Locale, VerifyCopy> = {
     rulesTitle: '十条铁律',
     rulesDesc: '这些约束比任何一次实验结果都更长期有效。',
     rulesNote: '以下十条逐字引用自研究规范原文第 8 节，不翻译，以便与原始文档逐句核对。',
+    tenRules: [
+      '数据、PHI、报告文本、token 与密钥永不入库。',
+      '正式结果只能由脚本产生，不能来自 notebook 里的手工路径。',
+      '所有模型输出解析为统一 JSON；解析失败率与标签完整度单独报告。',
+      '所有切分在患者或病灶层面不交叉。',
+      '报告判别力时必须同时报告校准与操作点。',
+      '关键比较给聚类 bootstrap 区间；配对比较用配对子集。',
+      '先预检后全量；预检不通过不启动长跑。',
+      '任何一个数字都必须能回到冻结产物，且能由第三方重算。',
+      '图表由脚本从冻结 CSV 重生成，不允许手改数据点。',
+      '负性结果与失败模式必须报告，不得只保留显著项。',
+    ],
+    boundary: {
+      text: '本验证器核对的是站内素材清单（{count} 个条目：图表 / CSV / 演示掩膜），不含发布包 SHA256SUMS（{release}，需在本地用 sha256sum -c 核对）。',
+      link: '到工件页看发布包校验',
+    },
     aside: {
       independence: '本卷自成一份，不依赖其他卷。',
       privacy: '文件不会离开你的浏览器：计算全部在本机完成。',
@@ -188,10 +203,10 @@ const COPY: Record<Locale, VerifyCopy> = {
       checking: '校验中',
       pass: '一致',
       fail: '不一致',
-      mismatch: '清单里没有这个文件',
+      mismatch: '不在站内素材清单里',
       sample: '用示例清单试跑',
       reset: '清空',
-      manifest: '清单',
+      manifest: '站内素材清单',
       done: '校验完成',
       expected: '清单值',
       actual: '实测值',
@@ -213,7 +228,7 @@ const COPY: Record<Locale, VerifyCopy> = {
   en: {
     toc: { verifier: 'Try it', steps: 'Three steps', limits: 'Two limits', local: 'Stays on your machine', rules: 'Ten rules' },
     s1Title: 'Drop a file in',
-    s1Desc: 'Compute SHA-256 in your browser and compare it line by line with the public manifest. No file is uploaded.',
+    s1Desc: 'Compute SHA-256 in your browser and compare it line by line with the site-asset manifest. No file is uploaded.',
     stepsTitle: 'Three steps',
     stepsDesc: 'Every file in the manifest can be recomputed independently by a third party.',
     steps: [
@@ -226,8 +241,8 @@ const COPY: Record<Locale, VerifyCopy> = {
         body: 'Drop the file into the area above, or select it with the keyboard. The digest is computed in a Web Worker and the file content never leaves your browser.',
       },
       {
-        title: 'Compare line by line with the manifest',
-        body: 'A match is marked green, a mismatch red; a file that is not in the manifest is labelled as such and is not counted as a failure.',
+        title: 'Compare line by line with the site-asset manifest',
+        body: 'A match is marked green, a mismatch red; a file that is not in the site-asset manifest is labelled as such and is not counted as a failure.',
       },
     ],
     limitsTitle: 'Two limits worth stating',
@@ -239,7 +254,7 @@ const COPY: Record<Locale, VerifyCopy> = {
     limitSizeTitle: 'Privacy and the size ceiling',
     limitSizeBody:
       'Files are read and hashed in your own browser only; nothing is uploaded. Files above 64 MB are rejected outright because the browser SHA-256 implementation does not support streaming.',
-    limitSizeFoot: 'The manifest holds {count} entries; all of them can be tried.',
+    limitSizeFoot: 'The site-asset manifest holds {count} entries; all of them can be tried.',
     localTitle: 'Why the file stays on your machine',
     localDesc: 'This is a code fact, not a promise. These are the interfaces the verifier actually uses.',
     localPoints: [
@@ -267,7 +282,23 @@ const COPY: Record<Locale, VerifyCopy> = {
     rulesTitle: 'Ten rules',
     rulesDesc: 'These constraints outlive any single experimental result.',
     rulesNote:
-      'The ten rules below are quoted verbatim from section 8 of the research specification and are deliberately not translated, so they can be checked sentence by sentence against the source.',
+      'The ten rules below are translated from section 8 of the research specification; the Chinese original in the Chinese edition is authoritative, so each line can still be checked against the source sentence by sentence.',
+    tenRules: [
+      'Data, PHI, report text, tokens and keys never enter the database.',
+      'Official results can only be produced by scripts, never by a manual path in a notebook.',
+      'All model outputs are parsed into one JSON schema; parse-failure rate and label completeness are reported separately.',
+      'No split crosses patients or lesions.',
+      'Report discriminative power only together with calibration and the operating point.',
+      'Key comparisons carry clustered bootstrap intervals; paired comparisons use paired subsets.',
+      'Precheck before the full run; if the precheck fails, the long run is not started.',
+      'Every number must trace back to a frozen artifact and be recomputable by a third party.',
+      'Figures are regenerated from frozen CSVs by scripts; data points are never edited by hand.',
+      'Negative results and failure modes must be reported; never keep only the significant items.',
+    ],
+    boundary: {
+      text: 'This verifier checks the site-asset manifest ({count} entries: figures, CSVs, demo masks), not the release-package SHA256SUMS ({release}, which must be verified locally with sha256sum -c).',
+      link: 'See the release-package check on the artifacts page',
+    },
     aside: {
       independence: 'This volume stands on its own; no other volume is required.',
       privacy: 'The file never leaves your browser: all computation happens locally.',
@@ -281,10 +312,10 @@ const COPY: Record<Locale, VerifyCopy> = {
       checking: 'Verifying',
       pass: 'Match',
       fail: 'Mismatch',
-      mismatch: 'Not in the manifest',
+      mismatch: 'Not in the site-asset manifest',
       sample: 'Try with the sample manifest',
       reset: 'Clear',
-      manifest: 'Manifest',
+      manifest: 'Site-asset manifest',
       done: 'Verification complete',
       expected: 'Manifest value',
       actual: 'Measured value',
@@ -328,6 +359,9 @@ export default async function VerifyPage(): Promise<React.ReactElement> {
   );
 
   const sizeFoot = copy.limitSizeFoot.replace('{count}', String(entries.length));
+  const boundaryText = copy.boundary.text
+    .replace('{count}', String(entries.length))
+    .replace('{release}', formatClaim('artifact.cxr_sha256_total', locale));
 
   return (
     <FolioLayout aside={aside} toc={toc} folioNo={folio?.no} folioTitle={folio?.title[locale]}>
@@ -345,6 +379,16 @@ export default async function VerifyPage(): Promise<React.ReactElement> {
         description={copy.s1Desc}
       >
         <HashVerifier entries={entries} labels={copy.labels} />
+        <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-3 text-xs leading-relaxed text-fg-muted">
+          <span className="max-w-3xl">{boundaryText}</span>
+          <Link
+            href="/artifacts"
+            className="inline-flex items-center gap-1.5 font-medium text-brand transition-colors duration-fast hover:text-fg"
+          >
+            {copy.boundary.link}
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </p>
       </Section>
 
       <Section index="02" id="steps" eyebrow={locale === 'zh' ? '方法' : 'Method'} title={copy.stepsTitle} description={copy.stepsDesc}>
@@ -438,12 +482,12 @@ export default async function VerifyPage(): Promise<React.ReactElement> {
         <Card>
           <CardContent className="flex flex-col gap-4 pt-5">
             <ol className="flex flex-col gap-3">
-              {TEN_RULES.map((rule, index) => (
+              {copy.tenRules.map((rule, index) => (
                 <li key={rule} className="flex gap-3 border-b border-line pb-3 last:border-b-0 last:pb-0">
                   <span aria-hidden="true" className="label-num shrink-0 pt-0.5 text-fg-subtle">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <span className="text-sm leading-relaxed text-fg" lang="zh-CN">
+                  <span className="text-sm leading-relaxed text-fg" lang={locale === 'zh' ? 'zh-CN' : undefined}>
                     {rule}
                   </span>
                 </li>

@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { getMilestones, getTimeline, type TimelineItem } from '@/lib/content';
 import { expandClaimPlaceholders } from '@/lib/claims';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
+import type { Dictionary } from '@/lib/i18n/dictionary';
 import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/components/dossier';
 import { getFolioByHref } from '@/lib/folio';
 import type { Locale } from '@/lib/i18n/config';
@@ -54,6 +55,24 @@ const CATEGORY_LABEL_KEY: Record<
   milestone: 'milestones.category.milestone',
   publication: 'milestones.category.publication',
 };
+
+/**
+ * 节点说明（MDX）的 category 是自由文本，目前只有三个取值，且都落在 messages 已有的分类词上。
+ * 用同一批字典键输出，英文页不再出现中文分类徽章；将来出现新取值就原样显示，不猜。
+ */
+const DOC_CATEGORY_LABEL_KEY: Readonly<
+  Record<string, (typeof CATEGORY_LABEL_KEY)[TimelineItem['category']]>
+> = {
+  申报: 'milestones.category.application',
+  里程碑: 'milestones.category.milestone',
+  投稿: 'milestones.category.publication',
+};
+
+function docCategoryLabel(category: string, t: Dictionary): string {
+  const key = DOC_CATEGORY_LABEL_KEY[category];
+
+  return key === undefined ? category : t[key];
+}
 
 interface MilestonesCopy {
   toc: { timeline: string; midterm: string; closure: string; docs: string };
@@ -177,6 +196,15 @@ export default async function MilestonesPage(): Promise<React.ReactElement> {
 
   const copy = COPY[locale];
 
+  /**
+   * 节点说明按 frontmatter.lang 取当前语言的文档；数据层还没有英文版时回退中文，
+   * 并在英文页显式说明「这些文档目前只有中文」——不静默留中文，也不删信息。
+   * 数据层补上 content/milestones/*.en.mdx（lang: en）之后，这里自动切过去。
+   */
+  const docsInLocale = milestones.filter((doc) => doc.frontmatter.lang === locale);
+  const docs = docsInLocale.length > 0 ? docsInLocale : milestones;
+  const docsFallback = locale === 'en' && docsInLocale.length === 0;
+
   const nodes: MilestoneNode[] = timeline.map((item) => ({
     id: item.id,
     date: item.date,
@@ -288,16 +316,22 @@ export default async function MilestonesPage(): Promise<React.ReactElement> {
       </Section>
 
       <Section index="04" id="docs" eyebrow={locale === 'zh' ? '详情' : 'Details'} title={copy.docsTitle} description={copy.docsDesc}>
-        {locale === 'en' ? (
+        {docsFallback ? (
           <p className="mb-8 max-w-3xl text-sm leading-relaxed text-fg-muted">{copy.docsChineseOnly}</p>
         ) : null}
 
         <div className="flex flex-col gap-12">
-          {milestones.map((doc) => (
-            <article key={doc.slug} className="flex flex-col gap-4 border-t border-line pt-6">
+          {docs.map((doc) => (
+            /* 节点说明的 lang 逐篇取自 frontmatter：英文文档按 en 渲染，回退的中文文档标 zh-CN，
+               读屏不会把中文当英文词念。 */
+            <article
+              key={doc.slug}
+              lang={doc.frontmatter.lang === 'en' ? 'en' : 'zh-CN'}
+              className="flex flex-col gap-4 border-t border-line pt-6"
+            >
               <header className="flex flex-col gap-2">
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <Badge variant="brand">{doc.frontmatter.category}</Badge>
+                  <Badge variant="brand">{docCategoryLabel(doc.frontmatter.category, t)}</Badge>
                   <span className="flex items-center gap-2">
                     <span className="eyebrow text-fg-subtle">{copy.docsDateLabel}</span>
                     <time dateTime={doc.frontmatter.date} className="label-num text-fg-muted">

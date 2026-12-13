@@ -36,6 +36,8 @@ export interface ScatterPlotProps {
   referenceLines?: ScatterReferenceLine[];
   className?: string;
   ariaLabel?: string;
+  emptyTitle?: string;
+  emptyDescription?: string;
 }
 
 const VIEW_WIDTH = 640;
@@ -109,7 +111,7 @@ function describeSeries(drawable: readonly ScatterSeries[], xLabel: string, yLab
       const xs = item.points.map((point) => point.x);
       const ys = item.points.map((point) => point.y);
 
-      return `${item.label}：${String(item.points.length)} 点，${xLabel} ${formatNumber(Math.min(...xs), 2)}–${formatNumber(Math.max(...xs), 2)}，${yLabel} ${formatNumber(Math.min(...ys), 2)}–${formatNumber(Math.max(...ys), 2)}`;
+      return `${item.label} · n=${String(item.points.length)} · ${xLabel} ${formatNumber(Math.min(...xs), 2)}–${formatNumber(Math.max(...xs), 2)}，${yLabel} ${formatNumber(Math.min(...ys), 2)}–${formatNumber(Math.max(...ys), 2)}`;
     })
     .join('；');
 }
@@ -122,13 +124,19 @@ export function ScatterPlot({
   yDomain,
   referenceLines = [],
   className,
-  ariaLabel = '散点图',
+  ariaLabel = 'Scatter plot',
+  emptyTitle,
+  emptyDescription,
 }: ScatterPlotProps): ReactNode {
   const [hovered, setHovered] = useState<Hovered | null>(null);
   const drawable = series.filter((item) => item.points.length > 0);
 
   if (drawable.length === 0) {
-    return <EmptyState title="暂无散点" description="这一组还没有可展示的观测。" className={className} />;
+    return <EmptyState
+        title={emptyTitle ?? 'No observations yet'}
+        description={emptyDescription ?? 'Nothing to plot here.'}
+        className={className}
+      />;
   }
 
   const xs = drawable.flatMap((item) => item.points.map((point) => point.x));

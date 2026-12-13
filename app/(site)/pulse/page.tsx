@@ -10,9 +10,10 @@ import { getTimeline } from '@/lib/content';
 import { formatClaim } from '@/lib/claims';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import { PresenceStream } from './_components/PresenceStream';
-import { PulseTimeline, type PulseEvent } from './_components/PulseTimeline';
+import { PulseTimeline, type PulseEvent, type PulseTone } from './_components/PulseTimeline';
 import { DossierCover, FolioLayout, Marginalia, MarginalNote, Trace } from '@/components/dossier';
 import { getFolioByHref } from '@/lib/folio';
+import type { Locale } from '@/lib/i18n/config';
 
 export const dynamic = 'force-dynamic';
 
@@ -88,7 +89,122 @@ const COPY = {
     zh: '数据来自 /api/presence 的 SSE 数据流，连接状态直接显示在标题旁。',
     en: 'Data comes from the /api/presence SSE stream; the connection state is shown next to the title.',
   },
+  asideTitle: { zh: '边注', en: 'Marginalia' },
+  asideIndependenceTerm: { zh: '独立性', en: 'Independence' },
+  asideIndependence: { zh: '本卷自成一份，不依赖其他卷。', en: 'This volume stands on its own; no other volume is required.' },
+  asideNoteTerm: { zh: '要点', en: 'Key point' },
+  asideNote: {
+    zh: '数据库未初始化时显示空态，不整页报错。',
+    en: 'When the database is not initialised the page shows an empty state instead of failing.',
+  },
+  asideScopeTerm: { zh: '口径', en: 'Scope' },
+  /** 事件没有 tone 时徽章的兜底文字（正常数据里不会出现，但不留中文在英文页）。 */
+  toneFallback: { zh: '事件', en: 'Event' },
 } satisfies Record<string, CopyEntry>;
+
+/** 实验脉冲的时间线分组名与徽章文字：都随语言走，不留英文 token 或中文词。 */
+const TONE_LABELS: Record<Locale, Record<PulseTone, string>> = {
+  zh: { brand: '关键节点', accent: '方法', ok: '已完成', warn: '核查', danger: '阴性结果' },
+  en: { brand: 'Key point', accent: 'Method', ok: 'Done', warn: 'Check', danger: 'Negative result' },
+};
+
+interface PulseEventCopy {
+  id: string;
+  /** 左栏的分组名：前期工作 / 近期 / 具体日期。 */
+  at: CopyEntry;
+  /** 标题模板：`{matrix}` 这类占位符由 formatClaim 的结果填入，文案里不写数字。 */
+  title: CopyEntry;
+  detail: CopyEntry;
+  tone: PulseTone;
+  pulse?: boolean;
+}
+
+/**
+ * 实验脉冲：前期工作里可核实的节点，区别于申报时间线。
+ * 文案在这里按语言各写一份；数字一律以 {占位符} 交给 formatClaim。
+ */
+const PULSE_EVENTS_COPY: readonly PulseEventCopy[] = [
+  {
+    id: 'matrix',
+    at: { zh: '前期工作', en: 'Prior work' },
+    title: { zh: '六模型主矩阵完成 {matrix}', en: 'Six-model main matrix complete: {matrix}' },
+    detail: {
+      zh: '含仅做报告生成的第七模型为 {seventh}。',
+      en: 'Including the report-only seventh model: {seventh}.',
+    },
+    tone: 'brand',
+    pulse: true,
+  },
+  {
+    id: 'crossmodal',
+    at: { zh: '前期工作', en: 'Prior work' },
+    title: { zh: '跨模态本地臂 {crossmodal}', en: 'Cross-modal local arm: {crossmodal}' },
+    detail: {
+      zh: '三个模态的本地检查点在同一契约段下跑完，prompt 只换解剖名词与标签集。',
+      en: 'Local checkpoints for all three modalities run under the same contract block; only the anatomy nouns and label sets change in the prompt.',
+    },
+    tone: 'accent',
+  },
+  {
+    id: 'census',
+    at: { zh: '前期工作', en: 'Prior work' },
+    title: { zh: '分母普查：发现非均匀分母', en: 'Denominator census: non-uniform denominators found' },
+    detail: {
+      zh: '逐文件核对分母后标出非均匀条目，其中一个含重复键；这正是「分母不可比」的实证。',
+      en: 'Every file\'s denominator was checked and the non-uniform entries were marked, one of them containing duplicate keys; this is the empirical evidence that denominators are not comparable.',
+    },
+    tone: 'warn',
+    pulse: true,
+  },
+  {
+    id: 'negative',
+    at: { zh: '前期工作', en: 'Prior work' },
+    title: {
+      zh: '阴性结果：选择性信任框架未通过验证',
+      en: 'Negative result: the selective-trust framework failed validation',
+    },
+    detail: {
+      zh: '复合风险信号对 finding 级误差排序改变甚微，5% 风险预算下可用覆盖率最高仅个位数百分比。结论是框架未通过验证，按铁律必须报告。',
+      en: 'The composite risk signal barely changes finding-level error ranking, and usable coverage at the 5% risk budget tops out in the single digits. The framework fails validation, and the rules require reporting it.',
+    },
+    tone: 'danger',
+    pulse: true,
+  },
+  {
+    id: 'verdict',
+    at: { zh: '前期工作', en: 'Prior work' },
+    title: {
+      zh: 'MGD 预注册判据裁决：C1 FAIL / C2 PASS / C3 FAIL',
+      en: 'MGD pre-declared criteria verdict: C1 FAIL / C2 PASS / C3 FAIL',
+    },
+    detail: {
+      zh: '训练前写死的三条判据，实测后两条未达标，H0 不被拒绝。这是一次阴性结果，不是一次失败。',
+      en: 'Three criteria were fixed before training; two are not met after measurement and H0 is not rejected. This is a negative result, not a failure.',
+    },
+    tone: 'danger',
+    pulse: true,
+  },
+  {
+    id: 'release',
+    at: { zh: '2026-11-24', en: '2026-11-24' },
+    title: { zh: 'cxr-selective-trust v9 归档 Zenodo', en: 'cxr-selective-trust v9 archived on Zenodo' },
+    detail: {
+      zh: 'SHA256SUMS 逐文件一致；发布包 {releaseMb}，不含影像与模型权重。',
+      en: 'SHA256SUMS matches file by file; the release package is {releaseMb} and contains no imagery or model weights.',
+    },
+    tone: 'ok',
+  },
+  {
+    id: 'gates',
+    at: { zh: '近期', en: 'Recent' },
+    title: { zh: 'MGD 质量门禁全部通过（{gates}）', en: 'All {gates} pass' },
+    detail: {
+      zh: '逐项审计 {checks}；单元测试 {testsPassed}、{testsSkipped}。',
+      en: '{checks} audited; unit tests: {testsPassed}, {testsSkipped}.',
+    },
+    tone: 'ok',
+  },
+];
 
 interface HeatEntry {
   path: string;
@@ -168,62 +284,33 @@ export default async function PulsePage(): Promise<ReactElement> {
       text(entry),
     );
 
+  /** 模板串填值：只替换 `{key}`，不碰文案本身；数字全部来自 formatClaim 的返回值。 */
+  const fillText = (template: string, values: Record<string, string>): string =>
+    Object.entries(values).reduce(
+      (value, [key, replacement]) => value.replaceAll(`{${key}}`, replacement),
+      template,
+    );
+
+  const claimText = {
+    matrix: formatClaim('calls.six_model_matrix', locale),
+    seventh: formatClaim('calls.six_plus_seventh', locale),
+    crossmodal: formatClaim('calls.crossmodal_local', locale),
+    releaseMb: formatClaim('artifact.cxr_zenodo_mb', locale),
+    gates: formatClaim('artifact.mgd_quality_gates', locale),
+    checks: formatClaim('artifact.mgd_quality_checks', locale),
+    testsPassed: formatClaim('artifact.mgd_tests_passed', locale),
+    testsSkipped: formatClaim('artifact.mgd_tests_skipped', locale),
+  };
+
   // 实验脉冲：把前期工作里可核实的节点单独拎出来，区别于申报时间线。
-  const pulseEvents: PulseEvent[] = [
-    {
-      id: 'matrix',
-      at: '前期工作',
-      title: `六模型主矩阵完成 ${formatClaim('calls.six_model_matrix', locale)}`,
-      detail: `含仅做报告生成的第七模型为 ${formatClaim('calls.six_plus_seventh', locale)}。`,
-      tone: 'brand',
-      pulse: true,
-    },
-    {
-      id: 'crossmodal',
-      at: '前期工作',
-      title: `跨模态本地臂 ${formatClaim('calls.crossmodal_local', locale)}`,
-      detail: '三个模态的本地检查点在同一契约段下跑完，prompt 只换解剖名词与标签集。',
-      tone: 'accent',
-    },
-    {
-      id: 'census',
-      at: '前期工作',
-      title: '分母普查：发现非均匀分母',
-      detail: '逐文件核对分母后标出非均匀条目，其中一个含重复键；这正是"分母不可比"的实证。',
-      tone: 'warn',
-      pulse: true,
-    },
-    {
-      id: 'negative',
-      at: '前期工作',
-      title: '阴性结果：选择性信任框架未通过验证',
-      detail: '复合风险信号对 finding 级误差排序改变甚微，5% 风险预算下可用覆盖率最高仅个位数百分比。结论是框架未通过验证，按铁律必须报告。',
-      tone: 'danger',
-      pulse: true,
-    },
-    {
-      id: 'verdict',
-      at: '前期工作',
-      title: 'MGD 预注册判据裁决：C1 FAIL / C2 PASS / C3 FAIL',
-      detail: '训练前写死的三条判据，实测后两条未达标，H0 不被拒绝。这是一次阴性结果，不是一次失败。',
-      tone: 'danger',
-      pulse: true,
-    },
-    {
-      id: 'release',
-      at: '2026-11-24',
-      title: 'cxr-selective-trust v9 归档 Zenodo',
-      detail: `SHA256SUMS 逐文件一致；发布包 ${formatClaim('artifact.cxr_zenodo_mb', locale)}，不含影像与模型权重。`,
-      tone: 'ok',
-    },
-    {
-      id: 'gates',
-      at: '近期',
-      title: `MGD 质量门禁 ${formatClaim('artifact.mgd_quality_gates', locale)} 道全部通过`,
-      detail: `检查项 ${formatClaim('artifact.mgd_quality_checks', locale)}；单元测试 ${formatClaim('artifact.mgd_tests_passed', locale)} 通过、${formatClaim('artifact.mgd_tests_skipped', locale)} 跳过。`,
-      tone: 'ok',
-    },
-  ];
+  const pulseEvents: PulseEvent[] = PULSE_EVENTS_COPY.map((event) => ({
+    id: event.id,
+    at: text(event.at),
+    title: fillText(text(event.title), claimText),
+    detail: fillText(text(event.detail), claimText),
+    tone: event.tone,
+    ...(event.pulse === undefined ? {} : { pulse: event.pulse }),
+  }));
 
   const doneCount = timeline.filter((item) => item.status === 'done').length;
   const progressPercent = timeline.length === 0 ? 0 : Math.round((doneCount / timeline.length) * 100);
@@ -237,10 +324,20 @@ export default async function PulsePage(): Promise<ReactElement> {
   ];
 
   const aside = (
-    <Marginalia title="边注">
-      <MarginalNote term="独立性">本卷自成一份，不依赖其他卷。</MarginalNote>
-      <MarginalNote term="要点">数据库未初始化时显示空态，不整页报错。</MarginalNote>
-      <MarginalNote term="口径">页面上的数字全部经 <code className="label-num">lib/claims</code> 输出，并带出处。</MarginalNote>
+    <Marginalia title={text(COPY.asideTitle)}>
+      <MarginalNote term={text(COPY.asideIndependenceTerm)}>{text(COPY.asideIndependence)}</MarginalNote>
+      <MarginalNote term={text(COPY.asideNoteTerm)}>{text(COPY.asideNote)}</MarginalNote>
+      <MarginalNote term={text(COPY.asideScopeTerm)}>
+        {locale === 'zh' ? (
+          <>
+            关键数字经 <code className="label-num">lib/claims</code> 输出，带口径与禁止用法。
+          </>
+        ) : (
+          <>
+            Every number is emitted through <code className="label-num">lib/claims</code> with its source.
+          </>
+        )}
+      </MarginalNote>
     </Marginalia>
   );
 
@@ -328,6 +425,8 @@ export default async function PulsePage(): Promise<ReactElement> {
                   ariaLabel={t['pulse.experiments']}
                   expandLabel={t['common.expand']}
                   collapseLabel={t['common.collapse']}
+                  eventLabel={text(COPY.toneFallback)}
+                  toneLabels={TONE_LABELS[locale]}
                 />
               </CardContent>
             </Card>

@@ -33,6 +33,27 @@ const TH_COL = 'border-b border-line bg-surface-2 px-3 py-2.5 text-left font-med
 const TH_ROW = 'border-b border-line px-3 py-2.5 text-left align-top font-medium whitespace-nowrap text-fg-muted';
 const TD = 'border-b border-line px-3 py-2.5 align-top text-fg';
 
+/**
+ * 专业与职称：数据层目前只存中文串，这里做术语对照（这是翻译，不是新数据）；
+ * 未登记的取值原样回退，绝不猜。数据层改成 {zh,en} 之后走同一入口，页面无需再改。
+ */
+const TERM_EN: Readonly<Record<string, string>> = {
+  医学影像学: 'Medical Imaging',
+  临床医学: 'Clinical Medicine',
+  教授: 'Professor',
+  副教授: 'Associate Professor',
+};
+
+type TermValue = string | { zh: string; en?: string };
+
+function term(value: TermValue, locale: Locale): string {
+  if (typeof value !== 'string') {
+    return locale === 'zh' ? value.zh : (value.en ?? value.zh);
+  }
+
+  return locale === 'zh' ? value : (TERM_EN[value] ?? value);
+}
+
 interface TeamCopy {
   toc: { lead: string; advisors: string; members: string };
   leadEyebrow: string;
@@ -175,13 +196,14 @@ export default async function TeamPage(): Promise<React.ReactElement> {
             <div className="flex flex-col gap-1 sm:contents">
               <dt className="eyebrow text-fg-subtle">{copy.nameLabel}</dt>
               <dd className="text-sm text-fg">
-                {team.lead.name}
+                {/* 人名是中文原名：无论页面语言都标 zh-CN，读屏才不会按英文发音瞎念。 */}
+                <span lang="zh-CN">{team.lead.name}</span>
                 <span className="ml-2 font-sans text-sm font-normal text-fg-muted">{team.lead.nameEn}</span>
               </dd>
             </div>
             <div className="flex flex-col gap-1 sm:contents">
               <dt className="eyebrow text-fg-subtle">{t['team.major']}</dt>
-              <dd className="text-sm text-fg">{team.lead.major}</dd>
+              <dd className="text-sm text-fg">{term(team.lead.major, locale)}</dd>
             </div>
             <div className="flex flex-col gap-1 sm:contents">
               <dt className="eyebrow text-fg-subtle">{t['team.affiliation']}</dt>
@@ -229,7 +251,7 @@ export default async function TeamPage(): Promise<React.ReactElement> {
                     {copy.fieldLabel}
                   </th>
                   {team.advisors.map((advisor) => (
-                    <th key={advisor.name} scope="col" className={TH_COL}>
+                    <th key={advisor.name} scope="col" className={TH_COL} lang="zh-CN">
                       {advisor.name}
                     </th>
                   ))}
@@ -242,7 +264,7 @@ export default async function TeamPage(): Promise<React.ReactElement> {
                   </th>
                   {team.advisors.map((advisor) => (
                     <td key={advisor.name} className={TD}>
-                      {advisor.title}
+                      {term(advisor.title, locale)}
                     </td>
                   ))}
                 </tr>
@@ -324,10 +346,10 @@ export default async function TeamPage(): Promise<React.ReactElement> {
                 {team.members.map((member) => (
                   <tr key={member.name}>
                     {/* 姓名是这一行的标题：用 th scope="row"，读屏器会把其余列读成它的值。 */}
-                    <th scope="row" className={`${TH_ROW} text-fg`}>
+                    <th scope="row" className={`${TH_ROW} text-fg`} lang="zh-CN">
                       {member.name}
                     </th>
-                    <td className={TD}>{member.major}</td>
+                    <td className={TD}>{term(member.major, locale)}</td>
                     <td className={`${TD} leading-relaxed`}>{member.role[locale]}</td>
                     <td className={`${TD} leading-relaxed`}>{member.focus[locale]}</td>
                   </tr>

@@ -26,12 +26,10 @@
     "check:content": "node --import ./scripts/ts-resolve.mjs scripts/check-content.ts",
     "check:boot": "node --import ./scripts/ts-resolve.mjs scripts/check-boot.ts",
     "check:fonts": "node --import ./scripts/ts-resolve.mjs scripts/check-fonts.ts",
-    "sync:version": "node --import ./scripts/ts-resolve.mjs scripts/sync-version.ts",
     "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm check:boot && pnpm check:content && pnpm check:claims && pnpm check:fonts && pnpm assets:check"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
-    "@react-three/fiber": "9.6.0",
     "better-sqlite3": "^12.9.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -43,12 +41,10 @@
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-markdown": "^10.1.0",
-    "recharts": "^3.2.1",
     "rehype-sanitize": "^6.0.0",
     "sharp": "^0.34.4",
     "simplex-noise": "^4.0.3",
     "tailwind-merge": "^3.5.0",
-    "three": "0.184.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
@@ -58,7 +54,6 @@
     "@types/node": "^24.7.0",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.1",
-    "@types/three": "0.184.0",
     "axe-core": "^4.14.1",
     "eslint": "^9.37.0",
     "eslint-config-next": "16.2.3",

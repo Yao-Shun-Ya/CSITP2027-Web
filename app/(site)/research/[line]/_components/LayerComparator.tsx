@@ -5,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { readToken } from '@/components/art/readToken';
 import { cn } from '@/components/ui/cn';
+import { fillCopyTemplate, type BLineCopy } from './linesCopy';
 
 export interface LayerStem {
   stem: string;
@@ -17,17 +18,20 @@ export interface LayerStem {
 
 export interface LayerComparatorProps {
   stems: readonly LayerStem[];
+  /**
+   * 三层对比器的全部 UI 文案。
+   *
+   * 为什么要从外面传：这是 client 组件，拿不到服务端字典；而文案必须中英双语。
+   * 传的是字符串对象（可序列化），不能传函数——函数跨不过 RSC 边界。
+   */
+  copy: BLineCopy['layers'];
   className?: string;
 }
 
 /** 三种查看方式：只看原图、只看掩膜、以及把掩膜叠回原图。 */
 type ViewMode = 'original' | 'mask' | 'overlay';
 
-const VIEW_MODES: readonly { value: ViewMode; label: string }[] = [
-  { value: 'overlay', label: '叠加' },
-  { value: 'original', label: '原图' },
-  { value: 'mask', label: '掩膜' },
-];
+const VIEW_MODES: readonly ViewMode[] = ['overlay', 'original', 'mask'];
 
 const OPACITY_MIN = 0;
 const OPACITY_MAX = 100;
@@ -57,7 +61,8 @@ function loadImage(src: string): Promise<HTMLImageElement> {
     };
     element.onerror = () => {
       imageCache.delete(src);
-      reject(new Error(`加载失败：${src}`));
+      // 开发者向的失败原因；页面上展示的是 copy.failed 那句可读提示。
+      reject(new Error(`image layer failed to load: ${src}`));
     };
     element.src = src;
   });
@@ -72,7 +77,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
  * 用 Canvas 合成而不是叠三个 <img>：掩膜是黑白 PNG，叠在原图上需要按 alpha 混合，
  * 交给浏览器合成可以避免用 CSS 混合模式时在暗色主题下出现的色偏。
  */
-export function LayerComparator({ stems, className }: LayerComparatorProps): ReactNode {
+export function LayerComparator({ stems, copy, className }: LayerComparatorProps): ReactNode {
   const [index, setIndex] = useState(0);
   const [mode, setMode] = useState<ViewMode>('overlay');
   const [glandOpacity, setGlandOpacity] = useState(DEFAULT_GLAND);
@@ -164,20 +169,20 @@ export function LayerComparator({ stems, className }: LayerComparatorProps): Rea
           setMode(next as ViewMode);
         }}
       >
-        <TabsList aria-label="查看方式">
+        <TabsList aria-label={copy.tabListAria}>
           {VIEW_MODES.map((item) => (
-            <TabsTrigger key={item.value} value={item.value}>
-              {item.label}
+            <TabsTrigger key={item} value={item}>
+              {copy.viewModes[item]}
             </TabsTrigger>
           ))}
         </TabsList>
 
         {VIEW_MODES.map((item) => (
-          <TabsContent key={item.value} value={item.value}>
+          <TabsContent key={item} value={item}>
             <div className="relative flex min-h-56 items-center justify-center overflow-hidden rounded-lg border border-line bg-surface-2">
               {failed ? (
                 <p role="status" className="p-6 text-sm text-fg-muted">
-                  这一例的影像层没能加载，请换一例再试。
+                  {copy.failed}
                 </p>
               ) : (
                 <>
@@ -185,7 +190,10 @@ export function LayerComparator({ stems, className }: LayerComparatorProps): Rea
                     ref={canvasRef}
                     role="img"
                     aria-busy={!ready}
-                    aria-label={`${current.stem} 的${item.label}视图`}
+                    aria-label={fillCopyTemplate(copy.canvasTemplate, {
+                      stem: current.stem,
+                      view: copy.viewModes[item],
+                    })}
                     className="h-auto w-full"
                   />
                   {ready ? null : (
@@ -193,7 +201,7 @@ export function LayerComparator({ stems, className }: LayerComparatorProps): Rea
                       aria-hidden="true"
                       className="absolute inset-0 flex items-center justify-center text-xs text-fg-subtle"
                     >
-                      影像层载入中…
+                      {copy.loading}
                     </p>
                   )}
                 </>
@@ -206,7 +214,7 @@ export function LayerComparator({ stems, className }: LayerComparatorProps): Rea
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5">
           <span className="flex items-center justify-between text-xs text-fg-muted">
-            <span>腺体掩膜不透明度</span>
+            <span>{copy.glandOpacity}</span>
             <span className="label-num text-fg">{glandOpacity}%</span>
           </span>
           <input
@@ -224,7 +232,7 @@ export function LayerComparator({ stems, className }: LayerComparatorProps): Rea
 
         <label className="flex flex-col gap-1.5">
           <span className="flex items-center justify-between text-xs text-fg-muted">
-            <span>眼睑掩膜不透明度</span>
+            <span>{copy.eyelidOpacity}</span>
             <span className="label-num text-fg">{eyelidOpacity}%</span>
           </span>
           <input
@@ -242,8 +250,8 @@ export function LayerComparator({ stems, className }: LayerComparatorProps): Rea
       </div>
 
       <div className="flex flex-col gap-2">
-        <p className="eyebrow text-fg-subtle">选择病例</p>
-        <div role="group" aria-label="选择病例" className="flex flex-wrap gap-2">
+        <p className="eyebrow text-fg-subtle">{copy.selectCase}</p>
+        <div role="group" aria-label={copy.selectCase} className="flex flex-wrap gap-2">
           {stems.map((item, itemIndex) => (
             <button
               key={item.stem}
@@ -267,8 +275,8 @@ export function LayerComparator({ stems, className }: LayerComparatorProps): Rea
       </div>
 
       <p className="flex flex-wrap items-center gap-2 text-xs leading-relaxed text-fg-subtle">
-        <Badge variant="warn">注意</Badge>
-        影像层的 sha256 记录的是落地文件哈希（JPG 被重编码过），与源文件哈希不同。
+        <Badge variant="warn">{copy.caution}</Badge>
+        {copy.cautionNote}
       </p>
     </div>
   );

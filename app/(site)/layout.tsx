@@ -32,10 +32,12 @@ export default async function SiteLayout({
 
   const footerSite: FooterSite = {
     version: site.version,
-    projectName: site.project.name.zh,
+    // 页脚是每页都出现的地方，必须跟着 locale 走。
+    // 早前写死 .zh，导致英文站每个页脚都印着一行中文项目名与中文简介。
+    projectName: site.project.name[locale],
     projectNameEn: site.project.nameEn,
-    description: site.description.zh,
-    leadName: site.lead.name,
+    description: site.description[locale],
+    leadName: locale === 'en' ? site.lead.nameEn : site.lead.name,
     orcid: site.lead.orcid,
     orcidHref: orcid?.href,
     doi: doi === undefined ? undefined : doi.label,

@@ -24,6 +24,13 @@ export interface PulseTimelineProps {
   ariaLabel: string;
   expandLabel: string;
   collapseLabel: string;
+  /** tone 缺省时的徽章文字（中文页「事件」/ 英文页「Event」）。 */
+  eventLabel: string;
+  /**
+   * 每种语气的人读标签。裸 tone token（brand / danger…）是内部枚举，不该直接印在页面上；
+   * 文案由调用方给，组件不持有任何语言字符串。
+   */
+  toneLabels: Record<PulseTone, string>;
 }
 
 const TONE_VAR: Record<PulseTone, string> = {
@@ -39,6 +46,8 @@ export function PulseTimeline({
   ariaLabel,
   expandLabel,
   collapseLabel,
+  eventLabel,
+  toneLabels,
 }: PulseTimelineProps): ReactNode {
   const containerRef = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({
@@ -82,7 +91,7 @@ export function PulseTimeline({
             <div className="flex flex-wrap items-baseline gap-3">
               <span className="font-mono text-xs text-fg-subtle tabular">{event.at}</span>
               <Badge variant={tone === 'brand' ? 'brand' : tone === 'accent' ? 'accent' : tone === 'ok' ? 'ok' : tone === 'warn' ? 'warn' : 'danger'}>
-                {event.tone === undefined ? '事件' : tone}
+                {event.tone === undefined ? eventLabel : toneLabels[tone]}
               </Badge>
             </div>
 

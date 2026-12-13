@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { LogoMark } from '@/components/art/LogoMark';
+import { getServerDictionary } from '@/lib/i18n/server';
 import { OnboardingTrigger } from '@/components/dossier/OnboardingTrigger';
 import { cn } from '@/components/ui/cn';
 
@@ -43,7 +44,8 @@ export interface FooterProps {
  * 页脚 = 卷宗目录。
  * 顶栏只留 5 项，是为了让首屏轻；页脚必须给全，否则读者没有「全站在哪」的确定感。
  */
-export function SiteFooter({ site, folios, disclaimer, className }: FooterProps): ReactNode {
+export async function SiteFooter({ site, folios, disclaimer, className }: FooterProps): Promise<ReactNode> {
+  const t = await getServerDictionary();
   return (
     <footer className={cn('border-t border-line bg-bg-elevated', className)}>
       <div className="mx-auto w-full max-w-[96rem] px-4 py-14 sm:px-6 lg:px-8">
@@ -62,8 +64,8 @@ export function SiteFooter({ site, folios, disclaimer, className }: FooterProps)
             )}
           </div>
 
-          <nav aria-label="卷宗目录" className="lg:col-span-5">
-            <h3 className="eyebrow text-fg-subtle">卷宗目录</h3>
+          <nav aria-label={t['footer.nav']} className="lg:col-span-5">
+            <h3 className="eyebrow text-fg-subtle">{t['footer.nav']}</h3>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2">
               {folios.map((folio) => (
                 <li key={folio.href}>
@@ -80,14 +82,14 @@ export function SiteFooter({ site, folios, disclaimer, className }: FooterProps)
           </nav>
 
           <div className="flex flex-col gap-3 lg:col-span-3">
-            <h3 className="eyebrow text-fg-subtle">许可与标识</h3>
+            <h3 className="eyebrow text-fg-subtle">{t['footer.license.code']} / {t['footer.license.fonts']}</h3>
             <dl className="flex flex-col gap-2 text-sm text-fg-muted">
               <div className="flex flex-col">
-                <dt className="eyebrow text-fg-subtle">代码许可</dt>
+                <dt className="eyebrow text-fg-subtle">{t['footer.license.code']}</dt>
                 <dd className="label-num">{site.licenseCode}</dd>
               </div>
               <div className="flex flex-col">
-                <dt className="eyebrow text-fg-subtle">字体许可</dt>
+                <dt className="eyebrow text-fg-subtle">{t['footer.license.fonts']}</dt>
                 <dd className="label-num">{site.licenseFonts}</dd>
               </div>
               {site.orcid === undefined ? null : (
@@ -136,7 +138,9 @@ export function SiteFooter({ site, folios, disclaimer, className }: FooterProps)
           {disclaimer === undefined ? <span /> : <p>{disclaimer}</p>}
           <div className="flex flex-wrap items-center gap-4">
             <OnboardingTrigger />
-            <p className="label-num">内容更新于 {site.updatedAt}</p>
+            <p className="label-num">
+              {t['footer.updatedAt']} {site.updatedAt}
+            </p>
           </div>
         </div>
       </div>

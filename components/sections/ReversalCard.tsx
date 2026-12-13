@@ -12,6 +12,35 @@ export interface ReversalEvidence {
   unit?: string;
 }
 
+export interface ReversalCardLabels {
+  /** 正面：「读者会得出的结论」 */
+  naive: string;
+  /** 展开按钮（收起态） */
+  expand: string;
+  /** 展开按钮（展开态） */
+  collapse: string;
+  /** 展开面板标题：「检查前置条件之后」 */
+  audited: string;
+  /** 脚注前缀：「验证范围：」 */
+  scope: string;
+}
+
+export const REVERSAL_CARD_LABELS_ZH: ReversalCardLabels = {
+  naive: '读者会得出的结论',
+  expand: '展开检查后的结论',
+  collapse: '收起检查后的结论',
+  audited: '检查前置条件之后',
+  scope: '验证范围：',
+};
+
+export const REVERSAL_CARD_LABELS_EN: ReversalCardLabels = {
+  naive: 'The conclusion a reader would draw',
+  expand: 'Show the audited conclusion',
+  collapse: 'Hide the audited conclusion',
+  audited: 'After checking the preconditions',
+  scope: 'Validated scope: ',
+};
+
 export interface ReversalCardProps {
   code: string;
   title: string;
@@ -21,6 +50,12 @@ export interface ReversalCardProps {
   evidence: ReversalEvidence[];
   tone?: VizTone;
   index?: number;
+  /**
+   * 卡面固定文案的本地化。
+   * 组件是 client 组件、拿不到服务端字典，所以语言只能由调用方传；
+   * 不传时沿用中文（既有调用点零改动）。
+   */
+  labels?: ReversalCardLabels;
   className?: string;
 }
 
@@ -39,6 +74,7 @@ export function ReversalCard({
   evidence,
   tone = 'brand',
   index,
+  labels = REVERSAL_CARD_LABELS_ZH,
   className,
 }: ReversalCardProps): ReactNode {
   const [open, setOpen] = useState(false);
@@ -62,7 +98,7 @@ export function ReversalCard({
       </header>
 
       <div className="rounded-md border border-line bg-surface-2 p-3">
-        <p className="eyebrow text-fg-subtle">读者会得出的结论</p>
+        <p className="eyebrow text-fg-subtle">{labels.naive}</p>
         <p className="mt-1 text-sm leading-relaxed text-fg-muted">{naive}</p>
       </div>
 
@@ -83,7 +119,7 @@ export function ReversalCard({
           aria-hidden="true"
           className={cn('size-4 transition-transform duration-fast', open && 'rotate-90')}
         />
-        {open ? '收起检查后的结论' : '展开检查后的结论'}
+        {open ? labels.collapse : labels.expand}
       </button>
 
       <AnimatePresence initial={false}>
@@ -99,7 +135,7 @@ export function ReversalCard({
           >
             <div className="flex flex-col gap-3 pt-1">
               <div className="rounded-md border border-brand/40 bg-brand-soft p-3">
-                <p className="eyebrow text-brand">检查前置条件之后</p>
+                <p className="eyebrow text-brand">{labels.audited}</p>
                 <p className="mt-1 text-sm leading-relaxed text-fg">{audited}</p>
               </div>
 
@@ -117,7 +153,10 @@ export function ReversalCard({
                 ))}
               </dl>
 
-              <p className="text-xs leading-relaxed text-fg-subtle">验证范围：{scope}</p>
+              <p className="text-xs leading-relaxed text-fg-subtle">
+          {labels.scope}
+          {scope}
+        </p>
             </div>
           </motion.div>
         ) : null}

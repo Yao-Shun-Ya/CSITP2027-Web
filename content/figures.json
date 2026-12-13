@@ -18,7 +18,10 @@
         "zh": "四列并排的流程示意图。每列顶部是灰色标题框，依次写着 P1 Responsiveness「5/6 models are image-blind off-domain」、P2 Null model「Qwen3-VL is strongly grounded (J = 0.09)」、P3 Operating point「contrast raises recall (+4.69 pp)」、P4 Contract & mode「4-bit suppresses reliance 2.21×」；中间是橙色向下的 check 箭头；底部是浅蓝色结论框，分别写「1-20 distinct answers for 1,500 images → reliance is unidentifiable」、「blank reply is a refusal; J(real, real′) = 0.74 → absence detection, not evidence」、「positive rate +4.06 pp, precision −1.38 pp, FP +16% → operating-point shift」、「marker 0.13% → 99.07% → output-regime switch, not grounding」。",
         "en": "A four-column flow diagram. Each column has a grey header box reading, in order, P1 Responsiveness '5/6 models are image-blind off-domain', P2 Null model 'Qwen3-VL is strongly grounded (J = 0.09)', P3 Operating point 'contrast raises recall (+4.69 pp)' and P4 Contract & mode '4-bit suppresses reliance 2.21x'; an orange downward arrow labelled 'check' sits in the middle; a light blue conclusion box at the bottom reads '1-20 distinct answers for 1,500 images → reliance is unidentifiable', 'blank reply is a refusal; J(real, real′) = 0.74 → absence detection, not evidence', 'positive rate +4.06 pp, precision −1.38 pp, FP +16% → operating-point shift' and 'marker 0.13% → 99.07% → output-regime switch, not grounding'."
       },
-      "source": "resolve 主论文 图1",
+      "source": {
+        "zh": "resolve 主论文 图1",
+        "en": "resolve main paper Fig. 1"
+      },
       "relatedClaims": [
         "reversal.r1_distinct_answers_max",
         "reversal.r2_qwen3_blank_jaccard",
@@ -44,7 +47,10 @@
         "zh": "散点图，纵轴自上而下为 MedGemma-4B、MedGemma-1.5、InternVL3.5、Qwen3-VL、CheXagent、Qwen2.5-VL 六个模型，横轴为「top-share of the modal reply on real images」，范围 0.0 到 1.0。蓝色圆点代表 NIH（1,506）、橙色方块代表 PadChest（1,500）、绿色三角代表 Open-i（947）。每个点旁标注不同回复数，例如 MedGemma-4B 的 NIH 点标注 336、PadChest 点标注 20、Open-i 点标注 78；Qwen2.5-VL 的 PadChest 点标注 6、NIH 点标注 1。0.5 处有一条橙色竖虚线，其右侧为浅橙色阴影区，标注「declared collapse region (top-share ≥ 0.50)」。",
         "en": "A scatter plot whose vertical axis lists six models from top to bottom, MedGemma-4B, MedGemma-1.5, InternVL3.5, Qwen3-VL, CheXagent and Qwen2.5-VL, and whose horizontal axis is the top-share of the modal reply on real images from 0.0 to 1.0. Blue circles are NIH (1,506), orange squares PadChest (1,500) and green triangles Open-i (947). Each point is annotated with its number of distinct replies, for example MedGemma-4B shows 336 for NIH, 20 for PadChest and 78 for Open-i, while Qwen2.5-VL shows 6 for PadChest and 1 for NIH. An orange vertical dashed line at 0.5 bounds a light orange shaded area labelled 'declared collapse region (top-share ≥ 0.50)'."
       },
-      "source": "resolve 主论文 图2",
+      "source": {
+        "zh": "resolve 主论文 图2",
+        "en": "resolve main paper Fig. 2"
+      },
       "relatedClaims": [
         "reversal.r1_distinct_answers_min",
         "reversal.r1_distinct_answers_max",
@@ -72,7 +78,10 @@
         "zh": "散点图，横轴为「noticeability: reasoning-channel rate, severe (%)」，对数刻度从 10⁻¹ 到 10²；纵轴为「damage: Δ positive recall vs clean (pp)」，从 0 附近向下到 −20。六个蓝点分别标注 contrast（约 0.6，+0.8）、brightness（约 0.17，−1.2）、blur（约 25，−5）、jpeg（约 25，−9）、noise（约 0.46，−17.22）与 resolution（约 72，−18.77）。左下角有一块浅橙色阴影区，标注「silent-failure quadrant」，覆盖横轴小于 1、纵轴低于 −10 的区域。",
         "en": "A scatter plot with a logarithmic horizontal axis 'noticeability: reasoning-channel rate, severe (%)' from 10^-1 to 10^2 and a vertical axis 'damage: delta positive recall vs clean (pp)' running from about 0 down to -20. Six blue points are labelled contrast (about 0.6, +0.8), brightness (about 0.17, -1.2), blur (about 25, -5), jpeg (about 25, -9), noise (about 0.46, -17.22) and resolution (about 72, -18.77). A light orange shaded block in the lower left is labelled 'silent-failure quadrant' and covers horizontal values below 1 with vertical values below -10."
       },
-      "source": "resolve 主论文 图3",
+      "source": {
+        "zh": "resolve 主论文 图3",
+        "en": "resolve main paper Fig. 3"
+      },
       "relatedClaims": [
         "silent.noise_marker_rate_pct",
         "silent.resolution_marker_rate_pct",
@@ -98,7 +107,10 @@
         "zh": "左右两个并排的哑铃图，标题分别为 (a) cardiomegaly 与 (b) no_finding。横轴均为 AUROC，从 0.4 到 0.8；纵轴自上而下为 MedGemma-4B、MedGemma-1.5、InternVL3.5、Qwen3-VL、Qwen2.5-VL 五个模型。蓝色圆点表示 NIH、橙色菱形表示 PadChest，灰色横线连接同一模型的两点。cardiomegaly 面板中 NIH 点位于 0.60–0.69、PadChest 点集中在 0.50–0.54；no_finding 面板中 NIH 点分布更宽（InternVL3.5 约 0.78、Qwen3-VL 约 0.69），PadChest 点仍集中在 0.50 附近。",
         "en": "Two side-by-side dumbbell panels titled (a) cardiomegaly and (b) no_finding. Both share an AUROC horizontal axis from 0.4 to 0.8, and the vertical axis lists MedGemma-4B, MedGemma-1.5, InternVL3.5, Qwen3-VL and Qwen2.5-VL from top to bottom. Blue circles are NIH, orange diamonds are PadChest, and grey horizontal lines join the two points of one model. In the cardiomegaly panel the NIH points sit between 0.60 and 0.69 while the PadChest points cluster around 0.50 to 0.54; in the no_finding panel the NIH points spread wider (InternVL3.5 near 0.78, Qwen3-VL near 0.69) while the PadChest points still cluster near 0.50."
       },
-      "source": "resolve 主论文 图4",
+      "source": {
+        "zh": "resolve 主论文 图4",
+        "en": "resolve main paper Fig. 4"
+      },
       "relatedClaims": [
         "data.nih_chestxray14_studies",
         "data.padchest_studies",
@@ -123,7 +135,10 @@
         "zh": "散点图，标题「Blank contrast vs. its real-vs-real null」。横轴为「J(real, another real) — the null」，范围 0.0 到 0.9；纵轴为「J(real, blank)」，范围 0.0 到 0.9。一条灰色虚线对角线标注「no separation」。蓝色圆点标注 MedGemma-4B（Δnull −0.07，约 0.83/0.90）、MedGemma-1.5（Δnull −0.09，约 0.65/0.73）、InternVL3.5（Δnull +0.11，约 0.68/0.57）、Qwen2.5-VL（Δnull +0.19，约 0.77/0.58）；橙色叉号标注 CheXagent（Δnull −0.03，约 0.24/0.28）与 Qwen3-VL（Δnull +0.65，约 0.74/0.09）。",
         "en": "A scatter plot titled 'Blank contrast vs. its real-vs-real null'. The horizontal axis is 'J(real, another real) - the null' from 0.0 to 0.9 and the vertical axis is 'J(real, blank)' from 0.0 to 0.9. A grey dashed diagonal is labelled 'no separation'. Blue circles are annotated MedGemma-4B (delta-null -0.07, about 0.83/0.90), MedGemma-1.5 (delta-null -0.09, about 0.65/0.73), InternVL3.5 (delta-null +0.11, about 0.68/0.57) and Qwen2.5-VL (delta-null +0.19, about 0.77/0.58); orange crosses are annotated CheXagent (delta-null -0.03, about 0.24/0.28) and Qwen3-VL (delta-null +0.65, about 0.74/0.09)."
       },
-      "source": "resolve 主论文 图5",
+      "source": {
+        "zh": "resolve 主论文 图5",
+        "en": "resolve main paper Fig. 5"
+      },
       "relatedClaims": [
         "reversal.r2_qwen3_blank_jaccard",
         "reversal.r2_qwen3_real_real_jaccard",
@@ -150,7 +165,10 @@
         "zh": "左右两个面板。左图标题「(a) Usable coverage」，横轴为「coverage at 5% risk (finding level)」，范围 0.00 到 0.12；纵轴自上而下为 MedGemma-4B、MedGemma-1.5、InternVL3.5、Qwen3-VL、CheXagent、Qwen2.5-VL。蓝色横条表示 MedGemma-4B 约 0.064、MedGemma-1.5 约 0.093、Qwen3-VL 约 0.011、Qwen2.5-VL 约 0.006，InternVL3.5 无可见条；CheXagent 为灰色条约 0.035，标注「CheXagent: contract 18.9% (not comparable)」。右上角标注「all ≤ 0.093」。右图标题「(b) Error ranking barely moves」，横轴为两个类别 confidence 与 + shift score，纵轴为「error-detection AUROC (finding level)」，范围 0.55 到 0.78；灰色点连到绿色点，六条线几乎水平，右侧标注 Qwen2.5-VL、MedGemma-1.5、MedGemma-4B、Qwen3-VL、InternVL3.5、CheXagent。",
         "en": "Two panels. The left is titled '(a) Usable coverage' with a horizontal axis 'coverage at 5% risk (finding level)' from 0.00 to 0.12 and a vertical axis listing MedGemma-4B, MedGemma-1.5, InternVL3.5, Qwen3-VL, CheXagent and Qwen2.5-VL from top to bottom. Blue horizontal bars show MedGemma-4B near 0.064, MedGemma-1.5 near 0.093, Qwen3-VL near 0.011 and Qwen2.5-VL near 0.006, with no visible bar for InternVL3.5; CheXagent has a grey bar near 0.035 annotated 'CheXagent: contract 18.9% (not comparable)'. The top right is annotated 'all <= 0.093'. The right panel is titled '(b) Error ranking barely moves' with two horizontal categories, confidence and + shift score, and a vertical axis 'error-detection AUROC (finding level)' from 0.55 to 0.78; grey points connect to green points along six nearly horizontal lines labelled Qwen2.5-VL, MedGemma-1.5, MedGemma-4B, Qwen3-VL, InternVL3.5 and CheXagent."
       },
-      "source": "resolve 主论文 图6",
+      "source": {
+        "zh": "resolve 主论文 图6",
+        "en": "resolve main paper Fig. 6"
+      },
       "relatedClaims": [
         "selective.risk_budget_pct",
         "selective.coverage_at_5pct_risk_max_pct",
@@ -174,7 +192,10 @@
         "zh": "折线图，标题「Risk–coverage at the finding level (patient-cluster bands)」。横轴为「coverage (fraction of findings answered)」，范围 0.0 到 0.65；纵轴为「selective risk (error rate among answered)」，范围 0.00 到 0.35。图例列出 InternVL3.5（蓝）、MedGemma-4B（橙）、MedGemma-1.5（绿）、Qwen3-VL（黄）、Qwen2.5-VL（粉）五条曲线，每条带同色半透明置信带。y = 0.05 处有一条橙色横虚线，标注「5% risk budget」；所有曲线在覆盖率大于约 0.1 之后都位于这条线之上。",
         "en": "A line chart titled 'Risk-coverage at the finding level (patient-cluster bands)'. The horizontal axis is 'coverage (fraction of findings answered)' from 0.0 to 0.65 and the vertical axis is 'selective risk (error rate among answered)' from 0.00 to 0.35. The legend lists InternVL3.5 (blue), MedGemma-4B (orange), MedGemma-1.5 (green), Qwen3-VL (yellow) and Qwen2.5-VL (pink), each with a matching translucent confidence band. An orange horizontal dashed line at y = 0.05 is labelled '5% risk budget'; every curve sits above that line once coverage exceeds roughly 0.1."
       },
-      "source": "resolve 主论文 图7",
+      "source": {
+        "zh": "resolve 主论文 图7",
+        "en": "resolve main paper Fig. 7"
+      },
       "relatedClaims": [
         "selective.risk_budget_pct",
         "selective.coverage_at_5pct_risk_max_pct"
@@ -197,7 +218,10 @@
         "zh": "水平堆叠条形图，标题「Call budget by model and layer」。横轴为「Frozen model calls」，范围 0 到 60,000 以上；纵轴自上而下为 LLaVA-Med、CheXagent、InternVL3.5、Qwen3-VL、Qwen2.5-VL、MedGemma-1.5、MedGemma-4B。每个条形由蓝色 NIH、橙色 PadChest、绿色 Open-i 三段堆叠。MedGemma-4B 最长（约 57,000 蓝色加约 4,000 橙色加约 1,500 绿色），Qwen2.5-VL 与 MedGemma-1.5 约 42,000–43,000，其余三个模型约 35,000–39,000，LLaVA-Med 只有约 3,000 橙色加约 2,000 绿色。",
         "en": "A horizontal stacked bar chart titled 'Call budget by model and layer'. The horizontal axis is 'Frozen model calls' running from 0 to above 60,000 and the vertical axis lists LLaVA-Med, CheXagent, InternVL3.5, Qwen3-VL, Qwen2.5-VL, MedGemma-1.5 and MedGemma-4B from top to bottom. Each bar stacks a blue NIH segment, an orange PadChest segment and a green Open-i segment. MedGemma-4B is longest (about 57,000 blue plus about 4,000 orange plus about 1,500 green), Qwen2.5-VL and MedGemma-1.5 reach about 42,000 to 43,000, the other three models about 35,000 to 39,000, and LLaVA-Med has only about 3,000 orange plus about 2,000 green."
       },
-      "source": "benchmark（bench_v3）图 1",
+      "source": {
+        "zh": "benchmark（bench_v3）图 1",
+        "en": "benchmark (bench_v3)Fig. 1"
+      },
       "relatedClaims": [
         "calls.bench_harness",
         "calls.six_model_matrix",
@@ -224,7 +248,10 @@
         "zh": "热力图，标题「Schema compliance is not contract coverage」。行自上而下为 MedGemma-4B、MedGemma-1.5、Qwen2.5-VL、Qwen3-VL、InternVL3.5、CheXagent；列自左至右为 NIH reliance、NIH reliance_bf16、NIH shift、PadChest shift。右侧色标为「All-definite rate」，范围 0.0（深紫）到 1.0（亮黄）。格内数值：MedGemma-4B 为 0.35、0.25、0.60、0.03；MedGemma-1.5 为 0.81、0.31、0.82、0.30；Qwen2.5-VL 四格均为 1.00；Qwen3-VL 为 0.79、缺失、0.80、1.00；InternVL3.5 为 0.94、缺失、0.96、1.00；CheXagent 为 0.05、缺失、0.10、0.00。",
         "en": "A heat map titled 'Schema compliance is not contract coverage'. Rows from top to bottom are MedGemma-4B, MedGemma-1.5, Qwen2.5-VL, Qwen3-VL, InternVL3.5 and CheXagent; columns from left to right are NIH reliance, NIH reliance_bf16, NIH shift and PadChest shift. The colour bar on the right is 'All-definite rate' from 0.0 (dark purple) to 1.0 (bright yellow). Cell values: MedGemma-4B 0.35, 0.25, 0.60, 0.03; MedGemma-1.5 0.81, 0.31, 0.82, 0.30; Qwen2.5-VL 1.00 in all four; Qwen3-VL 0.79, missing, 0.80, 1.00; InternVL3.5 0.94, missing, 0.96, 1.00; CheXagent 0.05, missing, 0.10, 0.00."
       },
-      "source": "benchmark（bench_v3）图 2",
+      "source": {
+        "zh": "benchmark（bench_v3）图 2",
+        "en": "benchmark (bench_v3)Fig. 2"
+      },
       "relatedClaims": [
         "contract.schema_v1_compliant",
         "contract.schema_v1_abstain_pct",
@@ -249,7 +276,10 @@
         "zh": "折线图，标题「Throughput is not monotone in batch size」。横轴为「Batch size」，范围 0 到 100；纵轴为「Seconds per image (log scale)」，刻度 10⁰、10¹、10²。图例为 MedGemma-4B bf16（蓝）、Qwen2.5-VL bf16（黄）、CheXagent-8B fp16（橙）。橙色线在批大小约 2 到 6 之间先降后急升到 10² 以上，标注两处「collapse」；黄色线在批大小约 4 到 20 之间先降后升，标注一处「collapse」；蓝色线从批大小约 16 的 0.6 秒缓慢下降，到约 97 处回升到约 0.9 秒，标注「collapse」。",
         "en": "A line chart titled 'Throughput is not monotone in batch size'. The horizontal axis is 'Batch size' from 0 to 100 and the vertical axis is 'Seconds per image (log scale)' with ticks at 10^0, 10^1 and 10^2. The legend shows MedGemma-4B bf16 (blue), Qwen2.5-VL bf16 (yellow) and CheXagent-8B fp16 (orange). The orange line falls then jumps above 10^2 between batch sizes of about 2 and 6, with two 'collapse' annotations; the yellow line falls then rises between about 4 and 20, with one 'collapse' annotation; the blue line declines slowly from about 0.6 seconds at batch size 16 and rises again to about 0.9 seconds near 97, annotated 'collapse'."
       },
-      "source": "benchmark（bench_v3）图 3",
+      "source": {
+        "zh": "benchmark（bench_v3）图 3",
+        "en": "benchmark (bench_v3)Fig. 3"
+      },
       "relatedClaims": [
         "bench.stage_entries",
         "bench.frozen_files",
@@ -273,7 +303,10 @@
         "zh": "流程图，标题「Shift-aware Selective Trust Framework」。顶部蓝色框「Medical image (chest X-ray)」指向绿色框「Vision-language model」。绿色框向下分出三个黄色框：「Prediction structured findings」、「Uncertainty consistency」、「Image reliance blank / blur / shuffle」。前两个黄色框汇入粉色框「Calibration source-val fitted」，第三个黄色框与粉色校准框共同指向粉色框「Shift-aware reliability score」。该分数框再分出两个紫色框：「Accept AI decision」与「Abstain human review」。底部斜体说明「Shift-aware calibration + uncertainty + visual-evidence reliance」。",
         "en": "A flow diagram titled 'Shift-aware Selective Trust Framework'. A blue box 'Medical image (chest X-ray)' at the top points to a green box 'Vision-language model'. The green box fans out into three yellow boxes: 'Prediction structured findings', 'Uncertainty consistency' and 'Image reliance blank / blur / shuffle'. The first two yellow boxes feed a pink box 'Calibration source-val fitted', and that calibration box together with the third yellow box points to a pink box 'Shift-aware reliability score'. The score box then splits into two purple boxes, 'Accept AI decision' and 'Abstain human review'. An italic note at the bottom reads 'Shift-aware calibration + uncertainty + visual-evidence reliance'."
       },
-      "source": "stage2 图 1",
+      "source": {
+        "zh": "stage2 图 1",
+        "en": "stage2 Fig. 1"
+      },
       "relatedClaims": [
         "selective.risk_budget_pct",
         "selective.coverage_at_5pct_risk_max_pct"
@@ -296,7 +329,10 @@
         "zh": "左右两个柱状图面板。左图标题「Image sensitivity」，纵轴为「fraction of images with any finding flip」，范围 0.0 到 1.0；横轴为 condition 的 blank、blur、shuffle 三类。蓝色柱（MedGemma）分别约为 1.0、0.95、0.82；图例列出 MedGemma（蓝）与 Qwen2.5-VL（橙），但橙色柱在图中不可见。右图标题「Mean absolute probability change」，纵轴为「mean |ΔP|」，范围 0.00 到 0.20；同样三类条件，蓝色柱分别约为 0.21、0.14、0.155。",
         "en": "Two bar-chart panels. The left is titled 'Image sensitivity' with a vertical axis 'fraction of images with any finding flip' from 0.0 to 1.0 and three conditions on the horizontal axis, blank, blur and shuffle. The blue bars (MedGemma) are about 1.0, 0.95 and 0.82; the legend lists MedGemma (blue) and Qwen2.5-VL (orange), but no orange bar is visible. The right panel is titled 'Mean absolute probability change' with a vertical axis 'mean |dP|' from 0.00 to 0.20 and the same three conditions, where the blue bars are about 0.21, 0.14 and 0.155."
       },
-      "source": "stage2 图 2；对应 table01_image_reliance.csv",
+      "source": {
+        "zh": "stage2 图 2；对应 table01_image_reliance.csv",
+        "en": "stage2 Fig. 2; see table01_image_reliance.csv"
+      },
       "relatedClaims": [
         "reversal.r1_identical_reply_min_pct",
         "reversal.r1_identical_reply_max_pct"
@@ -319,7 +355,10 @@
         "zh": "左右两个折线面板，标题分别为 MedGemma 与 Qwen2.5-VL。横轴均为 severity 的 mild、moderate、severe 三档；纵轴为「macro AUROC」。左图纵轴范围约 0.55 到 0.72，六条彩色折线分别代表 blur（蓝）、brightness（橙）、contrast（绿）、jpeg（红）、noise（紫）、resolution（棕），黑色虚线为 clean 基线约 0.62。右图纵轴范围约 0.499 到 0.502，同一图例，黑色虚线 clean 位于 0.500，只有 noise（紫）与 brightness（橙）两条线有可见变化。",
         "en": "Two line panels titled MedGemma and Qwen2.5-VL. Both share a horizontal axis of severity with mild, moderate and severe, and a vertical axis of macro AUROC. The left panel spans roughly 0.55 to 0.72 with six coloured lines for blur (blue), brightness (orange), contrast (green), jpeg (red), noise (purple) and resolution (brown), plus a black dashed clean baseline near 0.62. The right panel spans roughly 0.499 to 0.502 with the same legend and a black dashed clean line at 0.500, where only the noise (purple) and brightness (orange) lines move visibly."
       },
-      "source": "stage2 图 3；对应 table02_shift_medgemma.csv 与 table03_shift_qwen.csv",
+      "source": {
+        "zh": "stage2 图 3；对应 table02_shift_medgemma.csv 与 table03_shift_qwen.csv",
+        "en": "stage2 Fig. 3; see table02_shift_medgemma.csv and table03_shift_qwen.csv"
+      },
       "relatedClaims": [
         "model.clean_macro_auroc_min",
         "model.clean_macro_auroc_max",
@@ -344,7 +383,10 @@
         "zh": "左右两个折线面板，标题分别为 MedGemma 与 Qwen2.5-VL。横轴为 severity 的 mild、moderate、severe；纵轴为「macro ECE」。左图纵轴范围约 0.11 到 0.18，六条彩色折线代表 blur、brightness、contrast、jpeg、noise、resolution，黑色虚线为 clean 基线约 0.165。右图纵轴范围约 0.0595 到 0.0620，同样图例，黑色虚线 clean 位于 0.0600。",
         "en": "Two line panels titled MedGemma and Qwen2.5-VL with a horizontal severity axis of mild, moderate and severe and a vertical axis of macro ECE. The left panel spans roughly 0.11 to 0.18 with six coloured lines for blur, brightness, contrast, jpeg, noise and resolution and a black dashed clean baseline near 0.165. The right panel spans roughly 0.0595 to 0.0620 with the same legend and a black dashed clean line at 0.0600."
       },
-      "source": "stage2 图 4；对应 table02_shift_medgemma.csv 与 table03_shift_qwen.csv",
+      "source": {
+        "zh": "stage2 图 4；对应 table02_shift_medgemma.csv 与 table03_shift_qwen.csv",
+        "en": "stage2 Fig. 4; see table02_shift_medgemma.csv and table03_shift_qwen.csv"
+      },
       "relatedClaims": [
         "model.clean_macro_auroc_min",
         "model.clean_macro_auroc_max"
@@ -367,7 +409,10 @@
         "zh": "左右两个折线面板，标题分别为 MedGemma 与 Qwen2.5-VL。横轴为 severity 的 mild、moderate、severe；纵轴为「image sensitivity」，范围 0.0 到 1.0。左图六条彩色折线（blur 蓝、brightness 橙、contrast 绿、jpeg 红、noise 紫、resolution 棕）全部随严重度上升，noise 从约 0.53 升到约 0.79，resolution 从约 0.37 升到约 0.71，blur 从约 0.08 升到约 0.52。右图同一图例，所有线都贴着 0.0。",
         "en": "Two line panels titled MedGemma and Qwen2.5-VL with a horizontal severity axis of mild, moderate and severe and a vertical axis of image sensitivity from 0.0 to 1.0. In the left panel all six coloured lines (blur blue, brightness orange, contrast green, jpeg red, noise purple, resolution brown) rise with severity: noise from about 0.53 to about 0.79, resolution from about 0.37 to about 0.71 and blur from about 0.08 to about 0.52. In the right panel, with the same legend, every line hugs 0.0."
       },
-      "source": "stage2 图 5；对应 table02_shift_medgemma.csv 与 table03_shift_qwen.csv",
+      "source": {
+        "zh": "stage2 图 5；对应 table02_shift_medgemma.csv 与 table03_shift_qwen.csv",
+        "en": "stage2 Fig. 5; see table02_shift_medgemma.csv and table03_shift_qwen.csv"
+      },
       "relatedClaims": [
         "reversal.r1_identical_reply_min_pct",
         "reversal.r1_identical_reply_max_pct"
@@ -390,7 +435,10 @@
         "zh": "折线图，标题「Risk–coverage on NIH internal_test」。横轴为「coverage」，范围 0.0 到 1.0；纵轴为「risk (error rate among accepted)」，范围 0.0 到 1.0。图例为 MedGemma（蓝）与 Qwen2.5-VL（橙）。蓝线从覆盖率 0 附近的约 0.12 缓慢上升，在 0.55 之前维持在 0.12 左右，之后上升到 1.0 处的约 0.44；橙线在覆盖率接近 0 处有一个达到 1.0 的尖峰，随后迅速回落到 0.07 左右并保持平稳，到 1.0 处升到约 0.16。",
         "en": "A line chart titled 'Risk-coverage on NIH internal_test' with a horizontal axis 'coverage' from 0.0 to 1.0 and a vertical axis 'risk (error rate among accepted)' from 0.0 to 1.0. The legend shows MedGemma (blue) and Qwen2.5-VL (orange). The blue line starts near 0.12 at zero coverage, stays around 0.12 until about 0.55 and then climbs to about 0.44 at coverage 1.0; the orange line spikes to 1.0 near zero coverage, quickly falls back to about 0.07 and stays flat before rising to about 0.16 at coverage 1.0."
       },
-      "source": "stage2 图 6；对应 table08_main_performance_calibration.csv",
+      "source": {
+        "zh": "stage2 图 6；对应 table08_main_performance_calibration.csv",
+        "en": "stage2 Fig. 6; see table08_main_performance_calibration.csv"
+      },
       "relatedClaims": [
         "selective.risk_budget_pct",
         "selective.coverage_at_5pct_risk_max_pct"
@@ -413,7 +461,10 @@
         "zh": "分组柱状图，标题「CheXpert-RRG report-level errors (rule_based_v0)」。横轴为 label，依次是 atelectasis、cardiomegaly、consolidation、edema、no_finding、pleural_effusion、pneumonia、pneumothorax；纵轴为「rate」，范围 0.0 到 0.45。图例 metric 列出 hallucination_rate（蓝）与 omission_rate（橙）。atelectasis 的蓝柱约 0.44、橙柱约 0.057；cardiomegaly 蓝柱约 0.445、橙柱接近 0；consolidation 蓝柱约 0.017、橙柱约 0.125；edema 蓝柱约 0.05、橙柱约 0.165；no_finding 蓝柱约 0.08、橙柱约 0.25；pleural_effusion 蓝柱约 0.018、橙柱约 0.21；pneumonia 蓝柱约 0.018、橙柱约 0.053；pneumothorax 蓝柱接近 0、橙柱约 0.103。",
         "en": "A grouped bar chart titled 'CheXpert-RRG report-level errors (rule_based_v0)'. The horizontal axis is label, in order atelectasis, cardiomegaly, consolidation, edema, no_finding, pleural_effusion, pneumonia and pneumothorax, and the vertical axis is 'rate' from 0.0 to 0.45. The metric legend lists hallucination_rate (blue) and omission_rate (orange). Atelectasis shows a blue bar near 0.44 and an orange bar near 0.057; cardiomegaly a blue bar near 0.445 and an orange bar near 0; consolidation blue near 0.017 and orange near 0.125; edema blue near 0.05 and orange near 0.165; no_finding blue near 0.08 and orange near 0.25; pleural_effusion blue near 0.018 and orange near 0.21; pneumonia blue near 0.018 and orange near 0.053; pneumothorax blue near 0 and orange near 0.103."
       },
-      "source": "stage2 图 7；对应 table04_rrg_report_errors.csv 与 table05_rrg_summary.csv",
+      "source": {
+        "zh": "stage2 图 7；对应 table04_rrg_report_errors.csv 与 table05_rrg_summary.csv",
+        "en": "stage2 Fig. 7; see table04_rrg_report_errors.csv and table05_rrg_summary.csv"
+      },
       "relatedClaims": [
         "data.openi_studies",
         "bench.stage_entries"
@@ -436,7 +487,10 @@
         "zh": "热力图，标题「MedGemma macro AUROC by shift × severity」。行自上而下为 blur、brightness、clean、contrast、jpeg、noise、resolution；列自左至右为 mild、moderate、severe。右侧色标范围 0.40（深红）到 0.80（深绿）。格内数值：blur 为 0.61、0.60、0.61；brightness 为 0.61、0.60、0.60；clean 行为空白，中间有一条灰色横线；contrast 为 0.67、0.62、0.62；jpeg 为 0.59、0.71、0.62；noise 为 0.67、0.70、0.52；resolution 为 0.63、0.71、0.58。",
         "en": "A heat map titled 'MedGemma macro AUROC by shift x severity'. Rows from top to bottom are blur, brightness, clean, contrast, jpeg, noise and resolution; columns from left to right are mild, moderate and severe. The colour bar on the right runs from 0.40 (dark red) to 0.80 (dark green). Cell values: blur 0.61, 0.60, 0.61; brightness 0.61, 0.60, 0.60; the clean row is empty with a grey horizontal line across it; contrast 0.67, 0.62, 0.62; jpeg 0.59, 0.71, 0.62; noise 0.67, 0.70, 0.52; resolution 0.63, 0.71, 0.58."
       },
-      "source": "stage2 图 8；对应 table02_shift_medgemma.csv",
+      "source": {
+        "zh": "stage2 图 8；对应 table02_shift_medgemma.csv",
+        "en": "stage2 Fig. 8; see table02_shift_medgemma.csv"
+      },
       "relatedClaims": [
         "model.clean_macro_auroc_min",
         "model.clean_macro_auroc_max",
@@ -461,7 +515,10 @@
         "zh": "流程图，标题「Shift-aware selective trust method」。第一行三个框：蓝色「Medical image (CXR)」指向绿色「Vision-language model」，再指向黄色「Structured prediction findings + probabilities」。第二行四个黄色框：「Self-consistency prompt / sampling」、「Image perturbation consistency」、「Image reliance blank / blur / shuffle」、「Shift / OOD score」。第三行三个粉色框：「Calibration source-val fitted」、「Uncertainty / reliability aggregation」、「Shift-aware trust score」。第四行三个紫色框：「Accept AI decision」、「Clarify / Escalate additional evidence」、「Abstain human review」，三者都指向底部绿色框「Deferral feedback / audit log」。底部斜体说明「Uncertainty, calibration, shift, and visual-evidence reliance jointly determine accept / clarify / abstain.」。",
         "en": "A flow diagram titled 'Shift-aware selective trust method'. The first row has three boxes: a blue 'Medical image (CXR)' pointing to a green 'Vision-language model', which points to a yellow 'Structured prediction findings + probabilities'. The second row has four yellow boxes: 'Self-consistency prompt / sampling', 'Image perturbation consistency', 'Image reliance blank / blur / shuffle' and 'Shift / OOD score'. The third row has three pink boxes: 'Calibration source-val fitted', 'Uncertainty / reliability aggregation' and 'Shift-aware trust score'. The fourth row has three purple boxes, 'Accept AI decision', 'Clarify / Escalate additional evidence' and 'Abstain human review', all pointing to a bottom green box 'Deferral feedback / audit log'. An italic note reads 'Uncertainty, calibration, shift, and visual-evidence reliance jointly determine accept / clarify / abstain.'"
       },
-      "source": "stage2 图 9",
+      "source": {
+        "zh": "stage2 图 9",
+        "en": "stage2 Fig. 9"
+      },
       "relatedClaims": [
         "selective.risk_budget_pct",
         "selective.coverage_at_5pct_risk_max_pct",
@@ -485,7 +542,10 @@
         "zh": "流程图，标题「Selective clinical deployment workflow」。左侧绿色框「CXR study」指向黄色框「VLM risk estimation」，后者分出三条支路：上方绿色框「Low risk AI auto-read」、中间黄色框「Intermediate risk AI + human review」、下方粉色框「High risk immediate human read」。三个框都指向右侧紫色框「Radiologist worklist」。底部斜体说明「Low-risk cases are automated; uncertain or high-risk cases are deferred to human readers.」。",
         "en": "A flow diagram titled 'Selective clinical deployment workflow'. A green box 'CXR study' on the left points to a yellow box 'VLM risk estimation', which branches into three paths: an upper green box 'Low risk AI auto-read', a middle yellow box 'Intermediate risk AI + human review' and a lower pink box 'High risk immediate human read'. All three point to a purple box 'Radiologist worklist' on the right. An italic note reads 'Low-risk cases are automated; uncertain or high-risk cases are deferred to human readers.'"
       },
-      "source": "stage2 图 10",
+      "source": {
+        "zh": "stage2 图 10",
+        "en": "stage2 Fig. 10"
+      },
       "relatedClaims": [
         "selective.coverage_at_5pct_risk_max_pct"
       ]
@@ -507,7 +567,10 @@
         "zh": "四行四列的图像网格，列标题自左至右为「原图」「真值」「预测」「误差（红=假阳，蓝=假阴）」。第一列是灰度红外眼睑图像，第二列与第三列是黑底白色腺体掩膜，第四列是黑底彩色误差图，红色表示假阳、蓝色表示假阴。行标签自上而下为 success、dice_misleads、boundary error、structural error，每行左侧有一小块文字标注该例的 Dice、HD95 px、R_xxx 与 glands 计数（例如 success 行为 Dice 0.911、HD95 30 px、glands 4 vs 8；dice_misleads 行为 Dice 0.871、HD95 24 px、glands 8 vs 15）。底部图例标注「假阳 (FP)」为红色、「假阴 (FN)」为蓝色。",
         "en": "A four-row by four-column image grid whose column headers from left to right are the original image, ground truth, prediction and error map (red for false positives, blue for false negatives). The first column shows greyscale infrared eyelid images, the second and third show white gland masks on black, and the fourth shows a colour error map on black with red for false positives and blue for false negatives. Row labels from top to bottom are success, dice_misleads, boundary error and structural error, each with a small text block on the left giving that case's Dice, HD95 in pixels, R_xxx and gland counts (for example the success row reads Dice 0.911, HD95 30 px, glands 4 vs 8, and the dice_misleads row reads Dice 0.871, HD95 24 px, glands 8 vs 15). A legend at the bottom marks false positive (FP) in red and false negative (FN) in blue."
       },
-      "source": "mgd 篇定性图（v3-zh）",
+      "source": {
+        "zh": "mgd 篇定性图（v3-zh）",
+        "en": "mgd paperqualitative figure (v3-zh)"
+      },
       "relatedClaims": [
         "mgd.dice_mgdformer",
         "mgd.hd95_mgdformer_px",
@@ -532,7 +595,10 @@
         "zh": "左右两个面板。左图标题「(a) 误差缩放到 k 倍后的翻转率」，横轴为「误差缩放系数 k」，从 1.0 递减到 0.0；纵轴为「翻转率」，范围 0 到 40。一条青绿色折线带五个数据点，依次标注 39.3%、31.2%、21.4%、10.7%、0.0%；在 39.3% 处有一条红色横虚线标注「实测」。右图标题「(b) 各类错误的翻转率（按 ΔR_loss 排序）」，横轴为「翻转率 (%)」，范围 0 到 120；纵轴是约 30 个错误类别标签（如腐蚀 10 px、膨胀 8 px、膨胀 3 象限、腐蚀 5 px、膨胀 5 px、膨胀 15 px、局部腐蚀 2 px、局部膨胀 10 px、膨胀 2 px、膨胀 1.5 px、腐蚀 1.5 px、腐蚀 10 px、局部腐蚀 5 px、腐蚀 1 px、局部膨胀 3 px、膨胀 3 px、腐蚀 2 px、局部膨胀 1 px、膨胀 1 px、膨胀 0.75 px、局部腐蚀 2 px、局部膨胀 1.5 px、局部腐蚀 1 px、膨胀 3 px、局部膨胀 1 px、局部膨胀 5 px、局部膨胀 10 px、膨胀 8 px、膨胀 2 px、膨胀 10 px）。每个横条末端标注百分比与括号内的 Δ 值，例如 94% (Δ−31.6)、94% (Δ−27.3)、94% (Δ−25.5)、94% (Δ−18.7)、86% (Δ−15.0)、90% (Δ−11.1)、69% (Δ−10.5) 等；条形颜色在深蓝、灰褐与红色之间变化。",
         "en": "Two panels. The left is titled 'flip rate after scaling the error by k' with a horizontal axis of the error scaling factor k decreasing from 1.0 to 0.0 and a vertical axis of flip rate from 0 to 40. A teal line with five points is labelled 39.3%, 31.2%, 21.4%, 10.7% and 0.0%, and a red horizontal dashed line at 39.3% is labelled as the measured value. The right panel is titled 'flip rate by error class (sorted by delta R_loss)' with a horizontal axis of flip rate (%) from 0 to 120 and roughly 30 error-class labels on the vertical axis such as erosion 10 px, dilation 8 px, dilation 3 quadrants, erosion 5 px, dilation 5 px, dilation 15 px, local erosion 2 px, local dilation 10 px and so on down to dilation 10 px. Each bar end is annotated with a percentage and a delta in parentheses, for example 94% (delta -31.6), 94% (delta -27.3), 94% (delta -25.5), 94% (delta -18.7), 86% (delta -15.0), 90% (delta -11.1) and 69% (delta -10.5); the bar colours alternate among dark blue, grey-brown and red."
       },
-      "source": "mgd 篇翻转率曲线（v3-zh）",
+      "source": {
+        "zh": "mgd 篇翻转率曲线（v3-zh）",
+        "en": "mgd paperflip-rate curve (v3, Chinese)"
+      },
       "relatedClaims": [
         "prereg.c3_min_flip_drop_pp",
         "prereg.c3_observed_flip_pp",

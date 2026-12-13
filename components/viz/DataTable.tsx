@@ -48,6 +48,12 @@ export interface DataTableProps {
   sortable?: boolean;
   initialSort?: DataTableSort;
   sortLabels?: DataTableSortLabels;
+  /**
+   * 空态文案。组件是 client 组件、拿不到服务端语言，默认给英文中性文案；
+   * 中文页要显示中文就由调用方传入。当前站点各表都有行，空态不会渲染。
+   */
+  emptyTitle?: string;
+  emptyDescription?: string;
 }
 
 const ALIGN_CLASS: Record<'left' | 'right' | 'center', string> = {
@@ -104,6 +110,8 @@ export function DataTable({
   sortable = false,
   initialSort,
   sortLabels,
+  emptyTitle,
+  emptyDescription,
 }: DataTableProps): ReactNode {
   const [sort, setSort] = useState<DataTableSort | null>(initialSort ?? null);
 
@@ -129,7 +137,11 @@ export function DataTable({
   }, [columns, rows, sort]);
 
   if (rows.length === 0) {
-    return <EmptyState title="暂无数据" description="这张表还没有可展示的行。" className={className} />;
+    return <EmptyState
+        title={emptyTitle ?? 'No rows yet'}
+        description={emptyDescription ?? 'Nothing to show in this table.'}
+        className={className}
+      />;
   }
 
   const handleRowClick = onRowClick;

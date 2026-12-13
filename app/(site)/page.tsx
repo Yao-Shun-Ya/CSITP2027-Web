@@ -25,6 +25,7 @@ import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import type { Locale } from '@/lib/i18n/config';
 import { DenominatorLens } from './_components/DenominatorLens';
 import { getHomeCopy } from './_components/homeCopy';
+import { pickLocalized } from '@/lib/shared/localized';
 
 const FIGURE_FILES = ['fig01_four_reversals', 'fig02_responsiveness', 'fig05_blank_null'] as const;
 
@@ -95,23 +96,23 @@ function figureMetrics(figure: Figure, locale: Locale): { label: string; value: 
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [site, t] = await Promise.all([getSite(), getServerDictionary()]);
+  const [site, t, locale] = await Promise.all([getSite(), getServerDictionary(), getLocale()]);
   const title = t['home.hero.title'];
 
   return {
     title,
-    description: site.description.zh,
+    description: site.description[locale],
     openGraph: {
       title,
-      description: site.description.zh,
+      description: site.description[locale],
       images: [
-        `/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(site.description.zh)}&kicker=${encodeURIComponent('CSITP2027')}`,
+        `/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(site.description[locale])}&kicker=${encodeURIComponent('CSITP2027')}`,
       ],
     },
     twitter: {
       card: 'summary_large_image',
       title,
-      description: site.description.zh,
+      description: site.description[locale],
     },
     alternates: { canonical: '/' },
   };
@@ -152,6 +153,8 @@ export default async function HomePage(): Promise<React.ReactElement> {
     audience: folio.audience[locale],
     minutes: folio.minutes[locale],
     href: folio.href,
+    // 卷号量词必须随语言走：IndexCard 是 client 组件，拿不到服务端字典。
+    volumeLabel: t['folio.volume'],
   });
 
   const pathGroups: PathGroup[] = (
@@ -347,7 +350,7 @@ export default async function HomePage(): Promise<React.ReactElement> {
               scope={reversal.scope[locale]}
               evidence={reversal.evidence.map((item) => ({
                 label: item.label[locale],
-                value: item.value,
+                value: pickLocalized(item.value, locale) ?? '',
                 unit: item.unit[locale].length > 0 ? item.unit[locale] : undefined,
               }))}
               labels={{
@@ -516,7 +519,7 @@ export default async function HomePage(): Promise<React.ReactElement> {
               alt={figure.alt[locale]}
               title={figure.title[locale]}
               caption={figure.caption[locale]}
-              source={figure.source}
+              source={pickLocalized(figure.source, locale)}
               pdfHref={figure.pdf}
               metrics={figureMetrics(figure, locale)}
             />

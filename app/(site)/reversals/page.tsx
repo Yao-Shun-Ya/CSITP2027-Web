@@ -8,7 +8,9 @@ import { getFigures, getReversals } from '@/lib/content';
 import { formatClaim, getClaim, type ClaimId } from '@/lib/claims';
 import { getFolioByHref } from '@/lib/folio';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
+import type { Locale } from '@/lib/i18n/config';
 import { ReversalLab, type ReversalScope } from './_components/ReversalLab';
+import { pickLocalized } from '@/lib/shared/localized';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getServerDictionary();
@@ -94,6 +96,20 @@ function splitScope(reversal: { scope: { zh: string; en: string } }, locale: 'zh
     label,
     note,
   };
+}
+
+/**
+ * 数据层的出处与证据值可能是纯字符串（当前：仓库里的中文出处 / 复合读数）或 {zh,en}。
+ * 页面按两种形态取，缺 en 时回退中文；数据层补上 en 之后无需再改页面。
+ */
+type Localizable = string | { zh: string; en?: string };
+
+function pick(value: Localizable, locale: Locale): string {
+  if (typeof value === 'string') {
+    return value;
+  }
+
+  return locale === 'zh' ? value.zh : (value.en ?? value.zh);
 }
 
 export default async function ReversalsPage(): Promise<React.ReactElement> {
@@ -191,7 +207,7 @@ export default async function ReversalsPage(): Promise<React.ReactElement> {
       <MarginalNote term={copy.asideCaliber}>
         {locale === 'zh' ? (
           <>
-            页面上的数字全部经 <code className="label-num">lib/claims</code> 输出，并带出处。
+            关键数字经 <code className="label-num">lib/claims</code> 输出，带口径与禁止用法。
           </>
         ) : (
           <>
@@ -335,7 +351,7 @@ export default async function ReversalsPage(): Promise<React.ReactElement> {
                 scope={reversal.scope[locale]}
                 evidence={reversal.evidence.map((item) => ({
                   label: item.label[locale],
-                  value: item.value,
+                  value: pick(item.value, locale),
                   unit: item.unit[locale].length > 0 ? item.unit[locale] : undefined,
                 }))}
                 labels={{
@@ -347,8 +363,9 @@ export default async function ReversalsPage(): Promise<React.ReactElement> {
                 }}
               />
               <div className="flex flex-col gap-2 px-1">
+                {/* 出处行本身来自数据（多为中文仓库路径），分隔符必须随语言走，否则英文页会冒出全角冒号。 */}
                 <p className="label-num text-fg-subtle">
-                  {t['reversals.source']}：{reversal.source}
+                  {`${t['reversals.source']}${locale === 'zh' ? '：' : ': '}${pick(reversal.source, locale)}`}
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {reversal.relatedClaims.map((claimId) => (
@@ -376,7 +393,7 @@ export default async function ReversalsPage(): Promise<React.ReactElement> {
               alt={figure.alt[locale]}
               title={figure.title[locale]}
               caption={figure.caption[locale]}
-              source={figure.source}
+              source={pickLocalized(figure.source, locale)}
               pdfHref={figure.pdf}
             />
           ))}

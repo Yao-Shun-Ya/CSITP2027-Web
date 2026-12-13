@@ -24,6 +24,15 @@ export interface WaterfallProps {
   unit?: string;
   className?: string;
   ariaLabel?: string;
+  /**
+   * 可读描述的本地化模板，用 `{n}` / `{label}` / `{value}` 三个占位符。
+   *
+   * ⚠️ 这里必须是**字符串**而不是函数：Waterfall 是 client 组件，
+   * 函数无法从 Server Component 序列化过去（会抛
+   * "Functions cannot be passed directly to Client Components"）。
+   * 不传时使用中文默认模板（既有页面零改动）。
+   */
+  descriptionTemplate?: string;
 }
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -44,12 +53,13 @@ export function Waterfall({
   steps,
   unit,
   className,
-  ariaLabel = '调用台账瀑布',
+  ariaLabel = 'Call ledger',
+  descriptionTemplate,
 }: WaterfallProps): ReactNode {
   const reduced = useReducedMotion() === true;
 
   if (steps.length === 0) {
-    return <EmptyState title="暂无台账" description="还没有可展示的调用层级。" className={className} />;
+    return <EmptyState title="No ledger yet" description="No call levels to show." className={className} />;
   }
 
   const ceiling = Math.max(...steps.map((step) => step.value), 1);
@@ -59,7 +69,13 @@ export function Waterfall({
   }
   const peak = steps.reduce((best, step) => (step.value > best.value ? step : best), head);
   // 结论式描述：一级一级读下来，读者先知道最高一级在哪，再决定要不要往下看。
-  const description = `${ariaLabel}：共 ${String(steps.length)} 级；最高一级 ${peak.label} ${formatNumber(peak.value, 0, peak.unit ?? unit)}`;
+  // 模板可由调用方本地化（用字符串 + 占位符，不能用函数——client 组件边界）。
+  const peakValue = formatNumber(peak.value, 0, peak.unit ?? unit);
+  const description = (descriptionTemplate ?? '{ariaLabel}：共 {n} 级；最高一级 {label} {value}')
+    .replace(/\{ariaLabel\}/g, ariaLabel)
+    .replace(/\{n\}/g, String(steps.length))
+    .replace(/\{label\}/g, peak.label)
+    .replace(/\{value\}/g, peakValue);
 
   return (
     <motion.ol

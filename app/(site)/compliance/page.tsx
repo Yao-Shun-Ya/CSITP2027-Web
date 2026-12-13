@@ -75,11 +75,8 @@ const CATEGORY_BADGE: Record<Category, 'brand' | 'warn' | 'accent' | 'outline'> 
   license: 'outline',
 };
 
-const FORBIDDEN_COLUMNS: readonly DataTableColumn[] = [
-  { key: 'forbidden', label: '禁止说法' },
-  { key: 'reason', label: '原因' },
-  { key: 'replacement', label: '可替代说法' },
-];
+/** 不可写清单的列 key：列标题随 locale 取，顺序固定。 */
+const FORBIDDEN_COLUMN_KEYS = ['forbidden', 'reason', 'replacement'] as const;
 
 /**
  * 页面级文案：messages/*.json 里没有这一版信息架构需要的键，
@@ -91,12 +88,18 @@ interface ComplianceCopy {
   s1Desc: string;
   introEyebrow: string;
   introBody: string;
+  /** 说明「依据」行是仓库内路径、文件名保持原名；英文读者不会把它当成可点击链接。 */
+  basisNote: string;
   categoryCount: string;
   negativeCount: string;
   negativeStamp: string;
   forbiddenDesc: string;
   forbiddenCaption: string;
   forbiddenCount: string;
+  /** 不可写清单的三列标题：数据层只维护中文原文，列标题仍随语言走。 */
+  forbiddenColumns: { forbidden: string; reason: string; replacement: string };
+  /** 说明三列是被禁止的中文原话，按原样引用；翻译会丢掉「被禁止的写法」本身。 */
+  forbiddenLangNote: string;
   forbiddenNote: string;
   citeEyebrow: string;
   citeTitle: string;
@@ -117,12 +120,17 @@ const COPY: Record<Locale, ComplianceCopy> = {
     introEyebrow: '为什么有这一页',
     introBody:
       '这个项目的内核是「用可证伪的检验替代不可证伪的自报」。如果展示站本身用不可核实的表述，那它就在否定自己研究的东西。所以这里把成果状态、阴性结果、验证范围与许可逐条写明，并附上依据文件。',
+    basisNote:
+      '「依据」行是仓库内路径，文件名保持原名（中文文件名就是仓库里的真实文件名，改了就对不上）；可以直接拿去仓库里逐条核对。',
     categoryCount: '{count} 条',
     negativeCount: '{count} 条按原样公开',
     negativeStamp: '按原样公开',
     forbiddenDesc: '这些说法目前没有依据，不能出现在对外材料里。左列是禁止写法，右列是可以用的替代写法。',
     forbiddenCaption: '不可写清单：禁止说法、原因与可替代说法',
     forbiddenCount: '{count} 条',
+    forbiddenColumns: { forbidden: '禁止说法', reason: '原因', replacement: '可替代说法' },
+    forbiddenLangNote:
+      '禁止的是中文逐字写法，构建期扫描的也是这些中文原句；中文原文（content/compliance.json）为准，本表的译文只是说明，不是被禁止的模式本身。',
     forbiddenNote:
       '这张表是自检工具，不是免责声明：站内每个对外数字都经由统一的口径源输出，构建期会扫描是否出现左列的写法，命中即失败。',
     citeEyebrow: '引用',
@@ -133,7 +141,7 @@ const COPY: Record<Locale, ComplianceCopy> = {
     citeCopy: '复制引用格式',
     citeNote:
       '年份取内容更新时间；URL 取站点根地址加本页路径，部署时由 NEXT_PUBLIC_SITE_URL 决定。若该变量未设置，下面的地址就是相对路径，请按实际部署地址补全后再对外引用。',
-    basisLabel: '依据',
+    basisLabel: '依据（仓库内路径）',
     aside: {
       independence: '本卷自成一份，不依赖其他卷。',
       basis: '每条声明都给出依据与可替代说法。',
@@ -149,13 +157,18 @@ const COPY: Record<Locale, ComplianceCopy> = {
     introEyebrow: 'Why this page exists',
     introBody:
       'The core of this project is replacing unfalsifiable self-reports with falsifiable tests. A showcase site that used unverifiable wording would contradict the thing it studies. So status, negative results, validation scope and licences are set out item by item, with their basis documents.',
-    categoryCount: '{count}',
+    basisNote:
+      'The Basis line is a repository path. File names are kept as they are — the Chinese file names are the real names in the repository, and renaming them would break the trail — so you can check each entry against the repository directly.',
+    categoryCount: '{count} statements',
     negativeCount: '{count} published as they are',
     negativeStamp: 'Published as-is',
     forbiddenDesc:
       'These wordings have no support and must not appear in outward-facing material. The left column is banned; the right column is the safe replacement.',
     forbiddenCaption: 'Do-not-write list: banned wording, reason and safe replacement',
-    forbiddenCount: '{count}',
+    forbiddenCount: '{count} entries',
+    forbiddenColumns: { forbidden: 'Banned wording', reason: 'Reason', replacement: 'Safe replacement' },
+    forbiddenLangNote:
+      'What is banned is the exact Chinese wording, and the build scans source text for those literal strings; the Chinese original in content/compliance.json stays authoritative, and any English text in this table is an explanation rather than the banned pattern itself.',
     forbiddenNote:
       'This table is a self-check tool, not a disclaimer: every outward-facing number goes through the single source of claim wording, and the build scans for the left column and fails on a hit.',
     citeEyebrow: 'Citation',
@@ -167,7 +180,7 @@ const COPY: Record<Locale, ComplianceCopy> = {
     citeCopy: 'Copy citation',
     citeNote:
       'The year is the content update year; the URL is the site root plus this page path, determined at build time by NEXT_PUBLIC_SITE_URL. If that variable is unset the path below is relative — complete it with the real deployment address before citing.',
-    basisLabel: 'Basis',
+    basisLabel: 'Basis (repository path)',
     aside: {
       independence: 'This volume stands on its own; no other volume is required.',
       basis: 'Every statement carries a basis and a safe replacement.',
@@ -182,6 +195,17 @@ function fill(template: string, count: number): string {
   return template.replace('{count}', String(count));
 }
 
+/** 数据层可能给纯字符串（仓库路径）或 {zh,en}：两种形态都按 locale 取，缺 en 时回退中文。 */
+type Localizable = string | { zh: string; en?: string };
+
+function pick(value: Localizable, locale: Locale): string {
+  if (typeof value === 'string') {
+    return value;
+  }
+
+  return locale === 'zh' ? value.zh : (value.en ?? value.zh);
+}
+
 export default async function CompliancePage(): Promise<React.ReactElement> {
   const [locale, t, compliance, site] = await Promise.all([
     getLocale(),
@@ -192,6 +216,11 @@ export default async function CompliancePage(): Promise<React.ReactElement> {
 
   const copy = COPY[locale];
   const pageTitle = PAGE_TITLE[locale];
+  /** 不可写清单的列标题随语言走：三列内容本身是中文逐字引文（见 forbiddenLangNote）。 */
+  const forbiddenColumns: DataTableColumn[] = FORBIDDEN_COLUMN_KEYS.map((key) => ({
+    key,
+    label: copy.forbiddenColumns[key],
+  }));
 
   const grouped = MAIN_CATEGORIES.map((category) => ({
     category,
@@ -263,6 +292,7 @@ export default async function CompliancePage(): Promise<React.ReactElement> {
         <div className="surface-paper mb-10 flex flex-col gap-2 p-5">
           <p className="eyebrow text-fg-subtle">{copy.introEyebrow}</p>
           <p className="max-w-3xl text-sm leading-relaxed text-fg-muted">{copy.introBody}</p>
+          <p className="max-w-3xl text-xs leading-relaxed text-fg-subtle">{copy.basisNote}</p>
         </div>
 
         <div className="flex flex-col gap-12">
@@ -289,8 +319,10 @@ export default async function CompliancePage(): Promise<React.ReactElement> {
                         <p className="text-sm leading-relaxed text-fg">{statement.body[locale]}</p>
                         <dl className="mt-auto flex flex-col gap-0.5 border-t border-line pt-3">
                           <dt className="eyebrow text-fg-subtle">{copy.basisLabel}</dt>
-                          <dd className="font-mono text-xs leading-relaxed break-words text-fg-subtle">
-                            {statement.basis}
+                          <dd className="text-xs leading-relaxed break-words text-fg-subtle">
+                            <code className="font-mono" lang="zh-CN">
+                              {pick(statement.basis, locale)}
+                            </code>
                           </dd>
                         </dl>
                       </CardContent>
@@ -330,8 +362,10 @@ export default async function CompliancePage(): Promise<React.ReactElement> {
                   <p className="text-sm leading-relaxed text-fg">{statement.body[locale]}</p>
                   <dl className="mt-auto flex flex-col gap-0.5 border-t border-line pt-3">
                     <dt className="eyebrow text-fg-subtle">{copy.basisLabel}</dt>
-                    <dd className="font-mono text-xs leading-relaxed break-words text-fg-subtle">
-                      {statement.basis}
+                    <dd className="text-xs leading-relaxed break-words text-fg-subtle">
+                      <code className="font-mono" lang="zh-CN">
+                        {pick(statement.basis, locale)}
+                      </code>
                     </dd>
                   </dl>
                 </CardContent>
@@ -349,16 +383,21 @@ export default async function CompliancePage(): Promise<React.ReactElement> {
         description={copy.forbiddenDesc}
       >
         <DataTable
-          columns={[...FORBIDDEN_COLUMNS]}
+          columns={forbiddenColumns}
           rows={compliance.forbidden.map((entry) => ({
-            // 不可写清单只维护中文原文：它是逐字核对的清单，翻译会引入口径漂移。
-            forbidden: entry.forbidden.zh,
-            reason: entry.reason.zh,
-            replacement: entry.replacement.zh,
+            /*
+             * 不可写清单是逐字核对的清单：中文原文是唯一被禁止的对象，英文只是说明。
+             * 数据层已开始给 forbidden/reason/replacement 补 en；schema 一旦放行（lib/content/schema.ts
+             * 的 zhOnlyText 需改成 localizedTextSchema），这里的 pick 会自动取到英文，无需再改页面。
+             */
+            forbidden: pick(entry.forbidden, locale),
+            reason: pick(entry.reason, locale),
+            replacement: pick(entry.replacement, locale),
           }))}
           caption={`${copy.forbiddenCaption} · ${fill(copy.forbiddenCount, compliance.forbidden.length)}`}
         />
-        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-fg-muted">{copy.forbiddenNote}</p>
+        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-fg-muted">{copy.forbiddenLangNote}</p>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-fg-muted">{copy.forbiddenNote}</p>
       </Section>
 
       <Section

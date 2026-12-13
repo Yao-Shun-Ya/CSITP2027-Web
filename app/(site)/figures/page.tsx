@@ -8,6 +8,7 @@ import type { DataTableColumn } from '@/components/viz';
 import { getDatasets, getFigures } from '@/lib/content';
 import { getFolioByHref } from '@/lib/folio';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
+import type { Locale } from '@/lib/i18n/config';
 import { FigureGallery } from './_components/FigureGallery';
 import { deriveFigureMeta, type FigureDatasetLink } from './_components/figureMeta';
 import { FIGURES_COPY } from './_components/labels';
@@ -49,6 +50,21 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/**
+ * 数据层可能给纯字符串或 {zh,en}：两种形态都按 locale 取，缺 en 时回退中文。
+ * 现在 content/figures.json 的 source 还是单串（仓库里的中文出处），
+ * 数据层改成 {zh,en} 之后这里自动生效，页面无需再改。
+ */
+type Localizable = string | { zh: string; en?: string };
+
+function pick(value: Localizable, locale: Locale): string {
+  if (typeof value === 'string') {
+    return value;
+  }
+
+  return locale === 'zh' ? value.zh : (value.en ?? value.zh);
+}
+
 const GROUPS: readonly FigureGroup[] = ['main', 'bench', 'stage2', 'mgd'];
 
 export default async function FiguresPage(): Promise<React.ReactElement> {
@@ -67,7 +83,7 @@ export default async function FiguresPage(): Promise<React.ReactElement> {
     title: dataset.title[locale],
     description: dataset.description[locale],
     file: dataset.file,
-    source: dataset.source,
+    source: pick(dataset.source, locale),
     rowCount: rowCounts.get(dataset.file) ?? 0,
     columns: dataset.columns.map((column): DataTableColumn => ({
       key: column.key,
@@ -88,7 +104,7 @@ export default async function FiguresPage(): Promise<React.ReactElement> {
   // 图注的三行（n / 统计量 / 口径）不写死在页面里：全部由图 already 引用的 claim 推导。
   const galleryFigures: GalleryFigure[] = figures.map((figure) => {
     const { meta, dataset } = deriveFigureMeta(
-      { id: figure.id, relatedClaims: figure.relatedClaims, source: figure.source },
+      { id: figure.id, relatedClaims: figure.relatedClaims, source: pick(figure.source, locale) },
       locale,
       datasetLinks,
     );
@@ -101,7 +117,7 @@ export default async function FiguresPage(): Promise<React.ReactElement> {
       alt: figure.alt[locale],
       src: figure.src,
       pdf: figure.pdf,
-      source: figure.source,
+      source: pick(figure.source, locale),
       meta,
       dataset: dataset === undefined ? undefined : { id: dataset.id, title: dataset.title, rowCount: dataset.rowCount },
     };

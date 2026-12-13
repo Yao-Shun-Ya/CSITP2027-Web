@@ -39,7 +39,14 @@ export function LanguageToggle({ className, label }: LanguageToggleProps): React
       )}
     >
       <Languages className="size-4" aria-hidden="true" />
-      <span className="font-mono text-xs uppercase">{t(next === 'zh' ? 'lang.zh' : 'lang.en')}</span>
+      {/* 按钮上显示的是「目标语言」的自称（中文 / EN），
+                所以它的 lang 应该跟着那个语言走，而不是当前页面语言。 */}
+            <span
+              className="font-mono text-xs uppercase"
+              lang={next === 'zh' ? 'zh-CN' : 'en'}
+            >
+              {t(next === 'zh' ? 'lang.zh' : 'lang.en')}
+            </span>
     </button>
   );
 }

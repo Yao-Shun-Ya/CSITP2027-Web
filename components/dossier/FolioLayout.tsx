@@ -46,7 +46,11 @@ export async function FolioLayout({
             <div className="flex flex-col gap-3 border-l border-line pl-4">
               {folioNo === undefined ? null : (
                 <p className="flex flex-col gap-1">
-                  <span className="label-num text-fg-subtle">卷 {folioNo}</span>
+                  {/* 卷脊的「卷」必须走字典：这里是服务端组件，语言由 getServerDictionary 决定，
+                      en 页写死中文会在 ≥1536px 的卷脊上露出一个「卷 01」。 */}
+                  <span className="label-num text-fg-subtle">
+                    {t['folio.volume']} {folioNo}
+                  </span>
                   {folioTitle === undefined ? null : (
                     <span className="font-serif text-sm font-semibold text-fg">{folioTitle}</span>
                   )}
@@ -68,7 +72,14 @@ export async function FolioLayout({
           </nav>
         ) : null}
 
-        <div className={cn('min-w-0', hasSpine ? '2xl:col-start-2' : 'xl:col-start-1')}>{children}</div>
+        {/*
+          folio-body：唯一作用是给「封面之后的第一节」去掉整档上间距。
+          每一卷的结构都是「DossierCover（自带宽底边）+ 若干 Section（padding-block 4.5–6rem）」，
+          两者叠起来会在首屏底部形成一条 96–128px 的纯空白带 —— 实测 9 卷都有，
+          第一屏最后看到的是「两条线夹一段空气」。
+          规则写在 app/globals.css 的 folio-body 工具类里（用 :first-of-type 精确命中第一节）。
+        */}
+        <div className={cn('folio-body min-w-0', hasSpine ? '2xl:col-start-2' : 'xl:col-start-1')}>{children}</div>
 
         {aside === undefined ? null : (
           <div
