@@ -1,69 +1,68 @@
 'use client';
 
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Search, Table } from 'lucide-react';
-import { FigureCard } from '@/components/sections/FigureCard';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { CsvViewer, type DataTableColumn } from '@/components/viz';
+import { FilterGroup } from '@/components/ui/filter-group';
+import { CsvViewer } from '@/components/viz';
 import { cn } from '@/components/ui/cn';
+import { FigurePlate } from './FigurePlate';
+import type { FiguresCopy } from './labels';
+import type { FigureGroup, GalleryDataset, GalleryFigure } from './types';
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-export type FigureGroup = 'main' | 'bench' | 'stage2' | 'mgd';
-
-export interface GalleryFigure {
-  id: string;
-  group: FigureGroup;
-  title: string;
-  caption: string;
-  alt: string;
-  src: string;
-  pdf?: string;
+export interface FigureGalleryLabels {
+  search: string;
+  searchPlaceholder: string;
+  chartView: string;
+  dataView: string;
+  count: string;
+  empty: string;
+  rows: string;
+  columns: string;
   source: string;
-  claims: { id: string; display: string; context: string }[];
-}
-
-export interface GalleryDataset {
-  id: string;
-  title: string;
-  description: string;
-  file: string;
-  source: string;
-  columns: DataTableColumn[];
-  rowCount: number;
+  open: string;
+  collapse: string;
+  scope: string;
+  copied: string;
+  copyFailed: string;
+  /** 「按什么筛选」——读屏念给整组筛选器听，不能省。 */
+  groupBy: string;
 }
 
 export interface FigureGalleryProps {
   figures: GalleryFigure[];
   datasets: GalleryDataset[];
   groups: { value: FigureGroup | 'all'; label: string }[];
-  labels: {
-    search: string;
-    searchPlaceholder: string;
-    chartView: string;
-    dataView: string;
-    count: string;
-    empty: string;
-    rows: string;
-    columns: string;
-    source: string;
-    open: string;
-    collapse: string;
-    relatedClaims: string;
-  };
+  copy: FiguresCopy;
+  labels: FigureGalleryLabels;
 }
 
-/** 一个 CSV 折叠卡：只有展开时才挂载 CsvViewer，避免 16 张表同时拉取。 */
-function DatasetCard({ dataset, labels }: { dataset: GalleryDataset; labels: FigureGalleryProps['labels'] }): ReactNode {
-  const [open, setOpen] = useState(false);
+/** 一张派生数据表：折叠时只显示口径摘要，展开才挂载 CsvViewer，避免同时拉 16 个 CSV。 */
+function DatasetCard({
+  dataset,
+  open,
+  onToggle,
+  copy,
+  labels,
+}: {
+  dataset: GalleryDataset;
+  open: boolean;
+  onToggle: () => void;
+  copy: FiguresCopy;
+  labels: FigureGalleryLabels;
+}): ReactNode {
+  const summary = copy.rowsCols
+    .replace('{rows}', String(dataset.rowCount))
+    .replace('{cols}', String(dataset.columns.length));
 
   return (
-    <Card>
+    <Card id={`dataset-${dataset.id}`} className="scroll-mt-28">
       <CardHeader>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex flex-col gap-1.5">
@@ -74,10 +73,9 @@ function DatasetCard({ dataset, labels }: { dataset: GalleryDataset; labels: Fig
             type="button"
             variant="secondary"
             size="sm"
-            onClick={() => {
-              setOpen((value) => !value);
-            }}
+            onClick={onToggle}
             aria-expanded={open}
+            aria-controls={`dataset-table-${dataset.id}`}
           >
             <Table className="size-4" aria-hidden="true" />
             {open ? labels.collapse : labels.open}
@@ -93,7 +91,7 @@ function DatasetCard({ dataset, labels }: { dataset: GalleryDataset; labels: Fig
             {labels.columns} {dataset.columns.length}
           </Badge>
           <span className="font-mono text-fg-subtle">
-            {labels.source}：{dataset.source}
+            {labels.source} · {dataset.source}
           </span>
         </div>
 
@@ -101,13 +99,20 @@ function DatasetCard({ dataset, labels }: { dataset: GalleryDataset; labels: Fig
           {open ? (
             <motion.div
               key="viewer"
+              id={`dataset-table-${dataset.id}`}
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3, ease: EASE }}
               className="overflow-hidden"
             >
-              <CsvViewer file={dataset.file} columns={dataset.columns} title={dataset.title} />
+              <CsvViewer
+                file={dataset.file}
+                columns={dataset.columns}
+                title={dataset.title}
+                captionHint={`${summary} · ${labels.source} · ${dataset.source} · ${copy.sortHint}`}
+                sortLabels={{ asc: copy.sortAsc, desc: copy.sortDesc, toggle: copy.sortToggle }}
+              />
             </motion.div>
           ) : null}
         </AnimatePresence>
@@ -116,15 +121,12 @@ function DatasetCard({ dataset, labels }: { dataset: GalleryDataset; labels: Fig
   );
 }
 
-export function FigureGallery({
-  figures,
-  datasets,
-  groups,
-  labels,
-}: FigureGalleryProps): ReactNode {
+export function FigureGallery({ figures, datasets, groups, copy, labels }: FigureGalleryProps): ReactNode {
   const [group, setGroup] = useState<FigureGroup | 'all'>('all');
   const [view, setView] = useState<'chart' | 'data'>('chart');
   const [query, setQuery] = useState('');
+  const [openDatasetId, setOpenDatasetId] = useState<string | null>(null);
+  const pendingDatasetId = useRef<string | null>(null);
 
   const visible = useMemo(() => {
     const keyword = query.trim().toLowerCase();
@@ -137,11 +139,18 @@ export function FigureGallery({
         return true;
       }
 
-      return (
-        figure.title.toLowerCase().includes(keyword) ||
-        figure.caption.toLowerCase().includes(keyword) ||
-        figure.alt.toLowerCase().includes(keyword)
-      );
+      const haystack = [
+        figure.title,
+        figure.caption,
+        figure.alt,
+        figure.meta.scope,
+        ...figure.meta.n.map((item) => `${item.label} ${item.value}`),
+        ...figure.meta.statistics.map((item) => `${item.label} ${item.value}`),
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      return haystack.includes(keyword);
     });
   }, [figures, group, query]);
 
@@ -157,18 +166,53 @@ export function FigureGallery({
     );
   }, [datasets, query]);
 
+  const groupCount = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const figure of figures) {
+      counts.set(figure.group, (counts.get(figure.group) ?? 0) + 1);
+    }
+
+    return counts;
+  }, [figures]);
+
+  /** 从图注的「对应派生表」跳过来：切到数据视图、展开那张表、滚到它并交出焦点。 */
+  const openDataFor = (datasetId: string): void => {
+    pendingDatasetId.current = datasetId;
+    setView('data');
+    setOpenDatasetId(datasetId);
+  };
+
+  useEffect(() => {
+    const target = pendingDatasetId.current;
+    if (target === null || view !== 'data') {
+      return;
+    }
+
+    const card = document.getElementById(`dataset-${target}`);
+    if (card === null) {
+      return;
+    }
+
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.querySelector<HTMLButtonElement>('button')?.focus();
+    pendingDatasetId.current = null;
+  }, [openDatasetId, view]);
+
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <Tabs value={group} onValueChange={(next) => { setGroup(next as FigureGroup | 'all'); }}>
-          <TabsList className="flex-wrap">
-            {groups.map((item) => (
-              <TabsTrigger key={item.value} value={item.value}>
-                {item.label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
+        <FilterGroup
+          label={labels.groupBy}
+          value={group}
+          onChange={(next) => {
+            setGroup(next);
+          }}
+          items={groups.map((item) => ({
+            value: item.value,
+            label: item.label,
+            count: item.value === 'all' ? figures.length : (groupCount.get(item.value) ?? 0),
+          }))}
+        />
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <label className="relative flex-1 sm:w-64">
@@ -188,7 +232,11 @@ export function FigureGallery({
             />
           </label>
 
-          <div className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface-2 p-1">
+          <div
+            role="group"
+            aria-label={`${labels.chartView} / ${labels.dataView}`}
+            className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface-2 p-1"
+          >
             <button
               type="button"
               onClick={() => {
@@ -220,43 +268,50 @@ export function FigureGallery({
       </div>
 
       <p aria-live="polite" className="font-mono text-xs text-fg-subtle">
-        {labels.count.replace('{total}', String(view === 'chart' ? visible.length : visibleDatasets.length))}
+        {view === 'chart'
+          ? labels.count.replace('{total}', String(visible.length))
+          : copy.datasetCount.replace('{total}', String(visibleDatasets.length))}
       </p>
 
       {view === 'chart' ? (
         visible.length === 0 ? (
           <p className="surface-card p-8 text-center text-sm text-fg-muted">{labels.empty}</p>
         ) : (
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-6 lg:grid-cols-2">
             {visible.map((figure) => (
-              <div key={figure.id} className="flex flex-col gap-3">
-                <FigureCard
-                  src={figure.src}
-                  alt={figure.alt}
-                  title={figure.title}
-                  caption={figure.caption}
-                  source={figure.source}
-                  pdfHref={figure.pdf}
-                />
-                {figure.claims.length === 0 ? null : (
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-mono text-xs text-fg-subtle">{labels.relatedClaims}</span>
-                    {figure.claims.map((claim) => (
-                      <Badge key={claim.id} variant="mono" title={claim.context}>
-                        {claim.display}
-                      </Badge>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <FigurePlate
+                key={figure.id}
+                figure={figure}
+                copy={copy}
+                labels={{
+                  source: labels.source,
+                  scope: labels.scope,
+                  copied: labels.copied,
+                  copyFailed: labels.copyFailed,
+                }}
+                onOpenData={figure.dataset === undefined ? undefined : openDataFor}
+              />
             ))}
           </div>
         )
       ) : (
         <div className="flex flex-col gap-4">
-          {visibleDatasets.map((dataset) => (
-            <DatasetCard key={dataset.id} dataset={dataset} labels={labels} />
-          ))}
+          {visibleDatasets.length === 0 ? (
+            <p className="surface-card p-8 text-center text-sm text-fg-muted">{copy.emptyDatasets}</p>
+          ) : (
+            visibleDatasets.map((dataset) => (
+              <DatasetCard
+                key={dataset.id}
+                dataset={dataset}
+                open={openDatasetId === dataset.id}
+                onToggle={() => {
+                  setOpenDatasetId((current) => (current === dataset.id ? null : dataset.id));
+                }}
+                copy={copy}
+                labels={labels}
+              />
+            ))
+          )}
         </div>
       )}
     </div>

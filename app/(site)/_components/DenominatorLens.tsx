@@ -30,6 +30,10 @@ export function DenominatorLens({ ids, locale, className }: DenominatorLensProps
     return { id, claim, numeric };
   });
 
+  /** 刻度尺是图形，读数在下方列表里；读屏只需要知道这把尺子量的是什么。 */
+  const scaleLabel =
+    locale === 'en' ? 'Scale of five call-count scopes' : '五个调用口径的刻度尺';
+
   const values = entries.map((entry) => entry.numeric);
   const min = Math.min(...values);
   const max = Math.max(...values);
@@ -42,11 +46,7 @@ export function DenominatorLens({ ids, locale, className }: DenominatorLensProps
   return (
     <div className={cn('flex flex-col gap-5', className)}>
       <div className="surface-film grain p-5">
-        <div
-          role="img"
-          aria-label="五个调用口径的刻度尺"
-          className="relative h-16 w-full overflow-hidden"
-        >
+        <div role="img" aria-label={scaleLabel} className="relative h-16 w-full overflow-hidden">
           <span aria-hidden="true" className="absolute inset-x-0 bottom-6 h-px bg-film-line" />
           {Array.from({ length: TICK_COUNT }, (_, index) => (
             <span
@@ -104,7 +104,9 @@ export function DenominatorLens({ ids, locale, className }: DenominatorLensProps
                   selected ? 'text-fg' : 'text-fg-muted hover:text-fg',
                 )}
               >
-                <span className="label-num w-28 shrink-0 text-fg">{formatClaim(entry.id, locale)}</span>
+                <span className="label-num w-40 shrink-0 whitespace-nowrap text-fg">
+                  {formatClaim(entry.id, locale)}
+                </span>
                 <span className="text-sm leading-relaxed">{entry.claim.label[locale]}</span>
                 {selected ? (
                   <span aria-hidden="true" className="hidden h-px flex-1 bg-brand sm:block" />
@@ -117,18 +119,23 @@ export function DenominatorLens({ ids, locale, className }: DenominatorLensProps
 
       {active === undefined ? null : (
         <div aria-live="polite" className="surface-paper flex flex-col gap-2 p-5">
-          <p className="eyebrow text-fg-subtle">当前刻度的精确含义</p>
+          <p className="eyebrow text-fg-subtle">
+            {locale === 'en' ? 'Exact meaning of this tick' : '当前刻度的精确含义'}
+          </p>
           <p className="text-sm leading-relaxed text-fg">{claimContext(active.id, locale)}</p>
           {active.claim.forbidden.length === 0 ? null : (
             <span className="flex flex-wrap items-center gap-1.5 pt-1">
               {active.claim.forbidden.map((word) => (
                 <Badge key={word} variant="danger">
-                  禁写：{word}
+                  {locale === 'en' ? `Forbidden: ${word}` : `禁写：${word}`}
                 </Badge>
               ))}
             </span>
           )}
-          <p className="label-num text-fg-subtle">出处：{active.claim.source}</p>
+          <p className="label-num text-fg-subtle">
+            {locale === 'en' ? 'Source: ' : '出处：'}
+            {active.claim.source}
+          </p>
         </div>
       )}
     </div>

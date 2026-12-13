@@ -37,8 +37,9 @@ export function MetricTile({
         )}
       </div>
 
+      {/* 数字走等宽 + tabular：衬线数字与无衬线单位混排会显得像两个字体。 */}
       <p className="flex items-baseline gap-2">
-        <span className="font-serif text-3xl font-bold text-fg">
+        <span className="font-mono text-3xl font-bold text-fg tabular">
           <CountUp value={value} />
         </span>
         {unit === undefined ? null : <span className="text-sm text-fg-muted">{unit}</span>}

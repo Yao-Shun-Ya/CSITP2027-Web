@@ -7,15 +7,16 @@ import { Section } from '@/components/layout/Section';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { CopyButton } from '@/components/ui/copy-button';
 import { DataTable, type DataTableColumn } from '@/components/viz';
+import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/components/dossier';
 import { getSite } from '@/lib/content';
 import { formatClaim, getClaim, type ClaimId } from '@/lib/claims';
-import { getLocale, getServerDictionary } from '@/lib/i18n/server';
-import { StatGrid } from '../_components/StatGrid';
-import { PackageTree, type TreeNode } from './_components/PackageTree';
-import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/components/dossier';
 import { getFolioByHref } from '@/lib/folio';
+import { getLocale, getServerDictionary } from '@/lib/i18n/server';
+import type { Locale } from '@/lib/i18n/config';
+import { CopyField } from './_components/CopyField';
+import { PackageTree, type TreeNode } from './_components/PackageTree';
+import { ARTIFACTS_COPY } from './_components/labels';
 
 export const dynamic = 'force-static';
 
@@ -38,342 +39,567 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+interface LocalizedTextPair {
+  zh: string;
+  en: string;
+}
+
+interface LocalizedTreeNode {
+  name: string;
+  note?: LocalizedTextPair;
+  children?: LocalizedTreeNode[];
+}
+
 /** 发布包结构逐字来自 D:\Paper\release\README.md，不做补充推测。 */
-const PACKAGE_TREE: readonly TreeNode[] = [
+const PACKAGE_TREE: readonly LocalizedTreeNode[] = [
   {
     name: 'manifests/',
-    note: '四份评测清单、三份跨模态清单与 MANIFEST_SHA256.json',
+    note: { zh: '四份评测清单、三份跨模态清单与 MANIFEST_SHA256.json', en: 'Four evaluation manifests, three cross-modal manifests and MANIFEST_SHA256.json' },
     children: [
-      { name: 'MANIFEST_SHA256.json', note: '清单的字节数与 SHA-256，CI 逐项校验' },
-      { name: 'evaluation manifests ×4', note: '评测清单' },
-      { name: 'cross-modal manifests ×3', note: '跨模态清单' },
+      { name: 'MANIFEST_SHA256.json', note: { zh: '清单的字节数与 SHA-256，CI 逐项校验', en: 'Byte sizes and SHA-256 of the manifests; CI verifies every entry' } },
+      { name: 'evaluation manifests ×4', note: { zh: '评测清单', en: 'Evaluation manifests' } },
+      { name: 'cross-modal manifests ×3', note: { zh: '跨模态清单', en: 'Cross-modal manifests' } },
     ],
   },
   {
     name: 'predictions/',
-    note: '冻结预测 JSONL：CXR 矩阵、跨模态面板与中继臂',
+    note: { zh: '冻结预测 JSONL：CXR 矩阵、跨模态面板与中继臂', en: 'Frozen prediction JSONL: CXR matrix, cross-modal panel and relay arm' },
     children: [
-      { name: 'CXR matrix JSONL', note: '六模型主矩阵' },
-      { name: 'cross-modal panel JSONL', note: '三模态本地臂' },
-      { name: 'relay arm JSONL', note: '中继臂，零传输错误' },
+      { name: 'CXR matrix JSONL', note: { zh: '六模型主矩阵', en: 'Six-model main matrix' } },
+      { name: 'cross-modal panel JSONL', note: { zh: '三模态本地臂', en: 'Three-modality local arm' } },
+      { name: 'relay arm JSONL', note: { zh: '中继臂，零传输错误', en: 'Relay arm, zero transport errors' } },
     ],
   },
   {
     name: 'analysis/',
-    note: '表格背后的派生 CSV',
+    note: { zh: '表格背后的派生 CSV', en: 'Derived CSVs behind the tables' },
     children: [
-      { name: 'analysis_crossmodal/', note: '跨模态 P1/P2/P3' },
-      { name: 'analysis_harness/', note: '工件普查、成本与故障注入' },
-      { name: 'analysis_geometry/', note: '几何对照汇总' },
-      { name: 'probe/', note: '冻结编码器线性探针 AUROC' },
+      { name: 'analysis_crossmodal/', note: { zh: '跨模态 P1/P2/P3', en: 'Cross-modal P1/P2/P3' } },
+      { name: 'analysis_harness/', note: { zh: '工件普查、成本与故障注入', en: 'Artifact census, cost and fault injection' } },
+      { name: 'analysis_geometry/', note: { zh: '几何对照汇总', en: 'Geometry sweep summary' } },
+      { name: 'probe/', note: { zh: '冻结编码器线性探针 AUROC', en: 'Frozen-encoder linear-probe AUROC' } },
     ],
   },
   {
     name: 'paper/',
-    note: 'main_v9.pdf 与 LaTeX 源树',
+    note: { zh: 'main_v9.pdf 与 LaTeX 源树', en: 'main_v9.pdf and the LaTeX source tree' },
     children: [
-      { name: 'main_v9.pdf', note: '未发表手稿' },
-      { name: 'LaTeX source tree', note: 'sections / figures / refs.bib' },
+      { name: 'main_v9.pdf', note: { zh: '未发表手稿', en: 'Unpublished manuscript' } },
+      { name: 'LaTeX source tree', note: { zh: 'sections / figures / refs.bib', en: 'sections / figures / refs.bib' } },
     ],
   },
   {
     name: 'code/',
-    note: '重算每张表所需的全部脚本',
+    note: { zh: '重算每张表所需的全部脚本', en: 'Every script needed to recompute each table' },
     children: [
-      { name: '120–130', note: '重算脚本' },
-      { name: 'api_probe/', note: '探针实验' },
-      { name: 'audit/', note: '可安装的 CPU-only 审计 CLI（cxr-audit）' },
+      { name: '120–130', note: { zh: '重算脚本', en: 'Recomputation scripts' } },
+      { name: 'api_probe/', note: { zh: '探针实验', en: 'Probe experiments' } },
+      { name: 'audit/', note: { zh: '可安装的 CPU-only 审计 CLI（cxr-audit）', en: 'Installable CPU-only audit CLI (cxr-audit)' } },
     ],
   },
-  { name: 'SHA256SUMS.txt', note: '包内每个文件的 SHA-256' },
-  { name: 'README.md · REPRODUCING.md · CONTRIBUTING.md · CHANGELOG.md', note: '文档' },
-  { name: 'LICENSE · NOTICE · CITATION.cff · .zenodo.json', note: '许可与引用元数据' },
+  { name: 'SHA256SUMS.txt', note: { zh: '包内每个文件的 SHA-256', en: 'SHA-256 of every file in the package' } },
+  { name: 'README.md · REPRODUCING.md · CONTRIBUTING.md · CHANGELOG.md', note: { zh: '文档', en: 'Documentation' } },
+  { name: 'LICENSE · NOTICE · CITATION.cff · .zenodo.json', note: { zh: '许可与引用元数据', en: 'Licence and citation metadata' } },
 ];
 
+function toTreeNodes(nodes: readonly LocalizedTreeNode[], locale: Locale): TreeNode[] {
+  return nodes.map((node) => ({
+    name: node.name,
+    note: node.note?.[locale],
+    children: node.children === undefined ? undefined : toTreeNodes(node.children, locale),
+  }));
+}
+
 /** cxr_trust 模块职责，语义取自各模块 docstring，不做功能外推。 */
-const CXR_MODULES: readonly { module: string; path: string; duty: string }[] = [
+const CXR_MODULES: readonly { module: string; path: string; duty: LocalizedTextPair }[] = [
   {
     module: 'shifts',
     path: 'inference/shifts.py',
-    duty: '图像退化算子的唯一实现，CXR 臂与跨模态臂共用同一套；退化格的像素摘要钉在测试里',
+    duty: {
+      zh: '图像退化算子的唯一实现，CXR 臂与跨模态臂共用同一套；退化格的像素摘要钉在测试里',
+      en: 'The single implementation of image-degradation operators, shared by the CXR and cross-modal arms; pixel digests of degraded cells are pinned in tests',
+    },
   },
   {
     module: 'schema',
     path: 'inference/schema.py',
-    duty: '结构化输出 schema 与解析器；解析失败率与标签完整度单独报告',
+    duty: {
+      zh: '结构化输出 schema 与解析器；解析失败率与标签完整度单独报告',
+      en: 'Structured-output schema and parser; parse-failure rate and label completeness are reported separately',
+    },
   },
   {
     module: 'durable',
     path: 'inference/durable.py',
-    duty: '崩溃安全的 append-only JSONL：append → fsync → 原子字节偏移 sidecar',
+    duty: {
+      zh: '崩溃安全的 append-only JSONL：append → fsync → 原子字节偏移 sidecar',
+      en: 'Crash-safe append-only JSONL: append → fsync → atomic byte-offset sidecar',
+    },
   },
   {
     module: 'runner',
     path: 'inference/runner.py',
-    duty: '结构化推理 runner，带进度与断点续跑',
+    duty: { zh: '结构化推理 runner，带进度与断点续跑', en: 'Structured inference runner with progress and resumability' },
   },
   {
     module: 'prompts',
     path: 'inference/prompts.py',
-    duty: '结构化 CXR 推理 prompt 模板',
+    duty: { zh: '结构化 CXR 推理 prompt 模板', en: 'Structured CXR inference prompt templates' },
   },
   {
     module: 'prompts_crossmodal',
     path: 'inference/prompts_crossmodal.py',
-    duty: '跨模态 prompt：契约段与 CXR 臂逐字相同，只换解剖名词与标签集',
+    duty: {
+      zh: '跨模态 prompt：契约段与 CXR 臂逐字相同，只换解剖名词与标签集',
+      en: 'Cross-modal prompts: the contract block is verbatim identical to the CXR arm; only anatomy nouns and label sets change',
+    },
   },
   {
     module: 'registry',
     path: 'models/registry.py',
-    duty: '模型注册表，一个模型一条目、统一接口',
+    duty: { zh: '模型注册表，一个模型一条目、统一接口', en: 'Model registry: one entry per model, one interface' },
   },
   {
     module: 'generic',
     path: 'models/generic.py',
-    duty: '通用 chat-template VLM wrapper，现代模型走单一代码路径',
+    duty: { zh: '通用 chat-template VLM wrapper，现代模型走单一代码路径', en: 'Generic chat-template VLM wrapper; modern models take a single code path' },
   },
   {
     module: 'metrics',
     path: 'evaluation/metrics.py',
-    duty: '判别、校准与选择性预测指标（AUROC / ECE / AURC）',
+    duty: { zh: '判别、校准与选择性预测指标（AUROC / ECE / AURC）', en: 'Discrimination, calibration and selective-prediction metrics (AUROC / ECE / AURC)' },
   },
   {
     module: 'trust',
     path: 'evaluation/trust.py',
-    duty: 'shift-aware 选择性信任：复合风险、校准与决策策略',
+    duty: { zh: 'shift-aware 选择性信任：复合风险、校准与决策策略', en: 'Shift-aware selective trust: composite risk, calibration and decision policy' },
   },
   {
     module: 'nih',
     path: 'data/nih.py',
-    duty: 'NIH ChestX-ray14 数据准备',
+    duty: { zh: 'NIH ChestX-ray14 数据准备', en: 'NIH ChestX-ray14 data preparation' },
   },
   {
     module: 'chexpert_rrg',
     path: 'data/chexpert_rrg.py',
-    duty: 'CheXpert-plus-RRG 数据准备',
+    duty: { zh: 'CheXpert-plus-RRG 数据准备', en: 'CheXpert-plus-RRG data preparation' },
   },
 ];
 
-const MODULE_COLUMNS: readonly DataTableColumn[] = [
-  { key: 'module', label: '模块' },
-  { key: 'path', label: '路径' },
-  { key: 'duty', label: '职责' },
+interface PaperEntry {
+  href: string;
+  title: LocalizedTextPair;
+  note: LocalizedTextPair;
+}
+
+const PAPERS: readonly PaperEntry[] = [
+  {
+    href: '/papers/resolve_v9.pdf',
+    title: {
+      zh: 'Responsiveness Before Reliance（v9）',
+      en: 'Responsiveness Before Reliance (v9)',
+    },
+    note: { zh: '主论文手稿', en: 'Main-paper manuscript' },
+  },
+  {
+    href: '/papers/benchmark_v3.pdf',
+    title: {
+      zh: 'Auditing the Denominator（bench v3）',
+      en: 'Auditing the Denominator (bench v3)',
+    },
+    note: { zh: '分母审计篇手稿', en: 'Denominator-audit manuscript' },
+  },
+  {
+    href: '/papers/mgd_v3_zh.pdf',
+    title: {
+      zh: 'Boundary Accuracy Does Not Predict Grading Correctness（v3 中文）',
+      en: 'Boundary Accuracy Does Not Predict Grading Correctness (v3, Chinese)',
+    },
+    note: { zh: '睑板腺篇手稿', en: 'Meibomian-gland manuscript (v3, Chinese)' },
+  },
 ];
 
-const PAPERS: readonly { href: string; title: string; note: string }[] = [
-  { href: '/papers/resolve_v9.pdf', title: 'Responsiveness Before Reliance（v9）', note: '主论文手稿' },
-  { href: '/papers/benchmark_v3.pdf', title: 'Auditing the Denominator（bench v3）', note: '分母审计篇手稿' },
-  { href: '/papers/mgd_v3_zh.pdf', title: 'Boundary Accuracy Does Not Predict Grading Correctness（v3 中文）', note: '睑板腺篇手稿' },
+/** GitHub 链接只显示 owner/repo，域名不在表里占字数。 */
+function shortRepoLabel(href: string): string {
+  const marker = 'github.com/';
+  const index = href.indexOf(marker);
+
+  return index === -1 ? href : href.slice(index + marker.length);
+}
+
+/** 逐条口径清单：每个数字都带自己的出处，而不是挤在一个「以上数据来自」的脚注里。 */
+const LEDGER_IDS: readonly ClaimId[] = [
+  'artifact.cxr_zenodo_mb',
+  'artifact.cxr_commits',
+  'artifact.cxr_controlled_files',
+  'artifact.cxr_assertions_total',
+  'artifact.cxr_ci_runs',
+  'artifact.mgd_tests_passed',
+  'artifact.mgd_quality_checks',
 ];
 
 export default async function ArtifactsPage(): Promise<React.ReactElement> {
   const [locale, t, site] = await Promise.all([getLocale(), getServerDictionary(), getSite()]);
 
+  const copy = ARTIFACTS_COPY[locale];
   const num = (id: ClaimId): number => Number(getClaim(id, locale).value);
   const fmt = (id: ClaimId): string => formatClaim(id, locale);
 
   const matched = num('artifact.cxr_sha256_matched');
   const total = num('artifact.cxr_sha256_total');
+  const matchedDisplay = getClaim('artifact.cxr_sha256_matched', locale).display;
+  const totalDisplay = getClaim('artifact.cxr_sha256_total', locale).display;
+  const matchedContext = getClaim('artifact.cxr_sha256_matched', locale).context[locale];
+
+  const versionDoi = getClaim('doi.zenodo_version', locale);
+  const conceptDoi = getClaim('doi.zenodo_concept', locale);
 
   const doiSocial = site.social.find((item) => item.kind === 'doi');
   const orcidSocial = site.social.find((item) => item.kind === 'orcid');
+  const githubSocial = site.social.find((item) => item.kind === 'github');
 
   const folio = getFolioByHref('/artifacts');
   const toc = [
-    { id: 's1', label: t['artifacts.title'] },
-    { id: 's2', label: '两个 DOI，一个指向版本，一个指向概念' },
-    { id: 's3', label: '逐文件校验和' },
-    { id: 's4', label: '发布包结构' },
-    { id: 's5', label: '论文 PDF' },
-    { id: 's6', label: 'cxr_trust 模块清单' },
-    { id: 's7', label: '想自己核对一遍？' },
+    { id: 'repro', label: locale === 'zh' ? '三步复现' : 'Three steps' },
+    { id: 's1', label: copy.tableTitle },
+    { id: 's2', label: copy.doiTitle },
+    // 封面快速入口写的是 #checksums，这一节就沿用这个锚点。
+    { id: 'checksums', label: copy.checksumTitle },
+    { id: 's4', label: copy.treeTitle },
+    { id: 's5', label: copy.papersTitle },
+    { id: 's6', label: copy.modulesTitle },
+    { id: 's7', label: copy.verify.title },
+  ];
+
+  const stepLinks: readonly { href: string; external: boolean }[] = [
+    { href: doiSocial?.href ?? '#s3', external: doiSocial !== undefined },
+    { href: '/verify', external: false },
+    { href: '#s4', external: false },
+  ];
+
+  const moduleColumns: DataTableColumn[] = [
+    { key: 'module', label: copy.modules.columns.module },
+    { key: 'path', label: copy.modules.columns.path },
+    { key: 'duty', label: copy.modules.columns.duty, sortable: false },
   ];
 
   const aside = (
-    <Marginalia title="边注">
-      <MarginalNote term="独立性">本卷自成一份，不依赖其他卷。</MarginalNote>
-      <MarginalNote term="要点">唯一可引用 DOI 属于软件工件，不属于论文。</MarginalNote>
-      <MarginalNote term="口径">页面上的数字全部经 <code className="label-num">lib/claims</code> 输出，并带出处。</MarginalNote>
+    <Marginalia title={copy.asideTitle}>
+      {/* 「本卷自成一份」已由封面的骑缝章说过一次，边注不再重复同一句。 */}
+      <MarginalNote term={locale === 'zh' ? '证据' : 'Evidence'}>{copy.asideEvidence}</MarginalNote>
+      <MarginalNote term={locale === 'zh' ? '要点' : 'Key point'}>{copy.asideKeyPoint}</MarginalNote>
+      <MarginalNote term={locale === 'zh' ? '口径' : 'Scope'}>{copy.asideScope}</MarginalNote>
     </Marginalia>
   );
 
   return (
-      <FolioLayout aside={aside} toc={toc} folioNo={folio?.no} folioTitle={folio?.title[locale]}>
-        <div className="flex flex-col gap-2 pt-8">
-          <Breadcrumbs items={[{ label: t['nav.home'], href: '/' }, { label: t['artifacts.title'] }]} />
-          {folio === undefined ? null : <DossierCover folio={folio} />}
+    <FolioLayout aside={aside} toc={toc} folioNo={folio?.no} folioTitle={folio?.title[locale]}>
+      <div className="flex flex-col gap-2 pt-8">
+        <Breadcrumbs items={[{ label: t['nav.home'], href: '/' }, { label: t['artifacts.title'] }]} />
+        {folio === undefined ? null : <DossierCover folio={folio} />}
+      </div>
+
+      {/* 复现路径缩成三步：读者不必先读完七个章节才知道从哪儿下手。 */}
+      <section id="repro" aria-labelledby="repro-heading" className="surface-card mt-8 flex flex-col gap-4 p-5">
+        <div className="flex flex-col gap-1">
+          <h2 id="repro-heading" className="font-serif text-xl leading-snug font-semibold text-fg">
+            {copy.stepsHeading}
+          </h2>
+          <p className="max-w-3xl text-sm leading-relaxed text-fg-muted">{copy.stepsIntro}</p>
+        </div>
+        <ol className="grid gap-4 sm:grid-cols-3">
+          {copy.steps.map((step, index) => {
+            const link = stepLinks[index];
+            const body = (
+              <>
+                {step.cta}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </>
+            );
+
+            return (
+              <li
+                key={step.title}
+                className="flex flex-col gap-2 border-t border-line pt-3 sm:border-t-0 sm:border-l sm:pl-4 sm:first:border-l-0 sm:first:pl-0"
+              >
+                <span className="label-num text-fg-subtle">{String(index + 1).padStart(2, '0')}</span>
+                <span className="font-medium text-fg">{step.title}</span>
+                <span className="flex-1 text-xs leading-relaxed text-fg-muted">{step.body}</span>
+                {link === undefined ? null : link.external ? (
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-brand transition-colors duration-fast hover:text-fg"
+                  >
+                    {body}
+                  </a>
+                ) : (
+                  <Link
+                    href={link.href}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-brand transition-colors duration-fast hover:text-fg"
+                  >
+                    {body}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      <Section index="01" id="s1" eyebrow={t['artifacts.license']} title={copy.tableTitle}>
+        <div className="surface-card overflow-x-auto">
+          <table className="w-full min-w-[44rem] border-collapse text-sm">
+            <caption className="px-4 py-3 text-left text-xs leading-relaxed text-fg-subtle">
+              {copy.tableCaption}
+            </caption>
+            <thead>
+              <tr className="border-b border-line bg-surface-2">
+                <th scope="col" className="px-4 py-2.5 text-left font-medium text-fg-muted">
+                  {copy.tableHeaders.artifact}
+                </th>
+                <th scope="col" className="px-4 py-2.5 text-left font-medium text-fg-muted">
+                  {copy.tableHeaders.version}
+                </th>
+                <th scope="col" className="px-4 py-2.5 text-left font-medium text-fg-muted">
+                  {copy.tableHeaders.license}
+                </th>
+                <th scope="col" className="px-4 py-2.5 text-left font-medium text-fg-muted">
+                  {copy.tableHeaders.doi}
+                </th>
+                <th scope="col" className="px-4 py-2.5 text-left font-medium text-fg-muted">
+                  {copy.tableHeaders.repository}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {site.repos.map((repo) => (
+                <tr key={repo.name} className="border-b border-line align-top last:border-b-0">
+                  <th scope="row" className="px-4 py-3 text-left">
+                    <span className="block font-mono text-sm break-all text-fg">{repo.name}</span>
+                    <span className="mt-1 block max-w-md text-xs leading-relaxed text-fg-muted">{repo.note[locale]}</span>
+                  </th>
+                  <td className="px-4 py-3">
+                    <span className="label-num text-fg-muted">{repo.version}</span>
+                  </td>
+                  <td className="px-4 py-3">
+                    <Badge variant="outline">{repo.license}</Badge>
+                  </td>
+                  <td className="px-4 py-3">
+                    {repo.doi === null ? (
+                      <Badge variant="warn">{t['artifacts.noDoi']}</Badge>
+                    ) : (
+                      <CopyField
+                        value={repo.doi}
+                        label={t['artifacts.copyDoi']}
+                        copiedLabel={t['common.copied']}
+                        failedLabel={t['common.copyFailed']}
+                      />
+                    )}
+                  </td>
+                  <td className="px-4 py-3">
+                    {repo.href === null ? (
+                      <Badge variant="outline">{t['artifacts.unverified']}</Badge>
+                    ) : (
+                      <a
+                        href={repo.href}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="inline-flex items-center gap-1.5 font-mono text-xs break-all text-brand transition-colors duration-fast hover:text-fg"
+                      >
+                        {shortRepoLabel(repo.href)}
+                        <ArrowRight className="size-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      <Section index="02" id="s2" eyebrow={t['artifacts.doi']} title={copy.doiTitle}>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>{copy.doiSection.versionTitle}</CardTitle>
+              <CardDescription>{copy.doiSection.versionBody}</CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-3">
+              <CopyField
+                value={versionDoi.display}
+                label={t['artifacts.copyDoi']}
+                copiedLabel={t['common.copied']}
+                failedLabel={t['common.copyFailed']}
+                size="base"
+              />
+              <p className="text-xs leading-relaxed text-fg-muted">{versionDoi.context[locale]}</p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>{copy.doiSection.conceptTitle}</CardTitle>
+              <CardDescription>{copy.doiSection.conceptBody}</CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-3">
+              <CopyField
+                value={conceptDoi.display}
+                label={t['artifacts.copyDoi']}
+                copiedLabel={t['common.copied']}
+                failedLabel={t['common.copyFailed']}
+                size="base"
+              />
+              <p className="text-xs leading-relaxed text-fg-muted">{conceptDoi.context[locale]}</p>
+            </CardContent>
+          </Card>
         </div>
 
-        <Section index="01" id="s1" eyebrow={t['nav.artifacts']} title={t['artifacts.title']} description={t['artifacts.subtitle']}>
-          <div className="grid gap-6 lg:grid-cols-3">
-            {site.repos.map((repo) => (
-              <Card key={repo.name}>
-                <CardHeader>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <CardTitle className="font-mono text-base">{repo.name}</CardTitle>
-                    <Badge variant="mono">{repo.version}</Badge>
-                    <Badge variant="outline">{repo.license}</Badge>
-                  </div>
-                  <CardDescription>{repo.note[locale]}</CardDescription>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-3">
-                  {repo.doi === null ? (
-                    <Badge variant="warn">{t['artifacts.noDoi']}</Badge>
-                  ) : (
-                    <div className="flex items-center gap-2">
-                      <code className="font-mono text-xs text-fg-muted">{repo.doi}</code>
-                      <CopyButton value={repo.doi} label={t['artifacts.copyDoi']} />
-                    </div>
-                  )}
-                  {repo.href === null ? (
-                    <Badge variant="outline">{t['artifacts.unverified']}</Badge>
-                  ) : (
-                    <Button asChild variant="secondary" size="sm">
-                      <a href={repo.href} target="_blank" rel="noreferrer noopener">
-                        {t['artifacts.repo']}
-                        <ArrowRight className="size-4" aria-hidden="true" />
-                      </a>
-                    </Button>
-                  )}
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </Section>
+        <div className="mt-6 flex flex-wrap gap-3">
+          {doiSocial === undefined ? null : (
+            <Button asChild variant="secondary" size="sm">
+              <a href={doiSocial.href} target="_blank" rel="noreferrer noopener">
+                {copy.doiSection.openRecord}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+            </Button>
+          )}
+          {orcidSocial === undefined ? null : (
+            <Button asChild variant="ghost" size="sm">
+              <a href={orcidSocial.href} target="_blank" rel="noreferrer noopener">
+                {orcidSocial.label}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+            </Button>
+          )}
+          {githubSocial === undefined ? null : (
+            <Button asChild variant="ghost" size="sm">
+              <a href={githubSocial.href} target="_blank" rel="noreferrer noopener">
+                {githubSocial.label}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+            </Button>
+          )}
+        </div>
+      </Section>
 
-        <Section index="02" id="s2"
-          eyebrow={t['artifacts.doi']}
-          title="两个 DOI，一个指向版本，一个指向概念"
-          description="这是软件工件的 DOI，不是论文的 DOI。三篇论文手稿目前没有 DOI、也没有 arXiv 编号。"
-        >
-          <div className="grid gap-6 lg:grid-cols-2">
-            <Card>
-              <CardHeader>
-                <CardTitle>version DOI · v9</CardTitle>
-                <CardDescription>引用时用这个：它固定指向本次发布的那个包。</CardDescription>
-              </CardHeader>
-              <CardContent className="flex items-center gap-3">
-                <code className="font-mono text-sm text-fg">10.5281/zenodo.24483387</code>
-                <CopyButton value="10.5281/zenodo.24483387" label={t['artifacts.copyDoi']} />
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>concept DOI · 全部版本</CardTitle>
-                <CardDescription>跨版本稳定；包内容变更时 version DOI 会变，concept DOI 不变。</CardDescription>
-              </CardHeader>
-              <CardContent className="flex items-center gap-3">
-                <code className="font-mono text-sm text-fg">10.5281/zenodo.24483386</code>
-                <CopyButton value="10.5281/zenodo.24483386" label={t['artifacts.copyDoi']} />
-              </CardContent>
-            </Card>
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-3">
-            {doiSocial === undefined ? null : (
-              <Button asChild variant="secondary" size="sm">
-                <a href={doiSocial.href} target="_blank" rel="noreferrer noopener">
-                  Zenodo
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </a>
-              </Button>
-            )}
-            {orcidSocial === undefined ? null : (
-              <Button asChild variant="ghost" size="sm">
-                <a href={orcidSocial.href} target="_blank" rel="noreferrer noopener">
-                  {orcidSocial.label}
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </a>
-              </Button>
-            )}
-          </div>
-        </Section>
-
-        <Section index="03" id="s3" eyebrow={t['artifacts.checksum']} title="逐文件校验和" description={t['artifacts.checksum.verified']}>
-          <StatGrid
-            items={[
-              { label: t['artifacts.checksum'], value: `${fmt('artifact.cxr_sha256_matched')} / ${fmt('artifact.cxr_sha256_total')}`, tone: 'ok' },
-              { label: t['artifacts.version'], value: fmt('artifact.cxr_zenodo_mb'), tone: 'brand' },
-              { label: '提交', value: fmt('artifact.cxr_commits'), tone: 'brand' },
-              { label: '受控文件', value: fmt('artifact.cxr_controlled_files'), tone: 'brand' },
-              { label: '断言级通过', value: fmt('artifact.cxr_assertions_total'), tone: 'accent' },
-              { label: 'CI 运行', value: fmt('artifact.cxr_ci_runs'), tone: 'accent' },
-              { label: 'MGD 测试通过', value: fmt('artifact.mgd_tests_passed'), tone: 'ok' },
-              { label: 'MGD 门禁检查项', value: fmt('artifact.mgd_quality_checks'), tone: 'ok' },
-            ]}
-            cols={4}
-          />
-
-          <div className="mt-8 flex flex-col gap-3">
-            <p className="text-sm text-fg-muted">
-              清单里的每个文件都能被第三方独立复算；这一页展示的只是核对结果，不是结论。
+      <Section index="03" id="checksums" eyebrow={t['artifacts.checksum']} title={copy.checksumTitle}>
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:items-start">
+          <div className="surface-card flex flex-col gap-2 p-5">
+            <p className="eyebrow text-fg-subtle">{copy.checksum.headline}</p>
+            {/* label-num 负责等宽与字距，内层负责字号：列表数字与正文数字同一套字形。 */}
+            <p className="label-num leading-none text-ok">
+              <span className="font-mono text-4xl font-bold tabular">
+                {matchedDisplay} / {totalDisplay}
+              </span>
             </p>
+            <p className="text-xs leading-relaxed text-fg-muted">{matchedContext}</p>
+          </div>
+          <div className="flex flex-col gap-2">
             <Ruler
               min={0}
               max={total}
               cursor={matched}
-              ariaLabel={`SHA-256 一致文件数 ${String(matched)} / ${String(total)}`}
+              ariaLabel={
+                locale === 'zh'
+                  ? `SHA-256 一致文件数 ${matchedDisplay} / ${totalDisplay}`
+                  : `SHA-256 matched files ${matchedDisplay} / ${totalDisplay}`
+              }
               marks={[
                 { value: 0, label: '0' },
                 { value: matched, label: fmt('artifact.cxr_sha256_matched') },
                 { value: total, label: fmt('artifact.cxr_sha256_total') },
               ]}
             />
+            <p className="text-xs leading-relaxed text-fg-subtle">{copy.checksum.rulerHint}</p>
           </div>
-        </Section>
+        </div>
 
-        <Section index="04" id="s4" eyebrow={t['artifacts.tree']} title="发布包结构" description="包里不含影像与模型权重。">
-          <Card>
-            <CardContent className="pt-5">
-              <PackageTree
-                nodes={[...PACKAGE_TREE]}
-                expandAllLabel={t['artifacts.tree.expand']}
-                collapseAllLabel={t['artifacts.tree.collapse']}
-                ariaLabel={t['artifacts.tree']}
-              />
-            </CardContent>
-          </Card>
-        </Section>
+        <h3 className="mt-10 mb-4 font-serif text-xl font-semibold text-fg">{copy.checksum.ledgerHeading}</h3>
+        <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          {LEDGER_IDS.map((id) => {
+            const claim = getClaim(id, locale);
 
-        <Section index="05" id="s5" eyebrow="手稿" title="论文 PDF" description="三篇均为未发表手稿，尚未公开、尚无平台编号、尚未正式发表。">
-          <div className="grid gap-6 lg:grid-cols-3">
-            {PAPERS.map((paper) => (
-              <Card key={paper.href}>
-                <CardHeader>
-                  <CardTitle className="text-base">{paper.title}</CardTitle>
-                  <CardDescription>{paper.note}</CardDescription>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-3">
-                  <Badge variant="warn">未发表手稿</Badge>
-                  <Button asChild variant="secondary" size="sm">
-                    <a href={paper.href} download>
-                      <Download className="size-4" aria-hidden="true" />
-                      {t['common.download']} PDF
-                    </a>
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </Section>
+            return (
+              <div key={id} className="flex flex-col gap-1 border-t border-line pt-3">
+                <dt className="eyebrow text-fg-subtle">{claim.label[locale]}</dt>
+                <dd className="flex flex-col gap-1">
+                  <span className="font-mono text-xl font-semibold text-fg tabular">{formatClaim(id, locale)}</span>
+                  <span className="text-xs leading-relaxed text-fg-muted">{claim.context[locale]}</span>
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      </Section>
 
-        <Section index="06" id="s6" eyebrow="架构" title="cxr_trust 模块清单" description="职责取自各模块 docstring，不做功能外推。">
-          <DataTable
-            columns={[...MODULE_COLUMNS]}
-            rows={CXR_MODULES.map((row) => ({ ...row }))}
-            caption="program/src/cxr_trust 下的模块与职责"
-          />
-        </Section>
+      <Section index="04" id="s4" eyebrow={t['artifacts.tree']} title={copy.treeTitle} description={copy.treeDescription}>
+        <Card>
+          <CardContent className="pt-5">
+            <PackageTree
+              nodes={toTreeNodes(PACKAGE_TREE, locale)}
+              labels={{
+                expandAll: t['artifacts.tree.expand'],
+                collapseAll: t['artifacts.tree.collapse'],
+                ariaLabel: t['artifacts.tree'],
+                itemCount: copy.tree.itemCount,
+                totalCount: copy.tree.totalCount,
+                hint: copy.tree.hint,
+              }}
+            />
+          </CardContent>
+        </Card>
+      </Section>
 
-        <Section index="07" id="s7" eyebrow={t['nav.verify']} title="想自己核对一遍？" description={t['verify.subtitle']}>
-          <Button asChild variant="primary">
-            <Link href="/verify">
-              {t['nav.verify']}
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </Button>
-        </Section>
+      <Section
+        index="05"
+        id="s5"
+        eyebrow={locale === 'zh' ? '手稿' : 'Manuscripts'}
+        title={copy.papersTitle}
+        description={copy.papers.description}
+      >
+        <div className="grid gap-6 lg:grid-cols-3">
+          {PAPERS.map((paper) => (
+            <Card key={paper.href}>
+              <CardHeader>
+                <CardTitle className="text-base">{paper.title[locale]}</CardTitle>
+                <CardDescription>{paper.note[locale]}</CardDescription>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-3">
+                <Badge variant="warn">{locale === 'zh' ? '未发表手稿' : 'Unpublished manuscript'}</Badge>
+                <Button asChild variant="secondary" size="sm">
+                  <a href={paper.href} download>
+                    <Download className="size-4" aria-hidden="true" />
+                    {t['common.download']} PDF
+                  </a>
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <Section index="06" id="s6" eyebrow="cxr_trust" title={copy.modulesTitle}>
+        <DataTable
+          columns={moduleColumns}
+          rows={CXR_MODULES.map((row) => ({ module: row.module, path: row.path, duty: row.duty[locale] }))}
+          caption={copy.modules.caption}
+          captionHint={copy.modules.sortHint}
+          sortable
+          sortLabels={copy.modules.sortLabels}
+        />
+      </Section>
+
+      <Section index="07" id="s7" eyebrow={t['nav.verify']} title={copy.verify.title} description={copy.verify.body}>
+        <Button asChild variant="primary">
+          <Link href="/verify">
+            {copy.verify.cta}
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </Button>
+      </Section>
     </FolioLayout>
   );
 }

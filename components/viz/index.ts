@@ -16,12 +16,20 @@ export { QwkCeiling, type QwkCeilingItem, type QwkCeilingProps } from './QwkCeil
 export { Sparkline, type SparklineProps } from './Sparkline';
 export {
   ScatterPlot,
+  type MarkerShape,
   type ScatterPlotProps,
   type ScatterPoint,
   type ScatterReferenceLine,
   type ScatterSeries,
 } from './ScatterPlot';
-export { DataTable, type DataTableColumn, type DataTableProps } from './DataTable';
+export {
+  DataTable,
+  type DataTableColumn,
+  type DataTableProps,
+  type DataTableSort,
+  type DataTableSortLabels,
+  type SortDirection,
+} from './DataTable';
 export { CsvViewer, type CsvViewerProps } from './CsvViewer';
 export { MetricTile, type MetricTileProps } from './MetricTile';
 export { formatNumber, interpolateAt, TONE_VAR, type VizTone } from './shared';

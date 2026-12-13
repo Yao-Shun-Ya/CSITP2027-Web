@@ -12,31 +12,44 @@ import { DataTable, type DataTableColumn } from '@/components/viz';
 import { getAnalyticsAction, exportAnalyticsCsvAction } from '@/app/actions/admin/analytics';
 import type { AnalyticsOverview } from '@/lib/shared/types';
 
+export interface AnalyticsBoardLabels {
+  range: string;
+  export: string;
+  pageviews: string;
+  downloads: string;
+  verify: string;
+  outbound: string;
+  device: string;
+  country: string;
+  empty: string;
+  failed: string;
+  from: string;
+  to: string;
+  rangeHint: string;
+  loading: string;
+  day: string;
+  uniques: string;
+  dailyTrend: string;
+  dailyCaption: string;
+  topPaths: string;
+  referrers: string;
+}
+
 export interface AnalyticsBoardProps {
   initialFrom: string;
   initialTo: string;
-  labels: {
-    range: string;
-    export: string;
-    pageviews: string;
-    downloads: string;
-    verify: string;
-    outbound: string;
-    device: string;
-    country: string;
-    empty: string;
-    failed: string;
-    from: string;
-    to: string;
-  };
+  labels: AnalyticsBoardLabels;
 }
 
-const SERIES_COLUMNS: readonly DataTableColumn[] = [
-  { key: 'day', label: '日期' },
-  { key: 'pageviews', label: '浏览', align: 'right' },
-  { key: 'uniques', label: '独立访客', align: 'right' },
-  { key: 'downloads', label: '下载', align: 'right' },
-];
+/** 表头全部来自 labels：这张表会跟着语言切换，不写死中文。 */
+function seriesColumns(labels: AnalyticsBoardLabels): DataTableColumn[] {
+  return [
+    { key: 'day', label: labels.day },
+    { key: 'pageviews', label: labels.pageviews, align: 'right' },
+    { key: 'uniques', label: labels.uniques, align: 'right' },
+    { key: 'downloads', label: labels.downloads, align: 'right' },
+  ];
+}
 
 export function AnalyticsBoard({ initialFrom, initialTo, labels }: AnalyticsBoardProps): ReactNode {
   const [from, setFrom] = useState(initialFrom);
@@ -95,7 +108,7 @@ export function AnalyticsBoard({ initialFrom, initialTo, labels }: AnalyticsBoar
   const totals = overview?.totals;
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-8" aria-busy={loading}>
       <Card>
         <CardHeader>
           <CardTitle className="text-base">{labels.range}</CardTitle>
@@ -108,6 +121,7 @@ export function AnalyticsBoard({ initialFrom, initialTo, labels }: AnalyticsBoar
               id="analytics-from"
               type="date"
               value={from}
+              aria-describedby="analytics-range-hint"
               onChange={(event) => {
                 setLoading(true);
                 setFrom(event.currentTarget.value);
@@ -120,6 +134,7 @@ export function AnalyticsBoard({ initialFrom, initialTo, labels }: AnalyticsBoar
               id="analytics-to"
               type="date"
               value={to}
+              aria-describedby="analytics-range-hint"
               onChange={(event) => {
                 setLoading(true);
                 setTo(event.currentTarget.value);
@@ -130,40 +145,48 @@ export function AnalyticsBoard({ initialFrom, initialTo, labels }: AnalyticsBoar
             <Download className="size-4" aria-hidden="true" />
             {labels.export}
           </Button>
-          {loading ? <LoaderCircle className="size-4 animate-spin text-fg-subtle" aria-hidden="true" /> : null}
+          <p id="analytics-range-hint" className="text-xs text-fg-subtle">
+            {labels.rangeHint}
+          </p>
+          {loading ? (
+            <>
+              <LoaderCircle className="size-4 animate-spin text-fg-subtle" aria-hidden="true" />
+              <span className="sr-only" role="status">
+                {labels.loading}
+              </span>
+            </>
+          ) : null}
         </CardContent>
       </Card>
 
-      {error === null ? null : (
-        <p role="status" className="text-sm text-danger">
-          {error}
-        </p>
-      )}
+      <p role="alert" className="text-sm text-danger">
+        {error ?? ''}
+      </p>
 
       {totals === undefined ? null : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Card>
             <CardHeader>
               <CardDescription>{labels.pageviews}</CardDescription>
-              <CardTitle className="font-mono text-3xl tabular">{totals.pageviews}</CardTitle>
+              <p className="label-num text-3xl font-bold text-fg">{totals.pageviews}</p>
             </CardHeader>
           </Card>
           <Card>
             <CardHeader>
-              <CardDescription>独立访客</CardDescription>
-              <CardTitle className="font-mono text-3xl tabular">{totals.uniques}</CardTitle>
+              <CardDescription>{labels.uniques}</CardDescription>
+              <p className="label-num text-3xl font-bold text-fg">{totals.uniques}</p>
             </CardHeader>
           </Card>
           <Card>
             <CardHeader>
               <CardDescription>{labels.downloads}</CardDescription>
-              <CardTitle className="font-mono text-3xl tabular">{totals.downloads}</CardTitle>
+              <p className="label-num text-3xl font-bold text-fg">{totals.downloads}</p>
             </CardHeader>
           </Card>
           <Card>
             <CardHeader>
               <CardDescription>{labels.verify}</CardDescription>
-              <CardTitle className="font-mono text-3xl tabular">{totals.verifies}</CardTitle>
+              <p className="label-num text-3xl font-bold text-fg">{totals.verifies}</p>
             </CardHeader>
           </Card>
         </div>
@@ -175,29 +198,34 @@ export function AnalyticsBoard({ initialFrom, initialTo, labels }: AnalyticsBoar
         <>
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">每日趋势</CardTitle>
+              <CardTitle className="text-base">{labels.dailyTrend}</CardTitle>
             </CardHeader>
             <CardContent>
-              <DataTable columns={[...SERIES_COLUMNS]} rows={overview.series.map((row) => ({ ...row }))} maxHeight="24rem" />
+              <DataTable
+                columns={seriesColumns(labels)}
+                rows={overview.series.map((row) => ({ ...row }))}
+                caption={labels.dailyCaption}
+                maxHeight="24rem"
+              />
             </CardContent>
           </Card>
 
           <div className="grid gap-6 lg:grid-cols-2">
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">热门页面</CardTitle>
+                <CardTitle className="text-base">{labels.topPaths}</CardTitle>
               </CardHeader>
               <CardContent>
                 <BarCompare
                   data={overview.topPaths.map((entry) => ({ label: entry.path, value: entry.views, tone: 'brand' as const }))}
-                  ariaLabel="热门页面"
+                  ariaLabel={labels.topPaths}
                 />
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">来源</CardTitle>
+                <CardTitle className="text-base">{labels.referrers}</CardTitle>
               </CardHeader>
               <CardContent>
                 <BarCompare
@@ -206,7 +234,7 @@ export function AnalyticsBoard({ initialFrom, initialTo, labels }: AnalyticsBoar
                     value: entry.count,
                     tone: 'accent' as const,
                   }))}
-                  ariaLabel="来源"
+                  ariaLabel={labels.referrers}
                 />
               </CardContent>
             </Card>

@@ -43,9 +43,14 @@ export function QwkCeiling({
   const span = max - min === 0 ? 1 : max - min;
   const toPercent = (value: number): number =>
     Math.min(100, Math.max(0, ((value - min) / span) * 100));
+  // 结论式描述：给出量纲与参考线，不替读者下「够不够用」的判断。
+  const description = `${ariaLabel}：量程 ${formatNumber(min, decimals)}–${formatNumber(max, decimals)}；${ceilings
+    .map((item) => `${item.label} ${formatNumber(item.value, decimals)}`)
+    .join('；')}${reference === undefined ? '' : `；参考线 ${reference.label} ${formatNumber(reference.value, decimals)}`}`;
 
   return (
     <div className={cn('flex flex-col gap-3', className)}>
+      <p className="sr-only">{description}</p>
       <div className="flex items-center justify-between text-xs text-fg-subtle">
         <span className="font-mono tabular">{formatNumber(min, decimals)}</span>
         {reference === undefined ? (

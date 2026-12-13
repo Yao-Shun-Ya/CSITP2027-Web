@@ -1,4 +1,4 @@
-﻿import type { Metadata, Viewport } from 'next';
+import type { Metadata, Viewport } from 'next';
 // 全局样式必须从根 layout 引入：Next 只允许在根布局里 import 全局 CSS，
 // 放到别处会在构建期报错。缺这一行则全站 Tailwind 失效，页面只剩无样式 HTML。
 import './globals.css';
@@ -7,9 +7,10 @@ import { MotionProvider } from '@/components/motion/MotionProvider';
 import { SkipLink } from '@/components/layout/SkipLink';
 import { AmbientStage } from '@/components/dossier/AmbientStage';
 import { getSite } from '@/lib/content';
-import { getLocale } from '@/lib/i18n/server';
+import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import { LOCALE_TAGS } from '@/lib/i18n/config';
 import { I18nProvider } from '@/lib/i18n/provider';
+import { THEME_COLORS } from '@/lib/shared/theme-colors';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
@@ -67,6 +68,12 @@ export const viewport: Viewport = {
   colorScheme: 'light dark',
   width: 'device-width',
   initialScale: 1,
+  // 地址栏 / 状态栏跟随主题底色，避免移动端出现一条突兀的白（或黑）边。
+  // 色值镜像见 lib/shared/theme-colors.ts（改 CSS 的 --bg 时要同步）。
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: THEME_COLORS.light },
+    { media: '(prefers-color-scheme: dark)', color: THEME_COLORS.dark },
+  ],
 };
 
 /**
@@ -78,7 +85,7 @@ const THEME_INIT = `(function(){try{var t=localStorage.getItem('csitp-theme')||d
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>): Promise<React.ReactElement> {
-  const [site, locale] = await Promise.all([getSite(), getLocale()]);
+  const [site, locale, t] = await Promise.all([getSite(), getLocale(), getServerDictionary()]);
 
   const website = {
     '@context': 'https://schema.org',
@@ -109,7 +116,14 @@ export default async function RootLayout({
       <body>
         <script>{THEME_INIT}</script>
         <AmbientStage />
-        <SkipLink />
+        {/*
+          跳转链接必须包在一个 landmark 里：它渲染在 <header> 之前，
+          裸放在 <body> 下会被 axe 判为 region（页面内容不在任何 landmark 内）。
+          用一个只有一项的 nav 是标准做法——它的语义就是「跳转导航」。
+        */}
+        <nav aria-label={t['a11y.skipNav']}>
+          <SkipLink label={t['a11y.skipToContent']} />
+        </nav>
         <MotionProvider>
           <I18nProvider initialLocale={locale}>
             {children}

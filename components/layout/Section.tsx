@@ -15,6 +15,14 @@ export interface SectionProps {
   tier?: SectionTier;
   /** 章节编号，例如 "01"。给读者一个可以口头引用的锚点。 */
   index?: string;
+  /**
+   * 标题的语义层级，默认 `h2`。
+   *
+   * 什么时候传 `h1`：当这一卷的封面（`DossierCover`）用 `titleTakenByFirstSection`
+   * 把大标题让给正文时，正文第一节必须自己承担页面唯一的 h1 ——
+   * 否则整页没有 h1，标题层级断在 h2 上，是无障碍与 SEO 的双重缺陷。
+   */
+  titleAs?: 'h1' | 'h2' | 'h3';
   className?: string;
 }
 
@@ -38,9 +46,11 @@ export function Section({
   align = 'left',
   tier = 'md',
   index,
+  titleAs = 'h2',
   className,
 }: SectionProps): ReactNode {
   const centered = align === 'center';
+  const TitleTag = titleAs;
 
   return (
     <section id={id} className={cn('scroll-mt-24', TIER_CLASS[tier], className)}>
@@ -65,7 +75,14 @@ export function Section({
             </p>
           ) : null}
           {title !== undefined ? (
-            <h2 className="font-serif text-3xl leading-[1.25] font-bold text-fg">{title}</h2>
+            <TitleTag
+              className={cn(
+                'font-serif leading-[1.25] font-bold text-fg',
+                titleAs === 'h1' ? 'text-4xl' : titleAs === 'h3' ? 'text-2xl' : 'text-3xl',
+              )}
+            >
+              {title}
+            </TitleTag>
           ) : null}
           {description !== undefined ? (
             <p className="max-w-2xl text-base leading-relaxed text-fg-muted">{description}</p>

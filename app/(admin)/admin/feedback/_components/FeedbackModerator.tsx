@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { FilterGroup } from '@/components/ui/filter-group';
 import {
   deleteGuestbookAction,
   markGuestbookReadAction,
@@ -19,6 +19,10 @@ export interface FeedbackModeratorProps {
   entries: GuestbookListItem[];
   labels: {
     empty: string;
+    emptyDescription: string;
+    actionsLabel: string;
+    all: string;
+    cancel: string;
     approve: string;
     reject: string;
     markRead: string;
@@ -32,6 +36,8 @@ export interface FeedbackModeratorProps {
     spam: string;
     read: string;
     unread: string;
+    /** 这组筛选在筛什么，读屏念给整组听。 */
+    filterBy: string;
   };
 }
 
@@ -63,28 +69,22 @@ export function FeedbackModerator({ entries, labels }: FeedbackModeratorProps): 
   };
 
   if (entries.length === 0) {
-    return <EmptyState title={labels.empty} description="访客提交留言后会出现在这里。" />;
+    return <EmptyState title={labels.empty} description={labels.emptyDescription} />;
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <Tabs
+    <div className="flex flex-col gap-6" aria-busy={pending}>
+      <FilterGroup
+        label={labels.filterBy}
         value={filter}
-        onValueChange={(next) => {
-          setFilter(next as 'all' | GuestbookStatus);
+        onChange={(next) => {
+          setFilter(next as never);
         }}
-      >
-        <TabsList className="flex-wrap">
-          <TabsTrigger value="all">全部</TabsTrigger>
-          <TabsTrigger value="pending">{labels.pending}</TabsTrigger>
-          <TabsTrigger value="approved">{labels.approved}</TabsTrigger>
-          <TabsTrigger value="rejected">{labels.rejected}</TabsTrigger>
-          <TabsTrigger value="spam">{labels.spam}</TabsTrigger>
-        </TabsList>
-      </Tabs>
+        items={[{ value: 'all', label: labels.all }, { value: 'pending', label: labels.pending }, { value: 'approved', label: labels.approved }, { value: 'rejected', label: labels.rejected }, { value: 'spam', label: labels.spam }]}
+      />
 
       {error === null ? null : (
-        <p role="status" className="text-sm text-danger">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}
@@ -124,13 +124,14 @@ export function FeedbackModerator({ entries, labels }: FeedbackModeratorProps): 
               <CardContent className="flex flex-col gap-4">
                 <p className="text-sm leading-relaxed whitespace-pre-wrap text-fg">{entry.message}</p>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <div role="group" aria-label={`${labels.actionsLabel} — ${entry.displayName}`} className="flex flex-wrap items-center gap-2">
                   {entry.status === 'approved' ? null : (
                     <Button
                       type="button"
                       variant="primary"
                       size="sm"
                       disabled={pending}
+                      aria-label={`${labels.approve} — ${entry.displayName}`}
                       onClick={() => {
                         run(async () => moderateGuestbookAction({ id: entry.id, status: 'approved' }));
                       }}
@@ -146,6 +147,7 @@ export function FeedbackModerator({ entries, labels }: FeedbackModeratorProps): 
                       variant="secondary"
                       size="sm"
                       disabled={pending}
+                      aria-label={`${labels.reject} — ${entry.displayName}`}
                       onClick={() => {
                         run(async () => moderateGuestbookAction({ id: entry.id, status: 'rejected' }));
                       }}
@@ -160,6 +162,7 @@ export function FeedbackModerator({ entries, labels }: FeedbackModeratorProps): 
                     variant="ghost"
                     size="sm"
                     disabled={pending}
+                    aria-label={`${entry.isRead ? labels.markUnread : labels.markRead} — ${entry.displayName}`}
                     onClick={() => {
                       run(async () => markGuestbookReadAction({ id: entry.id, isRead: !entry.isRead }));
                     }}
@@ -176,6 +179,7 @@ export function FeedbackModerator({ entries, labels }: FeedbackModeratorProps): 
                         variant="danger"
                         size="sm"
                         disabled={pending}
+                        aria-label={`${labels.delete} — ${entry.displayName}`}
                         onClick={() => {
                           setConfirmId(null);
                           run(async () => deleteGuestbookAction({ id: entry.id }));
@@ -191,7 +195,7 @@ export function FeedbackModerator({ entries, labels }: FeedbackModeratorProps): 
                           setConfirmId(null);
                         }}
                       >
-                        取消
+                        {labels.cancel}
                       </Button>
                     </>
                   ) : (
@@ -200,6 +204,7 @@ export function FeedbackModerator({ entries, labels }: FeedbackModeratorProps): 
                       variant="ghost"
                       size="sm"
                       disabled={pending}
+                      aria-label={`${labels.delete} — ${entry.displayName}`}
                       onClick={() => {
                         setConfirmId(entry.id);
                       }}

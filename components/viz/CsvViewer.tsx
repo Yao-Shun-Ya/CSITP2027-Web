@@ -4,12 +4,17 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/components/ui/cn';
-import { DataTable, type DataTableColumn } from './DataTable';
+import { DataTable, type DataTableColumn, type DataTableSortLabels } from './DataTable';
 
 export interface CsvViewerProps {
   file: string;
   columns: DataTableColumn[];
   title?: string;
+  /** 图注第二行：行数、列数、出处与排序提示。 */
+  captionHint?: string;
+  /** 默认开启列头排序：派生数据表是给人对读的，不是静态清单。 */
+  sortable?: boolean;
+  sortLabels?: DataTableSortLabels;
   className?: string;
 }
 
@@ -92,7 +97,15 @@ function toRecords(matrix: string[][]): Record<string, unknown>[] {
 
 const SKELETON_ROWS = [0, 1, 2, 3, 4];
 
-export function CsvViewer({ file, columns, title, className }: CsvViewerProps): ReactNode {
+export function CsvViewer({
+  file,
+  columns,
+  title,
+  captionHint,
+  sortable = true,
+  sortLabels,
+  className,
+}: CsvViewerProps): ReactNode {
   const [state, setState] = useState<ViewerState>({ status: 'loading' });
 
   useEffect(() => {
@@ -143,6 +156,16 @@ export function CsvViewer({ file, columns, title, className }: CsvViewerProps): 
     );
   }
 
-  return <DataTable columns={columns} rows={state.rows} caption={title} className={className} />;
+  return (
+    <DataTable
+      columns={columns}
+      rows={state.rows}
+      caption={title}
+      captionHint={captionHint}
+      sortable={sortable}
+      sortLabels={sortLabels}
+      className={className}
+    />
+  );
 }
 CsvViewer.displayName = 'CsvViewer';

@@ -3,13 +3,15 @@ import path from 'node:path';
 import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Section } from '@/components/layout/Section';
+import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/components/dossier';
 import type { DataTableColumn } from '@/components/viz';
 import { getDatasets, getFigures } from '@/lib/content';
-import { formatClaim, getClaim, type ClaimId } from '@/lib/claims';
-import { getLocale, getServerDictionary } from '@/lib/i18n/server';
-import { FigureGallery, type FigureGroup, type GalleryDataset, type GalleryFigure } from './_components/FigureGallery';
-import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/components/dossier';
 import { getFolioByHref } from '@/lib/folio';
+import { getLocale, getServerDictionary } from '@/lib/i18n/server';
+import { FigureGallery } from './_components/FigureGallery';
+import { deriveFigureMeta, type FigureDatasetLink } from './_components/figureMeta';
+import { FIGURES_COPY } from './_components/labels';
+import type { FigureGroup, GalleryDataset, GalleryFigure } from './_components/types';
 
 export const dynamic = 'force-static';
 
@@ -60,21 +62,7 @@ export default async function FiguresPage(): Promise<React.ReactElement> {
     readCsvRowCounts(),
   ]);
 
-  const galleryFigures: GalleryFigure[] = figures.map((figure) => ({
-    id: figure.id,
-    group: figure.group,
-    title: figure.title[locale],
-    caption: figure.caption[locale],
-    alt: figure.alt[locale],
-    src: figure.src,
-    pdf: figure.pdf,
-    source: figure.source,
-    claims: figure.relatedClaims.map((claimId) => {
-      const claim = getClaim(claimId as ClaimId, locale);
-
-      return { id: claim.id, display: formatClaim(claimId as ClaimId, locale), context: claim.context[locale] };
-    }),
-  }));
+  const copy = FIGURES_COPY[locale];
 
   const galleryDatasets: GalleryDataset[] = datasets.map((dataset) => ({
     id: dataset.id,
@@ -88,8 +76,38 @@ export default async function FiguresPage(): Promise<React.ReactElement> {
       label: column.label[locale],
       unit: column.unit,
       align: column.type === 'number' ? 'right' : 'left',
+      numeric: column.type === 'number',
     })),
   }));
+
+  const datasetLinks: FigureDatasetLink[] = galleryDatasets.map((dataset) => ({
+    id: dataset.id,
+    file: dataset.file,
+    title: dataset.title,
+    rowCount: dataset.rowCount,
+  }));
+
+  // 图注的三行（n / 统计量 / 口径）不写死在页面里：全部由图 already 引用的 claim 推导。
+  const galleryFigures: GalleryFigure[] = figures.map((figure) => {
+    const { meta, dataset } = deriveFigureMeta(
+      { id: figure.id, relatedClaims: figure.relatedClaims, source: figure.source },
+      locale,
+      datasetLinks,
+    );
+
+    return {
+      id: figure.id,
+      group: figure.group,
+      title: figure.title[locale],
+      caption: figure.caption[locale],
+      alt: figure.alt[locale],
+      src: figure.src,
+      pdf: figure.pdf,
+      source: figure.source,
+      meta,
+      dataset: dataset === undefined ? undefined : { id: dataset.id, title: dataset.title, rowCount: dataset.rowCount },
+    };
+  });
 
   const groups = [
     { value: 'all' as const, label: t['common.all'] },
@@ -97,46 +115,66 @@ export default async function FiguresPage(): Promise<React.ReactElement> {
   ];
 
   const folio = getFolioByHref('/figures');
-  const toc = [
-    { id: 's1', label: t['figures.title'] },
-  ];
+  const sectionTitle = locale === 'zh' ? '全部插图与派生数据表' : 'Every figure and its derived table';
+  // 锚点沿用封面「先看主论文组图 →」的 #gallery，别让快速入口跳到空处。
+  const toc = [{ id: 'gallery', label: sectionTitle }];
 
   const aside = (
-    <Marginalia title="边注">
-      <MarginalNote term="独立性">本卷自成一份，不依赖其他卷。</MarginalNote>
-      <MarginalNote term="要点">影像 JPG 在素材管线里被重编码过，清单哈希是落地文件的哈希。</MarginalNote>
-      <MarginalNote term="口径">页面上的数字全部经 <code className="label-num">lib/claims</code> 输出，并带出处。</MarginalNote>
+    <Marginalia title={locale === 'zh' ? '边注' : 'Marginalia'}>
+      <MarginalNote term={locale === 'zh' ? '怎么读' : 'How to read'}>
+        {locale === 'zh'
+          ? '每张图下面固定三行：n（样本量）、统计量、口径。三行都取自 content/claims.json，与正文数字同源。'
+          : 'Every plate carries three fixed lines: n (sample size), the statistic, and its scope. All three come from content/claims.json and share one source with the body text.'}
+      </MarginalNote>
+      <MarginalNote term={locale === 'zh' ? '图注' : 'Captions'}>
+        {locale === 'zh'
+          ? '「复制图注」给出可直接粘进参考文献的一整段：标题、图注、n、统计量、口径与出处。'
+          : 'Copy caption yields one citable paragraph: title, caption, n, statistic, scope and source.'}
+      </MarginalNote>
+      <MarginalNote term={locale === 'zh' ? '口径' : 'Scope'}>
+        {locale === 'zh' ? '图注缺的字段不猜：没有登记样本量的图会明写「未在图注中单列」。' : 'Missing fields are never guessed: figures without a registered sample size say so explicitly.'}
+      </MarginalNote>
     </Marginalia>
   );
 
   return (
-      <FolioLayout aside={aside} toc={toc} folioNo={folio?.no} folioTitle={folio?.title[locale]}>
-        <div className="flex flex-col gap-2 pt-8">
-          <Breadcrumbs items={[{ label: t['nav.home'], href: '/' }, { label: t['figures.title'] }]} />
-          {folio === undefined ? null : <DossierCover folio={folio} />}
-        </div>
+    <FolioLayout aside={aside} toc={toc} folioNo={folio?.no} folioTitle={folio?.title[locale]}>
+      <div className="flex flex-col gap-2 pt-8">
+        <Breadcrumbs items={[{ label: t['nav.home'], href: '/' }, { label: t['figures.title'] }]} />
+        {folio === undefined ? null : <DossierCover folio={folio} />}
+      </div>
 
-        <Section index="01" id="s1" eyebrow={t['nav.figures']} title={t['figures.title']} description={t['figures.subtitle']}>
-          <FigureGallery
-            figures={galleryFigures}
-            datasets={galleryDatasets}
-            groups={groups}
-            labels={{
-              search: t['common.search'],
-              searchPlaceholder: `${t['common.search']}：${t['figures.caption']} / ${t['figures.alt']}`,
-              chartView: t['figures.view.chart'],
-              dataView: t['figures.view.data'],
-              count: t['figures.count'],
-              empty: t['common.empty'],
-              rows: t['datasets.rows'],
-              columns: t['datasets.columns'],
-              source: t['common.source'],
-              open: t['datasets.open'],
-              collapse: t['common.collapse'],
-              relatedClaims: t['figures.relatedClaims'],
-            }}
-          />
-        </Section>
+      <Section
+        id="gallery"
+        index="01"
+        eyebrow={t['figures.caption']}
+        title={sectionTitle}
+        description={t['figures.subtitle']}
+      >
+        <FigureGallery
+          figures={galleryFigures}
+          datasets={galleryDatasets}
+          groups={groups}
+          copy={copy}
+          labels={{
+            search: t['common.search'],
+            searchPlaceholder: `${t['common.search']}: ${t['figures.caption']} / ${t['figures.alt']}`,
+            chartView: t['figures.view.chart'],
+            dataView: t['figures.view.data'],
+            count: t['figures.count'],
+            empty: t['common.empty'],
+            rows: t['datasets.rows'],
+            columns: t['datasets.columns'],
+            source: t['common.source'],
+            open: t['datasets.open'],
+            collapse: t['common.collapse'],
+            scope: t['figures.scope'],
+            copied: t['common.copied'],
+            copyFailed: t['common.copyFailed'],
+            groupBy: t['figures.filterByGroup'],
+          }}
+        />
+      </Section>
     </FolioLayout>
   );
 }

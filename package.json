@@ -20,12 +20,14 @@
     "db:prune": "node --env-file-if-exists=.env.local --import ./scripts/ts-resolve.mjs scripts/prune-events.ts",
     "assets:copy": "node --import ./scripts/ts-resolve.mjs scripts/copy-assets.ts",
     "assets:check": "node --import ./scripts/ts-resolve.mjs scripts/check-assets.ts",
+    "fonts:charset": "node --import ./scripts/ts-resolve.mjs scripts/collect-charset.ts",
     "fonts:subset": "node --import ./scripts/ts-resolve.mjs scripts/subset-fonts.ts",
     "check:claims": "node --import ./scripts/ts-resolve.mjs scripts/check-claims.ts",
     "check:content": "node --import ./scripts/ts-resolve.mjs scripts/check-content.ts",
     "check:boot": "node --import ./scripts/ts-resolve.mjs scripts/check-boot.ts",
+    "check:fonts": "node --import ./scripts/ts-resolve.mjs scripts/check-fonts.ts",
     "sync:version": "node --import ./scripts/ts-resolve.mjs scripts/sync-version.ts",
-    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm check:boot && pnpm check:content && pnpm check:claims && pnpm assets:check"
+    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm check:boot && pnpm check:content && pnpm check:claims && pnpm check:fonts && pnpm assets:check"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
@@ -57,6 +59,7 @@
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.1",
     "@types/three": "0.184.0",
+    "axe-core": "^4.14.1",
     "eslint": "^9.37.0",
     "eslint-config-next": "16.2.3",
     "tailwindcss": "^4.1.14",

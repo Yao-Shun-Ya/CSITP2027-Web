@@ -304,7 +304,7 @@
   "admin.analytics.country": "地区",
   "admin.analytics.empty": "所选范围内没有数据",
   "admin.unauthorized": "没有访问权限",
-  "compliance.title": "口径与阴性结果声明",
+  "compliance.title": "口径与声明",
   "compliance.subtitle": "这一页写清楚我们能说什么、不能说什么，以及哪些结论是阴性的。",
   "compliance.statements": "声明",
   "compliance.forbidden": "不可写清单",
@@ -395,5 +395,10 @@
   "home.negative.mgd": "MGD 预注册判据裁决：C1 FAIL / C2 PASS / C3 FAIL，H0 不被拒绝。",
   "reversals.drag": "拖动对比",
   "folio.toc": "本卷目录",
-  "lightbox.measure": "拖动片子上的十字游标读坐标"
+  "lightbox.measure": "拖动片子上的十字游标读坐标",
+  "figures.filterByGroup": "按分组筛选",
+  "filter.group": "筛选",
+  "guestbook.list.sortBy": "排序方式",
+  "admin.filterByStatus": "按状态筛选",
+  "a11y.skipNav": "跳转导航"
 }

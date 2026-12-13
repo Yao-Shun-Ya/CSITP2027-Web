@@ -47,10 +47,17 @@ export function Waterfall({
   }
 
   const ceiling = Math.max(...steps.map((step) => step.value), 1);
+  const head = steps[0];
+  if (head === undefined) {
+    return <EmptyState title="暂无台账" description="还没有可展示的调用层级。" className={className} />;
+  }
+  const peak = steps.reduce((best, step) => (step.value > best.value ? step : best), head);
+  // 结论式描述：一级一级读下来，读者先知道最高一级在哪，再决定要不要往下看。
+  const description = `${ariaLabel}：共 ${String(steps.length)} 级；最高一级 ${peak.label} ${formatNumber(peak.value, 0, unit)}`;
 
   return (
     <motion.ol
-      aria-label={ariaLabel}
+      aria-label={description}
       className={cn('flex flex-col gap-2', className)}
       variants={reduced ? undefined : LIST}
       initial={reduced ? false : 'hidden'}

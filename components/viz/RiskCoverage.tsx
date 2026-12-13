@@ -37,6 +37,29 @@ const TICK_COUNT = 4;
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const DRAW_DURATION = 1.1;
 
+/** 线型是第二编码：灰度打印与色觉障碍下，序列仍靠实线/虚线/点线区分。 */
+const LINE_DASHES: readonly (string | undefined)[] = [undefined, '7 4', '2 3', '10 3 2 3'];
+
+function dashOf(index: number): string | undefined {
+  return LINE_DASHES[index % LINE_DASHES.length];
+}
+
+function describe(drawable: readonly RiskCoverageSeries[], riskBudget: number | undefined): string {
+  const parts = drawable.map((item) => {
+    const sorted = [...item.points].sort((a, b) => a.risk - b.risk);
+    const first = sorted[0];
+    const last = sorted[sorted.length - 1];
+
+    return `${item.label}：${String(item.points.length)} 点，风险 ${formatNumber(first?.risk ?? 0, 2)}–${formatNumber(last?.risk ?? 0, 2)}，覆盖率 ${formatNumber(first?.coverage ?? 0, 2)}–${formatNumber(last?.coverage ?? 0, 2)}`;
+  });
+
+  if (riskBudget !== undefined) {
+    parts.push(`风险预算 ${formatNumber(riskBudget, 2)}`);
+  }
+
+  return parts.join('；');
+}
+
 export function RiskCoverage({
   series,
   riskBudget,
@@ -61,16 +84,18 @@ export function RiskCoverage({
 
   const xTicks = Array.from({ length: TICK_COUNT + 1 }, (_, index) => (xMax / TICK_COUNT) * index);
   const yTicks = Array.from({ length: TICK_COUNT + 1 }, (_, index) => (yMax / TICK_COUNT) * index);
+  const description = describe(drawable, riskBudget);
 
   return (
     <figure className={cn('flex flex-col gap-3', className)}>
       <svg
         role="img"
-        aria-label={ariaLabel}
+        aria-label={`${ariaLabel}：${description}`}
         viewBox={`0 0 ${String(VIEW_WIDTH)} ${String(VIEW_HEIGHT)}`}
         className="h-auto w-full"
       >
         <title>{ariaLabel}</title>
+        <desc>{description}</desc>
 
         {xTicks.map((tick) => (
           <g key={`x-${String(tick)}`}>
@@ -147,20 +172,20 @@ export function RiskCoverage({
           />
         )}
 
-        {drawable.map((item) => {
+        {drawable.map((item, index) => {
           const sorted = [...item.points].sort((a, b) => a.risk - b.risk);
           const path = sorted
-            .map((point, index) => `${index === 0 ? 'M' : 'L'}${toX(point.risk).toFixed(2)} ${toY(point.coverage).toFixed(2)}`)
+            .map((point, pointIndex) => `${pointIndex === 0 ? 'M' : 'L'}${toX(point.risk).toFixed(2)} ${toY(point.coverage).toFixed(2)}`)
             .join(' ');
-          const stroke = TONE_VAR[item.tone ?? 'data-1'];
 
           return (
             <motion.path
               key={item.label}
               d={path}
               fill="none"
-              stroke={stroke}
+              stroke={TONE_VAR[item.tone ?? 'data-1']}
               strokeWidth={2}
+              strokeDasharray={dashOf(index)}
               strokeLinecap="round"
               strokeLinejoin="round"
               initial={reduced ? false : { pathLength: 0 }}
@@ -172,7 +197,7 @@ export function RiskCoverage({
 
         {riskBudget === undefined
           ? null
-          : drawable.map((item) => {
+          : drawable.map((item, index) => {
               const sorted = [...item.points].sort((a, b) => a.risk - b.risk);
               const hit = interpolateAt(
                 sorted.map((point) => ({ x: point.risk, y: point.coverage })),
@@ -191,12 +216,9 @@ export function RiskCoverage({
                     stroke={TONE_VAR[item.tone ?? 'data-1']}
                     strokeWidth={2}
                   />
-                  <text
-                    x={toX(hit.x) + 8}
-                    y={toY(hit.y) - 6}
-                    className="fill-fg font-mono text-[10px]"
-                  >
+                  <text x={toX(hit.x) + 8} y={toY(hit.y) - 6} className="fill-fg font-mono text-[10px]">
                     {formatNumber(hit.y, 2)}
+                    {index === 0 ? '' : ` · ${String(index + 1)}`}
                   </text>
                 </g>
               );
@@ -204,13 +226,19 @@ export function RiskCoverage({
       </svg>
 
       <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-fg-muted">
-        {drawable.map((item) => (
+        {drawable.map((item, index) => (
           <span key={item.label} className="inline-flex items-center gap-1.5">
-            <span
-              aria-hidden="true"
-              className="size-2 rounded-full"
-              style={{ backgroundColor: TONE_VAR[item.tone ?? 'data-1'] }}
-            />
+            <svg aria-hidden="true" width={18} height={8} viewBox="0 0 18 8">
+              <line
+                x1={1}
+                y1={4}
+                x2={17}
+                y2={4}
+                stroke={TONE_VAR[item.tone ?? 'data-1']}
+                strokeWidth={2}
+                strokeDasharray={dashOf(index)}
+              />
+            </svg>
             {item.label}
           </span>
         ))}

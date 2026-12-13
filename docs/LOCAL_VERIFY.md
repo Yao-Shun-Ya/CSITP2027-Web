@@ -33,7 +33,7 @@ pnpm db:migrate
 pnpm verify
 ```
 
-`verify` = `typecheck && lint && test && check:boot && check:content && check:claims && assets:check`，七项全绿才算过。逐项含义：
+`verify` = `typecheck && lint && test && check:boot && check:content && check:claims && check:fonts && assets:check`，**八项全绿**才算过。逐项含义：
 
 | 命令 | 拦什么 |
 |---|---|
@@ -43,6 +43,7 @@ pnpm verify
 | `check:boot` | **启动链**：根布局是否 import `globals.css`、`globals.css` 是否消费 Tailwind 4、构建产物里是否有含 token 的 CSS。漏了全局样式时页面仍返回 200，只有这一项能拦住 |
 | `check:content` | content JSON 的 zod 校验、MDX frontmatter、素材存在性、claim 引用完整性 |
 | `check:claims` | **裸数字字面量**与 19 条禁写词，命中即失败 |
+| `check:fonts` | **字体子集与文案漂移**：内容里出现字符集外的字（会静默回退到系统字体）即失败。见 `docs/FONTS.md` |
 | `assets:check` | 素材 SHA-256 与 manifest 一致、CSV 表头与声明列匹配、影像三层 stem 对齐 |
 
 > ⚠️ **样式没生效的症状**：`npm run dev` 后页面能看到文字，但布局全丢——导航竖排、卡片没圆角没阴影、图片按原始尺寸撑开。这不是"没渲染"，是全局 CSS 没被引入。先跑 `pnpm check:boot` 定位。
@@ -54,6 +55,13 @@ pnpm verify
 ```powershell
 pnpm dev     # http://localhost:3000
 ```
+
+> ⚠️ **必须用 `http://localhost:3000`，不要用 `http://127.0.0.1:3000`。**
+> Next 16 默认把 `127.0.0.1` 与 `localhost` 视为不同 origin，会以 cross-origin 为由拦掉
+> `/_next/webpack-hmr`；HMR 通道一断，客户端不水合，而首屏组件在入场动画里等挂载，
+> 页面就是**整片空白**（控制台只有一条不显眼的 WebSocket 报错）。
+> 已在 `next.config.ts` 的 `allowedDevOrigins` 里放行 `127.0.0.1` / `localhost` / 局域网 IP，
+> 但仍建议统一用 `localhost`，避免与生产行为产生差异。
 
 逐页过一遍。**重点验交互**：
 

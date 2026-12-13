@@ -304,7 +304,7 @@
   "admin.analytics.country": "Region",
   "admin.analytics.empty": "No data in the selected range",
   "admin.unauthorized": "You do not have access",
-  "compliance.title": "Claims and negative-result statements",
+  "compliance.title": "Claims and declarations",
   "compliance.subtitle": "This page states what we may say, what we may not, and which conclusions are negative.",
   "compliance.statements": "Statements",
   "compliance.forbidden": "Do-not-write list",
@@ -395,5 +395,10 @@
   "home.negative.mgd": "MGD preregistered verdicts: C1 FAIL / C2 PASS / C3 FAIL, H0 not rejected.",
   "reversals.drag": "Drag to compare",
   "folio.toc": "Contents of this volume",
-  "lightbox.measure": "Drag the crosshair on the plate to read coordinates"
+  "lightbox.measure": "Drag the crosshair on the plate to read coordinates",
+  "figures.filterByGroup": "Filter by group",
+  "filter.group": "Filter",
+  "guestbook.list.sortBy": "Sort by",
+  "admin.filterByStatus": "Filter by status",
+  "a11y.skipNav": "Skip navigation"
 }

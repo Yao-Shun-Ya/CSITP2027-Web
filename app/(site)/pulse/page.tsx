@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { ReactElement } from 'react';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Section } from '@/components/layout/Section';
 import { Badge } from '@/components/ui/badge';
@@ -15,24 +16,79 @@ import { getFolioByHref } from '@/lib/folio';
 
 export const dynamic = 'force-dynamic';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getServerDictionary();
-  const title = t['pulse.title'];
-  const description = t['pulse.subtitle'];
-
-  return {
-    title,
-    description,
-    alternates: { canonical: '/pulse' },
-    openGraph: {
-      title,
-      description,
-      url: '/pulse',
-      images: [`/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(description)}&kicker=Pulse`],
-    },
-    twitter: { card: 'summary_large_image', title, description },
-  };
+interface CopyEntry {
+  zh: string;
+  en: string;
 }
+
+/**
+ * 页面内的新增文案（中英双份）。
+ * 只在本页使用、不需要复用的文案就近放在这里；需要跨页复用的文案由负责人统一收进 messages/。
+ * `{done}` `{total}` `{seconds}` 等是占位符，数字由组件或 claims 填，页面不写死。
+ */
+const COPY = {
+  liveTitle: { zh: '实时数据', en: 'Live data' },
+  liveDescription: {
+    zh: '这一页的实时数字由本站自己的 SSE 数据流推送：有数据就显示，没数据就写「暂无」，刷新页面不会变出别的数字。',
+    en: 'The live numbers on this page come from this site\u2019s own SSE stream. If there is data it is shown; if there is none it says so. Reloading cannot invent different numbers.',
+  },
+  scheduleEyebrow: { zh: '下一步', en: 'Next' },
+  scheduleTitle: { zh: '投稿排期', en: 'Submission schedule' },
+  scheduleDescription: {
+    zh: '目标刊为拟投计划，不是已确定的投稿。',
+    en: 'Target venues are planned, not confirmed submissions.',
+  },
+  milestonesDone: { zh: '{done} / {total} 个节点已完成', en: '{done} / {total} checkpoints done' },
+  traceLabel: { zh: '实验脉冲走线', en: 'Experiment pulse trace' },
+  experimentsDescription: {
+    zh: '前期工作里可核实的节点，含阴性结果。',
+    en: 'Verifiable checkpoints from prior work, including negative results.',
+  },
+  heatTitle: { zh: '内容热度', en: 'Content heat' },
+  heatDescription: { zh: '近 30 天访问量最高的页面。', en: 'Most visited pages in the last 30 days.' },
+  heatEmpty: {
+    zh: '还没有埋点数据。数据库初始化并开始接收访问后，这里会显示页面热度。',
+    en: 'No analytics data yet. Once the database is initialised and visits are recorded, page heat appears here.',
+  },
+  scope: { zh: '口径', en: 'Scope' },
+  heatScope: {
+    zh: '只统计同源 GET 页面访问；不落明文 IP，只存哈希。',
+    en: 'Same-origin GET page views only; IPs are stored as hashes, never in plain text.',
+  },
+  totals: {
+    zh: '已完成节点 {done} 个；全臂交付唯一单元 {cells}，已知请求 {requests}（下界）。',
+    en: '{done} checkpoints done; {cells} unique delivered cells; {requests} known requests (lower bound).',
+  },
+  disconnected: { zh: '已断开', en: 'Disconnected' },
+  statusTitle: { zh: '实时状态', en: 'Live status' },
+  stale: { zh: '已连接 · 数据停更', en: 'Connected · stream stalled' },
+  retryAction: { zh: '立即重试', en: 'Retry now' },
+  reconnectHint: {
+    zh: '连接会在 {seconds} 秒后自动重试；也可以点「立即重试」马上再连一次。',
+    en: 'The stream retries automatically in {seconds} seconds, or press “Retry now”.',
+  },
+  waitingFrame: {
+    zh: '正在等待第一帧数据；在收到真实数据之前，这里不显示任何数字。',
+    en: 'Waiting for the first frame. No number is shown until real data arrives.',
+  },
+  noRealtime: {
+    zh: '暂无实时数据：数据流超过预期间隔没有推送，旧数字已撤下，不再当作实时值。',
+    en: 'No live data: the stream has not pushed within the expected window, so stale numbers are withdrawn instead of shown as live.',
+  },
+  lastKnown: { zh: '断开前最后一帧的在线数：', en: 'Last online count before the disconnect:' },
+  lastPush: { zh: '最后推送', en: 'Last push' },
+  activeSessions: { zh: '最近活跃会话', en: 'Active sessions' },
+  todayPageviews: { zh: '最近 24 小时页面浏览', en: 'Page views · last 24h' },
+  eventsHint: {
+    zh: '数据流每次只下发一小段最近活跃的会话，按最后活跃时间排序；不是历史事件总量。',
+    en: 'The stream pushes only a short slice of recently active sessions, ordered by last activity — not a lifetime event total.',
+  },
+  pagesAria: { zh: '当前各页面在线人数', en: 'Online readers per page' },
+  liveSource: {
+    zh: '数据来自 /api/presence 的 SSE 数据流，连接状态直接显示在标题旁。',
+    en: 'Data comes from the /api/presence SSE stream; the connection state is shown next to the title.',
+  },
+} satisfies Record<string, CopyEntry>;
 
 interface HeatEntry {
   path: string;
@@ -41,6 +97,22 @@ interface HeatEntry {
 
 const HEAT_WINDOW_DAYS = 30;
 const HEAT_LIMIT = 8;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * 最近 24 小时的页面浏览数：给「今日事件」一个真实来源。
+ * 直接读埋点表；数据库不可用时返回 null，界面显示「—」而不是 0。
+ */
+async function readRecentPageviews(): Promise<number | null> {
+  try {
+    const { getOverview } = await import('@/lib/server/repositories/analytics');
+    const to = Date.now();
+
+    return getOverview({ from: to - DAY_MS, to }).totals.pageviews;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * 数据库未初始化时（例如刚 clone、还没跑迁移）不能让整页 500：
@@ -61,13 +133,40 @@ async function readHeat(): Promise<HeatEntry[]> {
   }
 }
 
-export default async function PulsePage(): Promise<React.ReactElement> {
-  const [locale, t, timeline, heat] = await Promise.all([
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getServerDictionary();
+  const title = t['pulse.title'];
+  const description = t['pulse.subtitle'];
+
+  return {
+    title,
+    description,
+    alternates: { canonical: '/pulse' },
+    openGraph: {
+      title,
+      description,
+      url: '/pulse',
+      images: [`/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(description)}&kicker=Pulse`],
+    },
+    twitter: { card: 'summary_large_image', title, description },
+  };
+}
+
+export default async function PulsePage(): Promise<ReactElement> {
+  const [locale, t, timeline, heat, recentPageviews] = await Promise.all([
     getLocale(),
     getServerDictionary(),
     getTimeline(),
     readHeat(),
+    readRecentPageviews(),
   ]);
+
+  const text = (entry: CopyEntry): string => entry[locale];
+  const fill = (entry: CopyEntry, values: Record<string, string | number>): string =>
+    Object.entries(values).reduce(
+      (value, [key, replacement]) => value.replace(`{${key}}`, String(replacement)),
+      text(entry),
+    );
 
   // 实验脉冲：把前期工作里可核实的节点单独拎出来，区别于申报时间线。
   const pulseEvents: PulseEvent[] = [
@@ -133,8 +232,8 @@ export default async function PulsePage(): Promise<React.ReactElement> {
 
   const folio = getFolioByHref('/pulse');
   const toc = [
-    { id: 's1', label: t['pulse.title'] },
-    { id: 's2', label: '投稿排期' },
+    { id: 'events', label: text(COPY.liveTitle) },
+    { id: 'schedule', label: text(COPY.scheduleTitle) },
   ];
 
   const aside = (
@@ -146,113 +245,143 @@ export default async function PulsePage(): Promise<React.ReactElement> {
   );
 
   return (
-      <FolioLayout aside={aside} toc={toc} folioNo={folio?.no} folioTitle={folio?.title[locale]}>
-        <div className="flex flex-col gap-2 pt-8">
-          <Breadcrumbs items={[{ label: t['nav.home'], href: '/' }, { label: t['pulse.title'] }]} />
-          {folio === undefined ? null : <DossierCover folio={folio} />}
-        </div>
+    <FolioLayout aside={aside} toc={toc} folioNo={folio?.no} folioTitle={folio?.title[locale]}>
+      <div className="flex flex-col gap-2 pt-8">
+        <Breadcrumbs items={[{ label: t['nav.home'], href: '/' }, { label: t['pulse.title'] }]} />
+        {folio === undefined ? null : <DossierCover folio={folio} />}
+      </div>
 
-        <Section index="01" id="s1" eyebrow={t['nav.pulse']} title={t['pulse.title']} description={t['pulse.subtitle']}>
-          <div className="grid gap-6 lg:grid-cols-12">
-            <div className="flex flex-col gap-6 lg:col-span-5">
-              <PresenceStream
-                labels={{
-                  online: t['pulse.online'],
-                  events: t['pulse.events'],
-                  connecting: t['pulse.stream.connecting'],
-                  connected: t['pulse.stream.connected'],
-                  retry: t['pulse.stream.retry'],
-                  empty: t['pulse.empty'],
-                  source: t['pulse.source'],
-                  unavailable: '实时连接不可用',
-                }}
-              />
+      {/*
+        标题去重：封面已经是 h1「活动脉搏」，本节改用「实时数据」，同一屏不再出现两个同名大标题。
+        id 用 "events"，与 DossierCover 里 folio.quick.href（#events）对齐。
+      */}
+      <Section
+        index="01"
+        id="events"
+        eyebrow={t['nav.pulse']}
+        title={text(COPY.liveTitle)}
+        description={text(COPY.liveDescription)}
+      >
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            <PresenceStream
+              todayPageviews={recentPageviews}
+              labels={{
+                statusTitle: text(COPY.statusTitle),
+                online: t['pulse.online'],
+                events: t['pulse.events'],
+                connecting: t['pulse.stream.connecting'],
+                connected: t['pulse.stream.connected'],
+                disconnected: text(COPY.disconnected),
+                stale: text(COPY.stale),
+                empty: t['pulse.empty'],
+                source: t['pulse.source'],
+                liveSource: text(COPY.liveSource),
+                retryAction: text(COPY.retryAction),
+                reconnectHint: text(COPY.reconnectHint),
+                waitingFrame: text(COPY.waitingFrame),
+                noRealtime: text(COPY.noRealtime),
+                lastKnown: text(COPY.lastKnown),
+                lastPush: text(COPY.lastPush),
+                activeSessions: text(COPY.activeSessions),
+                todayPageviews: text(COPY.todayPageviews),
+                eventsHint: text(COPY.eventsHint),
+                pagesAria: text(COPY.pagesAria),
+              }}
+            />
 
-              <Card>
-                <CardHeader>
-                  <CardTitle>{t['pulse.milestones']}</CardTitle>
-                  <CardDescription>
-                    {doneCount} / {timeline.length} 个节点已完成
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="flex items-center gap-6">
-                  <ProgressRing value={progressPercent} label={t['pulse.milestones']} tone="brand" size={96} />
-                  <ul className="flex flex-col gap-2">
-                    {nextSteps.map((item) => (
-                      <li key={item.id} className="flex items-baseline gap-2">
-                        <span className="font-mono text-xs text-fg-subtle tabular">{item.date}</span>
-                        <span className="text-sm text-fg-muted">{item.title[locale]}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </div>
+            <Card>
+              <CardHeader>
+                <CardTitle>{t['pulse.milestones']}</CardTitle>
+                <CardDescription className="label-num">
+                  {fill(COPY.milestonesDone, { done: doneCount, total: timeline.length })}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="flex items-center gap-6">
+                <ProgressRing value={progressPercent} label={t['pulse.milestones']} tone="brand" size={96} />
+                <ul className="flex flex-col gap-2">
+                  {nextSteps.map((item) => (
+                    <li key={item.id} className="flex items-baseline gap-2">
+                      <span className="label-num text-fg-subtle">{item.date}</span>
+                      <span className="text-sm text-fg-muted">{item.title[locale]}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
 
-            <div className="flex flex-col gap-6 lg:col-span-7">
-              <Trace
-                values={pulseEvents.map((event) => (event.pulse === true ? 1 : 0.28))}
-                label="实验脉冲走线"
-              />
+          <div className="flex flex-col gap-6 lg:col-span-7">
+            <Trace
+              values={pulseEvents.map((event) => (event.pulse === true ? 1 : 0.28))}
+              label={text(COPY.traceLabel)}
+            />
 
-              <Card>
-                <CardHeader>
-                  <CardTitle>{t['pulse.experiments']}</CardTitle>
-                  <CardDescription>前期工作里可核实的节点，含阴性结果。</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <PulseTimeline
-                    events={pulseEvents}
-                    ariaLabel={t['pulse.experiments']}
-                    expandLabel={t['common.expand']}
-                    collapseLabel={t['common.collapse']}
+            <Card>
+              <CardHeader>
+                <CardTitle>{t['pulse.experiments']}</CardTitle>
+                <CardDescription>{text(COPY.experimentsDescription)}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <PulseTimeline
+                  events={pulseEvents}
+                  ariaLabel={t['pulse.experiments']}
+                  expandLabel={t['common.expand']}
+                  collapseLabel={t['common.collapse']}
+                />
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>{text(COPY.heatTitle)}</CardTitle>
+                <CardDescription>{text(COPY.heatDescription)}</CardDescription>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-4">
+                {heat.length === 0 ? (
+                  <p className="text-sm text-fg-muted">{text(COPY.heatEmpty)}</p>
+                ) : (
+                  <BarCompare
+                    data={heat.map((entry) => ({ label: entry.path, value: entry.views, tone: 'brand' as const }))}
+                    ariaLabel={text(COPY.heatDescription)}
                   />
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle>内容热度</CardTitle>
-                  <CardDescription>近 30 天访问量最高的页面。</CardDescription>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-4">
-                  {heat.length === 0 ? (
-                    <p className="text-sm text-fg-muted">
-                      还没有埋点数据。数据库初始化并开始接收访问后，这里会显示页面热度。
-                    </p>
-                  ) : (
-                    <BarCompare
-                      data={heat.map((entry) => ({ label: entry.path, value: entry.views, tone: 'brand' as const }))}
-                      ariaLabel="近 30 天页面访问量"
-                    />
-                  )}
-                  <p className="flex items-center gap-2 text-xs text-fg-subtle">
-                    <Badge variant="outline">口径</Badge>
-                    只统计同源 GET 页面访问；不落明文 IP，只存哈希。
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
+                )}
+                <p className="flex items-center gap-2 text-xs text-fg-subtle">
+                  <Badge variant="outline">{text(COPY.scope)}</Badge>
+                  {text(COPY.heatScope)}
+                </p>
+              </CardContent>
+            </Card>
           </div>
-        </Section>
+        </div>
+      </Section>
 
-        <Section index="02" id="s2" eyebrow="下一步" title="投稿排期" description="目标刊为拟投计划，不是已确定的投稿。">
-          <div className="grid gap-6 lg:grid-cols-4">
-            {nextSteps.map((item) => (
-              <Card key={item.id}>
-                <CardHeader>
-                  <span className="font-mono text-xs text-fg-subtle tabular">{item.date}</span>
-                  <CardTitle className="text-base">{item.title[locale]}</CardTitle>
-                  <CardDescription>{item.description[locale]}</CardDescription>
-                </CardHeader>
-              </Card>
-            ))}
-          </div>
-          <p className="mt-6 text-sm text-fg-muted">
-            已完成节点 {doneCount} 个；全臂交付唯一 cell {formatClaim('calls.delivered_cells', locale)}，
-            已知请求 {formatClaim('calls.known_requests_lower_bound', locale)}（下界）。
-          </p>
-        </Section>
+      <Section
+        index="02"
+        id="schedule"
+        eyebrow={text(COPY.scheduleEyebrow)}
+        title={text(COPY.scheduleTitle)}
+        description={text(COPY.scheduleDescription)}
+      >
+        <div className="grid gap-6 lg:grid-cols-4">
+          {nextSteps.map((item) => (
+            <Card key={item.id}>
+              <CardHeader>
+                <span className="label-num text-fg-subtle">{item.date}</span>
+                <CardTitle className="text-base">{item.title[locale]}</CardTitle>
+                <CardDescription>{item.description[locale]}</CardDescription>
+              </CardHeader>
+            </Card>
+          ))}
+        </div>
+        <p className="mt-6 text-sm text-fg-muted">
+          {fill(COPY.totals, {
+            done: doneCount,
+            cells: formatClaim('calls.delivered_cells', locale),
+            requests: formatClaim('calls.known_requests_lower_bound', locale),
+          })}
+        </p>
+      </Section>
     </FolioLayout>
   );
 }

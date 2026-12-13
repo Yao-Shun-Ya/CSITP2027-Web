@@ -69,9 +69,12 @@ export function CountUp({
   }
 
   // 滚动中的中间值对读屏没有意义：对外只暴露终值。
+  // 注意不能用 aria-label 挂在裸 <span> 上——generic role 禁止 aria-label（axe: aria-prohibited-attr）。
+  // 正确做法是视觉数字 aria-hidden，另起一个 sr-only 文本节点承载终值。
   return (
-    <span ref={ref} className={cn('tabular', className)} aria-label={finalText}>
+    <span ref={ref} className={cn('tabular', className)}>
       <motion.span aria-hidden="true">{text}</motion.span>
+      <span className="sr-only">{finalText}</span>
     </span>
   );
 }

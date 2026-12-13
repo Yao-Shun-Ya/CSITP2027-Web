@@ -1,13 +1,11 @@
 import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Section } from '@/components/layout/Section';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { DataTable, type DataTableColumn } from '@/components/viz';
 import { getSite, getTeam } from '@/lib/content';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/components/dossier';
 import { getFolioByHref } from '@/lib/folio';
+import type { Locale } from '@/lib/i18n/config';
 
 export const dynamic = 'force-static';
 
@@ -30,12 +28,93 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const ROLE_COLUMNS: readonly DataTableColumn[] = [
-  { key: 'name', label: '成员' },
-  { key: 'major', label: '专业' },
-  { key: 'role', label: '分工' },
-  { key: 'focus', label: '重点' },
-];
+/** 表格外框：与 components/viz/DataTable 同一套视觉，但这里需要行标题（th scope="row"）。 */
+const TABLE_SHELL = 'overflow-x-auto rounded-lg border border-line';
+const TABLE = 'w-full border-collapse text-sm';
+const TH_COL = 'border-b border-line bg-surface-2 px-3 py-2.5 text-left font-medium whitespace-nowrap text-fg-muted';
+const TH_ROW = 'border-b border-line px-3 py-2.5 text-left align-top font-medium whitespace-nowrap text-fg-muted';
+const TD = 'border-b border-line px-3 py-2.5 align-top text-fg';
+
+interface TeamCopy {
+  toc: { lead: string; advisors: string; members: string };
+  leadEyebrow: string;
+  leadDesc: string;
+  advisorsTitle: string;
+  advisorsEyebrow: string;
+  advisorsDesc: string;
+  advisorsCaption: string;
+  membersTitle: string;
+  membersEyebrow: string;
+  membersDesc: string;
+  membersCaption: string;
+  fieldLabel: string;
+  nameLabel: string;
+  titleLabel: string;
+  notProvided: string;
+  orcidNote: string;
+  structureTitle: string;
+  structureNote: string;
+  aside: { independence: string; structure: string; scope: string };
+}
+
+const COPY: Record<Locale, TeamCopy> = {
+  zh: {
+    toc: { lead: '项目负责人', advisors: '两位指导教师', members: '成员与分工' },
+    leadEyebrow: '身份',
+    leadDesc: '只列可核实字段：姓名、专业、单位、研究方向、分工与 ORCID。没有履历叙述。',
+    advisorsTitle: '两位指导教师',
+    advisorsEyebrow: '方法学指导',
+    advisorsDesc: '影像判读合理性与判读标准方法学各由一位把关。字段逐项对齐，空着的就如实写「未提供」。',
+    advisorsCaption: '两位指导教师的职称、单位、研究方向与 ORCID 状态',
+    membersTitle: '成员与分工',
+    membersEyebrow: '分工',
+    membersDesc: '六名成员的分工与重点，与申报书一致；只列可核实的字段，不写个人履历。',
+    membersCaption: '{count} 名成员的分工与重点',
+    fieldLabel: '字段',
+    nameLabel: '姓名',
+    titleLabel: '职称',
+    notProvided: '未提供',
+    orcidNote:
+      '负责人的 ORCID 取自站点元数据；两位指导教师目前没有在站内登记的 ORCID，因此写「未提供」而不是留空或猜测。',
+    structureTitle: '专业结构的诚实说明',
+    structureNote:
+      '这一点在评审时最容易被问穿：人少、专业窄，工具开发与统计判定都压在负责人与指导教师身上。写明它，比让评审自己发现要好。',
+    aside: {
+      independence: '本卷自成一份，不依赖其他卷。',
+      structure: '分工与学科结构按申报书如实列出。',
+      scope: '页面上的数字全部经 lib/claims 输出，并带出处。',
+    },
+  },
+  en: {
+    toc: { lead: 'Principal investigator', advisors: 'Two advisors', members: 'Members and roles' },
+    leadEyebrow: 'Identity',
+    leadDesc: 'Only verifiable fields: name, major, affiliation, research focus, role and ORCID. No CV prose.',
+    advisorsTitle: 'Two advisors',
+    advisorsEyebrow: 'Methodological guidance',
+    advisorsDesc:
+      'One advisor safeguards the plausibility of image interpretation, the other the methodology of reading standards. Fields are aligned item by item; anything missing is stated as not provided.',
+    advisorsCaption: 'Title, affiliation, research focus and ORCID status of both advisors',
+    membersTitle: 'Members and roles',
+    membersEyebrow: 'Work split',
+    membersDesc:
+      'The work split and focus of all six members, matching the application. Only verifiable fields are listed; no CV prose.',
+    membersCaption: 'Work split and focus of the {count} members',
+    fieldLabel: 'Field',
+    nameLabel: 'Name',
+    titleLabel: 'Title',
+    notProvided: 'Not provided',
+    orcidNote:
+      "The principal investigator's ORCID comes from the site metadata; neither advisor has an ORCID registered on this site, so it is written as not provided rather than left empty or guessed.",
+    structureTitle: 'An honest note on the disciplinary structure',
+    structureNote:
+      'This is the easiest thing to be questioned on in review: a small team, a narrow discipline, and both tool development and statistical judgement resting on the principal investigator and the advisors. Stating it is better than letting a reviewer discover it.',
+    aside: {
+      independence: 'This volume stands on its own; no other volume is required.',
+      structure: 'The work split and disciplinary structure follow the application as-is.',
+      scope: 'Every number on this site is emitted through lib/claims with its basis.',
+    },
+  },
+};
 
 export default async function TeamPage(): Promise<React.ReactElement> {
   const [locale, t, team, site] = await Promise.all([
@@ -45,7 +124,8 @@ export default async function TeamPage(): Promise<React.ReactElement> {
     getSite(),
   ]);
 
-  const orcid = site.social.find((item) => item.kind === 'orcid');
+  const copy = COPY[locale];
+  const orcidLink = site.social.find((item) => item.kind === 'orcid');
 
   // JSON-LD 放在服务端渲染的 <script> 里，用 children 传字符串而非 dangerouslySetInnerHTML。
   const peopleJsonLd = {
@@ -57,23 +137,23 @@ export default async function TeamPage(): Promise<React.ReactElement> {
       item: {
         '@type': 'Person',
         name: person.name,
-        ...(person === team.lead ? { sameAs: orcid === undefined ? [] : [orcid.href] } : {}),
+        ...(person === team.lead ? { sameAs: orcidLink === undefined ? [] : [orcidLink.href] } : {}),
       },
     })),
   };
 
   const folio = getFolioByHref('/team');
   const toc = [
-    { id: 's1', label: t['team.title'] },
-    { id: 's2', label: '两位指导教师' },
-    { id: 's3', label: '成员与分工' },
+    { id: 'lead', label: copy.toc.lead },
+    { id: 'advisors', label: copy.toc.advisors },
+    { id: 'members', label: copy.toc.members },
   ];
 
   const aside = (
-    <Marginalia title="边注">
-      <MarginalNote term="独立性">本卷自成一份，不依赖其他卷。</MarginalNote>
-      <MarginalNote term="要点">分工与学科结构按申报书如实列出。</MarginalNote>
-      <MarginalNote term="口径">页面上的数字全部经 <code className="label-num">lib/claims</code> 输出，并带出处。</MarginalNote>
+    <Marginalia title={locale === 'zh' ? '边注' : 'Margin'}>
+      <MarginalNote term={locale === 'zh' ? '独立性' : 'Independence'}>{copy.aside.independence}</MarginalNote>
+      <MarginalNote term={locale === 'zh' ? '要点' : 'Key point'}>{copy.aside.structure}</MarginalNote>
+      <MarginalNote term={locale === 'zh' ? '口径' : 'Scope'}>{copy.aside.scope}</MarginalNote>
     </Marginalia>
   );
 
@@ -85,73 +165,184 @@ export default async function TeamPage(): Promise<React.ReactElement> {
           {folio === undefined ? null : <DossierCover folio={folio} />}
         </div>
 
-        <Section index="01" id="s1" eyebrow={t['nav.team']} title={t['team.title']} description={t['team.subtitle']}>
-          <Card>
-            <CardHeader>
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="brand">项目负责人</Badge>
-                <CardTitle>
-                  {team.lead.name}
-                  <span className="ml-2 font-sans text-sm font-normal text-fg-muted">{team.lead.nameEn}</span>
-                </CardTitle>
-              </div>
-              <CardDescription>{team.lead.role[locale]}</CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-3">
-              <p className="text-sm leading-relaxed text-fg-muted">{team.lead.focus[locale]}</p>
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="mono">{team.lead.major}</Badge>
-                {team.lead.note === undefined ? null : <Badge variant="outline">{team.lead.note[locale]}</Badge>}
-              </div>
-            </CardContent>
-          </Card>
+        <Section
+          id="lead"
+          index="01"
+          eyebrow={copy.leadEyebrow}
+          title={t['team.lead']}
+          description={copy.leadDesc}
+        >
+          {/* 负责人字段用 <dl> 逐项对齐：只有可核实项，没有履历叙述。 */}
+          <dl className="grid gap-x-8 gap-y-4 border-t border-line pt-5 sm:grid-cols-[10rem_1fr]">
+            <div className="flex flex-col gap-1 sm:contents">
+              <dt className="eyebrow text-fg-subtle">{copy.nameLabel}</dt>
+              <dd className="text-sm text-fg">
+                {team.lead.name}
+                <span className="ml-2 font-sans text-sm font-normal text-fg-muted">{team.lead.nameEn}</span>
+              </dd>
+            </div>
+            <div className="flex flex-col gap-1 sm:contents">
+              <dt className="eyebrow text-fg-subtle">{t['team.major']}</dt>
+              <dd className="text-sm text-fg">{team.lead.major}</dd>
+            </div>
+            <div className="flex flex-col gap-1 sm:contents">
+              <dt className="eyebrow text-fg-subtle">{t['team.affiliation']}</dt>
+              <dd className="text-sm text-fg">{site.lead.affiliation[locale]}</dd>
+            </div>
+            <div className="flex flex-col gap-1 sm:contents">
+              <dt className="eyebrow text-fg-subtle">{t['team.focus']}</dt>
+              <dd className="text-sm leading-relaxed text-fg">{team.lead.focus[locale]}</dd>
+            </div>
+            <div className="flex flex-col gap-1 sm:contents">
+              <dt className="eyebrow text-fg-subtle">{t['team.role']}</dt>
+              <dd className="text-sm leading-relaxed text-fg">{team.lead.role[locale]}</dd>
+            </div>
+            <div className="flex flex-col gap-1 sm:contents">
+              <dt className="eyebrow text-fg-subtle">{t['team.orcid']}</dt>
+              <dd className="text-sm text-fg">
+                {orcidLink === undefined ? (
+                  <span className="text-fg-muted">{copy.notProvided}</span>
+                ) : (
+                  <a
+                    href={orcidLink.href}
+                    className="label-num text-brand underline-offset-4 transition-colors duration-fast hover:text-fg hover:underline"
+                  >
+                    {site.lead.orcid}
+                  </a>
+                )}
+              </dd>
+            </div>
+          </dl>
         </Section>
 
-        <Section index="02" id="s2" eyebrow="指导教师" title="两位指导教师" description="影像判读合理性与判读标准方法学各由一位把关。">
-          <div className="grid gap-6 lg:grid-cols-2">
-            {team.advisors.map((advisor) => (
-              <Card key={advisor.name}>
-                <CardHeader>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <CardTitle>{advisor.name}</CardTitle>
-                    <Badge variant="accent">{advisor.title}</Badge>
-                  </div>
-                  <CardDescription>{advisor.role[locale]}</CardDescription>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-3">
-                  <p className="text-sm leading-relaxed text-fg-muted">{advisor.focus[locale]}</p>
-                  <p className="text-xs leading-relaxed text-fg-subtle">{advisor.affiliation[locale]}</p>
-                </CardContent>
-              </Card>
-            ))}
+        <Section
+          id="advisors"
+          index="02"
+          eyebrow={copy.advisorsEyebrow}
+          title={copy.advisorsTitle}
+          description={copy.advisorsDesc}
+        >
+          <div className={TABLE_SHELL}>
+            <table className={TABLE}>
+              <caption className="px-4 py-3 text-left text-xs text-fg-subtle">{copy.advisorsCaption}</caption>
+              <thead>
+                <tr>
+                  <th scope="col" className={TH_COL}>
+                    {copy.fieldLabel}
+                  </th>
+                  {team.advisors.map((advisor) => (
+                    <th key={advisor.name} scope="col" className={TH_COL}>
+                      {advisor.name}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="[&>tr:last-child>*]:border-b-0">
+                <tr>
+                  <th scope="row" className={TH_ROW}>
+                    {copy.titleLabel}
+                  </th>
+                  {team.advisors.map((advisor) => (
+                    <td key={advisor.name} className={TD}>
+                      {advisor.title}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <th scope="row" className={TH_ROW}>
+                    {t['team.affiliation']}
+                  </th>
+                  {team.advisors.map((advisor) => (
+                    <td key={advisor.name} className={TD}>
+                      {advisor.affiliation[locale]}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <th scope="row" className={TH_ROW}>
+                    {t['team.focus']}
+                  </th>
+                  {team.advisors.map((advisor) => (
+                    <td key={advisor.name} className={TD}>
+                      {advisor.focus[locale]}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <th scope="row" className={TH_ROW}>
+                    {t['team.role']}
+                  </th>
+                  {team.advisors.map((advisor) => (
+                    <td key={advisor.name} className={TD}>
+                      {advisor.role[locale]}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <th scope="row" className={TH_ROW}>
+                    {t['team.orcid']}
+                  </th>
+                  {team.advisors.map((advisor) => (
+                    <td key={advisor.name} className={`${TD} text-fg-muted`}>
+                      {copy.notProvided}
+                    </td>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
           </div>
+          <p className="mt-4 max-w-3xl text-xs leading-relaxed text-fg-subtle">{copy.orcidNote}</p>
         </Section>
 
-        <Section index="03" id="s3" eyebrow="团队" title="成员与分工" description={team.structure[locale]}>
-          <DataTable
-            columns={[...ROLE_COLUMNS]}
-            rows={team.members.map((member) => ({
-              name: member.name,
-              major: member.major,
-              role: member.role[locale],
-              focus: member.focus[locale],
-            }))}
-            caption={`${team.members.length} 人团队：医学影像学 4 人、临床医学 2 人`}
-          />
+        <Section
+          id="members"
+          index="03"
+          eyebrow={copy.membersEyebrow}
+          title={copy.membersTitle}
+          description={copy.membersDesc}
+        >
+          <div className={TABLE_SHELL}>
+            <table className={TABLE}>
+              <caption className="px-4 py-3 text-left text-xs text-fg-subtle">
+                {copy.membersCaption.replace('{count}', String(team.members.length))}
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" className={TH_COL}>
+                    {copy.nameLabel}
+                  </th>
+                  <th scope="col" className={TH_COL}>
+                    {t['team.major']}
+                  </th>
+                  <th scope="col" className={TH_COL}>
+                    {t['team.role']}
+                  </th>
+                  <th scope="col" className={TH_COL}>
+                    {t['team.focus']}
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="[&>tr:last-child>*]:border-b-0">
+                {team.members.map((member) => (
+                  <tr key={member.name}>
+                    {/* 姓名是这一行的标题：用 th scope="row"，读屏器会把其余列读成它的值。 */}
+                    <th scope="row" className={`${TH_ROW} text-fg`}>
+                      {member.name}
+                    </th>
+                    <td className={TD}>{member.major}</td>
+                    <td className={`${TD} leading-relaxed`}>{member.role[locale]}</td>
+                    <td className={`${TD} leading-relaxed`}>{member.focus[locale]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-          <Card className="mt-6">
-            <CardHeader>
-              <CardTitle className="text-base">专业结构的诚实说明</CardTitle>
-              <CardDescription>{team.structure[locale]}</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm leading-relaxed text-fg-muted">
-                团队 6 人均为医学影像学与临床医学专业，<strong>没有计算机或统计专业成员</strong>。
-                工具开发与统计判定由负责人主责、指导教师补位——这一点在评审时最容易被问穿，
-                所以这里写明而不是略过。
-              </p>
-            </CardContent>
-          </Card>
+          <div className="surface-paper mt-8 flex flex-col gap-2 p-5">
+            <h3 className="font-serif text-base font-semibold text-fg">{copy.structureTitle}</h3>
+            <p className="max-w-3xl text-sm leading-relaxed text-fg-muted">{team.structure[locale]}</p>
+            <p className="max-w-3xl text-sm leading-relaxed text-fg-muted">{copy.structureNote}</p>
+          </div>
         </Section>
       </FolioLayout>
       <script type="application/ld+json">{JSON.stringify(peopleJsonLd)}</script>

@@ -87,9 +87,17 @@ export function DenominatorCensus({
 
   const active = hovered === null ? undefined : segments[hovered];
   const perDot = total / dotCount;
+  // 可读等价物：点阵是给眼睛的，屏幕阅读器读同一份数据（分组 + 行数 + 重复键）。
+  const description = `共 ${formatNumber(total, 0)} 个文件；每点约 ${formatNumber(perDot, 1)} 个文件；${segments
+    .map(
+      (segment) =>
+        `${segment.label} ${formatNumber(segment.rows, 0)} 行${segment.duplicateKeys === undefined ? '' : `（重复键 ${formatNumber(segment.duplicateKeys, 0)}）`}`,
+    )
+    .join('；')}`;
 
   return (
     <div className={cn('flex flex-col gap-4', className)}>
+      <p className="sr-only">{description}</p>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="eyebrow text-fg-subtle">
           每点 ≈ {formatNumber(perDot, 1)} 个文件
@@ -126,7 +134,7 @@ export function DenominatorCensus({
         })}
       </div>
 
-      <div className="min-h-10 rounded-md border border-line bg-surface-2 px-3 py-2 text-xs text-fg-muted">
+      <div role="status" className="min-h-10 rounded-md border border-line bg-surface-2 px-3 py-2 text-xs text-fg-muted">
         {active === undefined ? (
           <span>悬停任一格查看该分组的行数与重复键。</span>
         ) : (
@@ -156,7 +164,12 @@ export function DenominatorCensus({
               onClick={() => {
                 setHovered(index);
               }}
-              className="font-mono text-fg-subtle underline-offset-2 hover:text-fg hover:underline"
+              onFocus={() => {
+                setHovered(index);
+              }}
+              aria-label={`${segment.label}：${formatNumber(segment.rows, 0)} 行`}
+              aria-pressed={hovered === index}
+              className="font-mono text-fg-subtle underline-offset-2 hover:text-fg hover:underline focus-visible:text-fg focus-visible:underline"
             >
               {formatNumber(segment.rows, 0)}
             </button>

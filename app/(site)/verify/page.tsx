@@ -4,8 +4,9 @@ import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Section } from '@/components/layout/Section';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { getServerDictionary } from '@/lib/i18n/server';
-import { HashVerifier, type ManifestEntry } from './_components/HashVerifier';
+import { getLocale, getServerDictionary } from '@/lib/i18n/server';
+import type { Locale } from '@/lib/i18n/config';
+import { HashVerifier, type HashVerifierLabels, type ManifestEntry } from './_components/HashVerifier';
 import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/components/dossier';
 import { getFolioByHref } from '@/lib/folio';
 
@@ -75,7 +76,7 @@ async function loadEntries(): Promise<ManifestEntry[]> {
   return entries;
 }
 
-/** 十条铁律逐字来自 D:\Paper\README.md 第 8 节，不改写、不补充。 */
+/** 十条铁律逐字来自 D:\Paper\README.md 第 8 节，不改写、不补充、不翻译。 */
 const TEN_RULES: readonly string[] = [
   '数据、PHI、报告文本、token 与密钥永不入库。',
   '正式结果只能由脚本产生，不能来自 notebook 里的手工路径。',
@@ -89,137 +90,371 @@ const TEN_RULES: readonly string[] = [
   '负性结果与失败模式必须报告，不得只保留显著项。',
 ];
 
-const STEPS: readonly { title: string; body: string }[] = [
-  {
-    title: '取文件',
-    body: '从公开清单里挑一个条目，把对应文件下载到本机。文件名需与清单一致，验证器按文件名匹配。',
+/** 页面级文案：新增部分按 WORK_RULES 第四节内联，中英各一份。 */
+interface VerifyCopy {
+  toc: { verifier: string; steps: string; limits: string; local: string; rules: string };
+  s1Title: string;
+  s1Desc: string;
+  stepsTitle: string;
+  stepsDesc: string;
+  steps: readonly { title: string; body: string }[];
+  limitsTitle: string;
+  limitsDesc: string;
+  limitHashTitle: string;
+  limitHashBody: string;
+  limitHashFoot: string;
+  limitSizeTitle: string;
+  limitSizeBody: string;
+  limitSizeFoot: string;
+  localTitle: string;
+  localDesc: string;
+  localPoints: readonly { title: string; body: string }[];
+  localCaveat: string;
+  localCodeDigest: string;
+  localCodeWorker: string;
+  rulesTitle: string;
+  rulesDesc: string;
+  rulesNote: string;
+  aside: { independence: string; privacy: string; scope: string; keyboard: string };
+  /** 传给 HashVerifier 的全部标签（含新增的无障碍标签）。 */
+  labels: HashVerifierLabels;
+}
+
+const COPY: Record<Locale, VerifyCopy> = {
+  zh: {
+    toc: { verifier: '拖进来试一下', steps: '三步验证', limits: '两条限制', local: '文件不离开本机', rules: '十条铁律' },
+    s1Title: '拖进来试一下',
+    s1Desc: '在浏览器里算 SHA-256，与公开清单逐行比对。不上传任何文件。',
+    stepsTitle: '三步验证',
+    stepsDesc: '清单里的每个文件都能被第三方独立复算。',
+    steps: [
+      {
+        title: '取文件',
+        body: '从公开清单里挑一个条目，把对应文件下载到本机。文件名需与清单一致，验证器按文件名匹配。',
+      },
+      {
+        title: '在浏览器里算 SHA-256',
+        body: '把文件拖进上面的区域，或用键盘选中文件。计算在 Web Worker 里完成，文件内容不离开你的浏览器。',
+      },
+      {
+        title: '与公开清单逐行比对',
+        body: '一致就标绿，不一致就标红；清单里没有的文件会标为「清单里没有这个文件」，不会算作失败。',
+      },
+    ],
+    limitsTitle: '两条必须说清楚的限制',
+    limitsDesc: '否则「不一致」这个结论会被误读。',
+    limitHashTitle: '落地文件哈希 vs 源文件哈希',
+    limitHashBody:
+      '图表与 CSV 是逐字节复制，清单哈希等于源文件哈希。演示影像的 JPG 在站内被重编码过，清单记录的是落地文件的哈希——拿原始 JPG 来比对会得到「不一致」，那不是损坏。',
+    limitHashFoot: '验证器会在每一行上标出它比对的是哪一种哈希。',
+    limitSizeTitle: '隐私与体积上限',
+    limitSizeBody:
+      '文件只在你自己的浏览器里读取与计算，不上传任何服务器。超过 64 MB 的文件会被直接拒绝，因为 SHA-256 的浏览器实现不支持流式计算。',
+    limitSizeFoot: '清单共 {count} 个条目，全部可试跑。',
+    localTitle: '文件不离开本机',
+    localDesc: '这一句不是承诺，是代码事实。下面是验证器实际用到的那几个接口。',
+    localPoints: [
+      {
+        title: '只有一个计算入口：crypto.subtle',
+        body: '摘要由浏览器内置的 WebCrypto 计算，输入是你本机的 ArrayBuffer。页面里没有上传接口，也没有把 File 对象发给任何服务端。',
+      },
+      {
+        title: '换算放在 Web Worker 里',
+        body: '同源的本地线程，几十 MB 的文件不会把主线程拖到掉帧。Worker 起不来时回退到主线程，功能不受影响。',
+      },
+      {
+        title: '读文件用 File.arrayBuffer()',
+        body: '内容只在内存里。因为 crypto.subtle.digest 不支持流式，超过上限的文件直接拒绝，不读进内存。',
+      },
+      {
+        title: '唯一的网络请求是「示例清单试跑」',
+        body: '那一步从本站 GET 公开清单里的素材文件，是你主动发起的下载。拖入本机文件时没有任何网络请求。',
+      },
+    ],
+    localCaveat: '想自己确认：打开浏览器开发者工具的 Network 面板，再拖一个文件进来，不会出现新的请求。',
+    localCodeDigest: `const buffer = await file.arrayBuffer();\nconst digest = await crypto.subtle.digest('SHA-256', buffer);`,
+    localCodeWorker: `new Worker(new URL('./hash-worker.ts', import.meta.url), { type: 'module' })`,
+    rulesTitle: '十条铁律',
+    rulesDesc: '这些约束比任何一次实验结果都更长期有效。',
+    rulesNote: '以下十条逐字引用自研究规范原文第 8 节，不翻译，以便与原始文档逐句核对。',
+    aside: {
+      independence: '本卷自成一份，不依赖其他卷。',
+      privacy: '文件不会离开你的浏览器：计算全部在本机完成。',
+      scope: '页面上的数字全部经 lib/claims 输出，并带出处。',
+      keyboard: '不用鼠标也能验证：Tab 到「选择文件」，回车即可。',
+    },
+    labels: {
+      drop: '把文件拖到这里',
+      dropHint: '或使用下面的「选择文件」；计算全部在本机完成',
+      chooseFile: '选择文件',
+      checking: '校验中',
+      pass: '一致',
+      fail: '不一致',
+      mismatch: '清单里没有这个文件',
+      sample: '用示例清单试跑',
+      reset: '清空',
+      manifest: '清单',
+      done: '校验完成',
+      expected: '清单值',
+      actual: '实测值',
+      noFile: '还没有选择文件',
+      privacy: '文件不会离开你的浏览器',
+      tooLarge: '文件过大，未读取',
+      allPass: '全部一致',
+      originSource: '源文件哈希',
+      originLanded: '落地文件哈希',
+      sampleFailed: '示例清单取不到，站点素材可能尚未部署。',
+      fetchFailed: '取不到这个文件',
+      statusLabel: '状态',
+      summaryTemplate: '共 {total} 个文件，{pass} 个一致，{fail} 个不一致',
+      summaryUnknown: '，{count} 个清单里没有',
+      summaryTooLarge: '，{count} 个文件过大',
+      summaryUnreadable: '，{count} 个文件取不到',
+    },
   },
-  {
-    title: '在浏览器里算 SHA-256',
-    body: '把文件拖进上面的区域。计算在 Web Worker 里完成，文件内容不离开你的浏览器。',
+  en: {
+    toc: { verifier: 'Try it', steps: 'Three steps', limits: 'Two limits', local: 'Stays on your machine', rules: 'Ten rules' },
+    s1Title: 'Drop a file in',
+    s1Desc: 'Compute SHA-256 in your browser and compare it line by line with the public manifest. No file is uploaded.',
+    stepsTitle: 'Three steps',
+    stepsDesc: 'Every file in the manifest can be recomputed independently by a third party.',
+    steps: [
+      {
+        title: 'Get the file',
+        body: 'Pick an entry from the public manifest and download that file to your machine. The file name must match the manifest: the verifier matches by name.',
+      },
+      {
+        title: 'Compute SHA-256 in the browser',
+        body: 'Drop the file into the area above, or select it with the keyboard. The digest is computed in a Web Worker and the file content never leaves your browser.',
+      },
+      {
+        title: 'Compare line by line with the manifest',
+        body: 'A match is marked green, a mismatch red; a file that is not in the manifest is labelled as such and is not counted as a failure.',
+      },
+    ],
+    limitsTitle: 'Two limits worth stating',
+    limitsDesc: 'Otherwise the word "mismatch" gets misread.',
+    limitHashTitle: 'Landed-file hash vs source-file hash',
+    limitHashBody:
+      'Figures and CSVs are copied byte for byte, so their manifest hash equals the source hash. The demo JPGs were re-encoded inside the site, and the manifest records the landed-file hash — comparing an original JPG will report a mismatch, and that is not corruption.',
+    limitHashFoot: 'The verifier labels which of the two hashes each row compares.',
+    limitSizeTitle: 'Privacy and the size ceiling',
+    limitSizeBody:
+      'Files are read and hashed in your own browser only; nothing is uploaded. Files above 64 MB are rejected outright because the browser SHA-256 implementation does not support streaming.',
+    limitSizeFoot: 'The manifest holds {count} entries; all of them can be tried.',
+    localTitle: 'Why the file stays on your machine',
+    localDesc: 'This is a code fact, not a promise. These are the interfaces the verifier actually uses.',
+    localPoints: [
+      {
+        title: 'One computation entry point: crypto.subtle',
+        body: 'The digest comes from the browser built-in WebCrypto, over an ArrayBuffer on your machine. The page has no upload endpoint and never sends the File object to a server.',
+      },
+      {
+        title: 'The work runs in a Web Worker',
+        body: 'A same-origin local thread, so tens of megabytes do not stall the main thread. If the worker cannot start, the page falls back to the main thread and still verifies.',
+      },
+      {
+        title: 'Files are read with File.arrayBuffer()',
+        body: 'Content stays in memory. Because crypto.subtle.digest cannot stream, files above the ceiling are rejected instead of being read in.',
+      },
+      {
+        title: 'The only network request is the sample run',
+        body: 'That step GETs public manifest files from this site — a download you start yourself. Dropping a local file triggers no network request at all.',
+      },
+    ],
+    localCaveat:
+      'To check it yourself: open the Network panel of your browser developer tools, then drop a file in — no new request appears.',
+    localCodeDigest: `const buffer = await file.arrayBuffer();\nconst digest = await crypto.subtle.digest('SHA-256', buffer);`,
+    localCodeWorker: `new Worker(new URL('./hash-worker.ts', import.meta.url), { type: 'module' })`,
+    rulesTitle: 'Ten rules',
+    rulesDesc: 'These constraints outlive any single experimental result.',
+    rulesNote:
+      'The ten rules below are quoted verbatim from section 8 of the research specification and are deliberately not translated, so they can be checked sentence by sentence against the source.',
+    aside: {
+      independence: 'This volume stands on its own; no other volume is required.',
+      privacy: 'The file never leaves your browser: all computation happens locally.',
+      scope: 'Every number on this site is emitted through lib/claims with its basis.',
+      keyboard: 'Verification works without a mouse: Tab to "Choose files" and press Enter.',
+    },
+    labels: {
+      drop: 'Drop a file here',
+      dropHint: 'or use "Choose files" below; all computation happens on your machine',
+      chooseFile: 'Choose files',
+      checking: 'Verifying',
+      pass: 'Match',
+      fail: 'Mismatch',
+      mismatch: 'Not in the manifest',
+      sample: 'Try with the sample manifest',
+      reset: 'Clear',
+      manifest: 'Manifest',
+      done: 'Verification complete',
+      expected: 'Manifest value',
+      actual: 'Measured value',
+      noFile: 'No file selected yet',
+      privacy: 'Your file never leaves your browser',
+      tooLarge: 'File too large, not read',
+      allPass: 'All match',
+      originSource: 'Source-file hash',
+      originLanded: 'Landed-file hash',
+      sampleFailed: 'The sample manifest could not be fetched; the site assets may not be deployed yet.',
+      fetchFailed: 'Could not fetch this file',
+      statusLabel: 'Status',
+      summaryTemplate: '{total} files: {pass} match, {fail} mismatch',
+      summaryUnknown: '; {count} not in the manifest',
+      summaryTooLarge: '; {count} too large',
+      summaryUnreadable: '; {count} could not be fetched',
+    },
   },
-  {
-    title: '与公开清单逐行比对',
-    body: '一致就标绿，不一致就标红；清单里没有的文件会标为「清单里没有这个文件」，不会算作失败。',
-  },
-];
+};
 
 export default async function VerifyPage(): Promise<React.ReactElement> {
-  const [t, entries] = await Promise.all([getServerDictionary(), loadEntries()]);
+  const [locale, t, entries] = await Promise.all([getLocale(), getServerDictionary(), loadEntries()]);
 
+  const copy = COPY[locale];
   const folio = getFolioByHref('/verify');
   const toc = [
-    { id: 's1', label: t['verify.title'] },
-    { id: 's2', label: '三步验证' },
-    { id: 's3', label: '两条必须说清楚的限制' },
-    { id: 's4', label: '十条铁律' },
+    { id: 'verifier', label: copy.toc.verifier },
+    { id: 'steps', label: copy.toc.steps },
+    { id: 'limits', label: copy.toc.limits },
+    { id: 'local', label: copy.toc.local },
+    { id: 'rules', label: copy.toc.rules },
   ];
 
   const aside = (
-    <Marginalia title="边注">
-      <MarginalNote term="独立性">本卷自成一份，不依赖其他卷。</MarginalNote>
-      <MarginalNote term="要点">文件不会离开你的浏览器：计算全部在本机完成。</MarginalNote>
-      <MarginalNote term="口径">页面上的数字全部经 <code className="label-num">lib/claims</code> 输出，并带出处。</MarginalNote>
+    <Marginalia title={locale === 'zh' ? '边注' : 'Margin'}>
+      <MarginalNote term={locale === 'zh' ? '独立性' : 'Independence'}>{copy.aside.independence}</MarginalNote>
+      <MarginalNote term={locale === 'zh' ? '要点' : 'Key point'}>{copy.aside.privacy}</MarginalNote>
+      <MarginalNote term={locale === 'zh' ? '无障碍' : 'Accessibility'}>{copy.aside.keyboard}</MarginalNote>
+      <MarginalNote term={locale === 'zh' ? '口径' : 'Scope'}>{copy.aside.scope}</MarginalNote>
     </Marginalia>
   );
 
+  const sizeFoot = copy.limitSizeFoot.replace('{count}', String(entries.length));
+
   return (
-      <FolioLayout aside={aside} toc={toc} folioNo={folio?.no}>
-        <div className="flex flex-col gap-2 pt-8">
-          <Breadcrumbs items={[{ label: t['nav.home'], href: '/' }, { label: t['verify.title'] }]} />
-          {folio === undefined ? null : <DossierCover folio={folio} />}
-        </div>
+    <FolioLayout aside={aside} toc={toc} folioNo={folio?.no} folioTitle={folio?.title[locale]}>
+      <div className="flex flex-col gap-2 pt-8">
+        <Breadcrumbs items={[{ label: t['nav.home'], href: '/' }, { label: t['verify.title'] }]} />
+        {/* 封面给 H1；首节标题改成动作（「拖进来试一下」），同屏不再出现两个同名大标题。 */}
+        {folio === undefined ? null : <DossierCover folio={folio} />}
+      </div>
 
-        <Section index="01" id="s1" eyebrow={t['nav.verify']} title={t['verify.title']} description={t['verify.subtitle']}>
-          <HashVerifier
-            entries={entries}
-            labels={{
-              drop: t['verify.drop'],
-              dropHint: t['verify.dropHint'],
-              start: t['verify.start'],
-              checking: t['verify.checking'],
-              pass: t['verify.pass'],
-              fail: t['verify.fail'],
-              mismatch: t['verify.mismatch'],
-              sample: t['verify.sample'],
-              reset: t['verify.reset'],
-              manifest: t['verify.manifest'],
-              progress: t['verify.progress'],
-              done: t['verify.done'],
-              file: t['verify.file'],
-              expected: t['verify.expected'],
-              actual: t['verify.actual'],
-              noFile: t['verify.noFile'],
-              privacy: t['verify.privacy'],
-              tooLarge: '文件过大，未读取',
-              allPass: '全部一致',
-              originSource: '源文件哈希',
-              originLanded: '落地文件哈希',
-              sampleFailed: '示例清单取不到，站点素材可能尚未部署。',
-            }}
-          />
-        </Section>
+      <Section
+        id="verifier"
+        index="01"
+        eyebrow={t['nav.verify']}
+        title={copy.s1Title}
+        description={copy.s1Desc}
+      >
+        <HashVerifier entries={entries} labels={copy.labels} />
+      </Section>
 
-        <Section index="02" id="s2" eyebrow="方法" title="三步验证" description="清单里的每个文件都能被第三方独立复算。">
-          <div className="grid gap-6 lg:grid-cols-3">
-            {STEPS.map((step, index) => (
-              <Card key={step.title}>
+      <Section index="02" id="steps" eyebrow={locale === 'zh' ? '方法' : 'Method'} title={copy.stepsTitle} description={copy.stepsDesc}>
+        <ol className="grid gap-6 lg:grid-cols-3">
+          {copy.steps.map((step, index) => (
+            <li key={step.title}>
+              <Card className="h-full">
                 <CardHeader>
-                  <span className="font-mono text-xs text-fg-subtle">{String(index + 1)}</span>
+                  <span aria-hidden="true" className="label-num text-fg-subtle">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
                   <CardTitle>{step.title}</CardTitle>
                   <CardDescription>{step.body}</CardDescription>
                 </CardHeader>
               </Card>
-            ))}
-          </div>
-        </Section>
+            </li>
+          ))}
+        </ol>
+      </Section>
 
-        <Section index="03" id="s3" eyebrow="边界" title="两条必须说清楚的限制" description="否则「不一致」这个结论会被误读。">
-          <div className="grid gap-6 lg:grid-cols-2">
-            <Card>
-              <CardHeader>
-                <CardTitle>落地文件哈希 vs 源文件哈希</CardTitle>
-                <CardDescription>
-                  图表与 CSV 是逐字节复制，清单哈希等于源文件哈希。演示影像的 JPG 在站内被重编码过，
-                  清单记录的是落地文件的哈希——拿原始 JPG 来比对会得到「不一致」，那不是损坏。
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-fg-muted">验证器会在每一行上标出它比对的是哪一种哈希。</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>隐私与体积上限</CardTitle>
-                <CardDescription>
-                  文件只在你自己的浏览器里读取与计算，不上传任何服务器。超过 64 MB 的文件会被直接拒绝，
-                  因为 SHA-256 的浏览器实现不支持流式计算。
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-fg-muted">清单共 {entries.length} 个条目，全部可试跑。</p>
-              </CardContent>
-            </Card>
-          </div>
-        </Section>
-
-        <Section index="04" id="s4" eyebrow="铁律" title="十条铁律" description="这些约束比任何一次实验结果都更长期有效。">
+      <Section
+        index="03"
+        id="limits"
+        eyebrow={locale === 'zh' ? '边界' : 'Boundaries'}
+        title={copy.limitsTitle}
+        description={copy.limitsDesc}
+      >
+        <div className="grid gap-6 lg:grid-cols-2">
           <Card>
-            <CardContent className="pt-5">
-              <ol className="flex flex-col gap-3">
-                {TEN_RULES.map((rule, index) => (
-                  <li key={rule} className="flex gap-3 border-b border-line pb-3 last:border-b-0 last:pb-0">
-                    <span aria-hidden="true" className="font-mono text-xs text-fg-subtle tabular">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span className="text-sm leading-relaxed text-fg">{rule}</span>
-                  </li>
-                ))}
-              </ol>
+            <CardHeader>
+              <CardTitle>{copy.limitHashTitle}</CardTitle>
+              <CardDescription>{copy.limitHashBody}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-fg-muted">{copy.limitHashFoot}</p>
             </CardContent>
           </Card>
-        </Section>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>{copy.limitSizeTitle}</CardTitle>
+              <CardDescription>{copy.limitSizeBody}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-fg-muted">{sizeFoot}</p>
+            </CardContent>
+          </Card>
+        </div>
+      </Section>
+
+      <Section
+        index="04"
+        id="local"
+        eyebrow={locale === 'zh' ? '实现' : 'Implementation'}
+        title={copy.localTitle}
+        description={copy.localDesc}
+      >
+        <ol className="flex flex-col gap-6">
+          {copy.localPoints.map((point, index) => (
+            <li key={point.title} className="flex flex-col gap-2 border-t border-line pt-4 first:border-t-0 first:pt-0">
+              <div className="flex items-baseline gap-3">
+                <span aria-hidden="true" className="label-num text-fg-subtle">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 className="font-serif text-base leading-snug font-semibold text-fg">{point.title}</h3>
+              </div>
+              <p className="max-w-3xl pl-8 text-sm leading-relaxed text-fg-muted">{point.body}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+          <pre tabIndex={0} className="overflow-x-auto rounded-md border border-line bg-surface-2 p-4 text-xs leading-relaxed text-fg">
+            <code className="label-num block whitespace-pre">{copy.localCodeDigest}</code>
+          </pre>
+          <pre tabIndex={0} className="overflow-x-auto rounded-md border border-line bg-surface-2 p-4 text-xs leading-relaxed text-fg">
+            <code className="label-num block whitespace-pre">{copy.localCodeWorker}</code>
+          </pre>
+        </div>
+
+        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-fg-muted">{copy.localCaveat}</p>
+      </Section>
+
+      <Section
+        index="05"
+        id="rules"
+        eyebrow={locale === 'zh' ? '铁律' : 'Rules'}
+        title={copy.rulesTitle}
+        description={copy.rulesDesc}
+      >
+        <Card>
+          <CardContent className="flex flex-col gap-4 pt-5">
+            <ol className="flex flex-col gap-3">
+              {TEN_RULES.map((rule, index) => (
+                <li key={rule} className="flex gap-3 border-b border-line pb-3 last:border-b-0 last:pb-0">
+                  <span aria-hidden="true" className="label-num shrink-0 pt-0.5 text-fg-subtle">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-sm leading-relaxed text-fg" lang="zh-CN">
+                    {rule}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <p className="border-t border-line pt-4 text-xs leading-relaxed text-fg-subtle">{copy.rulesNote}</p>
+          </CardContent>
+        </Card>
+      </Section>
     </FolioLayout>
   );
 }

@@ -5,6 +5,14 @@ import Image from 'next/image';
 import { Download, Maximize2, Table } from 'lucide-react';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { cn } from '@/components/ui/cn';
+import { useI18n } from '@/lib/i18n/provider';
+
+export interface FigureMetric {
+  /** 量名（来自 claim 的 label，例如「R1 不同答案数上界」）。 */
+  label: string;
+  /** 量与单位（来自 formatClaim，例如「20 个不同答案」）。 */
+  value: string;
+}
 
 export interface FigureCardProps {
   src: string;
@@ -14,6 +22,8 @@ export interface FigureCardProps {
   source?: string;
   pdfHref?: string;
   dataHref?: string;
+  /** 图里支撑结论的关键量：样本量 / 统计量 / 口径。传了就补在图注下方。 */
+  metrics?: readonly FigureMetric[];
   onOpen?: () => void;
   /** 模糊占位：传了就启用 blur 过渡，不传就空占位。 */
   blurDataURL?: string;
@@ -28,11 +38,15 @@ export function FigureCard({
   source,
   pdfHref,
   dataHref,
+  metrics,
   onOpen,
   blurDataURL,
   className,
 }: FigureCardProps): ReactNode {
   const [open, setOpen] = useState(false);
+  const { t, locale } = useI18n();
+  /** 图注里的结构性小标签：有现成字典键就用字典，没有的两条按语言就地取词。 */
+  const zoomLabel = locale === 'en' ? `Enlarge: ${title}` : `放大查看：${title}`;
 
   return (
     <figure className={cn('surface-card spotlight border-beam flex flex-col gap-3 p-4 transition-shadow duration-base hover:shadow-glow', className)}>
@@ -40,7 +54,7 @@ export function FigureCard({
         <DialogTrigger asChild>
           <button
             type="button"
-            aria-label={`放大查看：${title}`}
+            aria-label={zoomLabel}
             onClick={() => {
               onOpen?.();
             }}
@@ -77,8 +91,22 @@ export function FigureCard({
       <figcaption className="flex flex-col gap-1.5">
         <h3 className="font-serif text-base leading-snug font-semibold text-fg">{title}</h3>
         <p className="text-sm leading-relaxed text-fg-muted">{caption}</p>
+        {metrics === undefined || metrics.length === 0 ? null : (
+          <dl className="mt-0.5 grid gap-x-4 gap-y-2 border-t border-line pt-2 sm:grid-cols-2">
+            {metrics.map((metric) => (
+              <div key={metric.label} className="flex flex-col gap-0.5">
+                <dt className="eyebrow text-fg-subtle">{metric.label}</dt>
+                <dd className="text-xs leading-snug font-medium text-fg tabular">{metric.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         {source === undefined ? null : (
-          <p className="font-mono text-xs text-fg-subtle">出处：{source}</p>
+          <p className="font-mono text-xs text-fg-subtle">
+            {t('figures.source')}
+            {locale === 'en' ? ': ' : '：'}
+            {source}
+          </p>
         )}
       </figcaption>
 
@@ -91,7 +119,7 @@ export function FigureCard({
               className="inline-flex items-center gap-1.5 text-fg-muted transition-colors duration-fast hover:text-fg"
             >
               <Download className="size-3.5" aria-hidden="true" />
-              下载 PDF
+              {t('figures.downloadPdf')}
             </a>
           )}
           {dataHref === undefined ? null : (
@@ -100,7 +128,7 @@ export function FigureCard({
               className="inline-flex items-center gap-1.5 text-fg-muted transition-colors duration-fast hover:text-fg"
             >
               <Table className="size-3.5" aria-hidden="true" />
-              查看数据
+              {t('figures.viewData')}
             </a>
           )}
         </div>

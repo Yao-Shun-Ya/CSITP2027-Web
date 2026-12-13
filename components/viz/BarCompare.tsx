@@ -35,16 +35,21 @@ export function BarCompare({
   ariaLabel = '条形对比',
 }: BarCompareProps): ReactNode {
   const reduced = useReducedMotion() === true;
+  const head = data[0];
 
-  if (data.length === 0) {
+  if (head === undefined) {
     return <EmptyState title="暂无数据" description="这一组对比还没有可展示的数值。" className={className} />;
   }
 
   const ceiling = max ?? Math.max(...data.map((datum) => datum.value), 1);
   const shouldAnimate = animate && !reduced;
+  const highest = data.reduce((best, datum) => (datum.value > best.value ? datum : best), head);
+  const lowest = data.reduce((best, datum) => (datum.value < best.value ? datum : best), head);
+  // 结论式描述：最高的那条与最低的那条，读者不必自己逐条比较。
+  const description = `${ariaLabel}：${String(data.length)} 项；最高 ${highest.label} ${formatNumber(highest.value, decimals, unit)}；最低 ${lowest.label} ${formatNumber(lowest.value, decimals, unit)}`;
 
   return (
-    <ul aria-label={ariaLabel} className={cn('flex flex-col gap-3', className)}>
+    <ul aria-label={description} className={cn('flex flex-col gap-3', className)}>
       {data.map((datum) => {
         const ratio = ceiling === 0 ? 0 : Math.min(1, Math.max(0, datum.value / ceiling));
         return (

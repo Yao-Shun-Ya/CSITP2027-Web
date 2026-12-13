@@ -5,6 +5,8 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { cn } from '@/components/ui/cn';
 import { formatNumber, TONE_VAR, type VizTone } from './shared';
 
+export type MarkerShape = 'circle' | 'square' | 'triangle' | 'diamond';
+
 export interface ScatterPoint {
   x: number;
   y: number;
@@ -15,6 +17,8 @@ export interface ScatterSeries {
   label: string;
   points: ScatterPoint[];
   tone?: VizTone;
+  /** 形状是第二编码：颜色之外还能靠形状分辨序列，色觉障碍与灰度打印都不丢信息。 */
+  marker?: MarkerShape;
 }
 
 export interface ScatterReferenceLine {
@@ -44,10 +48,70 @@ const PLOT_WIDTH = VIEW_WIDTH - PAD_LEFT - PAD_RIGHT;
 const PLOT_HEIGHT = VIEW_HEIGHT - PAD_TOP - PAD_BOTTOM;
 const TICK_COUNT = 4;
 const POINT_RADIUS = 4;
+const LEGEND_SIZE = 10;
+
+const FALLBACK_MARKERS: readonly MarkerShape[] = ['circle', 'square', 'triangle', 'diamond'];
+
+function markerOf(series: ScatterSeries, index: number): MarkerShape {
+  return series.marker ?? FALLBACK_MARKERS[index % FALLBACK_MARKERS.length] ?? 'circle';
+}
+
+/** 一个形状一次路径：图例与散点共用，保证「图例里的样子 = 图上的样子」。 */
+function MarkerGlyph({
+  shape,
+  x,
+  y,
+  size,
+  fill,
+  stroke,
+}: {
+  shape: MarkerShape;
+  x: number;
+  y: number;
+  size: number;
+  fill: string;
+  stroke: string;
+}): ReactNode {
+  if (shape === 'square') {
+    return <rect x={x - size} y={y - size} width={size * 2} height={size * 2} fill={fill} stroke={stroke} />;
+  }
+  if (shape === 'triangle') {
+    return (
+      <path
+        d={`M${x} ${y - size}L${x + size} ${y + size}L${x - size} ${y + size}Z`}
+        fill={fill}
+        stroke={stroke}
+      />
+    );
+  }
+  if (shape === 'diamond') {
+    return (
+      <path
+        d={`M${x} ${y - size}L${x + size} ${y}L${x} ${y + size}L${x - size} ${y}Z`}
+        fill={fill}
+        stroke={stroke}
+      />
+    );
+  }
+
+  return <circle cx={x} cy={y} r={size} fill={fill} stroke={stroke} />;
+}
 
 interface Hovered {
   seriesIndex: number;
   pointIndex: number;
+}
+
+/** 结论式描述：每个序列的点数与自己 x / y 的范围，不做趋势解读。 */
+function describeSeries(drawable: readonly ScatterSeries[], xLabel: string, yLabel: string): string {
+  return drawable
+    .map((item) => {
+      const xs = item.points.map((point) => point.x);
+      const ys = item.points.map((point) => point.y);
+
+      return `${item.label}：${String(item.points.length)} 点，${xLabel} ${formatNumber(Math.min(...xs), 2)}–${formatNumber(Math.max(...xs), 2)}，${yLabel} ${formatNumber(Math.min(...ys), 2)}–${formatNumber(Math.max(...ys), 2)}`;
+    })
+    .join('；');
 }
 
 export function ScatterPlot({
@@ -81,17 +145,19 @@ export function ScatterPlot({
 
   const activeSeries = hovered === null ? undefined : drawable[hovered.seriesIndex];
   const activePoint = activeSeries?.points[hovered?.pointIndex ?? 0];
+  const description = describeSeries(drawable, xLabel, yLabel);
 
   return (
     <figure className={cn('relative flex flex-col gap-3', className)}>
       <div className="relative">
         <svg
           role="img"
-          aria-label={ariaLabel}
+          aria-label={`${ariaLabel}：${description}`}
           viewBox={`0 0 ${String(VIEW_WIDTH)} ${String(VIEW_HEIGHT)}`}
           className="h-auto w-full"
         >
           <title>{ariaLabel}</title>
+          <desc>{description}</desc>
 
           {xTicks.map((tick) => (
             <g key={`x-${String(tick)}`}>
@@ -146,13 +212,7 @@ export function ScatterPlot({
                 : `M${String(PAD_LEFT)} ${coordinate.toFixed(2)}h${String(PLOT_WIDTH)}`;
             return (
               <g key={`${line.axis}-${line.label}`}>
-                <path
-                  d={path}
-                  stroke="var(--accent)"
-                  strokeWidth={1}
-                  strokeDasharray="4 4"
-                  fill="none"
-                />
+                <path d={path} stroke="var(--accent)" strokeWidth={1} strokeDasharray="4 4" fill="none" />
                 <text
                   x={line.axis === 'x' ? coordinate + 6 : PAD_LEFT + 6}
                   y={line.axis === 'x' ? PAD_TOP + 12 : coordinate - 6}
@@ -164,27 +224,36 @@ export function ScatterPlot({
             );
           })}
 
-          {drawable.map((item, seriesIndex) => (
-            <g key={item.label}>
-              {item.points.map((point, pointIndex) => (
-                <circle
-                  key={`${String(pointIndex)}-${String(point.x)}`}
-                  cx={toX(point.x)}
-                  cy={toY(point.y)}
-                  r={POINT_RADIUS}
-                  fill={TONE_VAR[item.tone ?? 'data-1']}
-                  fillOpacity={0.85}
-                  className="cursor-pointer"
-                  onPointerEnter={() => {
-                    setHovered({ seriesIndex, pointIndex });
-                  }}
-                  onPointerLeave={() => {
-                    setHovered(null);
-                  }}
-                />
-              ))}
-            </g>
-          ))}
+          {drawable.map((item, seriesIndex) => {
+            const tone = TONE_VAR[item.tone ?? 'data-1'];
+            const shape = markerOf(item, seriesIndex);
+
+            return (
+              <g key={item.label}>
+                {item.points.map((point, pointIndex) => (
+                  <g
+                    key={`${String(pointIndex)}-${String(point.x)}`}
+                    className="cursor-pointer"
+                    onPointerEnter={() => {
+                      setHovered({ seriesIndex, pointIndex });
+                    }}
+                    onPointerLeave={() => {
+                      setHovered(null);
+                    }}
+                  >
+                    <MarkerGlyph
+                      shape={shape}
+                      x={toX(point.x)}
+                      y={toY(point.y)}
+                      size={POINT_RADIUS}
+                      fill={tone}
+                      stroke="var(--bg)"
+                    />
+                  </g>
+                ))}
+              </g>
+            );
+          })}
 
           <text
             x={PAD_LEFT + PLOT_WIDTH / 2}
@@ -222,13 +291,23 @@ export function ScatterPlot({
       </div>
 
       <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-fg-muted">
-        {drawable.map((item) => (
+        {drawable.map((item, index) => (
           <span key={item.label} className="inline-flex items-center gap-1.5">
-            <span
+            <svg
               aria-hidden="true"
-              className="size-2 rounded-full"
-              style={{ backgroundColor: TONE_VAR[item.tone ?? 'data-1'] }}
-            />
+              width={LEGEND_SIZE}
+              height={LEGEND_SIZE}
+              viewBox={`0 0 ${String(LEGEND_SIZE)} ${String(LEGEND_SIZE)}`}
+            >
+              <MarkerGlyph
+                shape={markerOf(item, index)}
+                x={LEGEND_SIZE / 2}
+                y={LEGEND_SIZE / 2}
+                size={LEGEND_SIZE / 2 - 1}
+                fill={TONE_VAR[item.tone ?? 'data-1']}
+                stroke="var(--bg)"
+              />
+            </svg>
             {item.label}
           </span>
         ))}

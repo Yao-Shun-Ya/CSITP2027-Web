@@ -1,11 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type ChangeEvent, type DragEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FileCheck, LoaderCircle, Upload } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Stamp } from '@/components/dossier/Stamp';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/components/ui/cn';
 
@@ -20,6 +20,10 @@ const SAMPLE_SIZE = 5;
 /** 与 Worker 里的上限保持一致：超过就直接拒绝，不读进内存。 */
 const MAX_BYTES = 64 * 1024 * 1024;
 
+/** 拖拽区与文件输入的固定 id：label 靠它拿到可见的关联。 */
+const FILE_INPUT_ID = 'verify-file-input';
+const DROP_HINT_ID = 'verify-drop-hint';
+
 export interface ManifestEntry {
   path: string;
   sha256: string;
@@ -27,35 +31,48 @@ export interface ManifestEntry {
   origin: 'source' | 'landed';
 }
 
-export interface HashVerifierProps {
-  entries: ManifestEntry[];
-  labels: {
-    drop: string;
-    dropHint: string;
-    start: string;
-    checking: string;
-    pass: string;
-    fail: string;
-    mismatch: string;
-    sample: string;
-    reset: string;
-    manifest: string;
-    progress: string;
-    done: string;
-    file: string;
-    expected: string;
-    actual: string;
-    noFile: string;
-    privacy: string;
-    tooLarge: string;
-    allPass: string;
-    originSource: string;
-    originLanded: string;
-    sampleFailed: string;
-  };
+export interface HashVerifierLabels {
+  drop: string;
+  dropHint: string;
+  /** 可见的 label 文案：键盘用户靠它定位文件输入。 */
+  chooseFile: string;
+  checking: string;
+  pass: string;
+  fail: string;
+  mismatch: string;
+  sample: string;
+  reset: string;
+  manifest: string;
+  done: string;
+  expected: string;
+  actual: string;
+  noFile: string;
+  privacy: string;
+  tooLarge: string;
+  allPass: string;
+  originSource: string;
+  originLanded: string;
+  sampleFailed: string;
+  /** 取不到某个文件（例如示例清单的请求失败）——与「清单里没有」不是一回事。 */
+  fetchFailed: string;
+  /** 行内状态的朗读前缀，例如「状态」。 */
+  statusLabel: string;
+  /** 「共 {total} 个文件，{pass} 个一致，{fail} 个不一致」。 */
+  summaryTemplate: string;
+  /** 追加在摘要后面：「，{count} 个清单里没有」。 */
+  summaryUnknown: string;
+  /** 追加在摘要后面：「，{count} 个文件过大」。 */
+  summaryTooLarge: string;
+  /** 追加在摘要后面：「，{count} 个文件取不到」。 */
+  summaryUnreadable: string;
 }
 
-type RowStatus = 'pending' | 'hashing' | 'pass' | 'fail' | 'unknown' | 'too-large';
+export interface HashVerifierProps {
+  entries: ManifestEntry[];
+  labels: HashVerifierLabels;
+}
+
+type RowStatus = 'pending' | 'hashing' | 'pass' | 'fail' | 'unknown' | 'unreadable' | 'too-large';
 
 interface Row {
   name: string;
@@ -81,6 +98,13 @@ function toHex(digest: ArrayBuffer): string {
     .join('');
 }
 
+function fill(template: string, values: Record<string, number>): string {
+  return Object.entries(values).reduce(
+    (text, [key, value]) => text.replace(`{${key}}`, String(value)),
+    template,
+  );
+}
+
 /** 主线程兜底：Worker 起不来时功能不能挂。 */
 async function digestInMainThread(buffer: ArrayBuffer): Promise<string> {
   return toHex(await crypto.subtle.digest('SHA-256', buffer));
@@ -91,7 +115,6 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
   const [rows, setRows] = useState<Row[]>([]);
   const [dragging, setDragging] = useState(false);
   const [sampleError, setSampleError] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
   const workerRef = useRef<Worker | null>(null);
   const workerBrokenRef = useRef(false);
 
@@ -244,7 +267,7 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
         row.actual = digest;
         row.status = digest === null ? 'too-large' : digest === entry.sha256 ? 'pass' : 'fail';
       } catch {
-        row.status = 'unknown';
+        row.status = 'unreadable';
         setSampleError(true);
       }
 
@@ -256,12 +279,13 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
 
   const handleFiles = useCallback(
     (list: FileList | null): void => {
-      if (list === null) {
+      // 校验进行中不接受新文件：并发跑两批会让清单行互相覆盖。
+      if (list === null || phase === 'hashing') {
         return;
       }
       void runFiles(Array.from(list));
     },
-    [runFiles],
+    [phase, runFiles],
   );
 
   const handleDrop = useCallback(
@@ -276,11 +300,45 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
   const handleChange = useCallback(
     (event: ChangeEvent<HTMLInputElement>): void => {
       handleFiles(event.currentTarget.files);
+      // 清空 value：同一个文件再选一次也要能触发 change。
+      event.currentTarget.value = '';
     },
     [handleFiles],
   );
 
   const allPass = phase === 'done' && rows.length > 0 && rows.every((row) => row.status === 'pass');
+
+  /**
+   * 结果摘要：屏幕阅读器在结果变化时得到一句可以直接理解的话，
+   * 而不是逐行图标变化。数量全部从 rows 里数出来，没有写死的数字。
+   */
+  const summary = useMemo((): string => {
+    if (phase !== 'done' || rows.length === 0) {
+      return '';
+    }
+
+    const pass = rows.filter((row) => row.status === 'pass').length;
+    const fail = rows.filter((row) => row.status === 'fail').length;
+    const unknown = rows.filter((row) => row.status === 'unknown').length;
+    const tooLarge = rows.filter((row) => row.status === 'too-large').length;
+    const unreadable = rows.filter((row) => row.status === 'unreadable').length;
+
+    let text = fill(labels.summaryTemplate, { total: rows.length, pass, fail });
+
+    if (unknown > 0) {
+      text += fill(labels.summaryUnknown, { count: unknown });
+    }
+    if (tooLarge > 0) {
+      text += fill(labels.summaryTooLarge, { count: tooLarge });
+    }
+    if (unreadable > 0) {
+      text += fill(labels.summaryUnreadable, { count: unreadable });
+    }
+
+    return text;
+  }, [labels, phase, rows]);
+
+  const pendingCount = rows.filter((row) => row.status === 'pending' || row.status === 'hashing').length;
 
   return (
     <div className="flex flex-col gap-6">
@@ -294,35 +352,44 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
         }}
         onDrop={handleDrop}
         className={cn(
-          'surface-card relative flex flex-col items-center gap-4 border-2 border-dashed p-10 text-center transition-colors duration-base',
+          'surface-card relative flex flex-col items-center gap-4 border-2 border-dashed p-8 text-center transition-colors duration-base sm:p-10',
           dragging ? 'border-brand bg-brand-soft' : 'border-line',
         )}
       >
         <Upload aria-hidden="true" className="size-8 text-fg-subtle" />
         <div className="flex flex-col gap-1">
           <p className="text-base font-medium text-fg">{labels.drop}</p>
-          <p className="text-sm text-fg-muted">{labels.dropHint}</p>
+          <p id={DROP_HINT_ID} className="text-sm text-fg-muted">
+            {labels.dropHint}
+          </p>
         </div>
 
-        <input
-          ref={inputRef}
-          type="file"
-          multiple
-          onChange={handleChange}
-          className="sr-only"
-          aria-label={labels.drop}
-        />
-
-        <div className="flex flex-wrap justify-center gap-3">
-          <Button
-            type="button"
-            variant="primary"
-            onClick={() => {
-              inputRef.current?.click();
-            }}
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          {/*
+            文件输入的可见 label：键盘 Tab 会落在 input 上（sr-only 但仍可聚焦），
+            回车/空格由浏览器原生打开文件选择器；:has(:focus-visible) 让焦点环长在 label 上。
+          */}
+          <label
+            htmlFor={FILE_INPUT_ID}
+            className={cn(
+              buttonVariants({ variant: 'primary', size: 'md' }),
+              'cursor-pointer',
+              'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/40 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-bg',
+              'has-[:disabled]:pointer-events-none has-[:disabled]:opacity-50',
+            )}
           >
-            {labels.start}
-          </Button>
+            <input
+              id={FILE_INPUT_ID}
+              type="file"
+              multiple
+              onChange={handleChange}
+              disabled={phase === 'hashing'}
+              aria-describedby={DROP_HINT_ID}
+              className="sr-only"
+            />
+            {labels.chooseFile}
+          </label>
+
           <Button
             type="button"
             variant="secondary"
@@ -333,6 +400,7 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
           >
             {labels.sample}
           </Button>
+
           {rows.length > 0 ? (
             <Button
               type="button"
@@ -351,31 +419,38 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
         <p className="font-mono text-xs text-fg-subtle">{labels.privacy}</p>
       </div>
 
+      {/*
+        结果摘要的 live region 常驻在 DOM 里：条件渲染的 live region 在部分读屏器里不会被播报。
+        视觉上它就是结果条，没有额外装饰。
+      */}
+      <div role="status" aria-live="polite" aria-atomic="true" className="min-h-6">
+        {summary.length > 0 ? (
+          <p className="flex flex-wrap items-center gap-2 text-sm text-fg">
+            <Stamp label={labels.done} tone={allPass ? 'pass' : 'neutral'} />
+            <span>{summary}</span>
+            {allPass ? <Stamp label={labels.allPass} tone="pass" /> : null}
+          </p>
+        ) : phase === 'hashing' ? (
+          <p className="flex items-center gap-2 text-sm text-fg-muted">
+            <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
+            {labels.checking}
+            {pendingCount > 0 ? <span className="label-num text-fg-subtle">{pendingCount}</span> : null}
+          </p>
+        ) : null}
+      </div>
+
       {sampleError ? (
         <p role="status" className="text-sm text-danger">
           {labels.sampleFailed}
         </p>
       ) : null}
 
-      <div aria-live="polite" className="sr-only">
-        {phase === 'hashing' ? labels.checking : phase === 'done' ? labels.done : ''}
-      </div>
-
       {rows.length === 0 ? (
         <p className="text-sm text-fg-muted">{labels.noFile}</p>
       ) : (
         <Card className="relative overflow-hidden">
           <CardContent className="flex flex-col gap-4 pt-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="eyebrow text-fg-subtle">{labels.manifest}</span>
-              {phase === 'hashing' ? (
-                <span className="flex items-center gap-2 text-sm text-fg-muted">
-                  <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
-                  {labels.checking}
-                </span>
-              ) : null}
-              {allPass ? <Stamp label={labels.allPass} tone="pass" /> : null}
-            </div>
+            <span className="eyebrow text-fg-subtle">{labels.manifest}</span>
 
             <ul className="flex flex-col divide-y divide-line">
               {rows.map((row, index) => (
@@ -406,7 +481,9 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
                     </span>
                   </span>
 
+                  {/* 状态一律有文字：图标只是辅助，不是唯一的信号源。 */}
                   <span className="flex shrink-0 items-center gap-2">
+                    <span className="sr-only">{labels.statusLabel}</span>
                     <AnimatePresence mode="wait" initial={false}>
                       {row.status === 'pass' ? (
                         <motion.span
@@ -445,9 +522,26 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
                         >
                           {labels.tooLarge}
                         </motion.span>
+                      ) : row.status === 'unreadable' ? (
+                        <motion.span
+                          key="unreadable"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          className="text-sm text-warn"
+                        >
+                          {labels.fetchFailed}
+                        </motion.span>
                       ) : (
-                        <motion.span key="pending" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                        <motion.span
+                          key="pending"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          className="flex items-center gap-2 text-sm text-fg-muted"
+                        >
                           <LoaderCircle aria-hidden="true" className="size-4 animate-spin text-fg-subtle" />
+                          {labels.checking}
                         </motion.span>
                       )}
                     </AnimatePresence>

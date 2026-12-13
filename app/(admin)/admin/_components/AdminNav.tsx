@@ -41,6 +41,7 @@ export function AdminNav({ items, logoutLabel, homeLabel }: AdminNavProps): Reac
                 aria-current={active ? 'page' : undefined}
                 className={cn(
                   'rounded-md px-3 py-1.5 text-sm transition-colors duration-fast',
+                  'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
                   active ? 'bg-surface-2 text-fg' : 'text-fg-muted hover:bg-surface-2 hover:text-fg',
                 )}
               >

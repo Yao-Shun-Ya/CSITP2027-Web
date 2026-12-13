@@ -78,6 +78,7 @@ export function LayerComparator({ stems, className }: LayerComparatorProps): Rea
   const [glandOpacity, setGlandOpacity] = useState(DEFAULT_GLAND);
   const [eyelidOpacity, setEyelidOpacity] = useState(DEFAULT_EYELID);
   const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const current = stems[index] ?? stems[0];
@@ -119,6 +120,7 @@ export function LayerComparator({ stems, className }: LayerComparatorProps): Rea
 
         if (mode === 'original') {
           setFailed(false);
+          setReady(true);
 
           return undefined;
         }
@@ -136,6 +138,7 @@ export function LayerComparator({ stems, className }: LayerComparatorProps): Rea
           ctx.drawImage(eyelid, 0, 0, width, height);
           ctx.globalAlpha = 1;
           setFailed(false);
+          setReady(true);
         });
       })
       .catch(() => {
@@ -171,16 +174,29 @@ export function LayerComparator({ stems, className }: LayerComparatorProps): Rea
 
         {VIEW_MODES.map((item) => (
           <TabsContent key={item.value} value={item.value}>
-            <div className="overflow-hidden rounded-lg border border-line bg-surface-2">
+            <div className="relative flex min-h-56 items-center justify-center overflow-hidden rounded-lg border border-line bg-surface-2">
               {failed ? (
-                <p className="p-6 text-sm text-fg-muted">这一例的影像层没能加载，请换一例再试。</p>
+                <p role="status" className="p-6 text-sm text-fg-muted">
+                  这一例的影像层没能加载，请换一例再试。
+                </p>
               ) : (
-                <canvas
-                  ref={canvasRef}
-                  role="img"
-                  aria-label={`${current.stem} 的${item.label}视图`}
-                  className="h-auto w-full"
-                />
+                <>
+                  <canvas
+                    ref={canvasRef}
+                    role="img"
+                    aria-busy={!ready}
+                    aria-label={`${current.stem} 的${item.label}视图`}
+                    className="h-auto w-full"
+                  />
+                  {ready ? null : (
+                    <p
+                      aria-hidden="true"
+                      className="absolute inset-0 flex items-center justify-center text-xs text-fg-subtle"
+                    >
+                      影像层载入中…
+                    </p>
+                  )}
+                </>
               )}
             </div>
           </TabsContent>
@@ -191,7 +207,7 @@ export function LayerComparator({ stems, className }: LayerComparatorProps): Rea
         <label className="flex flex-col gap-1.5">
           <span className="flex items-center justify-between text-xs text-fg-muted">
             <span>腺体掩膜不透明度</span>
-            <span className="font-mono tabular">{String(glandOpacity)}%</span>
+            <span className="label-num text-fg">{glandOpacity}%</span>
           </span>
           <input
             type="range"
@@ -209,7 +225,7 @@ export function LayerComparator({ stems, className }: LayerComparatorProps): Rea
         <label className="flex flex-col gap-1.5">
           <span className="flex items-center justify-between text-xs text-fg-muted">
             <span>眼睑掩膜不透明度</span>
-            <span className="font-mono tabular">{String(eyelidOpacity)}%</span>
+            <span className="label-num text-fg">{eyelidOpacity}%</span>
           </span>
           <input
             type="range"
@@ -227,7 +243,7 @@ export function LayerComparator({ stems, className }: LayerComparatorProps): Rea
 
       <div className="flex flex-col gap-2">
         <p className="eyebrow text-fg-subtle">选择病例</p>
-        <div className="flex flex-wrap gap-2">
+        <div role="group" aria-label="选择病例" className="flex flex-wrap gap-2">
           {stems.map((item, itemIndex) => (
             <button
               key={item.stem}

@@ -38,9 +38,11 @@ export function PreconditionGrid({ items, onSelect, className }: PreconditionGri
               <span className="eyebrow text-fg-subtle">
                 {item.code}
               </span>
-              <span className="font-serif text-lg leading-snug font-semibold text-fg">
+              {/* 卡片标题必须是真标题：用 h3 而不是加了 font-serif 的 span，
+                  否则读屏与「按标题跳转」都看不到它，等于这张卡没有名字。 */}
+              <h3 className="font-serif text-lg leading-snug font-semibold text-fg">
                 {item.title}
-              </span>
+              </h3>
               <span className="text-sm leading-relaxed text-fg-muted">{item.description}</span>
               {item.failureExample === undefined ? null : (
                 <span className="mt-1 rounded-sm border border-danger/40 bg-surface-2 px-2 py-1 text-xs leading-relaxed text-fg-muted">

@@ -104,21 +104,21 @@
   --rule: #c3ccd6;
   --fg: #0b1220;
   --fg-muted: #4a5768;
-  --fg-subtle: #5f6f82;
+  --fg-subtle: #556170;
   --brand: #1d4ed8;
   --brand-fg: #ffffff;
   --brand-soft: #e3eafc;
   --accent: #b3261e;
   --accent-fg: #ffffff;
   --accent-soft: #fbe9e7;
-  --ok: #047857;
-  --warn: #a16207;
+  --ok: #036b4d;
+  --warn: #854d0e;
   --danger: #b91c1c;
   --info: #4338ca;
   --data-1: #1d4ed8;
   --data-2: #b3261e;
-  --data-3: #0f766e;
-  --data-4: #b45309;
+  --data-3: #0d6b63;
+  --data-4: #9a4a08;
   --data-5: #6d28d9;
   --overlay: rgb(11 18 32 / 0.55);
   --glass: rgb(255 255 255 / 0.82);
@@ -253,6 +253,75 @@
   .tabular {
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum" 1;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   中文排版精修
+   ───────────────────────────────────────────────────────────────────────
+   基础层已经给了 text-wrap: balance / pretty、中文行高 1.75、tabular 数字。
+   这一段补的是「只有中英混排 + 长哈希 + 双主题同时存在」才会暴露的四件事：
+
+   1. **禁止合成字重**。三份字体都带 100–900 变量轴，浏览器不该再伪造粗体。
+      伪粗体在中文上会把笔画糊成一团，是最容易被看出「不专业」的细节。
+   2. **长 token 断行**。SHA-256、DOI、URL 这类没有空格的长串会顶破容器；
+      `overflow-wrap: anywhere` 让它们在必要时才断，不影响正常排版。
+   3. **链接下划线偏移**。中文下划线贴得太近会切到字形下缘。
+   4. **原生滚动条与 ::marker 配色**。不换色的话暗色模式下滚动条是白的。
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  body {
+    font-synthesis: none;
+    font-optical-sizing: auto;
+  }
+
+  /* 哈希 / DOI / 长 URL：只在必要时断行，且不把容器撑破。 */
+  .label-num,
+  code,
+  kbd,
+  samp,
+  a[href^='http'],
+  a[href^='mailto:'] {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  /* 正文链接：下划线离字形远一点，粗细比默认细一档。 */
+  main a:not([class]) {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  /* 列表标记跟随语义色，而不是浏览器默认的纯黑。 */
+  ::marker {
+    color: var(--fg-subtle);
+  }
+
+  /* 滚动条：亮暗两套都要能看见。Firefox 用 scrollbar-color，
+     Chromium/Safari 用伪元素；两者都给，缺一个平台就会露白底。 */
+  html {
+    scrollbar-color: var(--line-strong) transparent;
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--line-strong);
+    border: 2px solid var(--bg);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--fg-subtle);
   }
 }
 

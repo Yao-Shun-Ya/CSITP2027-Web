@@ -8,7 +8,7 @@ import { getFigures, getReversals } from '@/lib/content';
 import { formatClaim, getClaim, type ClaimId } from '@/lib/claims';
 import { getFolioByHref } from '@/lib/folio';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
-import { ReversalLab } from './_components/ReversalLab';
+import { ReversalLab, type ReversalScope } from './_components/ReversalLab';
 
 export const dynamic = 'force-static';
 
@@ -34,6 +34,70 @@ export async function generateMetadata(): Promise<Metadata> {
 /** 图表墙只挑与四个反转直接对应的三张，其余在 /figures。 */
 const RELATED_FIGURE_FILES = ['fig01_four_reversals', 'fig02_responsiveness', 'fig05_blank_null'] as const;
 
+const MATRIX_LABELS = {
+  zh: {
+    caption: '四项反转的验证强度不同，读之前先看这张表：两项全六模型验证，两项只覆盖部分检查点。',
+    reversal: '反转',
+    strength: '验证强度',
+    coverage: '覆盖范围',
+    labTitle: '先看反转实验台',
+    labEyebrow: '实验台 · P1–P4',
+    compareTitle: '两套结论并排看',
+    compareDesc: '左栏是读者会得出的结论，右栏是检查前置条件之后的结论；中间那条竖线可以拖。',
+    compareEyebrow: '对照',
+    figuresTile: '对应的论文插图',
+    figuresEyebrow: '插图',
+    reset: '复位',
+    tocLab: '实验台',
+    tocCompare: '结论对照',
+    tocFigures: '对应插图',
+    asideTitle: '边注',
+    asideEvidence: '证据',
+    asideEvidenceBody: '每条反转都列证据条目与 claim 出处；数值改动会在构建期被 claims 校验拦下。',
+    asideRead: '怎么读',
+    asideReadBody: '先读强度对照表，再拖实验台，最后看并排对照；证据与出处写在每条反转下方。',
+    asideCaliber: '口径',
+  },
+  en: {
+    caption: 'The four reversals differ in how strongly they are validated. Two cover all six models; two cover only a subset of checkpoints.',
+    reversal: 'Reversal',
+    strength: 'Validation strength',
+    coverage: 'Coverage',
+    labTitle: 'Start with the reversal lab',
+    labEyebrow: 'Lab · P1–P4',
+    compareTitle: 'Two conclusions, side by side',
+    compareDesc: 'The left column is the conclusion a reader would draw; the right one is the conclusion after checking preconditions. Drag the vertical divider between them.',
+    compareEyebrow: 'Comparison',
+    figuresTile: 'The paper figures behind these reversals',
+    figuresEyebrow: 'Figures',
+    reset: 'Reset',
+    tocLab: 'Lab',
+    tocCompare: 'Comparison',
+    tocFigures: 'Figures',
+    asideTitle: 'Marginalia',
+    asideEvidence: 'Evidence',
+    asideEvidenceBody: 'Every reversal lists its evidence entries and claim sources; any number change is caught at build time by the claims audit.',
+    asideRead: 'How to read',
+    asideReadBody: 'Read the strength table first, then drag the lab, then compare both conclusions side by side. Evidence and sources sit under each reversal.',
+    asideCaliber: 'Scope',
+  },
+} as const;
+
+/** 「全六模型验证：…」按冒号切成强度标签与覆盖范围；强度等级只从中文口径判定，和语言无关。 */
+function splitScope(reversal: { scope: { zh: string; en: string } }, locale: 'zh' | 'en'): ReversalScope {
+  const separator = locale === 'zh' ? '：' : ': ';
+  const text = reversal.scope[locale];
+  const index = text.indexOf(separator);
+  const label = index === -1 ? text : text.slice(0, index);
+  const note = index === -1 ? '' : text.slice(index + separator.length).trim();
+
+  return {
+    level: reversal.scope.zh.startsWith('全六模型') ? 'full' : 'partial',
+    label,
+    note,
+  };
+}
+
 export default async function ReversalsPage(): Promise<React.ReactElement> {
   const [locale, t, reversals, figures] = await Promise.all([
     getLocale(),
@@ -43,6 +107,7 @@ export default async function ReversalsPage(): Promise<React.ReactElement> {
   ]);
 
   const folio = getFolioByHref('/reversals');
+  const copy = MATRIX_LABELS[locale];
 
   const byId = new Map(reversals.map((reversal) => [reversal.id, reversal]));
   const r1 = byId.get('r1');
@@ -115,21 +180,26 @@ export default async function ReversalsPage(): Promise<React.ReactElement> {
   );
 
   const toc = [
-    { id: 'lab', label: t['reversals.title'] },
-    { id: 'compare', label: t['reversals.naive'] },
-    { id: 'figures', label: t['figures.title'] },
+    { id: 'lab', label: copy.tocLab },
+    { id: 'compare', label: copy.tocCompare },
+    { id: 'figures', label: copy.tocFigures },
   ];
 
   const aside = (
-    <Marginalia title="边注">
-      <MarginalNote term="验证范围">
-        两项全六模型验证，两项部分检查点验证。不得写成四项全部复制。
-      </MarginalNote>
-      <MarginalNote term="怎么读">
-        先拖实验台，再看并排对照；证据与出处写在每条反转下方。
-      </MarginalNote>
-      <MarginalNote term="口径">
-        页面上的数字全部经 <code className="label-num">lib/claims</code> 输出，并带出处。
+    <Marginalia title={copy.asideTitle}>
+      {/* 「本卷自成一份」由封面骑缝章说一次即可；边注只讲这一页独有的证据与读法。 */}
+      <MarginalNote term={copy.asideEvidence}>{copy.asideEvidenceBody}</MarginalNote>
+      <MarginalNote term={copy.asideRead}>{copy.asideReadBody}</MarginalNote>
+      <MarginalNote term={copy.asideCaliber}>
+        {locale === 'zh' ? (
+          <>
+            页面上的数字全部经 <code className="label-num">lib/claims</code> 输出，并带出处。
+          </>
+        ) : (
+          <>
+            Every number is emitted through <code className="label-num">lib/claims</code> with its source.
+          </>
+        )}
       </MarginalNote>
     </Marginalia>
   );
@@ -141,11 +211,21 @@ export default async function ReversalsPage(): Promise<React.ReactElement> {
         {folio === undefined ? null : <DossierCover folio={folio} />}
       </div>
 
-      <Section id="lab" index="01" tier="lg" eyebrow="P1 — P4" title={t['reversals.title']} description={t['reversals.subtitle']}>
+      {/* 章节标题不再复用卷名：封面已经给过 h1，第一节改成「先看…」这类动作标题。
+          说明文字也不重复封面那句问题——重复一次就成了模板噪音。 */}
+      <Section id="lab" index="01" tier="lg" eyebrow={copy.labEyebrow} title={copy.labTitle}>
         <ReversalLab
           intro={t['reversals.interactive.hint']}
-          scopeHeading={t['reversals.scope']}
+          matrixLabels={{
+            caption: copy.caption,
+            reversal: copy.reversal,
+            strength: copy.strength,
+            coverage: copy.coverage,
+          }}
           r1={{
+            locale,
+            code: r1.code,
+            title: r1.title[locale],
             controlLabel: c1.label,
             controlHint: c1.hint,
             controlUnit: c1.unit,
@@ -162,22 +242,33 @@ export default async function ReversalsPage(): Promise<React.ReactElement> {
             identicalLabel: r1Identical.label,
             identicalUnit: r1Identical.unit,
             identicalNote: r1Identical.note,
-            scopeNote: r1.scope[locale],
+            scope: splitScope(r1, locale),
+            resetLabel: copy.reset,
+            scopeHeading: t['reversals.scope'],
           }}
           r2={{
+            locale,
+            code: r2.code,
+            title: r2.title[locale],
             controlLabel: c2.label,
             controlHint: c2.hint,
             blankJaccard: num('reversal.r2_qwen3_blank_jaccard'),
             realRealJaccard: num('reversal.r2_qwen3_real_real_jaccard'),
+            deltaNull: num('reversal.r2_qwen3_delta_null'),
             blankLabel: r2Blank.label,
             blankNote: r2Blank.note,
             realLabel: r2Real.label,
             realNote: r2Real.note,
             gapLabel: 'Δnull',
             gapUnit: '',
-            scopeNote: r2.scope[locale],
+            scope: splitScope(r2, locale),
+            resetLabel: copy.reset,
+            scopeHeading: t['reversals.scope'],
           }}
           r3={{
+            locale,
+            code: r3.code,
+            title: r3.title[locale],
             controlLabel: c3.label,
             controlHint: c3.hint,
             controlUnit: c3.unit,
@@ -198,9 +289,14 @@ export default async function ReversalsPage(): Promise<React.ReactElement> {
             fpLabel: r3Fp.label,
             fpUnit: r3Fp.unit,
             fpNote: r3Fp.note,
-            scopeNote: r3.scope[locale],
+            scope: splitScope(r3, locale),
+            resetLabel: copy.reset,
+            scopeHeading: t['reversals.scope'],
           }}
           r4={{
+            locale,
+            code: r4.code,
+            title: r4.title[locale],
             controlLabel: c4.label,
             controlHint: c4.hint,
             option4bitLabel: o4.first,
@@ -215,7 +311,9 @@ export default async function ReversalsPage(): Promise<React.ReactElement> {
             reasoningNote: r4Reasoning.note,
             reasoning4bitPct: num('reversal.r4_reasoning_4bit_pct'),
             reasoningBf16Pct: num('reversal.r4_reasoning_bf16_pct'),
-            scopeNote: r4.scope[locale],
+            scope: splitScope(r4, locale),
+            resetLabel: copy.reset,
+            scopeHeading: t['reversals.scope'],
           }}
         />
       </Section>
@@ -224,9 +322,9 @@ export default async function ReversalsPage(): Promise<React.ReactElement> {
         id="compare"
         index="02"
         tier="lg"
-        eyebrow={t['reversals.naive']}
-        title="两套结论并排看"
-        description={t['reversals.precondition']}
+        eyebrow={copy.compareEyebrow}
+        title={copy.compareTitle}
+        description={copy.compareDesc}
       >
         <div className="grid gap-6 lg:grid-cols-2">
           {reversals.map((reversal) => (
@@ -271,7 +369,7 @@ export default async function ReversalsPage(): Promise<React.ReactElement> {
         </div>
       </Section>
 
-      <Section id="figures" index="03" tier="md" eyebrow={t['figures.title']} title="对应的论文插图" description={t['figures.subtitle']}>
+      <Section id="figures" index="03" tier="md" eyebrow={copy.figuresEyebrow} title={copy.figuresTile} description={t['figures.subtitle']}>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {relatedFigures.map((figure) => (
             <FigureCard

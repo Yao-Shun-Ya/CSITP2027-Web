@@ -1,13 +1,32 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { motion, useMotionValue, useMotionValueEvent, useSpring, useTransform } from 'motion/react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+} from 'react';
+import {
+  motion,
+  useMotionValue,
+  useMotionValueEvent,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from 'motion/react';
 import { GridBackdrop } from '@/components/art/GridBackdrop';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ProgressRing } from '@/components/ui/progress';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/components/ui/cn';
+import { formatNumber } from '@/components/viz/shared';
+import type { Locale } from '@/lib/i18n/config';
 
 /* ───────────────────────────────────────────────────────────────────────
    四个实验台共用的小工具
@@ -15,10 +34,100 @@ import { cn } from '@/components/ui/cn';
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const SPRING = { stiffness: 260, damping: 24 } as const;
+const TICKS = 8;
 
-/** 滑块读数格式化：整数不带小数，小数按给定位数。 */
+/**
+ * 实验台自己的文案（中英双份）。
+ * 通用词（验证范围、复位、出处）走 messages/*.json；这里只放实验台内部随数值变化的句子，
+ * 交付说明里会列出建议迁回 messages 的键。
+ */
+const LAB_COPY: Record<
+  Locale,
+  {
+    gridCaption: string;
+    gridAria: (lit: string, max: string) => string;
+    r1Footer: (blind: string, total: string) => string;
+    r2DeltaNote: string;
+    r2Status: (state: 'below' | 'between' | 'above') => string;
+    r2Desc: (blank: string, real: string) => string;
+    r2Aria: (blank: string, real: string) => string;
+    r2Title: (blank: string, real: string) => string;
+    r3CiNote: (lo: string, hi: string, unit: string) => string;
+    r3PosNote: string;
+    r3PrecisionNote: string;
+    r3PanelAria: (title: string, from: string, to: string, unit: string) => string;
+    r3PanelDesc: (title: string, from: string, to: string, unit: string, xLabel: string) => string;
+    r4Footer: (ratio: string) => string;
+    r4Status: (mode: string) => string;
+  }
+> = {
+  zh: {
+    gridCaption: '每个方格是一张输入图像，颜色代表模型给出的答案',
+    gridAria: (lit, max) =>
+      `图像与答案分布：每个方格是一张输入图像，颜色代表模型给出的答案；当前点亮 ${lit} 张图像，答案种类上限为 ${max} 种。`,
+    r1Footer: (blind, total) => `${blind}/${total} 个模型落入这个区间：分母涨到上千，答案空间仍停在这个量级。`,
+    r2DeltaNote: '两个零模型之间的差（real–real 减空白），与阈值无关；阈值只决定它们分居两侧还是落在同侧。',
+    r2Status: (state) =>
+      state === 'below'
+        ? '阈值低于两条读数：两者都算「低一致」。'
+        : state === 'above'
+          ? '阈值高于两条读数：两者都算「高一致」。'
+          : '阈值落在两条读数之间：空白与零模型被区分开，差值此刻可解释。',
+    r2Desc: (blank, real) =>
+      `两条横条共用 0–1 的 Jaccard 横轴；空白对照 ${blank}，real–real 零模型 ${real}。游标随阈值移动，两条读数落到同一侧时差值不再可解释。`,
+    r2Aria: (blank, real) => `${blank} 与 ${real} 在同一 Jaccard 刻度上的对比`,
+    r2Title: (blank, real) => `${blank} 与 ${real} 的 Jaccard 对比`,
+    r3CiNote: (lo, hi, unit) => `区间 [${lo}, ${hi}] ${unit}`.trim(),
+    r3PosNote: '阳性判读率同步上移。',
+    r3PrecisionNote: '精确率反向下降。',
+    r3PanelAria: (title, from, to, unit) => `${title}随对比度降低程度变化的曲线：从 ${from} 到 ${to} ${unit}`,
+    r3PanelDesc: (title, from, to, unit, xLabel) =>
+      `纵轴 ${title}（${from}–${to} ${unit}），横轴${xLabel}。游标随滑块移动，读数在面板上方同步更新。`,
+    r4Footer: (ratio) => `两个读数同时跳变，变化倍数 ${ratio}×：指标变化来自输出模式切换，而不是数值精度本身。`,
+    r4Status: (mode) => `当前输出模式：${mode}`,
+  },
+  en: {
+    gridCaption: 'Each square is one input image; its colour is the answer the model gave',
+    gridAria: (lit, max) =>
+      `Image–answer distribution: each square is one input image and its colour is the model's answer; ${lit} images are lit, with at most ${max} distinct answers.`,
+    r1Footer: (blind, total) =>
+      `${blind} of ${total} models fall in this range: the denominator grows into the thousands while the answer space stays at this order of magnitude.`,
+    r2DeltaNote: 'The gap between the two null models (real–real minus blank) is independent of the threshold; the threshold only decides whether they sit on the same side.',
+    r2Status: (state) =>
+      state === 'below'
+        ? 'Threshold below both readouts: both count as low agreement.'
+        : state === 'above'
+          ? 'Threshold above both readouts: both count as high agreement.'
+          : 'Threshold sits between the two readouts: blank and null are separated, so the gap is interpretable here.',
+    r2Desc: (blank, real) =>
+      `Both bars share a 0–1 Jaccard axis; blank control ${blank}, real-vs-real null ${real}. The cursor follows the threshold, and once both readouts fall on the same side the gap is no longer interpretable.`,
+    r2Aria: (blank, real) => `Comparison of ${blank} and ${real} on the same Jaccard scale`,
+    r2Title: (blank, real) => `${blank} versus ${real} Jaccard comparison`,
+    r3CiNote: (lo, hi, unit) => `interval [${lo}, ${hi}]${unit.length === 0 ? '' : ` ${unit}`}`,
+    r3PosNote: 'The positive-call rate shifts up at the same time.',
+    r3PrecisionNote: 'Precision falls in the opposite direction.',
+    r3PanelAria: (title, from, to, unit) =>
+      `Curve of ${title} against contrast reduction: from ${from} to ${to} ${unit}`,
+    r3PanelDesc: (title, from, to, unit, xLabel) =>
+      `Vertical axis ${title} (${from}–${to} ${unit}), horizontal axis ${xLabel}. The cursor follows the slider and the readout above the panel updates with it.`,
+    r4Footer: (ratio) =>
+      `Both readouts jump together, a ${ratio}× change: the metric moves with the output mode, not with numeric precision itself.`,
+    r4Status: (mode) => `Current output mode: ${mode}`,
+  },
+};
+
+/** 读数格式化：整数不带小数，小数按给定位数。 */
 function formatReadout(value: number, decimals: number): string {
-  return value.toFixed(decimals);
+  return formatNumber(value, decimals);
+}
+
+/** 「验证范围」：强度差异是四项反转之间最重要的一条区别，所以每条卡片都单独给一行。 */
+export interface ReversalScope {
+  level: 'full' | 'partial';
+  /** 冒号前的强度短语，例如「全六模型验证」。 */
+  label: string;
+  /** 冒号后的覆盖范围。 */
+  note: string;
 }
 
 /**
@@ -31,7 +140,7 @@ function LiveReadout({
   unit,
   className,
 }: {
-  source: ReturnType<typeof useMotionValue<number>>;
+  source: MotionValue<number>;
   decimals: number;
   unit: string;
   className?: string;
@@ -52,46 +161,238 @@ function LiveReadout({
   );
 }
 
-/** 原生 range 控件：样式全走 token，不引第三方滑块库。 */
-function RangeControl({
-  label,
-  hint,
-  min,
-  max,
-  step,
-  progress,
-}: {
+export interface LabSliderProps {
   label: string;
   hint: string;
   min: number;
   max: number;
   step: number;
-  progress: ReturnType<typeof useMotionValue<number>>;
-}): ReactNode {
+  unit: string;
+  decimals: number;
+  /** 0–1 的归一化进度；所有读数都从它派生。 */
+  progress: MotionValue<number>;
+  /** 初始值（复位用）。 */
+  initialValue: number;
+  resetLabel: string;
+}
+
+/**
+ * 实验台滑块：原生 range 没有刻度与单位，自绘一条即可。
+ *
+ * 三条硬约束：
+ * 1) 拖动只改 motion value，不 setState —— 拖 1,500 帧也只有 canvas 重画，没有整页重渲；
+ * 2) 方向键 / Home / End / PageUp / PageDown 与触屏等价，`aria-valuetext` 始终带单位；
+ * 3) 触摸热区 44 px（轨道只有 2 px 高，但热区是整个 h-11 容器）。
+ */
+function LabSlider({
+  label,
+  hint,
+  min,
+  max,
+  step,
+  unit,
+  decimals,
+  progress,
+  initialValue,
+  resetLabel,
+}: LabSliderProps): ReactNode {
+  const labelId = useId();
+  const hintId = useId();
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const valueRef = useRef<HTMLSpanElement | null>(null);
+  const dragging = useRef(false);
+  const [active, setActive] = useState(false);
+
+  const span = max - min === 0 ? 1 : max - min;
+  const initialRatio = (initialValue - min) / span;
+  const cursorLeft = useTransform(progress, (ratio) => `${(ratio * 100).toFixed(2)}%`);
+  const fillScale = useTransform(progress, (ratio) => ratio);
+
+  const valueText = useCallback(
+    (ratio: number): string => {
+      const raw = min + ratio * span;
+      const stepped = Math.round(raw / step) * step;
+      const value = Math.min(max, Math.max(min, stepped));
+      const text = formatReadout(value, decimals);
+      const withUnit = unit.length === 0 ? text : `${text} ${unit}`;
+
+      if (valueRef.current !== null) {
+        valueRef.current.textContent = withUnit;
+      }
+      if (trackRef.current !== null) {
+        trackRef.current.setAttribute('aria-valuenow', String(value));
+        trackRef.current.setAttribute('aria-valuetext', withUnit);
+      }
+
+      return withUnit;
+    },
+    [decimals, max, min, span, step, unit],
+  );
+
+  useEffect(() => {
+    valueText(progress.get());
+  }, [progress, valueText]);
+
+  const commitRatio = useCallback(
+    (ratio: number): void => {
+      progress.set(Math.min(1, Math.max(0, ratio)));
+    },
+    [progress],
+  );
+
+  const updateFromClientX = useCallback(
+    (clientX: number): void => {
+      const track = trackRef.current;
+      if (track === null) {
+        return;
+      }
+      const rect = track.getBoundingClientRect();
+      if (rect.width === 0) {
+        return;
+      }
+      commitRatio((clientX - rect.left) / rect.width);
+    },
+    [commitRatio],
+  );
+
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>): void => {
+    dragging.current = true;
+    setActive(true);
+    event.currentTarget.setPointerCapture(event.pointerId);
+    updateFromClientX(event.clientX);
+  };
+
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>): void => {
+    if (dragging.current) {
+      updateFromClientX(event.clientX);
+    }
+  };
+
+  const onPointerUp = (event: PointerEvent<HTMLDivElement>): void => {
+    dragging.current = false;
+    setActive(false);
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
+    const current = progress.get();
+    const stepRatio = step / span;
+    const big = Math.max(stepRatio, 0.1);
+
+    if (event.key === 'Home') {
+      event.preventDefault();
+      commitRatio(0);
+      return;
+    }
+    if (event.key === 'End') {
+      event.preventDefault();
+      commitRatio(1);
+      return;
+    }
+
+    const map: Record<string, number> = {
+      ArrowRight: stepRatio,
+      ArrowUp: stepRatio,
+      ArrowLeft: -stepRatio,
+      ArrowDown: -stepRatio,
+      PageUp: big,
+      PageDown: -big,
+    };
+    const delta = map[event.key];
+    if (delta === undefined) {
+      return;
+    }
+    event.preventDefault();
+    commitRatio(current + delta);
+  };
+
   return (
     <div className="flex flex-col gap-2">
-      <label className="flex flex-col gap-2">
-        <span className="text-sm font-medium text-fg">{label}</span>
-        <input
-          type="range"
-          min={min}
-          max={max}
-          step={step}
-          defaultValue={max}
-          onChange={(event) => {
-            const raw = Number.parseFloat(event.currentTarget.value);
-            const ratio = max === min ? 0 : (raw - min) / (max - min);
-            progress.set(ratio);
-          }}
-          className={cn(
-            'h-2 w-full cursor-ew-resize appearance-none rounded-full bg-surface-3',
-            'accent-brand',
-            'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
-          )}
-          aria-describedby={`${label}-hint`}
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <span id={labelId} className="text-sm font-medium text-fg">
+          {label}
+        </span>
+        <span className="flex items-baseline gap-2">
+          <span className="text-2xl font-semibold text-brand">
+            <span ref={valueRef} className="font-mono tabular">
+              {formatReadout(initialValue, decimals)}
+              {unit.length === 0 ? '' : ` ${unit}`}
+            </span>
+          </span>
+          <span className="label-num text-fg-subtle">
+            {formatReadout(min, decimals)}–{formatReadout(max, decimals)}
+            {unit.length === 0 ? '' : ` ${unit}`}
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              commitRatio(initialRatio);
+            }}
+            className="label-num rounded-xs px-1 text-fg-subtle transition-colors duration-fast hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+          >
+            {resetLabel}
+          </button>
+        </span>
+      </div>
+
+      <div
+        ref={trackRef}
+        role="slider"
+        tabIndex={0}
+        aria-labelledby={labelId}
+        aria-describedby={hintId}
+        aria-valuemin={min}
+        aria-valuemax={max}
+        aria-valuenow={initialValue}
+        aria-valuetext={unit.length === 0 ? formatReadout(initialValue, decimals) : `${formatReadout(initialValue, decimals)} ${unit}`}
+        aria-orientation="horizontal"
+        data-dragging={active ? 'true' : 'false'}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        onKeyDown={onKeyDown}
+        className="group relative flex h-11 cursor-ew-resize touch-pan-y items-center select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+      >
+        {/* 轨道 */}
+        <span aria-hidden="true" className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-surface-3" />
+        <motion.span
+          aria-hidden="true"
+          style={{ scaleX: fillScale }}
+          className="absolute inset-x-0 top-1/2 h-1 origin-left -translate-y-1/2 rounded-full bg-brand"
         />
-      </label>
-      <p id={`${label}-hint`} className="text-xs leading-relaxed text-fg-muted">
+
+        {/* 刻度：走过的部分点亮，给「拖到哪儿了」一个参照 */}
+        {Array.from({ length: TICKS + 1 }, (_, index) => {
+          const tickRatio = index / TICKS;
+          return (
+            <span
+              key={index}
+              aria-hidden="true"
+              style={{ left: `${(tickRatio * 100).toFixed(2)}%` }}
+              className={cn(
+                'absolute top-1/2 h-2 w-px -translate-x-1/2 -translate-y-1/2',
+                index % 4 === 0 ? 'bg-line-strong' : 'bg-line',
+              )}
+            />
+          );
+        })}
+
+        {/* 游标 */}
+        <motion.span
+          aria-hidden="true"
+          style={{ left: cursorLeft }}
+          className={cn(
+            'absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-brand bg-surface',
+            'shadow-card transition-shadow duration-fast',
+            active && 'shadow-[0_0_0_4px_var(--brand-soft)]',
+          )}
+        />
+      </div>
+
+      <p id={hintId} className="text-xs leading-relaxed text-fg-muted">
         {hint}
       </p>
     </div>
@@ -108,7 +409,7 @@ function ReadoutTile({
   tone,
 }: {
   label: string;
-  source: ReturnType<typeof useMotionValue<number>>;
+  source: MotionValue<number>;
   decimals: number;
   unit: string;
   note: string;
@@ -132,11 +433,27 @@ function ReadoutTile({
   );
 }
 
+/** 每条反转卡片底部的验证范围：徽标给强度，正文给覆盖边界。 */
+function ScopeRow({ scope, heading }: { scope: ReversalScope; heading: string }): ReactNode {
+  return (
+    <div className="flex flex-col gap-1.5 border-t border-line pt-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="eyebrow text-fg-subtle">{heading}</span>
+        <Badge variant={scope.level === 'full' ? 'ok' : 'warn'}>{scope.label}</Badge>
+      </div>
+      <p className="text-xs leading-relaxed text-fg-muted">{scope.note}</p>
+    </div>
+  );
+}
+
 /* ───────────────────────────────────────────────────────────────────────
    R1 响应性：分母越大，答案空间越不随之扩张
    ─────────────────────────────────────────────────────────────────────── */
 
 export interface R1Props {
+  locale: Locale;
+  code: string;
+  title: string;
   controlLabel: string;
   controlHint: string;
   controlUnit: string;
@@ -153,7 +470,9 @@ export interface R1Props {
   identicalLabel: string;
   identicalUnit: string;
   identicalNote: string;
-  scopeNote: string;
+  scope: ReversalScope;
+  resetLabel: string;
+  scopeHeading: string;
 }
 
 /**
@@ -164,10 +483,14 @@ function AnswerGrid({
   progress,
   totalImages,
   distinctMax,
+  caption,
+  describe,
 }: {
-  progress: ReturnType<typeof useMotionValue<number>>;
+  progress: MotionValue<number>;
   totalImages: number;
   distinctMax: number;
+  caption: string;
+  describe: (lit: string, max: string) => string;
 }): ReactNode {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -226,6 +549,9 @@ function AnswerGrid({
         context.fillStyle = active ? (palette[index % distinctMax] ?? idle) : idle;
         context.fillRect(x, y, Math.max(0.5, cell - gap), Math.max(0.5, cell - gap));
       }
+
+      // 屏幕阅读器读的是这一句：格子数在变，结论不变。
+      wrap.setAttribute('aria-label', describe(formatNumber(lit, 0), formatNumber(distinctMax, 0)));
     };
 
     resize();
@@ -247,16 +573,18 @@ function AnswerGrid({
       observer.disconnect();
       unsubscribe();
     };
-  }, [progress, totalImages, distinctMax]);
+  }, [progress, totalImages, distinctMax, describe]);
 
   return (
     <div
       ref={wrapRef}
+      role="img"
+      aria-label={describe(formatNumber(totalImages, 0), formatNumber(distinctMax, 0))}
       className="relative h-56 w-full overflow-hidden rounded-md border border-line bg-surface-2 sm:h-72"
     >
       <canvas ref={canvasRef} aria-hidden="true" className="size-full" />
-      <p className="pointer-events-none absolute bottom-2 left-3 font-mono text-[11px] text-fg-subtle">
-        每个方格是一张输入图像，颜色代表模型给出的答案
+      <p className="pointer-events-none absolute inset-x-3 bottom-2 text-[11px] leading-relaxed font-mono text-fg-subtle">
+        {caption}
       </p>
     </div>
   );
@@ -264,6 +592,7 @@ function AnswerGrid({
 
 export function R1Lab(props: R1Props): ReactNode {
   const progress = useMotionValue(1);
+  const copy = LAB_COPY[props.locale];
 
   const distinct = useTransform(progress, [0, 1], [props.distinctMin, props.distinctMax]);
   const identical = useTransform(progress, [0, 1], [props.identicalMaxPct, props.identicalMinPct]);
@@ -272,22 +601,32 @@ export function R1Lab(props: R1Props): ReactNode {
     <Card className="overflow-hidden">
       <CardHeader>
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="brand">P1</Badge>
-          <CardTitle>响应性：图像依赖度不可识别，而非为零</CardTitle>
+          <Badge variant="brand">{props.code}</Badge>
+          <CardTitle>{props.title}</CardTitle>
         </div>
-        <CardDescription>{props.scopeNote}</CardDescription>
+        <CardDescription>{props.scope.note}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
-        <RangeControl
+        <LabSlider
           label={props.controlLabel}
           hint={props.controlHint}
           min={0}
           max={props.totalImages}
           step={1}
+          unit={props.controlUnit}
+          decimals={0}
           progress={progress}
+          initialValue={props.totalImages}
+          resetLabel={props.resetLabel}
         />
 
-        <AnswerGrid progress={progress} totalImages={props.totalImages} distinctMax={props.distinctMax} />
+        <AnswerGrid
+          progress={progress}
+          totalImages={props.totalImages}
+          distinctMax={props.distinctMax}
+          caption={copy.gridCaption}
+          describe={copy.gridAria}
+        />
 
         <div className="grid gap-4 sm:grid-cols-2">
           <ReadoutTile
@@ -309,8 +648,10 @@ export function R1Lab(props: R1Props): ReactNode {
         </div>
 
         <p className="text-xs leading-relaxed text-fg-muted">
-          {props.modelsBlind}/{props.modelsTotal} 个模型落入这个区间：分母涨到上千，答案空间仍停在这个量级。
+          {copy.r1Footer(formatNumber(props.modelsBlind, 0), formatNumber(props.modelsTotal, 0))}
         </p>
+
+        <ScopeRow scope={props.scope} heading={props.scopeHeading} />
       </CardContent>
     </Card>
   );
@@ -322,58 +663,94 @@ R1Lab.displayName = 'R1Lab';
    ─────────────────────────────────────────────────────────────────────── */
 
 export interface R2Props {
+  locale: Locale;
+  code: string;
+  title: string;
   controlLabel: string;
   controlHint: string;
   blankJaccard: number;
   realRealJaccard: number;
+  /** Δnull 用登记值，不从两条读数的显示值相减，避免四舍五入后多出 0.001。 */
+  deltaNull: number;
   blankLabel: string;
   blankNote: string;
   realLabel: string;
   realNote: string;
   gapLabel: string;
   gapUnit: string;
-  scopeNote: string;
+  scope: ReversalScope;
+  resetLabel: string;
+  scopeHeading: string;
 }
 
 const R2_VIEW_WIDTH = 1000;
 const R2_BAR_HEIGHT = 28;
 const R2_LABEL_WIDTH = 150;
+const R2_TICK_COUNT = 4;
 
 export function R2Lab(props: R2Props): ReactNode {
   const progress = useMotionValue(0.5);
+  const copy = LAB_COPY[props.locale];
   const threshold = useTransform(progress, [0, 1], [0, 1]);
-  const gap = useTransform(threshold, [0, 1], [props.realRealJaccard - props.blankJaccard, 0]);
+  const statusRef = useRef<HTMLParagraphElement>(null);
 
   const blankX = (props.blankJaccard / 1) * (R2_VIEW_WIDTH - R2_LABEL_WIDTH);
   const realX = (props.realRealJaccard / 1) * (R2_VIEW_WIDTH - R2_LABEL_WIDTH);
   const cursorX = useTransform(threshold, (value) => R2_LABEL_WIDTH + value * (R2_VIEW_WIDTH - R2_LABEL_WIDTH));
 
+  const describeState = (value: number): string =>
+    value < props.blankJaccard
+      ? copy.r2Status('below')
+      : value > props.realRealJaccard
+        ? copy.r2Status('above')
+        : copy.r2Status('between');
+
+  useMotionValueEvent(progress, 'change', (ratio) => {
+    if (statusRef.current !== null) {
+      statusRef.current.textContent = describeState(ratio);
+    }
+  });
+
+  const initialThreshold = 0.5;
+
   return (
     <Card>
       <CardHeader>
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="accent">P2</Badge>
-          <CardTitle>零模型：空白对照的低值来自拒答模板</CardTitle>
+          <Badge variant="accent">{props.code}</Badge>
+          <CardTitle>{props.title}</CardTitle>
         </div>
-        <CardDescription>{props.scopeNote}</CardDescription>
+        <CardDescription>{props.scope.note}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
-        <RangeControl
+        <LabSlider
           label={props.controlLabel}
           hint={props.controlHint}
           min={0}
           max={1}
           step={0.001}
+          unit=""
+          decimals={3}
           progress={progress}
+          initialValue={initialThreshold}
+          resetLabel={props.resetLabel}
         />
+
+        {/* 拖动时真正需要看到的是「阈值把两条读数分开了没有」，一句静态状态比三条曲线都直观。 */}
+        <p ref={statusRef} aria-live="off" className="text-sm leading-relaxed text-fg">
+          {describeState(initialThreshold)}
+        </p>
 
         <svg
           role="img"
-          aria-label={`${props.blankLabel} 与 ${props.realLabel} 在同一 Jaccard 刻度上的对比`}
-          viewBox={`0 0 ${String(R2_VIEW_WIDTH)} ${String(R2_BAR_HEIGHT * 2 + 40)}`}
+          aria-label={copy.r2Aria(props.blankLabel, props.realLabel)}
+          viewBox={`0 0 ${String(R2_VIEW_WIDTH)} ${String(R2_BAR_HEIGHT * 2 + 64)}`}
           className="h-auto w-full"
         >
-          <title>{`${props.blankLabel} 与 ${props.realLabel} 的 Jaccard 对比`}</title>
+          <title>{copy.r2Title(props.blankLabel, props.realLabel)}</title>
+          <desc>
+            {copy.r2Desc(formatNumber(props.blankJaccard, 3), formatNumber(props.realRealJaccard, 3))}
+          </desc>
 
           <text x={0} y={R2_BAR_HEIGHT * 0.7} className="fill-fg-muted text-[12px]">
             {props.blankLabel}
@@ -407,43 +784,78 @@ export function R2Lab(props: R2Props): ReactNode {
             stroke="var(--brand)"
             strokeWidth={2}
           />
+
+          {/* 横轴：0–1 的刻度与轴名，读者不必猜条形长度对应的量纲 */}
           <line
             x1={R2_LABEL_WIDTH}
             x2={R2_VIEW_WIDTH}
-            y1={R2_BAR_HEIGHT * 2 + 20}
-            y2={R2_BAR_HEIGHT * 2 + 20}
+            y1={R2_BAR_HEIGHT * 2 + 24}
+            y2={R2_BAR_HEIGHT * 2 + 24}
             stroke="var(--line-strong)"
             strokeWidth={1}
           />
+          {Array.from({ length: R2_TICK_COUNT + 1 }, (_, index) => {
+            const ratio = index / R2_TICK_COUNT;
+            const x = R2_LABEL_WIDTH + ratio * (R2_VIEW_WIDTH - R2_LABEL_WIDTH);
+            return (
+              <g key={`r2-tick-${String(index)}`}>
+                <line
+                  x1={x}
+                  x2={x}
+                  y1={R2_BAR_HEIGHT * 2 + 24}
+                  y2={R2_BAR_HEIGHT * 2 + 30}
+                  stroke="var(--line-strong)"
+                  strokeWidth={1}
+                />
+                <text
+                  x={x}
+                  y={R2_BAR_HEIGHT * 2 + 46}
+                  textAnchor="middle"
+                  className="fill-fg-subtle font-mono text-[11px]"
+                >
+                  {formatNumber(ratio, 2)}
+                </text>
+              </g>
+            );
+          })}
+          <text
+            x={R2_LABEL_WIDTH + (R2_VIEW_WIDTH - R2_LABEL_WIDTH) / 2}
+            y={R2_BAR_HEIGHT * 2 + 62}
+            textAnchor="middle"
+            className="fill-fg-muted font-mono text-[11px]"
+          >
+            Jaccard
+          </text>
         </svg>
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="surface-card flex flex-col gap-2 p-4">
-            <span className="eyebrow text-fg-subtle">
-              {props.blankLabel}
-            </span>
-            <p className="font-mono text-2xl font-semibold text-danger tabular">{props.blankJaccard}</p>
+            <span className="eyebrow text-fg-subtle">{props.blankLabel}</span>
+            <p className="font-mono text-2xl font-semibold text-danger tabular">
+              {formatNumber(props.blankJaccard, 3)}
+            </p>
             <p className="text-xs leading-relaxed text-fg-muted">{props.blankNote}</p>
           </div>
           <div className="surface-card flex flex-col gap-2 p-4">
-            <span className="eyebrow text-fg-subtle">
-              {props.realLabel}
-            </span>
-            <p className="font-mono text-2xl font-semibold text-brand tabular">{props.realRealJaccard}</p>
+            <span className="eyebrow text-fg-subtle">{props.realLabel}</span>
+            <p className="font-mono text-2xl font-semibold text-brand tabular">
+              {formatNumber(props.realRealJaccard, 3)}
+            </p>
             <p className="text-xs leading-relaxed text-fg-muted">{props.realNote}</p>
           </div>
           <div className="surface-card flex flex-col gap-2 p-4">
-            <span className="eyebrow text-fg-subtle">
-              {props.gapLabel}
-            </span>
+            <span className="eyebrow text-fg-subtle">{props.gapLabel}</span>
             <p className="text-2xl font-semibold text-fg">
-              <LiveReadout source={gap} decimals={3} unit={props.gapUnit} />
+              <span className="font-mono tabular">{formatNumber(props.deltaNull, 3)}</span>
+              {props.gapUnit.length === 0 ? null : (
+                <span className="ml-1 text-sm text-fg-muted">{props.gapUnit}</span>
+              )}
             </p>
-            <p className="text-xs leading-relaxed text-fg-muted">
-              阈值继续往右拖，两个读数就落到同一侧，差值不再可解释。
-            </p>
+            <p className="text-xs leading-relaxed text-fg-muted">{copy.r2DeltaNote}</p>
           </div>
         </div>
+
+        <ScopeRow scope={props.scope} heading={props.scopeHeading} />
       </CardContent>
     </Card>
   );
@@ -455,6 +867,9 @@ R2Lab.displayName = 'R2Lab';
    ─────────────────────────────────────────────────────────────────────── */
 
 export interface R3Props {
+  locale: Locale;
+  code: string;
+  title: string;
   controlLabel: string;
   controlHint: string;
   controlUnit: string;
@@ -475,13 +890,16 @@ export interface R3Props {
   fpLabel: string;
   fpUnit: string;
   fpNote: string;
-  scopeNote: string;
+  scope: ReversalScope;
+  resetLabel: string;
+  scopeHeading: string;
 }
 
 const R3_VIEW_WIDTH = 1000;
-const R3_PANEL_HEIGHT = 132;
+const R3_PANEL_HEIGHT = 148;
 const R3_PAD = 24;
 const R3_LABEL_GUTTER = 108;
+const R3_X_TICKS = 4;
 
 /**
  * 召回增益与假阳性各有自己的量纲（pp vs 绝对计数），
@@ -496,17 +914,22 @@ function R3Panel({
   decimals,
   unit,
   tone,
+  xLabel,
+  copy,
 }: {
   title: string;
-  progress: ReturnType<typeof useMotionValue<number>>;
+  progress: MotionValue<number>;
   from: number;
   to: number;
   decimals: number;
   unit: string;
   tone: 'var(--data-1)' | 'var(--data-4)';
+  xLabel: string;
+  copy: (typeof LAB_COPY)[Locale];
 }): ReactNode {
   const plotWidth = R3_VIEW_WIDTH - R3_PAD * 2 - R3_LABEL_GUTTER;
   const plotHeight = R3_PANEL_HEIGHT - R3_PAD * 2;
+
   const originX = R3_PAD + R3_LABEL_GUTTER;
 
   const toX = (ratio: number): number => originX + ratio * plotWidth;
@@ -526,11 +949,25 @@ function R3Panel({
       </div>
       <svg
         role="img"
-        aria-label={`${title}随对比度降低程度变化的曲线`}
+        aria-label={copy.r3PanelAria(
+          title,
+          formatNumber(from, decimals),
+          formatNumber(to, decimals),
+          unit,
+        )}
         viewBox={`0 0 ${String(R3_VIEW_WIDTH)} ${String(R3_PANEL_HEIGHT)}`}
         className="h-auto w-full"
       >
-        <title>{`${title}随对比度降低程度变化`}</title>
+        <title>{title}</title>
+        <desc>
+          {copy.r3PanelDesc(
+            title,
+            formatNumber(from, decimals),
+            formatNumber(to, decimals),
+            unit,
+            xLabel,
+          )}
+        </desc>
         <line
           x1={originX}
           x2={R3_VIEW_WIDTH - R3_PAD}
@@ -540,10 +977,34 @@ function R3Panel({
           strokeWidth={1}
         />
         <text x={R3_PAD} y={R3_PAD + 10} className="fill-fg-subtle font-mono text-[11px]">
-          {to.toFixed(decimals)}
+          {formatNumber(to, decimals)}
         </text>
         <text x={R3_PAD} y={R3_PANEL_HEIGHT - R3_PAD} className="fill-fg-subtle font-mono text-[11px]">
-          {from.toFixed(decimals)}
+          {formatNumber(from, decimals)}
+        </text>
+        {/* 横轴刻度 */}
+        {Array.from({ length: R3_X_TICKS + 1 }, (_, index) => {
+          const ratio = index / R3_X_TICKS;
+          const x = toX(ratio);
+          return (
+            <text
+              key={`r3-tick-${String(index)}`}
+              x={x}
+              y={R3_PANEL_HEIGHT - R3_PAD + 14}
+              textAnchor="middle"
+              className="fill-fg-subtle font-mono text-[10px]"
+            >
+              {formatNumber(ratio * 100, 0)}%
+            </text>
+          );
+        })}
+        <text
+          x={originX + plotWidth / 2}
+          y={R3_PANEL_HEIGHT - 1}
+          textAnchor="middle"
+          className="fill-fg-muted font-mono text-[10px]"
+        >
+          {xLabel}
         </text>
         <path
           d={`M${String(toX(0))} ${String(toY(0))}L${String(toX(1))} ${String(toY(1))}`}
@@ -567,6 +1028,7 @@ function R3Panel({
 
 export function R3Lab(props: R3Props): ReactNode {
   const progress = useMotionValue(1);
+  const copy = LAB_COPY[props.locale];
 
   const deltaRecall = useTransform(progress, [0, 1], [0, props.deltaRecallMaxPp]);
   const deltaPosRate = useTransform(progress, [0, 1], [0, props.deltaPosRateMaxPp]);
@@ -577,19 +1039,23 @@ export function R3Lab(props: R3Props): ReactNode {
     <Card>
       <CardHeader>
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="warn">P3</Badge>
-          <CardTitle>操作点：只看召回就会把结论读反</CardTitle>
+          <Badge variant="warn">{props.code}</Badge>
+          <CardTitle>{props.title}</CardTitle>
         </div>
-        <CardDescription>{props.scopeNote}</CardDescription>
+        <CardDescription>{props.scope.note}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
-        <RangeControl
+        <LabSlider
           label={props.controlLabel}
           hint={props.controlHint}
           min={0}
           max={100}
           step={1}
+          unit={props.controlUnit}
+          decimals={0}
           progress={progress}
+          initialValue={100}
+          resetLabel={props.resetLabel}
         />
 
         <div className="flex flex-col gap-6">
@@ -601,6 +1067,8 @@ export function R3Lab(props: R3Props): ReactNode {
             decimals={2}
             unit={props.recallUnit}
             tone="var(--data-1)"
+            xLabel={`${props.controlLabel} ${props.controlUnit}`}
+            copy={copy}
           />
           <R3Panel
             title={props.fpLabel}
@@ -610,6 +1078,8 @@ export function R3Lab(props: R3Props): ReactNode {
             decimals={0}
             unit={props.fpUnit}
             tone="var(--data-4)"
+            xLabel={`${props.controlLabel} ${props.controlUnit}`}
+            copy={copy}
           />
         </div>
 
@@ -619,7 +1089,11 @@ export function R3Lab(props: R3Props): ReactNode {
             source={deltaRecall}
             decimals={2}
             unit={props.recallUnit}
-            note={`区间 [${String(props.deltaRecallCiLo)}, ${String(props.deltaRecallCiHi)}]`}
+            note={copy.r3CiNote(
+              formatNumber(props.deltaRecallCiLo, 2),
+              formatNumber(props.deltaRecallCiHi, 2),
+              props.recallUnit,
+            )}
             tone="brand"
           />
           <ReadoutTile
@@ -627,7 +1101,7 @@ export function R3Lab(props: R3Props): ReactNode {
             source={deltaPosRate}
             decimals={2}
             unit={props.posRateUnit}
-            note="阳性判读率同步上移。"
+            note={copy.r3PosNote}
             tone="accent"
           />
           <ReadoutTile
@@ -635,7 +1109,7 @@ export function R3Lab(props: R3Props): ReactNode {
             source={deltaPrecision}
             decimals={2}
             unit={props.precisionUnit}
-            note="精确率反向下降。"
+            note={copy.r3PrecisionNote}
             tone="warn"
           />
           <ReadoutTile
@@ -647,6 +1121,8 @@ export function R3Lab(props: R3Props): ReactNode {
             tone="danger"
           />
         </div>
+
+        <ScopeRow scope={props.scope} heading={props.scopeHeading} />
       </CardContent>
     </Card>
   );
@@ -658,6 +1134,9 @@ R3Lab.displayName = 'R3Lab';
    ─────────────────────────────────────────────────────────────────────── */
 
 export interface R4Props {
+  locale: Locale;
+  code: string;
+  title: string;
   controlLabel: string;
   controlHint: string;
   option4bitLabel: string;
@@ -672,12 +1151,15 @@ export interface R4Props {
   reasoningNote: string;
   reasoning4bitPct: number;
   reasoningBf16Pct: number;
-  scopeNote: string;
+  scope: ReversalScope;
+  resetLabel: string;
+  scopeHeading: string;
 }
 
 export function R4Lab(props: R4Props): ReactNode {
   const [mode, setMode] = useState<'4bit' | 'bf16'>('4bit');
   const bf16 = mode === 'bf16';
+  const copy = LAB_COPY[props.locale];
 
   // 弹簧承载的是「切换进度」，读数由它映射到真实指标值，避免把进度本身当数值显示。
   const vrsProgress = useSpring(bf16 ? 1 : 0, SPRING);
@@ -690,14 +1172,17 @@ export function R4Lab(props: R4Props): ReactNode {
     reasoningProgress.set(bf16 ? 1 : 0);
   }, [bf16, vrsProgress, reasoningProgress]);
 
+  const vrsValue = bf16 ? props.vrsBf16 : props.vrs4bit;
+  const reasoningValue = bf16 ? props.reasoningBf16Pct : props.reasoning4bitPct;
+
   return (
     <Card>
       <CardHeader>
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="danger">P4</Badge>
-          <CardTitle>契约与输出模式：量化位宽改变的是输出体制</CardTitle>
+          <Badge variant="danger">{props.code}</Badge>
+          <CardTitle>{props.title}</CardTitle>
         </div>
-        <CardDescription>{props.scopeNote}</CardDescription>
+        <CardDescription>{props.scope.note}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
         <div className="flex flex-wrap items-center gap-4">
@@ -713,20 +1198,30 @@ export function R4Lab(props: R4Props): ReactNode {
             />
             <span className={cn('text-sm', bf16 ? 'text-fg' : 'text-fg-muted')}>{props.optionBf16Label}</span>
           </div>
+          <span role="status" aria-live="polite" className="text-xs text-fg-subtle">
+            {copy.r4Status(bf16 ? props.optionBf16Label : props.option4bitLabel)}
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              setMode('4bit');
+            }}
+            className="label-num rounded-xs px-1 text-fg-subtle transition-colors duration-fast hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+          >
+            {props.resetLabel}
+          </button>
         </div>
         <p className="text-xs leading-relaxed text-fg-muted">{props.controlHint}</p>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="surface-card flex items-center gap-5 p-5">
             <ProgressRing
-              value={bf16 ? props.vrsBf16 * 100 : props.vrs4bit * 100}
-              label={props.vrsLabel}
+              value={vrsValue * 100}
+              label={`${props.vrsLabel} ${formatNumber(vrsValue, 3)}`}
               tone={bf16 ? 'danger' : 'brand'}
             />
             <div className="flex flex-col gap-1.5">
-              <span className="eyebrow text-fg-subtle">
-                {props.vrsLabel}
-              </span>
+              <span className="eyebrow text-fg-subtle">{props.vrsLabel}</span>
               <p className="text-2xl font-semibold text-fg">
                 <LiveReadout source={vrs} decimals={3} unit="" />
               </p>
@@ -736,14 +1231,12 @@ export function R4Lab(props: R4Props): ReactNode {
 
           <div className="surface-card flex items-center gap-5 p-5">
             <ProgressRing
-              value={bf16 ? props.reasoningBf16Pct : props.reasoning4bitPct}
-              label={props.reasoningLabel}
+              value={reasoningValue}
+              label={`${props.reasoningLabel} ${formatNumber(reasoningValue, 2)} ${props.reasoningUnit}`}
               tone={bf16 ? 'warn' : 'brand'}
             />
             <div className="flex flex-col gap-1.5">
-              <span className="eyebrow text-fg-subtle">
-                {props.reasoningLabel}
-              </span>
+              <span className="eyebrow text-fg-subtle">{props.reasoningLabel}</span>
               <p className="text-2xl font-semibold text-fg">
                 <LiveReadout source={reasoning} decimals={2} unit={props.reasoningUnit} />
               </p>
@@ -753,8 +1246,10 @@ export function R4Lab(props: R4Props): ReactNode {
         </div>
 
         <p className="text-xs leading-relaxed text-fg-muted">
-          两个读数同时跳变，变化倍数 {props.vrsRatio}×：指标变化来自输出模式切换，而不是数值精度本身。
+          {copy.r4Footer(formatNumber(props.vrsRatio, 2))}
         </p>
+
+        <ScopeRow scope={props.scope} heading={props.scopeHeading} />
       </CardContent>
     </Card>
   );
@@ -771,18 +1266,62 @@ export interface ReversalLabProps {
   r3: R3Props;
   r4: R4Props;
   intro: string;
-  scopeHeading: string;
+  /** 强度对照表的列名。 */
+  matrixLabels: { reversal: string; strength: string; coverage: string; caption: string };
 }
 
-export function ReversalLab({ r1, r2, r3, r4, intro, scopeHeading }: ReversalLabProps): ReactNode {
+export function ReversalLab({ r1, r2, r3, r4, intro, matrixLabels }: ReversalLabProps): ReactNode {
+  const reduced = useReducedMotion() === true;
+  const rows = [r1, r2, r3, r4];
+
   return (
     <div className="relative flex flex-col gap-10">
       <GridBackdrop className="pointer-events-none absolute inset-0 -z-10 opacity-40" aria-hidden="true" />
       <p className="max-w-3xl text-base leading-relaxed text-fg-muted">{intro}</p>
 
+      {/* 四项强度对照：两项全六模型、两项部分检查点，先读表再拖滑块。 */}
+      <div className="surface-card overflow-hidden">
+        <table className="w-full border-collapse text-sm">
+          <caption className="px-4 pt-4 pb-2 text-left text-xs leading-relaxed text-fg-subtle">
+            {matrixLabels.caption}
+          </caption>
+          <thead>
+            <tr className="border-b border-line">
+              <th scope="col" className="px-4 py-2 text-left font-medium text-fg-muted">
+                {matrixLabels.reversal}
+              </th>
+              <th scope="col" className="px-4 py-2 text-left font-medium text-fg-muted">
+                {matrixLabels.strength}
+              </th>
+              <th scope="col" className="hidden px-4 py-2 text-left font-medium text-fg-muted sm:table-cell">
+                {matrixLabels.coverage}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.code} className="border-b border-line last:border-b-0">
+                <th scope="row" className="px-4 py-2.5 text-left align-top">
+                  <span className="label-num mr-2 text-fg-subtle">{row.code}</span>
+                  <span className="font-medium text-fg">{row.title}</span>
+                </th>
+                <td className="px-4 py-2.5 align-top">
+                  <Badge variant={row.scope.level === 'full' ? 'ok' : 'warn'}>{row.scope.label}</Badge>
+                </td>
+                <td className="hidden px-4 py-2.5 align-top text-xs leading-relaxed text-fg-muted sm:table-cell">
+                  {row.scope.note}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        id="r1"
+        className="scroll-mt-24"
+        initial={reduced ? false : { opacity: 0, y: 18 }}
+        whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-12% 0px' }}
         transition={{ duration: 0.55, ease: EASE }}
       >
@@ -790,8 +1329,10 @@ export function ReversalLab({ r1, r2, r3, r4, intro, scopeHeading }: ReversalLab
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        id="r2"
+        className="scroll-mt-24"
+        initial={reduced ? false : { opacity: 0, y: 18 }}
+        whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-12% 0px' }}
         transition={{ duration: 0.55, ease: EASE }}
       >
@@ -799,8 +1340,10 @@ export function ReversalLab({ r1, r2, r3, r4, intro, scopeHeading }: ReversalLab
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        id="r3"
+        className="scroll-mt-24"
+        initial={reduced ? false : { opacity: 0, y: 18 }}
+        whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-12% 0px' }}
         transition={{ duration: 0.55, ease: EASE }}
       >
@@ -808,29 +1351,15 @@ export function ReversalLab({ r1, r2, r3, r4, intro, scopeHeading }: ReversalLab
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        id="r4"
+        className="scroll-mt-24"
+        initial={reduced ? false : { opacity: 0, y: 18 }}
+        whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-12% 0px' }}
         transition={{ duration: 0.55, ease: EASE }}
       >
         <R4Lab {...r4} />
       </motion.div>
-
-      <section aria-labelledby="reversal-scope-heading" className="surface-card flex flex-col gap-3 p-6">
-        <h2 id="reversal-scope-heading" className="font-serif text-xl font-semibold text-fg">
-          {scopeHeading}
-        </h2>
-        <ul className="flex flex-col gap-2 text-sm leading-relaxed text-fg-muted">
-          {[r1.scopeNote, r2.scopeNote, r3.scopeNote, r4.scopeNote].map((note, index) => (
-            <li key={String(index)} className="flex gap-3">
-              <span aria-hidden="true" className="font-mono text-xs text-fg-subtle">
-                P{String(index + 1)}
-              </span>
-              <span>{note}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
     </div>
   );
 }

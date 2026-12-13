@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { FilterGroup } from '@/components/ui/filter-group';
 import { setContentStatusAction, restoreRevisionAction } from '@/app/actions/admin/content';
 import type { Content, ContentRevision, ContentStatus } from '@/lib/shared/types';
 
@@ -16,6 +16,7 @@ export interface ContentManagerProps {
   revisions: Record<number, ContentRevision[]>;
   labels: {
     empty: string;
+    emptyDescription: string;
     draft: string;
     published: string;
     archived: string;
@@ -25,6 +26,8 @@ export interface ContentManagerProps {
     restore: string;
     failed: string;
     all: string;
+    /** 这组筛选在筛什么，读屏念给整组听。 */
+    filterBy: string;
   };
 }
 
@@ -55,27 +58,22 @@ export function ContentManager({ contents, revisions, labels }: ContentManagerPr
   };
 
   if (contents.length === 0) {
-    return <EmptyState title={labels.empty} description="内容由后台写入后在这里管理。" />;
+    return <EmptyState title={labels.empty} description={labels.emptyDescription} />;
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <Tabs
+    <div className="flex flex-col gap-6" aria-busy={pending}>
+      <FilterGroup
+        label={labels.filterBy}
         value={filter}
-        onValueChange={(next) => {
-          setFilter(next as 'all' | ContentStatus);
+        onChange={(next) => {
+          setFilter(next as never);
         }}
-      >
-        <TabsList>
-          <TabsTrigger value="all">{labels.all}</TabsTrigger>
-          <TabsTrigger value="draft">{labels.draft}</TabsTrigger>
-          <TabsTrigger value="published">{labels.published}</TabsTrigger>
-          <TabsTrigger value="archived">{labels.archived}</TabsTrigger>
-        </TabsList>
-      </Tabs>
+        items={[{ value: 'all', label: labels.all }, { value: 'draft', label: labels.draft }, { value: 'published', label: labels.published }, { value: 'archived', label: labels.archived }]}
+      />
 
       {error === null ? null : (
-        <p role="status" className="text-sm text-danger">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}
@@ -112,6 +110,7 @@ export function ContentManager({ contents, revisions, labels }: ContentManagerPr
                       variant="secondary"
                       size="sm"
                       disabled={pending}
+                      aria-label={`${labels.archive} — ${content.title}`}
                       onClick={() => {
                         run(async () => setContentStatusAction({ id: content.id, status: 'archived' }));
                       }}
@@ -124,6 +123,7 @@ export function ContentManager({ contents, revisions, labels }: ContentManagerPr
                       variant="primary"
                       size="sm"
                       disabled={pending}
+                      aria-label={`${labels.publish} — ${content.title}`}
                       onClick={() => {
                         run(async () => setContentStatusAction({ id: content.id, status: 'published' }));
                       }}
@@ -141,6 +141,7 @@ export function ContentManager({ contents, revisions, labels }: ContentManagerPr
                       setOpenId(open ? null : content.id);
                     }}
                     aria-expanded={open}
+                    aria-label={`${labels.revisions} — ${content.title}`}
                   >
                     {labels.revisions}
                     <span className="font-mono text-xs">({list.length})</span>
@@ -164,6 +165,7 @@ export function ContentManager({ contents, revisions, labels }: ContentManagerPr
                           variant="secondary"
                           size="sm"
                           disabled={pending}
+                          aria-label={`${labels.restore} — v${String(revision.version)}`}
                           onClick={() => {
                             run(async () =>
                               restoreRevisionAction({ contentId: content.id, version: revision.version }),

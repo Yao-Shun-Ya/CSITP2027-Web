@@ -20,9 +20,11 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { getFigures, getReversals, getSite, getTimeline, type Figure } from '@/lib/content';
 import { getFolios, type FolioPathId } from '@/lib/folio';
-import { formatClaim } from '@/lib/claims';
+import { formatClaim, getClaim, type ClaimId } from '@/lib/claims';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
+import type { Locale } from '@/lib/i18n/config';
 import { DenominatorLens } from './_components/DenominatorLens';
+import { getHomeCopy } from './_components/homeCopy';
 
 const FIGURE_FILES = ['fig01_four_reversals', 'fig02_responsiveness', 'fig05_blank_null'] as const;
 
@@ -39,6 +41,13 @@ const DENOMINATOR_IDS = [
   'calls.six_plus_seventh',
   'calls.delivered_cells',
   'calls.known_requests_lower_bound',
+] as const;
+
+/** 首页三大数字：只放能撑住首屏结论的三条口径。 */
+const STAT_IDS = [
+  'calls.six_model_matrix',
+  'calls.delivered_cells',
+  'calls.mgd_perturbation_trials',
 ] as const;
 
 /** 首页只放六个关键节点；完整时间线在 /milestones。 */
@@ -58,6 +67,32 @@ const CATEGORY_KEYS = {
   milestone: 'milestones.category.milestone',
   publication: 'milestones.category.publication',
 } as const;
+
+/**
+ * formatClaim 把「数字 + 单位」拼成一句；版式上数字要等宽、单位要降一档，
+ * 所以这里把同一份口径拆成两段。数字仍然只从 formatClaim 来，不写任何字面量。
+ */
+function splitClaim(id: ClaimId, locale: Locale): { value: string; unit: string } {
+  const unit = getClaim(id, locale).unitLabel[locale];
+  const full = formatClaim(id, locale);
+
+  if (unit.length === 0) {
+    return { value: full, unit: '' };
+  }
+
+  return {
+    value: full.endsWith(unit) ? full.slice(0, full.length - unit.length).trimEnd() : full,
+    unit,
+  };
+}
+
+/** 图上关键量：每条都取自带口径的 claim，不在纸上写死。 */
+function figureMetrics(figure: Figure, locale: Locale): { label: string; value: string }[] {
+  return figure.relatedClaims.slice(0, 2).map((id) => {
+    const claimId = id as ClaimId;
+    return { label: getClaim(claimId, locale).label[locale], value: formatClaim(claimId, locale) };
+  });
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const [site, t] = await Promise.all([getSite(), getServerDictionary()]);
@@ -92,12 +127,23 @@ export default async function HomePage(): Promise<React.ReactElement> {
     getTimeline(),
   ]);
 
+  const copy = getHomeCopy(locale);
+  /** 短标签（两三个字、只在这一页用）就地取词，避免给 homeCopy 灌一堆碎片。 */
+  const pick = (zh: string, en: string): string => (locale === 'en' ? en : zh);
+
   const folios = getFolios();
   const home = folios[0];
   const wall = pickFigures(figures);
   const keyTimeline = KEY_TIMELINE_IDS.map((id) => timeline.find((item) => item.id === id)).filter(
     (item): item is NonNullable<typeof item> => item !== undefined,
   );
+
+  const homeStats = STAT_IDS.map((id, index) => ({
+    id,
+    ...splitClaim(id, locale),
+    label: copy.stats.labels[index] ?? '',
+    note: copy.stats.notes[index] ?? '',
+  }));
 
   const toCard = (folio: (typeof folios)[number]) => ({
     no: folio.no,
@@ -143,34 +189,55 @@ export default async function HomePage(): Promise<React.ReactElement> {
   ];
 
   const aside = (
-    <Marginalia title="怎么读这一卷">
-      <MarginalNote term="入口">
+    <Marginalia title={t['seal.howToRead']}>
+      <MarginalNote term={pick('入口', 'Entry')}>
         <OnboardingTrigger />
       </MarginalNote>
-      <MarginalNote term="独立性">12 卷各自独立，不是一条连续的长文。</MarginalNote>
-      <MarginalNote term="口径">
-        页面上每个数字都经 <code className="label-num">lib/claims</code> 输出，并带着它的口径与禁止用法。
+      <MarginalNote term={t['common.scope']}>
+        {locale === 'en' ? (
+          <>
+            Every number on this page is emitted by <code className="label-num">lib/claims</code>{' '}
+            together with its scope and its forbidden uses.
+          </>
+        ) : (
+          <>
+            页面上每个数字都经 <code className="label-num">lib/claims</code>{' '}
+            输出，并带着它的口径与禁止用法。
+          </>
+        )}
       </MarginalNote>
-      <MarginalNote term="当前状态">{site.project.status.zh}</MarginalNote>
+      <MarginalNote term={pick('当前状态', 'Status')}>{site.project.status[locale]}</MarginalNote>
     </Marginalia>
   );
 
   return (
     <FolioLayout aside={aside} toc={toc} folioNo={home?.no} folioTitle={home?.title[locale]}>
-      {/* 首屏：左文右灯箱 */}
+      {/* 首屏：左文右灯箱。三件事按顺序答：这是什么 / 怎么读 / 下一步点哪里。 */}
       <section className="flex flex-col gap-8 pt-8 pb-10 lg:pt-12">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="flex flex-col gap-6 lg:col-span-6">
+          <div className="flex flex-col gap-5 lg:col-span-6">
             <p className="flex items-center gap-3 eyebrow text-brand">
-              <span className="label-num text-fg-subtle">卷 00</span>
+              <span className="label-num text-fg-subtle">
+                {pick('卷', 'Vol.')} {home?.no}
+              </span>
               <span aria-hidden="true" className="h-px w-8 bg-rule" />
               {home?.title[locale]}
             </p>
+
             <h1 className="font-serif text-4xl leading-[1.25] font-bold text-fg">
               {t['home.hero.title']}
             </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-fg-muted">{site.description.zh}</p>
-            <div className="flex flex-wrap items-center gap-3">
+
+            {/* 怎么读：12 卷组织方式。原来只藏在右栏边注里，现在早于正文出现。 */}
+            <p className="flex max-w-xl items-start gap-2.5 text-sm leading-relaxed text-fg-muted">
+              <span aria-hidden="true" className="mt-[0.6em] h-px w-4 shrink-0 bg-rule" />
+              {copy.hero.readingGuide}
+            </p>
+
+            {/* 这是什么：项目性质 / 研究对象 / 产出是什么，一句说清。 */}
+            <p className="max-w-xl text-lg leading-relaxed text-fg">{copy.hero.positioning}</p>
+
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <Button asChild size="lg">
                 <Link href="/research">
                   {t['home.hero.cta.research']}
@@ -180,41 +247,71 @@ export default async function HomePage(): Promise<React.ReactElement> {
               <Button asChild variant="secondary" size="lg">
                 <Link href="/reversals">{t['home.hero.cta.reversals']}</Link>
               </Button>
+              <Link
+                href="/verify"
+                className="tick-hover inline-flex items-center gap-1.5 text-sm font-medium text-brand"
+              >
+                {t['home.hero.cta.verify']}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
             </div>
+
+            {/* 三句话结论：不点开也能读到，点了能收起。 */}
+            <details className="group max-w-xl border-t border-line pt-4" open>
+              <summary className="flex cursor-pointer list-none items-center gap-2 eyebrow text-fg-subtle transition-colors duration-fast hover:text-brand [&::-webkit-details-marker]:hidden">
+                <span aria-hidden="true" className="label-num text-brand group-open:hidden">
+                  {pick('＋', '+')}
+                </span>
+                <span aria-hidden="true" className="label-num hidden text-brand group-open:inline">
+                  {pick('－', '−')}
+                </span>
+                {copy.hero.summaryTitle}
+              </summary>
+              <dl className="mt-3 flex flex-col gap-2.5">
+                {copy.hero.summary.map((line) => (
+                  <div key={line.term} className="flex flex-col gap-0.5 sm:flex-row sm:gap-4">
+                    <dt className="eyebrow shrink-0 text-fg-subtle sm:w-24 sm:pt-px">{line.term}</dt>
+                    <dd className="text-sm leading-relaxed text-fg-muted">{line.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
           </div>
+
           <div className="lg:col-span-6">
             <HeroLightbox />
           </div>
         </div>
 
-        {/* 大字数据行：数字直接排在版面上，不装进卡片 */}
-        <dl className="grid gap-6 border-t border-line pt-6 sm:grid-cols-3">
-          <div className="flex flex-col gap-1">
-            <dt className="eyebrow text-fg-subtle">六模型主矩阵交付 cell</dt>
-            <dd className="font-serif text-3xl font-bold text-fg tabular">
-              {formatClaim('calls.six_model_matrix', locale)}
-            </dd>
-            <p className="text-xs leading-relaxed text-fg-muted">口径：不含仅做报告生成的第七模型</p>
-          </div>
-          <div className="flex flex-col gap-1">
-            <dt className="eyebrow text-fg-subtle">全臂交付唯一 cell</dt>
-            <dd className="font-serif text-3xl font-bold text-fg tabular">
-              {formatClaim('calls.delivered_cells', locale)}
-            </dd>
-            <p className="text-xs leading-relaxed text-fg-muted">交付单元数，不是调用次数</p>
-          </div>
-          <div className="flex flex-col gap-1">
-            <dt className="eyebrow text-fg-subtle">MGD 受控扰动试验</dt>
-            <dd className="font-serif text-3xl font-bold text-fg tabular">
-              {formatClaim('calls.mgd_perturbation_trials', locale)}
-            </dd>
-            <p className="text-xs leading-relaxed text-fg-muted">17 类扰动施加于真值掩膜</p>
-          </div>
+        {/* 大字数据行：数字直接排在版面上，不装进卡片。
+            三列都 items-start + 数字行固定最小高度，副注起点才对得齐。 */}
+        <dl className="grid items-start gap-x-6 gap-y-5 border-t border-line pt-6 sm:grid-cols-3">
+          {homeStats.map((stat) => (
+            <div key={stat.id} className="flex min-w-0 flex-col gap-1.5">
+              <dt className="eyebrow text-fg-subtle">{stat.label}</dt>
+              {/* 口径说明必须落在 dd 里：<dl> 只允许直接出现 dt/dd/div，
+                  把 <p> 放进这个 div 会让 axe 判 definition-list 违规。 */}
+              <dd className="flex min-h-[3.5rem] flex-wrap items-baseline gap-x-1.5 text-fg">
+                <span className="label-num text-3xl leading-none whitespace-nowrap">{stat.value}</span>
+                {stat.unit === '' ? null : (
+                  <span className="text-base text-fg-muted">{stat.unit}</span>
+                )}
+                <span className="w-full text-xs leading-relaxed text-fg-muted">{stat.note}</span>
+              </dd>
+            </div>
+          ))}
         </dl>
       </section>
 
       {/* 01 索引 */}
-      <Section id="index" index="01" tier="lg" eyebrow={t['home.index.title']} title={t['home.paths.question']} description={t['home.index.note']}>
+      <Section
+        id="index"
+        index="01"
+        tier="lg"
+        eyebrow={t['home.index.title']}
+        title={copy.sections.index.title}
+        description={copy.sections.index.description}
+      >
         <PathFinder question={t['home.paths.question']} groups={pathGroups} />
       </Section>
 
@@ -224,8 +321,8 @@ export default async function HomePage(): Promise<React.ReactElement> {
         index="02"
         tier="md"
         eyebrow={t['home.denominator.title']}
-        title="分母不同，结论不同"
-        description="同一个研究、同一批模型，换一个口径，调用量可以差出一个量级。拖动游标读每个刻度的精确含义与禁止用法——这就是为什么数字不能脱离口径被引用。"
+        title={copy.sections.denominator.title}
+        description={copy.sections.denominator.description}
       >
         <DenominatorLens ids={DENOMINATOR_IDS} locale={locale} />
       </Section>
@@ -236,8 +333,8 @@ export default async function HomePage(): Promise<React.ReactElement> {
         index="03"
         tier="lg"
         eyebrow={t['reversals.title']}
-        title="读者会得出的结论，与检查之后的结论"
-        description="每条反转都标明验证范围：两项全六模型验证，两项部分检查点验证。拖动中间那条线，把两张片子并排看。"
+        title={copy.sections.reversals.title}
+        description={copy.sections.reversals.description}
       >
         <div className="grid gap-6 lg:grid-cols-2">
           {reversals.map((reversal) => (
@@ -272,15 +369,22 @@ export default async function HomePage(): Promise<React.ReactElement> {
       </Section>
 
       {/* 04 阴性结果 */}
-      <Section id="negative" index="04" tier="md" eyebrow={t['compliance.negative.title']} title={t['home.negative.title']} description={t['home.negative.desc']}>
-        <NegativePlate title={t['compliance.negative.title']} stamp="按原样公开">
+      <Section
+        id="negative"
+        index="04"
+        tier="md"
+        eyebrow={copy.sections.negative.eyebrow}
+        title={t['home.negative.title']}
+        description={copy.sections.negative.description}
+      >
+        <NegativePlate title={copy.sections.negative.plateTitle} stamp={pick('按原样公开', 'Published as-is')}>
           <ul className="flex flex-col gap-3">
             <li className="flex flex-col gap-1 border-t border-film-line pt-3">
-              <span className="eyebrow text-film-fg-muted">选择性信任</span>
+              <span className="eyebrow text-film-fg-muted">{pick('选择性信任', 'Selective trust')}</span>
               <p className="text-sm leading-relaxed text-film-fg">{t['home.negative.selective']}</p>
             </li>
             <li className="flex flex-col gap-1 border-t border-film-line pt-3">
-              <span className="eyebrow text-film-fg-muted">MGD 预注册</span>
+              <span className="eyebrow text-film-fg-muted">{pick('MGD 预注册', 'MGD pre-registration')}</span>
               <p className="text-sm leading-relaxed text-film-fg">{t['home.negative.mgd']}</p>
             </li>
           </ul>
@@ -299,61 +403,61 @@ export default async function HomePage(): Promise<React.ReactElement> {
         index="05"
         tier="md"
         eyebrow={t['home.lines.title']}
-        title="一条检验可识别性，一条检验决策对齐"
-        description="两条线共用同一套方法论：先声明前置条件，再做可证伪的检验，最后才谈结论。B 线的结论是阴性的，按原样公开。"
+        title={copy.sections.lines.title}
+        description={copy.sections.lines.description}
       >
         <div className="grid gap-10 lg:grid-cols-2">
           <div className="flex flex-col gap-4 border-t border-line pt-6">
             <div className="flex flex-wrap items-center gap-3">
-              <Badge variant="brand">A 线</Badge>
+              <Badge variant="brand">{pick('A 线', 'Line A')}</Badge>
               <h3 className="font-serif text-xl font-bold text-fg">{t['home.lines.a.title']}</h3>
             </div>
             <p className="text-sm leading-relaxed text-fg-muted">{t['home.lines.a.desc']}</p>
             <dl className="grid grid-cols-3 gap-4 border-t border-line pt-4">
               <div className="flex flex-col gap-1">
-                <dt className="eyebrow text-fg-subtle">主矩阵交付 cell</dt>
+                <dt className="eyebrow text-fg-subtle">{pick('主矩阵交付 cell', 'Main-matrix cells')}</dt>
                 <dd className="label-num text-base text-fg">{formatClaim('calls.six_model_matrix', locale)}</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="eyebrow text-fg-subtle">检查点</dt>
+                <dt className="eyebrow text-fg-subtle">{pick('检查点', 'Checkpoints')}</dt>
                 <dd className="label-num text-base text-fg">{formatClaim('model.checkpoints', locale)}</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="eyebrow text-fg-subtle">受反转影响模型</dt>
+                <dt className="eyebrow text-fg-subtle">{pick('受反转影响模型', 'Models hit by R1')}</dt>
                 <dd className="label-num text-base text-fg">{formatClaim('reversal.r1_models_blind', locale)}</dd>
               </div>
             </dl>
             <Link href="/research/a-line" className="tick-hover inline-flex items-center gap-2 text-sm font-medium text-brand">
-              深入 A 线
+              {pick('深入 A 线', 'Go deeper into line A')}
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
 
           <div className="flex flex-col gap-4 border-t border-line pt-6">
             <div className="flex flex-wrap items-center gap-3">
-              <Badge variant="accent">B 线</Badge>
-              <Stamp label="阴性结果" tone="negative" />
+              <Badge variant="accent">{pick('B 线', 'Line B')}</Badge>
+              <Stamp label={pick('阴性结果', 'Negative')} tone="negative" />
               <h3 className="font-serif text-xl font-bold text-fg">{t['home.lines.b.title']}</h3>
             </div>
             <p className="text-sm leading-relaxed text-fg-muted">{t['home.lines.b.desc']}</p>
             <dl className="grid grid-cols-3 gap-4 border-t border-line pt-4">
               <div className="flex flex-col gap-1">
-                <dt className="eyebrow text-fg-subtle">独立训练</dt>
+                <dt className="eyebrow text-fg-subtle">{pick('独立训练', 'Independent runs')}</dt>
                 <dd className="label-num text-base text-fg">{formatClaim('mgd.independent_runs', locale)}</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="eyebrow text-fg-subtle">受控扰动试验</dt>
+                <dt className="eyebrow text-fg-subtle">{pick('受控扰动试验', 'Perturbation trials')}</dt>
                 <dd className="label-num text-base text-fg">
                   {formatClaim('calls.mgd_perturbation_trials', locale)}
                 </dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="eyebrow text-fg-subtle">预注册判据</dt>
+                <dt className="eyebrow text-fg-subtle">{pick('预注册判据', 'Pre-registered criteria')}</dt>
                 <dd className="label-num text-base text-fg">C1 FAIL / C2 PASS / C3 FAIL</dd>
               </div>
             </dl>
             <Link href="/research/b-line" className="tick-hover inline-flex items-center gap-2 text-sm font-medium text-brand">
-              深入 B 线
+              {pick('深入 B 线', 'Go deeper into line B')}
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
@@ -366,8 +470,8 @@ export default async function HomePage(): Promise<React.ReactElement> {
         index="06"
         tier="md"
         eyebrow={t['milestones.title']}
-        title="从申报到结题的完整时间线"
-        description="这里只列关键节点。完整时间线含投稿排期与两条结题路径。"
+        title={copy.sections.milestones.title}
+        description={copy.sections.milestones.description}
       >
         <FilmStrip
           items={keyTimeline.map((item) => ({
@@ -389,7 +493,7 @@ export default async function HomePage(): Promise<React.ReactElement> {
         />
         <div className="mt-6">
           <Link href="/milestones" className="tick-hover inline-flex items-center gap-2 text-sm font-medium text-brand">
-            查看完整时间线
+            {pick('查看完整时间线', 'See the full timeline')}
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
@@ -401,8 +505,8 @@ export default async function HomePage(): Promise<React.ReactElement> {
         index="07"
         tier="md"
         eyebrow={t['figures.title']}
-        title="图表给结论，数据表给可复算的原始量"
-        description={`这里只放支撑首页几个论点的 ${String(wall.length)} 张图。完整图表库共 ${String(figures.length)} 张。`}
+        title={copy.sections.figures.title}
+        description={copy.sections.figures.description(wall.length, figures.length)}
       >
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {wall.map((figure) => (
@@ -414,12 +518,13 @@ export default async function HomePage(): Promise<React.ReactElement> {
               caption={figure.caption[locale]}
               source={figure.source}
               pdfHref={figure.pdf}
+              metrics={figureMetrics(figure, locale)}
             />
           ))}
         </div>
         <div className="mt-6">
           <Link href="/figures" className="tick-hover inline-flex items-center gap-2 text-sm font-medium text-brand">
-            查看全部图表
+            {pick('查看全部图表', 'Browse all figures')}
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
@@ -431,37 +536,28 @@ export default async function HomePage(): Promise<React.ReactElement> {
         index="08"
         tier="md"
         eyebrow={t['home.ecosystem.title']}
-        title={t['home.ecosystem.desc']}
-        description="三处都可以直接参与：数据流在动、留言在增、校验在跑。"
+        title={copy.sections.ecosystem.title}
+        description={copy.sections.ecosystem.description}
       >
         <div className="grid gap-8 sm:grid-cols-3">
-          <div className="flex flex-col gap-2 border-t border-line pt-4">
-            <span className="eyebrow text-fg-subtle">实时</span>
-            <h3 className="font-serif text-lg font-semibold text-fg">{t['home.ecosystem.pulse']}</h3>
-            <p className="text-sm leading-relaxed text-fg-muted">当前在线、实时事件、里程碑进度与实验脉冲。</p>
-            <Link href="/pulse" className="tick-hover mt-auto inline-flex items-center gap-2 text-sm font-medium text-brand">
-              打开脉搏
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="flex flex-col gap-2 border-t border-line pt-4">
-            <span className="eyebrow text-fg-subtle">互动</span>
-            <h3 className="font-serif text-lg font-semibold text-fg">{t['home.ecosystem.guestbook']}</h3>
-            <p className="text-sm leading-relaxed text-fg-muted">写下你的看法。所有留言先进入待审核队列，通过后公开。</p>
-            <Link href="/guestbook" className="tick-hover mt-auto inline-flex items-center gap-2 text-sm font-medium text-brand">
-              打开留言板
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="flex flex-col gap-2 border-t border-line pt-4">
-            <span className="eyebrow text-fg-subtle">可参与</span>
-            <h3 className="font-serif text-lg font-semibold text-fg">{t['home.ecosystem.verify']}</h3>
-            <p className="text-sm leading-relaxed text-fg-muted">在浏览器里算 SHA-256，与公开清单逐行比对。不上传任何文件。</p>
-            <Link href="/verify" className="tick-hover mt-auto inline-flex items-center gap-2 text-sm font-medium text-brand">
-              {t['home.hero.cta.verify']}
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
+          {[
+            { ...copy.sections.ecosystem.cards[0], title: t['home.ecosystem.pulse'], href: '/pulse' },
+            { ...copy.sections.ecosystem.cards[1], title: t['home.ecosystem.guestbook'], href: '/guestbook' },
+            { ...copy.sections.ecosystem.cards[2], title: t['home.ecosystem.verify'], href: '/verify' },
+          ].map((card) => (
+            <div key={card.href} className="flex flex-col gap-2 border-t border-line pt-4">
+              <span className="eyebrow text-fg-subtle">{card.term}</span>
+              <h3 className="font-serif text-lg font-semibold text-fg">{card.title}</h3>
+              <p className="text-sm leading-relaxed text-fg-muted">{card.description}</p>
+              <Link
+                href={card.href}
+                className="tick-hover mt-auto inline-flex items-center gap-2 text-sm font-medium text-brand"
+              >
+                {card.link}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+          ))}
         </div>
       </Section>
 
@@ -469,12 +565,10 @@ export default async function HomePage(): Promise<React.ReactElement> {
       <section className="section-lg">
         <div className="surface-paper grain flex flex-col gap-5 p-8">
           <div className="flex flex-wrap items-center gap-3">
-            <Stamp label="引用前必读" tone="info" />
-            <h2 className="font-serif text-2xl font-bold text-fg">先看我们能说什么、不能说什么</h2>
+            <Stamp label={pick('引用前必读', 'Read before citing')} tone="info" />
+            <h2 className="font-serif text-2xl font-bold text-fg">{copy.closing.title}</h2>
           </div>
-          <p className="max-w-2xl text-base leading-relaxed text-fg-muted">
-            三篇论文尚未投稿、尚无平台编号；两处结论是阴性的，按原样公开。口径声明页写清楚每一条的依据与替代说法，工件页给出可逐文件校验的清单。
-          </p>
+          <p className="max-w-2xl text-base leading-relaxed text-fg-muted">{copy.closing.body}</p>
           <div className="flex flex-wrap items-center gap-3">
             <Button asChild size="lg">
               <Link href="/compliance">{t['compliance.title']}</Link>
@@ -484,11 +578,10 @@ export default async function HomePage(): Promise<React.ReactElement> {
             </Button>
           </div>
           <p className="border-t border-line pt-4 text-xs leading-relaxed text-fg-subtle">
-            本项目定位是临床转化前的评测可信性门槛，不涉及准入与临床结局。
+            {copy.closing.footnote}
           </p>
         </div>
       </section>
-
     </FolioLayout>
   );
 }

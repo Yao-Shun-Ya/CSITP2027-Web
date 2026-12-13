@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { getDb } from '@/lib/server/db';
 import { listContents, listRevisions } from '@/lib/server/repositories/content';
-import { getServerDictionary } from '@/lib/i18n/server';
+import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import type { Content, ContentRevision } from '@/lib/shared/types';
 import { ContentManager } from './_components/ContentManager';
+import { DbUnavailableNotice } from '../_components/DbUnavailableNotice';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,7 +15,31 @@ export const metadata: Metadata = {
 
 const PAGE_LIMIT = 100;
 
+interface CopyEntry {
+  zh: string;
+  en: string;
+}
+
+const COPY = {
+  subtitle: {
+    zh: '内容来自数据库；站点上由 MDX 与 JSON 驱动的内容不在此处管理。',
+    en: 'This list comes from the database. Content driven by MDX and JSON on the site is not managed here.',
+  },
+  listHeading: { zh: '内容清单', en: 'Content list' },
+  countLabel: { zh: '共 {count} 条', en: '{count} entries' },
+  emptyDescription: {
+    zh: '内容由后台写入后在这里管理。',
+    en: 'Content appears here once it is written through the admin.',
+  },
+  dbTitle: { zh: '数据库不可用', en: 'Database unavailable' },
+  dbDescription: {
+    zh: '数据库尚未初始化或当前不可读，因此这里无法列出内容。这不等于「没有内容」，请先跑迁移或检查连接。',
+    en: 'The database is not initialised or not readable, so content cannot be listed. This does not mean there is none — run the migrations or check the connection.',
+  },
+} satisfies Record<string, CopyEntry>;
+
 interface ContentData {
+  available: boolean;
   contents: Content[];
   revisions: Record<number, ContentRevision[]>;
 }
@@ -29,41 +54,60 @@ function readContents(): ContentData {
       revisions[content.id] = listRevisions(content.id, database);
     }
 
-    return { contents, revisions };
+    return { available: true, contents, revisions };
   } catch {
-    return { contents: [], revisions: {} };
+    return { available: false, contents: [], revisions: {} };
   }
 }
 
 export default async function AdminContentPage(): Promise<React.ReactElement> {
-  const t = await getServerDictionary();
-  const { contents, revisions } = readContents();
+  const [t, locale] = await Promise.all([getServerDictionary(), getLocale()]);
+  const { available, contents, revisions } = readContents();
+  const text = (entry: CopyEntry): string => entry[locale];
 
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
         <h1 className="font-serif text-3xl font-bold text-fg">{t['admin.content.title']}</h1>
-        <p className="text-sm text-fg-muted">
-          内容来自数据库；站点上由 MDX 与 JSON 驱动的内容不在此处管理。
-        </p>
+        <p className="text-sm text-fg-muted">{text(COPY.subtitle)}</p>
       </header>
 
-      <ContentManager
-        contents={contents}
-        revisions={revisions}
-        labels={{
-          empty: t['admin.content.empty'],
-          draft: t['admin.content.status.draft'],
-          published: t['admin.content.status.published'],
-          archived: t['admin.content.status.archived'],
-          publish: t['common.publish'],
-          archive: t['common.archive'],
-          revisions: t['admin.content.revisions'],
-          restore: t['admin.content.restore'],
-          failed: t['common.error'],
-          all: t['common.all'],
-        }}
-      />
+      <section aria-labelledby="admin-content-list" className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="admin-content-list" className="font-serif text-xl font-bold text-fg">
+            {text(COPY.listHeading)}
+          </h2>
+          {available ? (
+            <span className="label-num text-fg-subtle">
+              {text(COPY.countLabel).replace('{count}', String(contents.length))}
+            </span>
+          ) : null}
+        </div>
+
+        {available ? (
+          <ContentManager
+            contents={contents}
+            revisions={revisions}
+            labels={{
+              empty: t['admin.content.empty'],
+              emptyDescription: text(COPY.emptyDescription),
+              draft: t['admin.content.status.draft'],
+              published: t['admin.content.status.published'],
+              archived: t['admin.content.status.archived'],
+              publish: t['common.publish'],
+              archive: t['common.archive'],
+              revisions: t['admin.content.revisions'],
+              restore: t['admin.content.restore'],
+              failed: t['common.error'],
+              all: t['common.all'],
+
+              filterBy: t['admin.filterByStatus'],
+            }}
+          />
+        ) : (
+          <DbUnavailableNotice title={text(COPY.dbTitle)} description={text(COPY.dbDescription)} />
+        )}
+      </section>
     </div>
   );
 }
