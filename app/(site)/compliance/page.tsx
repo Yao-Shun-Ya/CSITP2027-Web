@@ -12,8 +12,6 @@ import { DossierCover, FolioLayout, Marginalia, MarginalNote, Stamp } from '@/co
 import { getFolioByHref } from '@/lib/folio';
 import type { Locale } from '@/lib/i18n/config';
 
-export const dynamic = 'force-static';
-
 /**
  * 这一页只有一个名字：「口径与声明」。
  *
@@ -140,7 +138,7 @@ const COPY: Record<Locale, ComplianceCopy> = {
       independence: '本卷自成一份，不依赖其他卷。',
       basis: '每条声明都给出依据与可替代说法。',
       cite: '引用只填项目名、负责人、年份、URL；无 DOI、无期刊。',
-      scope: '页面上的数字全部经 lib/claims 输出，并带出处。',
+      scope: '关键数字经 lib/claims 输出，带口径与禁止用法。',
     },
   },
   en: {

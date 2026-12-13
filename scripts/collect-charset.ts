@@ -15,7 +15,8 @@
  */
 import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { join, extname } from 'node:path';
+import { join, extname, basename } from 'node:path';
+import { stripComments } from './strip-comments';
 
 const ROOT = process.cwd();
 const OUT_DIR = join(ROOT, 'app', 'fonts');
@@ -67,7 +68,10 @@ async function main(): Promise<void> {
 
   const chars = new Set<string>(FALLBACK);
   for (const file of files) {
-    const text = await readFile(file, 'utf8');
+    const raw = await readFile(file, 'utf8');
+    // 代码文件先剥注释；内容文件（json/mdx/md）原样取字符。
+    const ext = extname(file);
+    const text = ext === '.ts' || ext === '.tsx' ? stripComments(basename(file), raw) : raw;
     for (const ch of text) {
       // 忽略控制字符与代理对残留
       const code = ch.codePointAt(0) ?? 0;

@@ -15,8 +15,6 @@ import { expandClaimPlaceholders } from '@/lib/claims';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import type { Locale } from '@/lib/i18n/config';
 
-export const dynamic = 'force-static';
-
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const news = await getNewsList();
 

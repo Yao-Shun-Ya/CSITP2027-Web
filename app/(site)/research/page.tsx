@@ -22,7 +22,7 @@ import { DataTable } from '@/components/viz/DataTable';
 import { Waterfall } from '@/components/viz/Waterfall';
 import type { VizTone } from '@/components/viz/shared';
 import { getReversals } from '@/lib/content';
-import { getClaim } from '@/lib/claims';
+import { getClaim, type ClaimId } from '@/lib/claims';
 import { getFolioByHref } from '@/lib/folio';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import { ClaimNumber } from './_components/ClaimStat';
@@ -55,13 +55,23 @@ const CHAIN = [
 ] as const;
 
 /** 调用台账递进：每一级都同时给累计值与增量，只给其中一个就会读错。 */
-const LEDGER_STEPS = [
+/**
+ * 调用台账递进。
+ *
+ * 两条硬约束（都来自 claims.json 的登记口径）：
+ * 1. **各级单位不同**（次 / 次 / 个唯一 cell / 次请求），所以单位随每一级走，
+ *    不能用一个统一的 "次" —— 否则会把 326,830 个 cell 渲染成「326,830 次」。
+ * 2. **第 3 级（41 阶段覆盖普查）与前一级不可相加**：普查把 LLaVA-Med 记为 4,894，
+ *    矩阵口径记为 5,294（含 400 例 NIH 子集），差 400。给它写增量会在页面上画出
+ *    一条加不上的加法链，因此这一级只给累计值、不给 delta。
+ */
+const LEDGER_STEPS: readonly { id: ClaimId; deltaFrom?: ClaimId }[] = [
   { id: 'calls.six_model_matrix', deltaFrom: 'calls.six_model_matrix' },
   { id: 'calls.six_plus_seventh', deltaFrom: 'calls.llava_med_seventh' },
-  { id: 'calls.stage41_census', deltaFrom: 'calls.second_inference' },
+  { id: 'calls.stage41_census' },
   { id: 'calls.delivered_cells', deltaFrom: 'calls.delivered_cells' },
   { id: 'calls.known_requests_lower_bound', deltaFrom: 'calls.known_requests_lower_bound' },
-] as const;
+];
 
 /** A 线四条读数：每条都对应一个 claim，页面里不出现数字字面量。 */
 const LINE_A_ROWS = [
@@ -160,13 +170,17 @@ export default async function ResearchOverviewPage(): Promise<React.ReactElement
 
   const ledger = LEDGER_STEPS.map((step) => {
     const claim = getClaim(step.id, locale);
-    const delta = getClaim(step.deltaFrom, locale);
+    const delta = step.deltaFrom === undefined ? undefined : getClaim(step.deltaFrom, locale);
 
     return {
       label: claim.label[locale],
       value: typeof claim.value === 'number' ? claim.value : 0,
-      delta: step.id === step.deltaFrom ? undefined : typeof delta.value === 'number' ? delta.value : undefined,
+      delta:
+        delta === undefined || step.id === step.deltaFrom || typeof delta.value !== 'number'
+          ? undefined
+          : delta.value,
       note: claim.context[locale],
+      unit: claim.unitLabel[locale],
     };
   });
 
@@ -360,7 +374,7 @@ export default async function ResearchOverviewPage(): Promise<React.ReactElement
         title="调用台账：逐级展开"
         description="交付单元数、调用次数与请求数是三件事。混用两级，就会把「做了多少」说错一个量级。"
       >
-        <Waterfall steps={ledger} unit="次" ariaLabel="调用台账递进" />
+        <Waterfall steps={ledger} ariaLabel="调用台账：各级单位不同，不做加法" />
       </Section>
 
       <Section

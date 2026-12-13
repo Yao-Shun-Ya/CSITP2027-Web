@@ -7,8 +7,6 @@ import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/component
 import { getFolioByHref } from '@/lib/folio';
 import type { Locale } from '@/lib/i18n/config';
 
-export const dynamic = 'force-static';
-
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getServerDictionary();
   const title = t['team.title'];
@@ -82,7 +80,7 @@ const COPY: Record<Locale, TeamCopy> = {
     aside: {
       independence: '本卷自成一份，不依赖其他卷。',
       structure: '分工与学科结构按申报书如实列出。',
-      scope: '页面上的数字全部经 lib/claims 输出，并带出处。',
+      scope: '关键数字经 lib/claims 输出，带口径与禁止用法。',
     },
   },
   en: {

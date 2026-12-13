@@ -62,9 +62,12 @@ export function SealRail({ folios, className }: SealRailProps): ReactNode {
               aria-current={active ? 'page' : undefined}
               className="group flex items-center gap-2 py-0.5"
             >
+              {/* pointer-events-none：这行标签是 hover 才显形的，但它的盒子在
+                  opacity-0 时仍然吃点击——实测它会盖住右侧边注卡片 118×299 的区域，
+                  点边注里的链接会跳到别的卷。所以标签不接事件，只有右侧那根刻度可点。 */}
               <span
                 className={cn(
-                  'rounded-sm border border-line bg-surface px-2 py-0.5 text-xs whitespace-nowrap opacity-0 transition-opacity duration-fast group-hover:opacity-100 group-focus-visible:opacity-100',
+                  'pointer-events-none rounded-sm border border-line bg-surface px-2 py-0.5 text-xs whitespace-nowrap opacity-0 transition-opacity duration-fast group-hover:opacity-100 group-focus-visible:opacity-100',
                   active ? 'text-fg' : 'text-fg-muted',
                 )}
               >
@@ -80,6 +83,8 @@ export function SealRail({ folios, className }: SealRailProps): ReactNode {
                     : 'h-4 bg-line-strong group-hover:bg-fg-subtle',
                 )}
               />
+              {/* 视觉上是 6px 宽的刻度，热区补到 24px，满足触控最小目标 */}
+              <span aria-hidden="true" className="-mr-3 h-6 w-3 shrink-0" />
             </Link>
           );
         })}
@@ -112,7 +117,9 @@ export function SealRail({ folios, className }: SealRailProps): ReactNode {
       >
         <div className="flex items-center gap-2 px-3 py-2">
           <span className="label-num shrink-0 text-fg-subtle">
-            {current === undefined ? '—' : current.no} / {String(folios.length - 1)}
+            {/* 分母必须是卷总数（12），与 DossierCover 的「卷 NN / 12」同一口径。
+                早前写 `folios.length - 1` 会显示成「/ 11」，同一屏出现两个分母。 */}
+            {current === undefined ? '—' : current.no} / {String(folios.length)}
           </span>
           <span className="truncate text-xs text-fg">{current?.title ?? t('seal.map')}</span>
           <Dialog open={open} onOpenChange={setOpen}>
@@ -120,7 +127,7 @@ export function SealRail({ folios, className }: SealRailProps): ReactNode {
               <button
                 type="button"
                 aria-label={t('seal.open')}
-                className="ml-auto inline-flex size-8 shrink-0 items-center justify-center rounded-sm border border-line bg-surface text-fg-muted"
+                className="ml-auto inline-flex size-8 shrink-0 items-center justify-center rounded-sm border border-line bg-surface text-fg-muted [@media(pointer:coarse)]:size-11"
               >
                 <MapIcon className="size-4" aria-hidden="true" />
               </button>
@@ -139,7 +146,7 @@ export function SealRail({ folios, className }: SealRailProps): ReactNode {
                   href={folio.href}
                   aria-label={`${t('folio.volume')} ${folio.no} ${folio.title}`}
                   aria-current={active ? 'page' : undefined}
-                  className="block py-1"
+                  className="block py-1.5 [@media(pointer:coarse)]:py-2.5"
                 >
                   <span
                     aria-hidden="true"

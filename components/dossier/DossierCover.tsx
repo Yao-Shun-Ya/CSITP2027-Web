@@ -102,7 +102,7 @@ export async function DossierCover({
           </div>
 
           <details className="group lg:hidden">
-            <summary className="eyebrow inline-flex cursor-pointer list-none items-center gap-2 text-fg-subtle marker:content-none [&::-webkit-details-marker]:hidden">
+            <summary className="eyebrow inline-flex min-h-6 cursor-pointer list-none items-center gap-2 py-1 text-fg-subtle marker:content-none [@media(pointer:coarse)]:min-h-11 [&::-webkit-details-marker]:hidden">
               <span className="h-px w-3 bg-rule" aria-hidden="true" />
               {t['folio.gains']} · {t['folio.audience']} · {t['folio.duration']}
             </summary>

@@ -71,7 +71,7 @@ export const ARTIFACTS_COPY: Record<Locale, ArtifactsCopy> = {
     asideTitle: '边注',
     asideEvidence: '校验结果、包结构与模块清单都在本页可查，不必相信这段文字。',
     asideKeyPoint: '唯一可引用 DOI 属于软件工件，不属于论文。',
-    asideScope: '页面上的数字全部经 lib/claims 输出，并带出处。',
+    asideScope: '关键数字经 lib/claims 输出，带口径与禁止用法。',
 
     stepsHeading: '想复现？三步：下载 → 校验 → 跑命令',
     stepsIntro: '最短的复现路径只有三步。校验一步在浏览器里就能做完，不需要先装环境。',

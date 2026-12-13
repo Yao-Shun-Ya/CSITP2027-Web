@@ -10,8 +10,6 @@ import { getFolioByHref } from '@/lib/folio';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import { ReversalLab, type ReversalScope } from './_components/ReversalLab';
 
-export const dynamic = 'force-static';
-
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getServerDictionary();
   const title = t['reversals.title'];

@@ -70,7 +70,7 @@ export function FigureCard({
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               placeholder={blurDataURL === undefined ? 'empty' : 'blur'}
               blurDataURL={blurDataURL}
-              className="object-contain transition-transform duration-slow ease-out group-hover:scale-[1.04]"
+              className="object-contain transition-transform duration-slow ease-out group-hover:scale-[1.04] dark:brightness-[0.86] dark:contrast-[1.08]"
             />
             <span
               aria-hidden="true"
@@ -83,7 +83,7 @@ export function FigureCard({
 
         <DialogContent title={title} description={caption} className="max-w-4xl">
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-line bg-surface-2">
-            <Image src={src} alt={alt} fill sizes="90vw" className="object-contain" />
+            <Image src={src} alt={alt} fill sizes="90vw" className="object-contain dark:brightness-[0.86] dark:contrast-[1.08]" />
           </div>
         </DialogContent>
       </Dialog>

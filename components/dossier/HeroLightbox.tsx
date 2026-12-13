@@ -188,7 +188,7 @@ const LIGHTBOX_COPY: Record<'zh' | 'en', LightboxCopy> = {
     readoutLabel: '游标读数',
     density: '密度',
     gray: '灰阶',
-    drawn: '片上的胸腔结构由程序绘出，是抽象示意图，不是任何真实影像。',
+    drawn: '胸腔结构由程序绘出，不是任何真实影像。',
     announce: (x, y, density, gray) => `游标 X ${x} Y ${y}，密度 ${density}，显示灰阶 ${gray}`,
   },
   en: {
@@ -196,7 +196,7 @@ const LIGHTBOX_COPY: Record<'zh' | 'en', LightboxCopy> = {
     readoutLabel: 'Cursor',
     density: 'density',
     gray: 'gray',
-    drawn: 'The chest anatomy is drawn procedurally as an abstract diagram; it is not a real image.',
+    drawn: 'The chest anatomy is drawn procedurally; it is not a real image.',
     announce: (x, y, density, gray) => `Cursor X ${x} Y ${y}, density ${density}, display gray ${gray}`,
   },
 };
@@ -584,8 +584,14 @@ export function HeroLightbox({ className }: HeroLightboxProps): ReactNode {
         </div>
 
         <p className="text-sm leading-relaxed text-film-fg">{caption}</p>
+        {/* 提示、免责、说明是三件事，必须各自成句：
+            早前三段用空格拼在一行，渲染出来是「…非本项目数据片上的胸腔结构…」，
+            「示意图」「非真实影像」各说两遍。 */}
+        <p className="text-xs leading-relaxed text-film-fg-muted">{t('lightbox.hint')}</p>
         <p className="text-xs leading-relaxed text-film-fg-muted">
-          {t('lightbox.hint')} {t('lightbox.disclaimer')} {copy.drawn}
+          {t('lightbox.disclaimer')}
+          <span aria-hidden="true">　</span>
+          {copy.drawn}
         </p>
       </div>
     </div>

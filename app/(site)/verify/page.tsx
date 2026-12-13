@@ -10,8 +10,6 @@ import { HashVerifier, type HashVerifierLabels, type ManifestEntry } from './_co
 import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/components/dossier';
 import { getFolioByHref } from '@/lib/folio';
 
-export const dynamic = 'force-static';
-
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getServerDictionary();
   const title = t['verify.title'];
@@ -180,7 +178,7 @@ const COPY: Record<Locale, VerifyCopy> = {
     aside: {
       independence: '本卷自成一份，不依赖其他卷。',
       privacy: '文件不会离开你的浏览器：计算全部在本机完成。',
-      scope: '页面上的数字全部经 lib/claims 输出，并带出处。',
+      scope: '关键数字经 lib/claims 输出，带口径与禁止用法。',
       keyboard: '不用鼠标也能验证：Tab 到「选择文件」，回车即可。',
     },
     labels: {

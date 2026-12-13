@@ -2292,7 +2292,7 @@
       "unitLabel": { "zh": "", "en": "" },
       "label": { "zh": "SegResNet 上 QWK 增益", "en": "QWK gain on SegResNet" },
       "context": {
-        "zh": "SegResNet 上 QWK 增益为 +0.0056，p = 1.00，无差异（口径：不得宣称该干预在所有架构上都带来 QWK 提升）",
+        "zh": "SegResNet 上 QWK 增益为 +0.0056，p = 1.00，未检测到显著差异（点估计 +0.0056）（口径：不得宣称该干预在所有架构上都带来 QWK 提升）",
         "en": "The QWK gain on SegResNet is +0.0056 with p = 1.00, i.e. no difference (scope: it must not be claimed that QWK leads across the board)"
       },
       "source": "mgd §5.11",
@@ -2320,7 +2320,7 @@
       "unitLabel": { "zh": "", "en": "" },
       "label": { "zh": "AttentionUNet 上 QWK 增益", "en": "QWK gain on AttentionUNet" },
       "context": {
-        "zh": "AttentionUNet 上 QWK 增益为 +0.0168，p = 0.432，无差异（口径：不得宣称该干预在所有架构上都带来 QWK 提升）",
+        "zh": "AttentionUNet 上 QWK 增益为 +0.0168，p = 0.432，未检测到显著差异（点估计 +0.0168）（口径：不得宣称该干预在所有架构上都带来 QWK 提升）",
         "en": "The QWK gain on AttentionUNet is +0.0168 with p = 0.432, i.e. no difference (scope: it must not be claimed that QWK leads across the board)"
       },
       "source": "mgd §5.11",
@@ -3191,7 +3191,7 @@
         "zh": "实验机内存为 64 GB DDR5-6000（口径：仓库文档可查的硬件规格）",
         "en": "The experiment machine has 64 GB DDR5-6000 memory (scope: hardware specification verifiable in the repository documentation)"
       },
-      "source": "D:\\Paper\\docs\\38_session_handoff.md；docs/44_batch_sweep_matrix.md",
+      "source": "38_session_handoff.md；docs/44_batch_sweep_matrix.md",
       "forbidden": ["63.4 GB", "63.4GB", "420 GB", "420GB"]
     },
     {
@@ -3205,7 +3205,7 @@
         "zh": "内存规格为 DDR5-6000（口径：仓库文档可查的硬件规格）",
         "en": "The memory specification is DDR5-6000 (scope: hardware specification verifiable in the repository documentation)"
       },
-      "source": "D:\\Paper\\docs\\38_session_handoff.md",
+      "source": "38_session_handoff.md",
       "forbidden": ["DDR4"]
     },
     {
@@ -3219,7 +3219,7 @@
         "zh": "实验机 GPU 为 RTX 4080 SUPER（口径：单卡，Windows WDDM）",
         "en": "The experiment machine uses a single RTX 4080 SUPER (scope: one GPU under Windows WDDM)"
       },
-      "source": "mgd §4.7；D:\\Paper\\docs\\44_batch_sweep_matrix.md",
+      "source": "mgd §4.7；44_batch_sweep_matrix.md",
       "forbidden": ["多卡训练", "RTX 4060"]
     },
     {
@@ -3233,7 +3233,7 @@
         "zh": "GPU 显存为 32 GB（口径：RTX 4080 SUPER；并非小显存档位）",
         "en": "The GPU has 32 GB of memory (scope: RTX 4080 SUPER; not a small-memory tier)"
       },
-      "source": "mgd §4.7；D:\\Paper\\docs\\44_batch_sweep_matrix.md",
+      "source": "mgd §4.7；44_batch_sweep_matrix.md",
       "forbidden": ["8 GB 显存", "8GB 显存"]
     },
     {
@@ -3247,7 +3247,7 @@
         "zh": "GPU 显存实测为 32,760 MiB（口径：仓库文档记载值）",
         "en": "The GPU memory measures 32,760 MiB (scope: the value recorded in the repository documentation)"
       },
-      "source": "D:\\Paper\\docs\\44_batch_sweep_matrix.md",
+      "source": "44_batch_sweep_matrix.md",
       "forbidden": ["32,760 GB"]
     },
     {
@@ -3261,7 +3261,7 @@
         "zh": "实验机 CPU 为 Core Ultra 7 270K Plus（口径：仓库文档可查的硬件规格）",
         "en": "The experiment machine's CPU is a Core Ultra 7 270K Plus (scope: hardware specification verifiable in the repository documentation)"
       },
-      "source": "D:\\Paper\\docs\\38_session_handoff.md",
+      "source": "38_session_handoff.md",
       "forbidden": ["24 核 24 线程", "24核24线程"]
     }
   ]

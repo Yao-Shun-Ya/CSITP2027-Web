@@ -15,7 +15,8 @@
  */
 import { readdir, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { join, extname, relative } from 'node:path';
+import { join, extname, relative, basename } from 'node:path';
+import { stripComments } from './strip-comments';
 
 const ROOT = process.cwd();
 const CHARSET = join(ROOT, 'app', 'fonts', 'charset.txt');
@@ -71,7 +72,9 @@ async function main(): Promise<void> {
   const missing = new Map<string, string>();
 
   for (const file of files) {
-    const text = await readFile(file, 'utf8');
+    const raw = await readFile(file, 'utf8');
+    const ext = extname(file);
+    const text = ext === '.ts' || ext === '.tsx' ? stripComments(basename(file), raw) : raw;
     let line = 1;
     for (const ch of text) {
       if (ch === '\n') {

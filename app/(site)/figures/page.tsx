@@ -13,8 +13,6 @@ import { deriveFigureMeta, type FigureDatasetLink } from './_components/figureMe
 import { FIGURES_COPY } from './_components/labels';
 import type { FigureGroup, GalleryDataset, GalleryFigure } from './_components/types';
 
-export const dynamic = 'force-static';
-
 /**
  * 行数只存在于素材清单里，datasets.json 不重复记一遍：
  * 同一份事实只留一个来源，才不会在两侧各改一次后悄悄漂移。

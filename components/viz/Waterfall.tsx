@@ -11,6 +11,12 @@ export interface WaterfallStep {
   value: number;
   delta?: number;
   note?: string;
+  /**
+   * 这一级自己的单位。台账里各级单位并不相同（cell / 次 / 次请求），
+   * 用一个统一的 `unit` 会把「326,830 个唯一 cell」渲染成「326,830 次」——
+   * 那正是 claims.json 里被明令禁止的写法。
+   */
+  unit?: string;
 }
 
 export interface WaterfallProps {
@@ -53,7 +59,7 @@ export function Waterfall({
   }
   const peak = steps.reduce((best, step) => (step.value > best.value ? step : best), head);
   // 结论式描述：一级一级读下来，读者先知道最高一级在哪，再决定要不要往下看。
-  const description = `${ariaLabel}：共 ${String(steps.length)} 级；最高一级 ${peak.label} ${formatNumber(peak.value, 0, unit)}`;
+  const description = `${ariaLabel}：共 ${String(steps.length)} 级；最高一级 ${peak.label} ${formatNumber(peak.value, 0, peak.unit ?? unit)}`;
 
   return (
     <motion.ol
@@ -80,11 +86,11 @@ export function Waterfall({
               <span className="flex items-baseline gap-2">
                 {step.delta === undefined ? null : (
                   <span className="font-mono text-xs text-brand tabular">
-                    +{formatNumber(step.delta, 0, unit)}
+                    +{formatNumber(step.delta, 0, step.unit ?? unit)}
                   </span>
                 )}
                 <span className="font-mono text-sm font-semibold text-fg tabular">
-                  {formatNumber(step.value, 0, unit)}
+                  {formatNumber(step.value, 0, step.unit ?? unit)}
                 </span>
               </span>
             </div>

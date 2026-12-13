@@ -12,8 +12,6 @@ import { getFolioByHref } from '@/lib/folio';
 import type { Locale } from '@/lib/i18n/config';
 import { MilestoneTrack, type MilestoneNode } from './_components/MilestoneTrack';
 
-export const dynamic = 'force-static';
-
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getServerDictionary();
   const title = t['milestones.title'];
@@ -116,7 +114,7 @@ const COPY: Record<Locale, MilestonesCopy> = {
     aside: {
       independence: '本卷自成一份，不依赖其他卷。',
       midterm: '中期检查落在执行期第 4 个月，通过后才择优推荐。',
-      scope: '页面上的数字全部经 lib/claims 输出，并带出处。',
+      scope: '关键数字经 lib/claims 输出，带口径与禁止用法。',
     },
   },
   en: {

@@ -48,11 +48,16 @@ const nextConfig: NextConfig = {
     return [
       { source: '/(.*)', headers: securityHeaders },
       {
-        source: '/figures/:path*',
+        // ⚠️ 必须是 `:path+`（一个或多个）而不是 `:path*`（零个或多个）：
+        // `:path*` 会连 `/figures` 这个页面路由本身一起命中，
+        // 于是 HTML 被套上 `immutable, max-age=31536000` —— 一年内浏览器都不再回源，
+        // 换了部署之后旧 HTML 会去引用已删除的 chunk，表现就是「页面白屏、刷新也没用」。
+        // 静态资源目录需要长缓存，页面本身不需要。
+        source: '/figures/:path+',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
-        source: '/papers/:path*',
+        source: '/papers/:path+',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=86400' },
           { key: 'X-Robots-Tag', value: 'noindex' },

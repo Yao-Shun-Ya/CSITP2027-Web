@@ -18,8 +18,6 @@ import { CopyField } from './_components/CopyField';
 import { PackageTree, type TreeNode } from './_components/PackageTree';
 import { ARTIFACTS_COPY } from './_components/labels';
 
-export const dynamic = 'force-static';
-
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getServerDictionary();
   const title = t['artifacts.title'];
