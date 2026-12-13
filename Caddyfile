@@ -1,0 +1,48 @@
+# Caddy 配置（仅服务器使用）。自动 HTTPS 由 Caddy 内置，无需 certbot。
+#
+# 把 example.com 换成实际域名；Caddy 会自动申请与续期 Let's Encrypt 证书。
+# 证书签发要求 80/443 端口对公网可达，且域名已解析到本机。
+
+example.com {
+	encode zstd gzip
+
+	# 反代到 Next.js；health_uri 让 Caddy 主动探活，实例挂掉时不再转发。
+	reverse_proxy 127.0.0.1:3000 {
+		health_uri /api/health
+		health_interval 30s
+		health_timeout 5s
+	}
+
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+		X-Frame-Options "DENY"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# 静态产物与素材：内容不变（文件名带哈希或已归档），可以长缓存。
+	@immutable path /_next/static/* /figures/* /data/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	# 论文 PDF：内容可能更新，缓存一天；且不让搜索引擎收录。
+	@papers path /papers/*
+	header @papers Cache-Control "public, max-age=86400"
+	header @papers X-Robots-Tag "noindex"
+
+	# SSE 必须关掉反代缓冲，否则实时在线数会被攒着一次性吐出。
+	@sse path /api/presence
+	header @sse {
+		Cache-Control "no-cache, no-transform"
+		X-Accel-Buffering "no"
+	}
+
+	log {
+		output file /var/log/caddy/csitp2027.log {
+			roll_size 50mb
+			roll_keep 10
+			roll_keep_for 720h
+		}
+		format json
+	}
+}

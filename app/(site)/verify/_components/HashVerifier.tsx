@@ -1,0 +1,464 @@
+'use client';
+
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type DragEvent, type ReactNode } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { FileCheck, LoaderCircle, Upload } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Stamp } from '@/components/dossier/Stamp';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { cn } from '@/components/ui/cn';
+
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+/** 哈希只展示前若干位：够人眼比对，又不至于把整屏铺满。 */
+const HASH_PREVIEW_LENGTH = 12;
+
+/** 试跑时取的清单条目数：够说明问题，又不会让访客等太久。 */
+const SAMPLE_SIZE = 5;
+
+/** 与 Worker 里的上限保持一致：超过就直接拒绝，不读进内存。 */
+const MAX_BYTES = 64 * 1024 * 1024;
+
+export interface ManifestEntry {
+  path: string;
+  sha256: string;
+  /** 落地文件哈希与源文件哈希的差别必须在 UI 上说清楚。 */
+  origin: 'source' | 'landed';
+}
+
+export interface HashVerifierProps {
+  entries: ManifestEntry[];
+  labels: {
+    drop: string;
+    dropHint: string;
+    start: string;
+    checking: string;
+    pass: string;
+    fail: string;
+    mismatch: string;
+    sample: string;
+    reset: string;
+    manifest: string;
+    progress: string;
+    done: string;
+    file: string;
+    expected: string;
+    actual: string;
+    noFile: string;
+    privacy: string;
+    tooLarge: string;
+    allPass: string;
+    originSource: string;
+    originLanded: string;
+    sampleFailed: string;
+  };
+}
+
+type RowStatus = 'pending' | 'hashing' | 'pass' | 'fail' | 'unknown' | 'too-large';
+
+interface Row {
+  name: string;
+  expected: string | null;
+  actual: string | null;
+  origin: 'source' | 'landed' | null;
+  status: RowStatus;
+}
+
+type Phase = 'idle' | 'hashing' | 'done' | 'error';
+
+function preview(hash: string | null): string {
+  if (hash === null) {
+    return '—';
+  }
+
+  return hash.length <= HASH_PREVIEW_LENGTH ? hash : `${hash.slice(0, HASH_PREVIEW_LENGTH)}…`;
+}
+
+function toHex(digest: ArrayBuffer): string {
+  return Array.from(new Uint8Array(digest))
+    .map((byte) => byte.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+/** 主线程兜底：Worker 起不来时功能不能挂。 */
+async function digestInMainThread(buffer: ArrayBuffer): Promise<string> {
+  return toHex(await crypto.subtle.digest('SHA-256', buffer));
+}
+
+export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode {
+  const [phase, setPhase] = useState<Phase>('idle');
+  const [rows, setRows] = useState<Row[]>([]);
+  const [dragging, setDragging] = useState(false);
+  const [sampleError, setSampleError] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const workerRef = useRef<Worker | null>(null);
+  const workerBrokenRef = useRef(false);
+
+  useEffect(
+    () => () => {
+      workerRef.current?.terminate();
+      workerRef.current = null;
+    },
+    [],
+  );
+
+  const ensureWorker = useCallback((): Worker | null => {
+    if (workerBrokenRef.current) {
+      return null;
+    }
+    if (workerRef.current !== null) {
+      return workerRef.current;
+    }
+
+    try {
+      const created = new Worker(new URL('./hash-worker.ts', import.meta.url), { type: 'module' });
+      created.addEventListener('error', () => {
+        // Worker 加载成功但运行出错：标记失效并让本次及后续回退主线程。
+        workerBrokenRef.current = true;
+        workerRef.current?.terminate();
+        workerRef.current = null;
+      });
+      workerRef.current = created;
+
+      return created;
+    } catch {
+      workerBrokenRef.current = true;
+
+      return null;
+    }
+  }, []);
+
+  const hashBuffer = useCallback(
+    async (buffer: ArrayBuffer): Promise<string | null> => {
+      if (buffer.byteLength > MAX_BYTES) {
+        return null;
+      }
+
+      const worker = ensureWorker();
+      if (worker === null) {
+        return digestInMainThread(buffer);
+      }
+
+      const id = Date.now() + Math.floor(Math.random() * 1000);
+
+      return new Promise<string | null>((resolve) => {
+        const onMessage = (event: MessageEvent<{ id: number; sha256?: string; error?: string }>): void => {
+          if (event.data.id !== id) {
+            return;
+          }
+          worker.removeEventListener('message', onMessage);
+          resolve(event.data.error === undefined ? (event.data.sha256 ?? null) : null);
+        };
+
+        worker.addEventListener('message', onMessage);
+        worker.postMessage({ id, buffer }, [buffer]);
+      });
+    },
+    [ensureWorker],
+  );
+
+  const runFiles = useCallback(
+    async (files: File[]): Promise<void> => {
+      if (files.length === 0) {
+        return;
+      }
+
+      const byPath = new Map(entries.map((entry) => [entry.path, entry]));
+      const initial: Row[] = files.map((file) => {
+        const entry = byPath.get(`/${file.name}`) ?? byPath.get(file.name) ?? null;
+
+        return {
+          name: file.name,
+          expected: entry?.sha256 ?? null,
+          actual: null,
+          origin: entry?.origin ?? null,
+          status: 'pending',
+        };
+      });
+
+      setRows(initial);
+      setPhase('hashing');
+      setSampleError(false);
+
+      const next = [...initial];
+
+      for (let index = 0; index < files.length; index += 1) {
+        const file = files[index];
+        const row = next[index];
+        if (file === undefined || row === undefined) {
+          continue;
+        }
+
+        row.status = 'hashing';
+        setRows([...next]);
+
+        const digest = await hashBuffer(await file.arrayBuffer());
+        row.actual = digest;
+        row.status =
+          digest === null ? 'too-large' : row.expected === null ? 'unknown' : digest === row.expected ? 'pass' : 'fail';
+        setRows([...next]);
+      }
+
+      setPhase('done');
+    },
+    [entries, hashBuffer],
+  );
+
+  const runSample = useCallback(async (): Promise<void> => {
+    const sample = entries.slice(0, SAMPLE_SIZE);
+    if (sample.length === 0) {
+      setSampleError(true);
+      return;
+    }
+
+    setSampleError(false);
+    const initial: Row[] = sample.map((entry) => ({
+      name: entry.path,
+      expected: entry.sha256,
+      actual: null,
+      origin: entry.origin,
+      status: 'pending',
+    }));
+    setRows(initial);
+    setPhase('hashing');
+
+    const next = [...initial];
+
+    for (let index = 0; index < sample.length; index += 1) {
+      const entry = sample[index];
+      const row = next[index];
+      if (entry === undefined || row === undefined) {
+        continue;
+      }
+
+      row.status = 'hashing';
+      setRows([...next]);
+
+      try {
+        const response = await fetch(entry.path);
+        if (!response.ok) {
+          throw new Error(`fetch failed: ${String(response.status)}`);
+        }
+        const digest = await hashBuffer(await response.arrayBuffer());
+        row.actual = digest;
+        row.status = digest === null ? 'too-large' : digest === entry.sha256 ? 'pass' : 'fail';
+      } catch {
+        row.status = 'unknown';
+        setSampleError(true);
+      }
+
+      setRows([...next]);
+    }
+
+    setPhase('done');
+  }, [entries, hashBuffer]);
+
+  const handleFiles = useCallback(
+    (list: FileList | null): void => {
+      if (list === null) {
+        return;
+      }
+      void runFiles(Array.from(list));
+    },
+    [runFiles],
+  );
+
+  const handleDrop = useCallback(
+    (event: DragEvent<HTMLDivElement>): void => {
+      event.preventDefault();
+      setDragging(false);
+      handleFiles(event.dataTransfer.files);
+    },
+    [handleFiles],
+  );
+
+  const handleChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>): void => {
+      handleFiles(event.currentTarget.files);
+    },
+    [handleFiles],
+  );
+
+  const allPass = phase === 'done' && rows.length > 0 && rows.every((row) => row.status === 'pass');
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div
+        onDragOver={(event) => {
+          event.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => {
+          setDragging(false);
+        }}
+        onDrop={handleDrop}
+        className={cn(
+          'surface-card relative flex flex-col items-center gap-4 border-2 border-dashed p-10 text-center transition-colors duration-base',
+          dragging ? 'border-brand bg-brand-soft' : 'border-line',
+        )}
+      >
+        <Upload aria-hidden="true" className="size-8 text-fg-subtle" />
+        <div className="flex flex-col gap-1">
+          <p className="text-base font-medium text-fg">{labels.drop}</p>
+          <p className="text-sm text-fg-muted">{labels.dropHint}</p>
+        </div>
+
+        <input
+          ref={inputRef}
+          type="file"
+          multiple
+          onChange={handleChange}
+          className="sr-only"
+          aria-label={labels.drop}
+        />
+
+        <div className="flex flex-wrap justify-center gap-3">
+          <Button
+            type="button"
+            variant="primary"
+            onClick={() => {
+              inputRef.current?.click();
+            }}
+          >
+            {labels.start}
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={() => {
+              void runSample();
+            }}
+            disabled={phase === 'hashing'}
+          >
+            {labels.sample}
+          </Button>
+          {rows.length > 0 ? (
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => {
+                setRows([]);
+                setPhase('idle');
+                setSampleError(false);
+              }}
+            >
+              {labels.reset}
+            </Button>
+          ) : null}
+        </div>
+
+        <p className="font-mono text-xs text-fg-subtle">{labels.privacy}</p>
+      </div>
+
+      {sampleError ? (
+        <p role="status" className="text-sm text-danger">
+          {labels.sampleFailed}
+        </p>
+      ) : null}
+
+      <div aria-live="polite" className="sr-only">
+        {phase === 'hashing' ? labels.checking : phase === 'done' ? labels.done : ''}
+      </div>
+
+      {rows.length === 0 ? (
+        <p className="text-sm text-fg-muted">{labels.noFile}</p>
+      ) : (
+        <Card className="relative overflow-hidden">
+          <CardContent className="flex flex-col gap-4 pt-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="eyebrow text-fg-subtle">{labels.manifest}</span>
+              {phase === 'hashing' ? (
+                <span className="flex items-center gap-2 text-sm text-fg-muted">
+                  <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
+                  {labels.checking}
+                </span>
+              ) : null}
+              {allPass ? <Stamp label={labels.allPass} tone="pass" /> : null}
+            </div>
+
+            <ul className="flex flex-col divide-y divide-line">
+              {rows.map((row, index) => (
+                <motion.li
+                  key={`${row.name}-${String(index)}`}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, ease: EASE, delay: index * 0.06 }}
+                  className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <span className="flex min-w-0 flex-col gap-1">
+                    <span className="flex items-center gap-2">
+                      <FileCheck aria-hidden="true" className="size-4 shrink-0 text-fg-subtle" />
+                      <span className="truncate font-mono text-sm text-fg">{row.name}</span>
+                      {row.origin === null ? null : (
+                        <Badge variant="outline">
+                          {row.origin === 'source' ? labels.originSource : labels.originLanded}
+                        </Badge>
+                      )}
+                    </span>
+                    <span className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-fg-subtle">
+                      <span>
+                        {labels.expected}: {preview(row.expected)}
+                      </span>
+                      <span>
+                        {labels.actual}: {preview(row.actual)}
+                      </span>
+                    </span>
+                  </span>
+
+                  <span className="flex shrink-0 items-center gap-2">
+                    <AnimatePresence mode="wait" initial={false}>
+                      {row.status === 'pass' ? (
+                        <motion.span
+                          key="pass"
+                          initial={{ opacity: 0, scale: 0.7 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.7 }}
+                        >
+                          <Stamp label={labels.pass} tone="pass" />
+                        </motion.span>
+                      ) : row.status === 'fail' ? (
+                        <motion.span
+                          key="fail"
+                          initial={{ opacity: 0, scale: 0.7 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.7 }}
+                        >
+                          <Stamp label={labels.fail} tone="fail" />
+                        </motion.span>
+                      ) : row.status === 'unknown' ? (
+                        <motion.span
+                          key="unknown"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                        >
+                          <Stamp label={labels.mismatch} tone="neutral" />
+                        </motion.span>
+                      ) : row.status === 'too-large' ? (
+                        <motion.span
+                          key="large"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          className="text-sm text-warn"
+                        >
+                          {labels.tooLarge}
+                        </motion.span>
+                      ) : (
+                        <motion.span key="pending" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                          <LoaderCircle aria-hidden="true" className="size-4 animate-spin text-fg-subtle" />
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </span>
+                </motion.li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+}
+HashVerifier.displayName = 'HashVerifier';

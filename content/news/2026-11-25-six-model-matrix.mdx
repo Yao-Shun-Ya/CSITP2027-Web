@@ -1,0 +1,50 @@
+---
+title: 前期工作：六模型 CXR 主矩阵完成
+date: 2026-11-25
+summary: 六个开源检查点在三层胸部 X 光数据上完成主矩阵评测，交付 cell 与请求数分列报告。
+category: 研究
+lang: zh
+status: published
+tags:
+  - A 线
+  - 调用台账
+  - 口径
+---
+
+前期工作的主体是六个开源检查点在三层胸部 X 光数据上的主矩阵评测。这条动态把调用量的口径一次说清楚，因为这几个数字最容易被混用。
+
+## 三层数据
+
+- NIH ChestX-ray14：{{claim:data.nih_chestxray14_studies}}
+- PadChest（跨院）：{{claim:data.padchest_studies}}
+- Open-i（报告生成）：{{claim:data.openi_studies}}
+
+## 调用台账
+
+{{claim:calls.six_model_matrix}}
+
+{{claim:calls.six_plus_seventh}}
+
+{{claim:calls.delivered_cells}}
+
+{{claim:calls.known_requests_lower_bound}}
+
+这几个数字不是同一件事：
+
+- **交付唯一 cell** 与 **已知请求数** 必须分列。后者含预算重跑、配额拒绝与陈旧 provenance 重跑，论文明确说明它是下界。
+- **六模型主矩阵** 与 **六模型加第七模型** 是两个口径。第七模型 LLaVA-Med 只做报告生成，{{claim:calls.llava_med_seventh}}，不参与模式合规矩阵。
+- **41 阶段覆盖普查** 是另一套口径，{{claim:calls.stage41_census}}，不能与交付口径并列而不解释。
+
+## 跨模态与几何对照
+
+跨模态复制覆盖脑部 MRI、视网膜 OCT 与皮肤镜三个模态，共 {{claim:data.crossmodal_images}}。本地臂 {{claim:calls.crossmodal_local}}，经 OpenAI 兼容中继的前沿开放权重模型臂 {{claim:calls.crossmodal_relay}}。跨模态只覆盖 {{claim:model.crossmodal_checkpoints}}，不是六个。
+
+几何对照 {{claim:calls.geometry_sweep}}，在 2 个模型 × 3 个客户端长边 × 4 个条件 × {{claim:data.geometry_images}} 上完成。
+
+## 概述口径
+
+如果只需要一个概数，可以写「{{claim:calls.overview_approx}}」。但它只能用于概述，不能与 326,830 或 351,329 出现在同一句里。
+
+## 判别力
+
+六模型 clean 宏 AUROC 为 {{claim:model.clean_macro_auroc_min}}（CheXagent）至 {{claim:model.clean_macro_auroc_max}}（MedGemma-4B）。冻结视觉塔加逻辑回归探针可以把同一批模型的宏 AUROC 提到 {{claim:probe.medgemma15_auroc}}、{{claim:probe.internvl35_auroc}}、{{claim:probe.qwen3vl_auroc}}，而同一模型的零样本提示读出只有 {{claim:probe.medgemma15_prompted}}、{{claim:probe.internvl35_prompted}}、{{claim:probe.qwen3vl_prompted}}。这说明标签信息在表征里，损失发生在提示读出环节。

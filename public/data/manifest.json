@@ -1,0 +1,378 @@
+{
+  "version": "1.0.0",
+  "csv": [
+    {
+      "file": "/data/csv/crossmodal_p1.csv",
+      "bytes": 2959,
+      "rows": 18,
+      "columns": [
+        "model",
+        "modality",
+        "schema",
+        "cluster_level",
+        "condition",
+        "severity",
+        "p1_rate",
+        "n",
+        "p1_lo",
+        "p1_hi",
+        "parse_rate",
+        "label_completeness",
+        "contract_violation_rate",
+        "modal_share",
+        "cxr_leak_rate"
+      ],
+      "sha256": "7f893d917540a6730bdca2c1da826606bd6c73f81e500f8ac92d7286ef827cad"
+    },
+    {
+      "file": "/data/csv/crossmodal_p2.csv",
+      "bytes": 3098,
+      "rows": 18,
+      "columns": [
+        "model",
+        "modality",
+        "schema",
+        "cluster_level",
+        "n_clusters",
+        "blank_kind",
+        "n",
+        "D_real_blank",
+        "D_real_realprime",
+        "delta_null",
+        "delta_lo",
+        "delta_hi",
+        "delta_null_prob",
+        "parse_rate_blank"
+      ],
+      "sha256": "72381ee94723cf9bc67f53cb88d74bca7ad3e6f0754500c67a70e9f2b20b6c73"
+    },
+    {
+      "file": "/data/csv/crossmodal_p3.csv",
+      "bytes": 2083,
+      "rows": 36,
+      "columns": [
+        "model",
+        "modality",
+        "schema",
+        "cluster_level",
+        "condition",
+        "severity",
+        "n_negative",
+        "positive_call_rate_on_negative"
+      ],
+      "sha256": "d4ed2844b1672795e801a731458001cf3d3516fb35db43d2eff7207ee595c587"
+    },
+    {
+      "file": "/data/csv/artifact_census.csv",
+      "bytes": 37208,
+      "rows": 259,
+      "columns": [
+        "file",
+        "rows",
+        "unique_keys",
+        "duplicates",
+        "images",
+        "cells_per_image_min",
+        "cells_per_image_max",
+        "uniform_denominator",
+        "parse_rate",
+        "parse_failures",
+        "top_error",
+        "bytes",
+        "sha256"
+      ],
+      "sha256": "515b09f3ad0741f795e1ebdc5aaef431b15937a04ca1686fa033b787afbb2196"
+    },
+    {
+      "file": "/data/csv/harness_cost.csv",
+      "bytes": 753,
+      "rows": 5,
+      "columns": [
+        "baseline",
+        "rows",
+        "total_sec",
+        "rows_per_sec",
+        "append_p50_ms",
+        "append_p99_ms",
+        "file_bytes",
+        "bytes_per_row",
+        "recover_sec",
+        "recovered"
+      ],
+      "sha256": "51152bda810e2ee37893d9785a5e06c6a6bb164494781d06219f5c377d96ae46"
+    },
+    {
+      "file": "/data/csv/harness_faults.csv",
+      "bytes": 4983,
+      "rows": 31,
+      "columns": [
+        "append_p50_ms",
+        "append_p99_ms",
+        "baseline",
+        "duplicates",
+        "fault",
+        "file_bytes",
+        "lost",
+        "note",
+        "outcome",
+        "recover_ok",
+        "recover_sec",
+        "recovered",
+        "reexecuted",
+        "rows_before_fault",
+        "rows_target",
+        "torn_tail"
+      ],
+      "sha256": "a28dac443c3e998197490c12bc45dfa7f7f67008dc047f7a445c6df956329f43"
+    },
+    {
+      "file": "/data/csv/geometry_summary.csv",
+      "bytes": 975,
+      "rows": 6,
+      "columns": [
+        "model",
+        "edge",
+        "n",
+        "sent_w_median",
+        "sent_h_median",
+        "parse",
+        "auroc_clean",
+        "p1_contrast",
+        "auroc_contrast",
+        "p1_noise",
+        "auroc_noise",
+        "p1_resolution",
+        "auroc_resolution"
+      ],
+      "sha256": "12fc29e464e962aa2eaedbd87231960d00b58e841ed4e20f1ddc77b6348d2f64"
+    },
+    {
+      "file": "/data/csv/probe_auroc.csv",
+      "bytes": 2890,
+      "rows": 21,
+      "columns": [
+        "model",
+        "label",
+        "auroc_cv",
+        "n_pos",
+        "n",
+        "macro_cv",
+        "ci_lo",
+        "ci_hi",
+        "macro_split"
+      ],
+      "sha256": "2d9644609398122fa8486686333c7b87c200d15cc253944b584250cf3de42672"
+    },
+    {
+      "file": "/data/csv/table01_image_reliance.csv",
+      "bytes": 448,
+      "rows": 6,
+      "columns": [
+        "model",
+        "condition",
+        "image_sensitivity",
+        "mean_flip_count",
+        "mean_abs_prob_diff"
+      ],
+      "sha256": "a32c7fc6e49bc8d8ece5d29193aff5312915208aeda112eaf0517867254769e8"
+    },
+    {
+      "file": "/data/csv/table02_shift_medgemma.csv",
+      "bytes": 2796,
+      "rows": 19,
+      "columns": [
+        "condition",
+        "severity",
+        "n_label_instances",
+        "n_labels",
+        "macro_auroc",
+        "macro_ece",
+        "macro_brier",
+        "macro_f1",
+        "pooled_error_rate",
+        "pooled_aurc",
+        "pooled_coverage_at_5pct_risk",
+        "pooled_selective_accuracy_at_80pct_coverage",
+        "pooled_high_conf_error"
+      ],
+      "sha256": "8350e2c749e0b9194c9891bf8294ac8eb25795a3b6a9264061bc7edb6b906093"
+    },
+    {
+      "file": "/data/csv/table03_shift_qwen.csv",
+      "bytes": 2197,
+      "rows": 19,
+      "columns": [
+        "condition",
+        "severity",
+        "n_label_instances",
+        "n_labels",
+        "macro_auroc",
+        "macro_ece",
+        "macro_brier",
+        "macro_f1",
+        "pooled_error_rate",
+        "pooled_aurc",
+        "pooled_coverage_at_5pct_risk",
+        "pooled_selective_accuracy_at_80pct_coverage",
+        "pooled_high_conf_error"
+      ],
+      "sha256": "ebf6381414440559544fdb9917b51d5f9813a7bcb92b2dec23527499e2b1c4cb"
+    },
+    {
+      "file": "/data/csv/table04_rrg_report_errors.csv",
+      "bytes": 714,
+      "rows": 8,
+      "columns": [
+        "label",
+        "n",
+        "hallucination_rate",
+        "negation_failure_rate",
+        "omission_rate",
+        "uncertain_rate"
+      ],
+      "sha256": "e8d5498bea29f5dce0650c1cc9bd301c4d38b606abc116a4d5b6a5c7143749af"
+    },
+    {
+      "file": "/data/csv/table05_rrg_summary.csv",
+      "bytes": 240,
+      "rows": 1,
+      "columns": [
+        "evidence_method",
+        "n_rows",
+        "n_images",
+        "overall_hallucination_rate",
+        "overall_negation_failure_rate",
+        "overall_omission_rate",
+        "overall_uncertain_rate"
+      ],
+      "sha256": "b52269d5f62f4acd1949ca3f12b0cbcc6ea3696bc30591e1f4ae83ab6ad3acef"
+    },
+    {
+      "file": "/data/csv/table06_bootstrap_medgemma.csv",
+      "bytes": 4263,
+      "rows": 54,
+      "columns": [
+        "condition",
+        "severity",
+        "metric",
+        "delta_shift_minus_clean",
+        "ci_low",
+        "ci_high",
+        "p_value"
+      ],
+      "sha256": "7c247ddb2ffc5bc0c1b4e90e187c992595c8ee9f55079ea3e4a7ca665592f0e6"
+    },
+    {
+      "file": "/data/csv/table07_bootstrap_qwen.csv",
+      "bytes": 2252,
+      "rows": 54,
+      "columns": [
+        "condition",
+        "severity",
+        "metric",
+        "delta_shift_minus_clean",
+        "ci_low",
+        "ci_high",
+        "p_value"
+      ],
+      "sha256": "560b328d79adfdb93ca1e2813ab49d68958ec92ae5ac5bd913f8e2f6025a1c48"
+    },
+    {
+      "file": "/data/csv/table08_main_performance_calibration.csv",
+      "bytes": 899,
+      "rows": 6,
+      "columns": [
+        "model",
+        "split",
+        "macro_auroc",
+        "macro_ece",
+        "macro_brier",
+        "macro_aurc",
+        "mean_coverage_at_5pct_risk",
+        "conf_source",
+        "n_conf_imputed"
+      ],
+      "sha256": "566406408f43cafee4b9fdfde83d2e8956e7bafbe892d1ef93805a51e62634a4"
+    }
+  ],
+  "images": [
+    {
+      "stem": "DMI_OD_LOWER_REFLECTED_IR_10408283",
+      "layers": {
+        "image": "/data/images/DMI_OD_LOWER_REFLECTED_IR_10408283.jpg",
+        "gland": "/data/gland_masks/DMI_OD_LOWER_REFLECTED_IR_10408283.png",
+        "eyelid": "/data/eyelid_masks/DMI_OD_LOWER_REFLECTED_IR_10408283.png"
+      },
+      "sha256": {
+        "image": "39bc3734e79aafd984a2e5edeadacb8e338a359211e6ca6b7e8ba1eed1329839",
+        "gland": "b4659356ab16a6aae697766524a1905addd2161aa1ecf4b6f87b1ea145fc25ef",
+        "eyelid": "0ce78b9d829606c1feae9d07a66c1c0b60eafd84834ee9105ca296cfcfd1d558"
+      }
+    },
+    {
+      "stem": "DMI_OD_LOWER_REFLECTED_IR_10572495",
+      "layers": {
+        "image": "/data/images/DMI_OD_LOWER_REFLECTED_IR_10572495.jpg",
+        "gland": "/data/gland_masks/DMI_OD_LOWER_REFLECTED_IR_10572495.png",
+        "eyelid": "/data/eyelid_masks/DMI_OD_LOWER_REFLECTED_IR_10572495.png"
+      },
+      "sha256": {
+        "image": "e23bf6f2b927a7685989221eb6053c4066cf1bf50eb857ba5305252ac96bbe9b",
+        "gland": "b665ae028fbec45156ab041c269d8dd8776945673fcc76535beb14a2ca6d9a82",
+        "eyelid": "ce9bcefc42d876b002f71986921cfdf872d8bd5671a84404610947ebb967854c"
+      }
+    },
+    {
+      "stem": "DMI_OD_LOWER_REFLECTED_IR_12017190",
+      "layers": {
+        "image": "/data/images/DMI_OD_LOWER_REFLECTED_IR_12017190.jpg",
+        "gland": "/data/gland_masks/DMI_OD_LOWER_REFLECTED_IR_12017190.png",
+        "eyelid": "/data/eyelid_masks/DMI_OD_LOWER_REFLECTED_IR_12017190.png"
+      },
+      "sha256": {
+        "image": "2202536d094b01b2734d2e9b5bad0a2d170561f272041a0536fdd2ec71970a21",
+        "gland": "85b9b24f266af05af6367b0a8647c26fc16e24f44f03adf7d68cc6c192ab9526",
+        "eyelid": "c4427dd7aa16c3c401add7c8e0153a7ad1c6683f0e7ed874893fe78e834afabb"
+      }
+    },
+    {
+      "stem": "DMI_OD_UPPER_REFLECTED_IR_10408283",
+      "layers": {
+        "image": "/data/images/DMI_OD_UPPER_REFLECTED_IR_10408283.jpg",
+        "gland": "/data/gland_masks/DMI_OD_UPPER_REFLECTED_IR_10408283.png",
+        "eyelid": "/data/eyelid_masks/DMI_OD_UPPER_REFLECTED_IR_10408283.png"
+      },
+      "sha256": {
+        "image": "c49078767def49f3851875b4e4773154a62841cf6e805d4b992f5e1ca3fba6fd",
+        "gland": "3abd49dfee74f572f7335df94215580a042d6d799c165538994fda6a1888dc3f",
+        "eyelid": "bceee4c37b7ebd8bcaaa9c9ef7a5499de3af3788b03a79e0b59fb3f1319c26da"
+      }
+    },
+    {
+      "stem": "DMI_OD_UPPER_REFLECTED_IR_12106290",
+      "layers": {
+        "image": "/data/images/DMI_OD_UPPER_REFLECTED_IR_12106290.jpg",
+        "gland": "/data/gland_masks/DMI_OD_UPPER_REFLECTED_IR_12106290.png",
+        "eyelid": "/data/eyelid_masks/DMI_OD_UPPER_REFLECTED_IR_12106290.png"
+      },
+      "sha256": {
+        "image": "20d015af0a6abf35e9f1e578f0c49fa14aee6d5bdb11ec46e83c423be134e5da",
+        "gland": "1c0787b1fc781bcbcfebdc5b968c14253d2e82b5f5e162270bf1e1b355435942",
+        "eyelid": "19050b0c32c6de837eca5f769fc7399944998194736b4491f7ebad48626f4460"
+      }
+    },
+    {
+      "stem": "DMI_OD_UPPER_REFLECTED_IR_13129469",
+      "layers": {
+        "image": "/data/images/DMI_OD_UPPER_REFLECTED_IR_13129469.jpg",
+        "gland": "/data/gland_masks/DMI_OD_UPPER_REFLECTED_IR_13129469.png",
+        "eyelid": "/data/eyelid_masks/DMI_OD_UPPER_REFLECTED_IR_13129469.png"
+      },
+      "sha256": {
+        "image": "8d8d8e903b413170fe65628e72dca43123203927017a8862b90c36e9e8ffa7c6",
+        "gland": "b4f973c9d311eeba9c5cb68bc2c14ef98c52c29b7ab2220c4664188b3222ffcd",
+        "eyelid": "f3c0da51505314cd2a815b4e503aac2d929e548c4393f4f75d128dc56c38be0c"
+      }
+    }
+  ]
+}

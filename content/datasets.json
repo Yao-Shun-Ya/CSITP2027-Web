@@ -1,0 +1,505 @@
+{
+  "version": "1.0.0",
+  "datasets": [
+    {
+      "id": "crossmodal-p1",
+      "title": {
+        "zh": "跨模态 P1 响应性",
+        "en": "Cross-modal P1 responsiveness"
+      },
+      "description": {
+        "zh": "跨模态面板上每个模型、模态、schema 与退化条件下的 P1 变化率、样本量与置信区间，以及解析率、标签完整度、契约违规率、众数占比与 CXR 泄漏率。",
+        "en": "Per model, modality, schema and degradation condition on the cross-modal panel: the P1 change rate, sample size and confidence interval, together with parse rate, label completeness, contract-violation rate, modal share and CXR leak rate."
+      },
+      "file": "/data/csv/crossmodal_p1.csv",
+      "columns": [
+        { "key": "model", "label": { "zh": "模型", "en": "Model" }, "type": "string" },
+        { "key": "modality", "label": { "zh": "模态", "en": "Modality" }, "type": "string" },
+        { "key": "schema", "label": { "zh": "输出 schema", "en": "Output schema" }, "type": "string" },
+        { "key": "cluster_level", "label": { "zh": "聚类层级", "en": "Cluster level" }, "type": "string" },
+        { "key": "condition", "label": { "zh": "退化条件", "en": "Degradation condition" }, "type": "string" },
+        { "key": "severity", "label": { "zh": "严重度", "en": "Severity" }, "type": "string" },
+        { "key": "p1_rate", "label": { "zh": "P1 变化率", "en": "P1 change rate" }, "unit": "rate", "type": "number" },
+        { "key": "n", "label": { "zh": "样本量", "en": "Sample size" }, "unit": "images", "type": "number" },
+        { "key": "p1_lo", "label": { "zh": "P1 置信下界", "en": "P1 CI lower bound" }, "unit": "rate", "type": "number" },
+        { "key": "p1_hi", "label": { "zh": "P1 置信上界", "en": "P1 CI upper bound" }, "unit": "rate", "type": "number" },
+        { "key": "parse_rate", "label": { "zh": "解析率", "en": "Parse rate" }, "unit": "rate", "type": "number" },
+        { "key": "label_completeness", "label": { "zh": "标签完整度", "en": "Label completeness" }, "unit": "rate", "type": "number" },
+        { "key": "contract_violation_rate", "label": { "zh": "契约违规率", "en": "Contract-violation rate" }, "unit": "rate", "type": "number" },
+        { "key": "modal_share", "label": { "zh": "众数回复占比", "en": "Modal reply share" }, "unit": "rate", "type": "number" },
+        { "key": "cxr_leak_rate", "label": { "zh": "CXR 泄漏率", "en": "CXR leak rate" }, "unit": "rate", "type": "number" }
+      ],
+      "source": "D:\\Paper\\program\\outputs\\analysis_crossmodal\\crossmodal_p1.csv",
+      "relatedClaims": [
+        "calls.crossmodal_local",
+        "calls.crossmodal_relay",
+        "data.crossmodal_images",
+        "model.crossmodal_checkpoints"
+      ]
+    },
+    {
+      "id": "crossmodal-p2",
+      "title": {
+        "zh": "跨模态 P2 零模型",
+        "en": "Cross-modal P2 null model"
+      },
+      "description": {
+        "zh": "跨模态面板上的空白对照与 real-vs-real 零模型对照：两者的 Jaccard、Δnull 及其置信区间，以及空白回复的解析率。",
+        "en": "The blank control and the real-vs-real null on the cross-modal panel: both Jaccard values, delta-null with its confidence interval, and the parse rate of blank replies."
+      },
+      "file": "/data/csv/crossmodal_p2.csv",
+      "columns": [
+        { "key": "model", "label": { "zh": "模型", "en": "Model" }, "type": "string" },
+        { "key": "modality", "label": { "zh": "模态", "en": "Modality" }, "type": "string" },
+        { "key": "schema", "label": { "zh": "输出 schema", "en": "Output schema" }, "type": "string" },
+        { "key": "cluster_level", "label": { "zh": "聚类层级", "en": "Cluster level" }, "type": "string" },
+        { "key": "n_clusters", "label": { "zh": "聚类数", "en": "Cluster count" }, "type": "number" },
+        { "key": "blank_kind", "label": { "zh": "空白图类型", "en": "Blank kind" }, "type": "string" },
+        { "key": "n", "label": { "zh": "样本量", "en": "Sample size" }, "unit": "images", "type": "number" },
+        { "key": "D_real_blank", "label": { "zh": "real–blank Jaccard", "en": "real-blank Jaccard" }, "unit": "jaccard", "type": "number" },
+        { "key": "D_real_realprime", "label": { "zh": "real–real′ Jaccard（零模型）", "en": "real-real-prime Jaccard (null)" }, "unit": "jaccard", "type": "number" },
+        { "key": "delta_null", "label": { "zh": "Δnull", "en": "delta-null" }, "unit": "jaccard", "type": "number" },
+        { "key": "delta_lo", "label": { "zh": "Δnull 置信下界", "en": "delta-null CI lower bound" }, "unit": "jaccard", "type": "number" },
+        { "key": "delta_hi", "label": { "zh": "Δnull 置信上界", "en": "delta-null CI upper bound" }, "unit": "jaccard", "type": "number" },
+        { "key": "delta_null_prob", "label": { "zh": "Δnull 概率", "en": "delta-null probability" }, "unit": "rate", "type": "number" },
+        { "key": "parse_rate_blank", "label": { "zh": "空白回复解析率", "en": "Blank reply parse rate" }, "unit": "rate", "type": "number" }
+      ],
+      "source": "D:\\Paper\\program\\outputs\\analysis_crossmodal\\crossmodal_p2.csv",
+      "relatedClaims": [
+        "reversal.r2_qwen3_blank_jaccard",
+        "reversal.r2_qwen3_real_real_jaccard",
+        "reversal.r2_qwen3_delta_null",
+        "data.crossmodal_images"
+      ]
+    },
+    {
+      "id": "crossmodal-p3",
+      "title": {
+        "zh": "跨模态 P3 操作点",
+        "en": "Cross-modal P3 operating point"
+      },
+      "description": {
+        "zh": "跨模态面板上阴性样本的阳性判读率，用于观察操作点位移：阴性样本上的阳性率越高，说明阈值越松。",
+        "en": "The positive call rate on negative samples across the cross-modal panel, used to observe operating-point shifts: a higher positive rate on negatives means a looser threshold."
+      },
+      "file": "/data/csv/crossmodal_p3.csv",
+      "columns": [
+        { "key": "model", "label": { "zh": "模型", "en": "Model" }, "type": "string" },
+        { "key": "modality", "label": { "zh": "模态", "en": "Modality" }, "type": "string" },
+        { "key": "schema", "label": { "zh": "输出 schema", "en": "Output schema" }, "type": "string" },
+        { "key": "cluster_level", "label": { "zh": "聚类层级", "en": "Cluster level" }, "type": "string" },
+        { "key": "condition", "label": { "zh": "退化条件", "en": "Degradation condition" }, "type": "string" },
+        { "key": "severity", "label": { "zh": "严重度", "en": "Severity" }, "type": "string" },
+        { "key": "n_negative", "label": { "zh": "阴性样本数", "en": "Negative sample count" }, "unit": "images", "type": "number" },
+        { "key": "positive_call_rate_on_negative", "label": { "zh": "阴性样本上的阳性判读率", "en": "Positive call rate on negatives" }, "unit": "rate", "type": "number" }
+      ],
+      "source": "D:\\Paper\\program\\outputs\\analysis_crossmodal\\crossmodal_p3.csv",
+      "relatedClaims": [
+        "reversal.r3_delta_pos_rate_pp",
+        "reversal.r3_delta_precision_pp",
+        "reversal.r3_false_positives_before",
+        "reversal.r3_false_positives_after"
+      ]
+    },
+    {
+      "id": "artifact-census",
+      "title": {
+        "zh": "预测文件分母普查",
+        "en": "Prediction-file denominator census"
+      },
+      "description": {
+        "zh": "每个预测文件的行数、唯一键数、重复数、图像数、每图 cell 数范围、分母是否均匀、解析率与解析失败数、主要错误类型、字节数与 SHA-256 前缀。分母非均匀的文件即审计发现的异常。",
+        "en": "For each prediction file: rows, unique keys, duplicates, images, the per-image cell-count range, whether the denominator is uniform, parse rate and parse failures, the top error type, byte size and a SHA-256 prefix. Files with a non-uniform denominator are the anomalies the audit found."
+      },
+      "file": "/data/csv/artifact_census.csv",
+      "columns": [
+        { "key": "file", "label": { "zh": "文件路径", "en": "File path" }, "type": "string" },
+        { "key": "rows", "label": { "zh": "行数", "en": "Rows" }, "unit": "rows", "type": "number" },
+        { "key": "unique_keys", "label": { "zh": "唯一键数", "en": "Unique keys" }, "unit": "keys", "type": "number" },
+        { "key": "duplicates", "label": { "zh": "重复键数", "en": "Duplicate keys" }, "unit": "keys", "type": "number" },
+        { "key": "images", "label": { "zh": "图像数", "en": "Images" }, "unit": "images", "type": "number" },
+        { "key": "cells_per_image_min", "label": { "zh": "每图 cell 数下界", "en": "Min cells per image" }, "unit": "cells", "type": "number" },
+        { "key": "cells_per_image_max", "label": { "zh": "每图 cell 数上界", "en": "Max cells per image" }, "unit": "cells", "type": "number" },
+        { "key": "uniform_denominator", "label": { "zh": "分母是否均匀", "en": "Uniform denominator" }, "type": "string" },
+        { "key": "parse_rate", "label": { "zh": "解析率", "en": "Parse rate" }, "unit": "rate", "type": "number" },
+        { "key": "parse_failures", "label": { "zh": "解析失败数", "en": "Parse failures" }, "unit": "rows", "type": "number" },
+        { "key": "top_error", "label": { "zh": "主要错误类型", "en": "Top error type" }, "type": "string" },
+        { "key": "bytes", "label": { "zh": "字节数", "en": "Bytes" }, "unit": "bytes", "type": "number" },
+        { "key": "sha256", "label": { "zh": "SHA-256 前缀", "en": "SHA-256 prefix" }, "type": "string" }
+      ],
+      "source": "D:\\Paper\\program\\outputs\\analysis_harness\\artifact_census.csv",
+      "relatedClaims": [
+        "bench.census_files",
+        "bench.census_uniform",
+        "bench.census_non_uniform",
+        "bench.duplicate_keys",
+        "bench.duplicate_file_rows",
+        "bench.census_rows",
+        "bench.census_gib"
+      ]
+    },
+    {
+      "id": "harness-cost",
+      "title": {
+        "zh": "写入方案成本",
+        "en": "Write-scheme cost"
+      },
+      "description": {
+        "zh": "五种写入基线（B0–B4）的行数、总耗时、吞吐、追加延迟分位数、文件字节数、每行字节数与恢复耗时。",
+        "en": "For the five write baselines B0 to B4: rows, total seconds, throughput, append-latency percentiles, file bytes, bytes per row and recovery seconds."
+      },
+      "file": "/data/csv/harness_cost.csv",
+      "columns": [
+        { "key": "baseline", "label": { "zh": "写入基线", "en": "Write baseline" }, "type": "string" },
+        { "key": "rows", "label": { "zh": "行数", "en": "Rows" }, "unit": "rows", "type": "number" },
+        { "key": "total_sec", "label": { "zh": "总耗时", "en": "Total seconds" }, "unit": "s", "type": "number" },
+        { "key": "rows_per_sec", "label": { "zh": "吞吐", "en": "Rows per second" }, "unit": "rows/s", "type": "number" },
+        { "key": "append_p50_ms", "label": { "zh": "追加延迟 P50", "en": "Append latency P50" }, "unit": "ms", "type": "number" },
+        { "key": "append_p99_ms", "label": { "zh": "追加延迟 P99", "en": "Append latency P99" }, "unit": "ms", "type": "number" },
+        { "key": "file_bytes", "label": { "zh": "文件字节数", "en": "File bytes" }, "unit": "bytes", "type": "number" },
+        { "key": "bytes_per_row", "label": { "zh": "每行字节数", "en": "Bytes per row" }, "unit": "bytes", "type": "number" },
+        { "key": "recover_sec", "label": { "zh": "恢复耗时", "en": "Recovery seconds" }, "unit": "s", "type": "number" },
+        { "key": "recovered", "label": { "zh": "恢复行数", "en": "Recovered rows" }, "unit": "rows", "type": "number" }
+      ],
+      "source": "D:\\Paper\\program\\outputs\\analysis_harness\\harness_cost.csv",
+      "relatedClaims": [
+        "bench.invariants",
+        "bench.fault_classes",
+        "bench.frozen_files"
+      ]
+    },
+    {
+      "id": "harness-faults",
+      "title": {
+        "zh": "故障注入结果",
+        "en": "Fault-injection outcomes"
+      },
+      "description": {
+        "zh": "每一次故障注入的基线、故障类型、丢失行数、结果、是否可恢复、恢复耗时、恢复行数、是否重跑、故障前行数、目标行数与是否出现撕裂尾部。",
+        "en": "For each injected fault: the baseline, fault type, lost rows, outcome, whether recovery succeeded, recovery seconds, recovered rows, whether a re-run was needed, rows before the fault, target rows and whether a torn tail appeared."
+      },
+      "file": "/data/csv/harness_faults.csv",
+      "columns": [
+        { "key": "append_p50_ms", "label": { "zh": "追加延迟 P50", "en": "Append latency P50" }, "unit": "ms", "type": "number" },
+        { "key": "append_p99_ms", "label": { "zh": "追加延迟 P99", "en": "Append latency P99" }, "unit": "ms", "type": "number" },
+        { "key": "baseline", "label": { "zh": "写入基线", "en": "Write baseline" }, "type": "string" },
+        { "key": "duplicates", "label": { "zh": "重复键数", "en": "Duplicate keys" }, "unit": "keys", "type": "number" },
+        { "key": "fault", "label": { "zh": "故障类型", "en": "Fault type" }, "type": "string" },
+        { "key": "file_bytes", "label": { "zh": "文件字节数", "en": "File bytes" }, "unit": "bytes", "type": "number" },
+        { "key": "lost", "label": { "zh": "丢失行数", "en": "Lost rows" }, "unit": "rows", "type": "number" },
+        { "key": "note", "label": { "zh": "备注", "en": "Note" }, "type": "string" },
+        { "key": "outcome", "label": { "zh": "结果", "en": "Outcome" }, "type": "string" },
+        { "key": "recover_ok", "label": { "zh": "恢复是否成功", "en": "Recovery succeeded" }, "type": "string" },
+        { "key": "recover_sec", "label": { "zh": "恢复耗时", "en": "Recovery seconds" }, "unit": "s", "type": "number" },
+        { "key": "recovered", "label": { "zh": "恢复行数", "en": "Recovered rows" }, "unit": "rows", "type": "number" },
+        { "key": "reexecuted", "label": { "zh": "是否重跑", "en": "Re-executed" }, "unit": "rows", "type": "number" },
+        { "key": "rows_before_fault", "label": { "zh": "故障前行数", "en": "Rows before fault" }, "unit": "rows", "type": "number" },
+        { "key": "rows_target", "label": { "zh": "目标行数", "en": "Target rows" }, "unit": "rows", "type": "number" },
+        { "key": "torn_tail", "label": { "zh": "是否撕裂尾部", "en": "Torn tail" }, "type": "string" }
+      ],
+      "source": "D:\\Paper\\program\\outputs\\analysis_harness\\harness_faults.csv",
+      "relatedClaims": [
+        "bench.fault_classes",
+        "bench.invariants"
+      ]
+    },
+    {
+      "id": "geometry-summary",
+      "title": {
+        "zh": "几何 sweep 汇总",
+        "en": "Geometry sweep summary"
+      },
+      "description": {
+        "zh": "两个模型在三个客户端长边下的实际发送尺寸中位数、解析率、干净 AUROC，以及对比度、噪声、分辨率三种退化下的 P1 与 AUROC。噪声 P1 的排序会随长边翻转。",
+        "en": "For two models at three client-side long edges: the median sent dimensions, parse rate, clean AUROC, and the P1 and AUROC under contrast, noise and resolution degradation. The ordering of noise P1 flips with the long edge."
+      },
+      "file": "/data/csv/geometry_summary.csv",
+      "columns": [
+        { "key": "model", "label": { "zh": "模型", "en": "Model" }, "type": "string" },
+        { "key": "edge", "label": { "zh": "客户端长边", "en": "Client-side long edge" }, "unit": "px", "type": "number" },
+        { "key": "n", "label": { "zh": "图像数", "en": "Images" }, "unit": "images", "type": "number" },
+        { "key": "sent_w_median", "label": { "zh": "发送宽度中位数", "en": "Median sent width" }, "unit": "px", "type": "number" },
+        { "key": "sent_h_median", "label": { "zh": "发送高度中位数", "en": "Median sent height" }, "unit": "px", "type": "number" },
+        { "key": "parse", "label": { "zh": "解析率", "en": "Parse rate" }, "unit": "rate", "type": "number" },
+        { "key": "auroc_clean", "label": { "zh": "干净 AUROC", "en": "Clean AUROC" }, "unit": "auroc", "type": "number" },
+        { "key": "p1_contrast", "label": { "zh": "对比度 P1", "en": "Contrast P1" }, "unit": "p1", "type": "number" },
+        { "key": "auroc_contrast", "label": { "zh": "对比度 AUROC", "en": "Contrast AUROC" }, "unit": "auroc", "type": "number" },
+        { "key": "p1_noise", "label": { "zh": "噪声 P1", "en": "Noise P1" }, "unit": "p1", "type": "number" },
+        { "key": "auroc_noise", "label": { "zh": "噪声 AUROC", "en": "Noise AUROC" }, "unit": "auroc", "type": "number" },
+        { "key": "p1_resolution", "label": { "zh": "分辨率 P1", "en": "Resolution P1" }, "unit": "p1", "type": "number" },
+        { "key": "auroc_resolution", "label": { "zh": "分辨率 AUROC", "en": "Resolution AUROC" }, "unit": "auroc", "type": "number" }
+      ],
+      "source": "D:\\Paper\\program\\outputs\\analysis_geometry\\geometry_summary.csv",
+      "relatedClaims": [
+        "calls.geometry_sweep",
+        "data.geometry_images",
+        "geometry.edge_512",
+        "geometry.edge_1024",
+        "geometry.edge_2048",
+        "geometry.p1_512_internvl",
+        "geometry.p1_512_qwen3",
+        "geometry.p1_1024_internvl",
+        "geometry.p1_1024_qwen3",
+        "geometry.p1_2048_internvl",
+        "geometry.p1_2048_qwen3"
+      ]
+    },
+    {
+      "id": "probe-auroc",
+      "title": {
+        "zh": "冻结编码器读出探针",
+        "en": "Frozen-encoder readout probe"
+      },
+      "description": {
+        "zh": "每个模型在每个标签上的交叉验证 AUROC、阳性数、样本量、宏 AUROC、置信区间与留出集宏 AUROC。探针与零样本提示读出的模型排序不同。",
+        "en": "For each model and label: the cross-validated AUROC, positive count, sample size, macro AUROC, confidence interval and held-out macro AUROC. The probe and the zero-shot prompted readout rank the models differently."
+      },
+      "file": "/data/csv/probe_auroc.csv",
+      "columns": [
+        { "key": "model", "label": { "zh": "模型", "en": "Model" }, "type": "string" },
+        { "key": "label", "label": { "zh": "标签", "en": "Label" }, "type": "string" },
+        { "key": "auroc_cv", "label": { "zh": "交叉验证 AUROC", "en": "Cross-validated AUROC" }, "unit": "auroc", "type": "number" },
+        { "key": "n_pos", "label": { "zh": "阳性数", "en": "Positive count" }, "unit": "cases", "type": "number" },
+        { "key": "n", "label": { "zh": "样本量", "en": "Sample size" }, "unit": "studies", "type": "number" },
+        { "key": "macro_cv", "label": { "zh": "交叉验证宏 AUROC", "en": "Cross-validated macro AUROC" }, "unit": "auroc", "type": "number" },
+        { "key": "ci_lo", "label": { "zh": "置信下界", "en": "CI lower bound" }, "unit": "auroc", "type": "number" },
+        { "key": "ci_hi", "label": { "zh": "置信上界", "en": "CI upper bound" }, "unit": "auroc", "type": "number" },
+        { "key": "macro_split", "label": { "zh": "留出集宏 AUROC", "en": "Held-out macro AUROC" }, "unit": "auroc", "type": "number" }
+      ],
+      "source": "D:\\Paper\\program\\outputs\\probe\\probe_auroc.csv",
+      "relatedClaims": [
+        "probe.medgemma15_auroc",
+        "probe.medgemma15_ci_lo",
+        "probe.medgemma15_ci_hi",
+        "probe.internvl35_auroc",
+        "probe.qwen3vl_auroc",
+        "probe.medgemma15_prompted",
+        "probe.internvl35_prompted",
+        "probe.qwen3vl_prompted",
+        "probe.densenet121_macro_auroc"
+      ]
+    },
+    {
+      "id": "stage2-table01",
+      "title": {
+        "zh": "图像依赖主表",
+        "en": "Image reliance main table"
+      },
+      "description": {
+        "zh": "每个模型在空白、模糊、打乱条件下的图像敏感性、平均翻转次数与平均绝对概率差。",
+        "en": "For each model under the blank, blur and shuffle conditions: image sensitivity, mean flip count and mean absolute probability difference."
+      },
+      "file": "/data/csv/table01_image_reliance.csv",
+      "columns": [
+        { "key": "model", "label": { "zh": "模型", "en": "Model" }, "type": "string" },
+        { "key": "condition", "label": { "zh": "条件", "en": "Condition" }, "type": "string" },
+        { "key": "image_sensitivity", "label": { "zh": "图像敏感性", "en": "Image sensitivity" }, "unit": "rate", "type": "number" },
+        { "key": "mean_flip_count", "label": { "zh": "平均翻转次数", "en": "Mean flip count" }, "unit": "flips", "type": "number" },
+        { "key": "mean_abs_prob_diff", "label": { "zh": "平均绝对概率差", "en": "Mean absolute probability difference" }, "unit": "probability", "type": "number" }
+      ],
+      "source": "D:\\Paper\\tables\\stage2\\table01_image_reliance.csv",
+      "relatedClaims": [
+        "reversal.r1_identical_reply_min_pct",
+        "reversal.r1_identical_reply_max_pct"
+      ]
+    },
+    {
+      "id": "stage2-table02",
+      "title": {
+        "zh": "MedGemma 偏移与严重度",
+        "en": "MedGemma shift by severity"
+      },
+      "description": {
+        "zh": "MedGemma 在每种偏移条件与严重度下的标签实例数、标签数、宏 AUROC、宏 ECE、宏 Brier、宏 F1、合并错误率、合并 AURC、5% 风险预算下的合并覆盖率、80% 覆盖率下的合并选择性准确率与高置信错误率。",
+        "en": "For MedGemma under each shift condition and severity: label instances, label count, macro AUROC, macro ECE, macro Brier, macro F1, pooled error rate, pooled AURC, pooled coverage at the 5% risk budget, pooled selective accuracy at 80% coverage and the high-confidence error rate."
+      },
+      "file": "/data/csv/table02_shift_medgemma.csv",
+      "columns": [
+        { "key": "condition", "label": { "zh": "偏移条件", "en": "Shift condition" }, "type": "string" },
+        { "key": "severity", "label": { "zh": "严重度", "en": "Severity" }, "type": "string" },
+        { "key": "n_label_instances", "label": { "zh": "标签实例数", "en": "Label instances" }, "unit": "instances", "type": "number" },
+        { "key": "n_labels", "label": { "zh": "标签数", "en": "Label count" }, "unit": "labels", "type": "number" },
+        { "key": "macro_auroc", "label": { "zh": "宏 AUROC", "en": "Macro AUROC" }, "unit": "auroc", "type": "number" },
+        { "key": "macro_ece", "label": { "zh": "宏 ECE", "en": "Macro ECE" }, "unit": "ece", "type": "number" },
+        { "key": "macro_brier", "label": { "zh": "宏 Brier", "en": "Macro Brier" }, "unit": "brier", "type": "number" },
+        { "key": "macro_f1", "label": { "zh": "宏 F1", "en": "Macro F1" }, "unit": "f1", "type": "number" },
+        { "key": "pooled_error_rate", "label": { "zh": "合并错误率", "en": "Pooled error rate" }, "unit": "rate", "type": "number" },
+        { "key": "pooled_aurc", "label": { "zh": "合并 AURC", "en": "Pooled AURC" }, "unit": "aurc", "type": "number" },
+        { "key": "pooled_coverage_at_5pct_risk", "label": { "zh": "5% 风险预算下合并覆盖率", "en": "Pooled coverage at 5% risk" }, "unit": "rate", "type": "number" },
+        { "key": "pooled_selective_accuracy_at_80pct_coverage", "label": { "zh": "80% 覆盖率下合并选择性准确率", "en": "Pooled selective accuracy at 80% coverage" }, "unit": "rate", "type": "number" },
+        { "key": "pooled_high_conf_error", "label": { "zh": "高置信错误率", "en": "High-confidence error rate" }, "unit": "rate", "type": "number" }
+      ],
+      "source": "D:\\Paper\\tables\\stage2\\table02_shift_medgemma.csv",
+      "relatedClaims": [
+        "selective.risk_budget_pct",
+        "selective.coverage_at_5pct_risk_max_pct",
+        "probe.vlm_macro_auroc_lo",
+        "probe.vlm_macro_auroc_hi"
+      ]
+    },
+    {
+      "id": "stage2-table03",
+      "title": {
+        "zh": "Qwen2.5-VL 偏移与严重度",
+        "en": "Qwen2.5-VL shift by severity"
+      },
+      "description": {
+        "zh": "Qwen2.5-VL 在每种偏移条件与严重度下的同一组指标。该模型的宏 AUROC 在多数条件下贴近 0.500。",
+        "en": "The same metric set for Qwen2.5-VL under each shift condition and severity. This model's macro AUROC stays close to 0.500 in most conditions."
+      },
+      "file": "/data/csv/table03_shift_qwen.csv",
+      "columns": [
+        { "key": "condition", "label": { "zh": "偏移条件", "en": "Shift condition" }, "type": "string" },
+        { "key": "severity", "label": { "zh": "严重度", "en": "Severity" }, "type": "string" },
+        { "key": "n_label_instances", "label": { "zh": "标签实例数", "en": "Label instances" }, "unit": "instances", "type": "number" },
+        { "key": "n_labels", "label": { "zh": "标签数", "en": "Label count" }, "unit": "labels", "type": "number" },
+        { "key": "macro_auroc", "label": { "zh": "宏 AUROC", "en": "Macro AUROC" }, "unit": "auroc", "type": "number" },
+        { "key": "macro_ece", "label": { "zh": "宏 ECE", "en": "Macro ECE" }, "unit": "ece", "type": "number" },
+        { "key": "macro_brier", "label": { "zh": "宏 Brier", "en": "Macro Brier" }, "unit": "brier", "type": "number" },
+        { "key": "macro_f1", "label": { "zh": "宏 F1", "en": "Macro F1" }, "unit": "f1", "type": "number" },
+        { "key": "pooled_error_rate", "label": { "zh": "合并错误率", "en": "Pooled error rate" }, "unit": "rate", "type": "number" },
+        { "key": "pooled_aurc", "label": { "zh": "合并 AURC", "en": "Pooled AURC" }, "unit": "aurc", "type": "number" },
+        { "key": "pooled_coverage_at_5pct_risk", "label": { "zh": "5% 风险预算下合并覆盖率", "en": "Pooled coverage at 5% risk" }, "unit": "rate", "type": "number" },
+        { "key": "pooled_selective_accuracy_at_80pct_coverage", "label": { "zh": "80% 覆盖率下合并选择性准确率", "en": "Pooled selective accuracy at 80% coverage" }, "unit": "rate", "type": "number" },
+        { "key": "pooled_high_conf_error", "label": { "zh": "高置信错误率", "en": "High-confidence error rate" }, "unit": "rate", "type": "number" }
+      ],
+      "source": "D:\\Paper\\tables\\stage2\\table03_shift_qwen.csv",
+      "relatedClaims": [
+        "selective.risk_budget_pct",
+        "probe.vlm_macro_auroc_lo",
+        "probe.vlm_macro_auroc_hi"
+      ]
+    },
+    {
+      "id": "stage2-table04",
+      "title": {
+        "zh": "报告生成错误（按标签）",
+        "en": "Report-generation errors by label"
+      },
+      "description": {
+        "zh": "每个标签的样本量、幻觉率、否定失败率、遗漏率与不确定率。",
+        "en": "For each label: sample size, hallucination rate, negation-failure rate, omission rate and uncertain rate."
+      },
+      "file": "/data/csv/table04_rrg_report_errors.csv",
+      "columns": [
+        { "key": "label", "label": { "zh": "标签", "en": "Label" }, "type": "string" },
+        { "key": "n", "label": { "zh": "样本量", "en": "Sample size" }, "unit": "rows", "type": "number" },
+        { "key": "hallucination_rate", "label": { "zh": "幻觉率", "en": "Hallucination rate" }, "unit": "rate", "type": "number" },
+        { "key": "negation_failure_rate", "label": { "zh": "否定失败率", "en": "Negation-failure rate" }, "unit": "rate", "type": "number" },
+        { "key": "omission_rate", "label": { "zh": "遗漏率", "en": "Omission rate" }, "unit": "rate", "type": "number" },
+        { "key": "uncertain_rate", "label": { "zh": "不确定率", "en": "Uncertain rate" }, "unit": "rate", "type": "number" }
+      ],
+      "source": "D:\\Paper\\tables\\stage2\\table04_rrg_report_errors.csv",
+      "relatedClaims": [
+        "data.openi_studies"
+      ]
+    },
+    {
+      "id": "stage2-table05",
+      "title": {
+        "zh": "报告生成错误汇总",
+        "en": "Report-generation error summary"
+      },
+      "description": {
+        "zh": "按证据方法汇总的行数、图像数与四类整体错误率。",
+        "en": "Rows, images and the four overall error rates summarised by evidence method."
+      },
+      "file": "/data/csv/table05_rrg_summary.csv",
+      "columns": [
+        { "key": "evidence_method", "label": { "zh": "证据方法", "en": "Evidence method" }, "type": "string" },
+        { "key": "n_rows", "label": { "zh": "行数", "en": "Rows" }, "unit": "rows", "type": "number" },
+        { "key": "n_images", "label": { "zh": "图像数", "en": "Images" }, "unit": "images", "type": "number" },
+        { "key": "overall_hallucination_rate", "label": { "zh": "整体幻觉率", "en": "Overall hallucination rate" }, "unit": "rate", "type": "number" },
+        { "key": "overall_negation_failure_rate", "label": { "zh": "整体否定失败率", "en": "Overall negation-failure rate" }, "unit": "rate", "type": "number" },
+        { "key": "overall_omission_rate", "label": { "zh": "整体遗漏率", "en": "Overall omission rate" }, "unit": "rate", "type": "number" },
+        { "key": "overall_uncertain_rate", "label": { "zh": "整体不确定率", "en": "Overall uncertain rate" }, "unit": "rate", "type": "number" }
+      ],
+      "source": "D:\\Paper\\tables\\stage2\\table05_rrg_summary.csv",
+      "relatedClaims": [
+        "data.openi_studies"
+      ]
+    },
+    {
+      "id": "stage2-table06",
+      "title": {
+        "zh": "MedGemma 自助法区间",
+        "en": "MedGemma bootstrap intervals"
+      },
+      "description": {
+        "zh": "MedGemma 在每种偏移与严重度下，各指标相对干净条件的差值、置信区间与 p 值。",
+        "en": "For MedGemma under each shift and severity: each metric's difference from the clean condition, its confidence interval and p-value."
+      },
+      "file": "/data/csv/table06_bootstrap_medgemma.csv",
+      "columns": [
+        { "key": "condition", "label": { "zh": "偏移条件", "en": "Shift condition" }, "type": "string" },
+        { "key": "severity", "label": { "zh": "严重度", "en": "Severity" }, "type": "string" },
+        { "key": "metric", "label": { "zh": "指标", "en": "Metric" }, "type": "string" },
+        { "key": "delta_shift_minus_clean", "label": { "zh": "偏移减干净差值", "en": "Shift minus clean" }, "type": "number" },
+        { "key": "ci_low", "label": { "zh": "置信下界", "en": "CI lower bound" }, "type": "number" },
+        { "key": "ci_high", "label": { "zh": "置信上界", "en": "CI upper bound" }, "type": "number" },
+        { "key": "p_value", "label": { "zh": "p 值", "en": "p-value" }, "unit": "p", "type": "number" }
+      ],
+      "source": "D:\\Paper\\tables\\stage2\\table06_bootstrap_medgemma.csv",
+      "relatedClaims": [
+        "probe.vlm_macro_auroc_lo",
+        "probe.vlm_macro_auroc_hi"
+      ]
+    },
+    {
+      "id": "stage2-table07",
+      "title": {
+        "zh": "Qwen2.5-VL 自助法区间",
+        "en": "Qwen2.5-VL bootstrap intervals"
+      },
+      "description": {
+        "zh": "Qwen2.5-VL 在每种偏移与严重度下，各指标相对干净条件的差值、置信区间与 p 值。",
+        "en": "For Qwen2.5-VL under each shift and severity: each metric's difference from the clean condition, its confidence interval and p-value."
+      },
+      "file": "/data/csv/table07_bootstrap_qwen.csv",
+      "columns": [
+        { "key": "condition", "label": { "zh": "偏移条件", "en": "Shift condition" }, "type": "string" },
+        { "key": "severity", "label": { "zh": "严重度", "en": "Severity" }, "type": "string" },
+        { "key": "metric", "label": { "zh": "指标", "en": "Metric" }, "type": "string" },
+        { "key": "delta_shift_minus_clean", "label": { "zh": "偏移减干净差值", "en": "Shift minus clean" }, "type": "number" },
+        { "key": "ci_low", "label": { "zh": "置信下界", "en": "CI lower bound" }, "type": "number" },
+        { "key": "ci_high", "label": { "zh": "置信上界", "en": "CI upper bound" }, "type": "number" },
+        { "key": "p_value", "label": { "zh": "p 值", "en": "p-value" }, "unit": "p", "type": "number" }
+      ],
+      "source": "D:\\Paper\\tables\\stage2\\table07_bootstrap_qwen.csv",
+      "relatedClaims": [
+        "probe.vlm_macro_auroc_lo",
+        "probe.vlm_macro_auroc_hi"
+      ]
+    },
+    {
+      "id": "stage2-table08",
+      "title": {
+        "zh": "主性能与校准",
+        "en": "Main performance and calibration"
+      },
+      "description": {
+        "zh": "每个模型在每个数据划分上的宏 AUROC、宏 ECE、宏 Brier、宏 AURC、5% 风险预算下的平均覆盖率、置信来源与插补的置信数。",
+        "en": "For each model and split: macro AUROC, macro ECE, macro Brier, macro AURC, mean coverage at the 5% risk budget, the confidence source and the number of imputed confidences."
+      },
+      "file": "/data/csv/table08_main_performance_calibration.csv",
+      "columns": [
+        { "key": "model", "label": { "zh": "模型", "en": "Model" }, "type": "string" },
+        { "key": "split", "label": { "zh": "数据划分", "en": "Split" }, "type": "string" },
+        { "key": "macro_auroc", "label": { "zh": "宏 AUROC", "en": "Macro AUROC" }, "unit": "auroc", "type": "number" },
+        { "key": "macro_ece", "label": { "zh": "宏 ECE", "en": "Macro ECE" }, "unit": "ece", "type": "number" },
+        { "key": "macro_brier", "label": { "zh": "宏 Brier", "en": "Macro Brier" }, "unit": "brier", "type": "number" },
+        { "key": "macro_aurc", "label": { "zh": "宏 AURC", "en": "Macro AURC" }, "unit": "aurc", "type": "number" },
+        { "key": "mean_coverage_at_5pct_risk", "label": { "zh": "5% 风险预算下平均覆盖率", "en": "Mean coverage at 5% risk" }, "unit": "rate", "type": "number" },
+        { "key": "conf_source", "label": { "zh": "置信来源", "en": "Confidence source" }, "type": "string" },
+        { "key": "n_conf_imputed", "label": { "zh": "插补的置信数", "en": "Imputed confidences" }, "unit": "rows", "type": "number" }
+      ],
+      "source": "D:\\Paper\\tables\\stage2\\table08_main_performance_calibration.csv",
+      "relatedClaims": [
+        "selective.risk_budget_pct",
+        "selective.coverage_at_5pct_risk_max_pct",
+        "model.clean_macro_auroc_min",
+        "model.clean_macro_auroc_max"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,943 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════
+   设计系统 · 「阅片灯箱 × 契约档案」
+   ───────────────────────────────────────────────────────────────────────
+   规则：全站只允许消费本文件定义的语义变量。
+   禁止裸色值、禁止 !important、禁止重映射 Tailwind 调色板。
+   亮/暗两套各自完整声明，切换即换值，零 hack。
+
+   颜色只有两个功能色：
+     --brand   钴蓝 = 测量 / 口径 / 链接
+     --accent  朱砂 = 裁决 / 印章 / 阴性结果
+   其余语义色只进图表，不进版式。
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-paper: var(--paper);
+  --color-film: var(--film);
+  --color-film-fg: var(--film-fg);
+  --color-film-fg-muted: var(--film-fg-muted);
+  --color-film-line: var(--film-line);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-rule: var(--rule);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-brand: var(--brand);
+  --color-brand-fg: var(--brand-fg);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-data-1: var(--data-1);
+  --color-data-2: var(--data-2);
+  --color-data-3: var(--data-3);
+  --color-data-4: var(--data-4);
+  --color-data-5: var(--data-5);
+  --color-overlay: var(--overlay);
+  --color-glass: var(--glass);
+
+  /* 圆角：精密仪器取向，越大越少用。 */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.875rem;
+
+  --shadow-card: var(--shadow-card-value);
+  --shadow-raised: var(--shadow-raised-value);
+  --shadow-glow: var(--shadow-glow-value);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-seal: cubic-bezier(0.3, 0, 0.1, 1);
+
+  --duration-fast: 140ms;
+  --duration-base: 260ms;
+  --duration-slow: 480ms;
+
+  /* 八级字号阶梯：全站不出现阶梯外的字号。 */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: clamp(1.875rem, 1.55rem + 1.3vw, 2.5rem);
+  --text-4xl: clamp(2.25rem, 1.65rem + 2.8vw, 3.5rem);
+
+  /* 区块间距三档：按重要性分配，不再全站一刀切。 */
+  --space-section-sm: clamp(3rem, 2.5rem + 2vw, 4rem);
+  --space-section-md: clamp(4.5rem, 3.75rem + 3vw, 6rem);
+  --space-section-lg: clamp(6rem, 5rem + 4vw, 8rem);
+
+  --font-sans: var(--font-noto-sans), ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: var(--font-noto-serif), ui-serif, "Songti SC", "SimSun", serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+/* ── 亮色 · 灯箱 ─────────────────────────────────────────────────────── */
+:root {
+  --bg: #f3f5f7;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #eaeef2;
+  --surface-3: #dfe5eb;
+  --paper: #faf8f4;
+  --film: #0d1117;
+  --film-fg: #e8edf3;
+  --film-fg-muted: #9aa7b6;
+  --film-line: #2f3b4a;
+  --line: #d5dce4;
+  --line-strong: #b3bfcc;
+  --rule: #c3ccd6;
+  --fg: #0b1220;
+  --fg-muted: #4a5768;
+  --fg-subtle: #5f6f82;
+  --brand: #1d4ed8;
+  --brand-fg: #ffffff;
+  --brand-soft: #e3eafc;
+  --accent: #b3261e;
+  --accent-fg: #ffffff;
+  --accent-soft: #fbe9e7;
+  --ok: #047857;
+  --warn: #a16207;
+  --danger: #b91c1c;
+  --info: #4338ca;
+  --data-1: #1d4ed8;
+  --data-2: #b3261e;
+  --data-3: #0f766e;
+  --data-4: #b45309;
+  --data-5: #6d28d9;
+  --overlay: rgb(11 18 32 / 0.55);
+  --glass: rgb(255 255 255 / 0.82);
+
+  --shadow-card-value: 0 1px 0 rgb(11 18 32 / 0.04);
+  --shadow-raised-value: 0 1px 2px rgb(11 18 32 / 0.06), 0 14px 28px -20px rgb(11 18 32 / 0.28);
+  --shadow-glow-value: 0 0 0 1px rgb(29 78 216 / 0.28), 0 12px 40px -20px rgb(29 78 216 / 0.35);
+
+  --grid-line: rgb(11 18 32 / 0.05);
+  --spot: rgb(29 78 216 / 0.07);
+  --ambient-1: rgb(29 78 216 / 0.1);
+  --ambient-2: rgb(179 38 30 / 0.055);
+  --ambient-3: rgb(67 56 202 / 0.08);
+  --sheen: rgb(255 255 255 / 0.6);
+  --lightbox-halo: rgb(255 255 255 / 0.9);
+  --grain-opacity: 0.035;
+
+  color-scheme: light;
+}
+
+/* ── 暗色 · 阅片室 ───────────────────────────────────────────────────── */
+.dark {
+  --bg: #07090c;
+  --bg-elevated: #0b0e13;
+  --surface: #0e1218;
+  --surface-2: #141a22;
+  --surface-3: #1b232d;
+  --paper: #12161c;
+  --film: #04060a;
+  --film-fg: #e8edf3;
+  --film-fg-muted: #9aa7b6;
+  --film-line: #2f3b4a;
+  --line: #1f2833;
+  --line-strong: #2f3b4a;
+  --rule: #27323f;
+  --fg: #e8edf3;
+  --fg-muted: #9aa7b6;
+  --fg-subtle: #7c8b9b;
+  --brand: #7aa2ff;
+  --brand-fg: #06122e;
+  --brand-soft: #12203f;
+  --accent: #ff7a6b;
+  --accent-fg: #2a0705;
+  --accent-soft: #2e1512;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --info: #818cf8;
+  --data-1: #7aa2ff;
+  --data-2: #ff7a6b;
+  --data-3: #2dd4bf;
+  --data-4: #fbbf24;
+  --data-5: #a78bfa;
+  --overlay: rgb(2 4 8 / 0.74);
+  --glass: rgb(14 18 24 / 0.82);
+
+  --shadow-card-value: inset 0 0 0 1px rgb(255 255 255 / 0.02);
+  --shadow-raised-value: inset 0 0 0 1px rgb(255 255 255 / 0.04), 0 20px 44px -28px rgb(0 0 0 / 0.9);
+  --shadow-glow-value: 0 0 0 1px rgb(122 162 255 / 0.3), 0 16px 48px -24px rgb(122 162 255 / 0.32);
+
+  --grid-line: rgb(148 163 184 / 0.06);
+  --spot: rgb(122 162 255 / 0.08);
+  --ambient-1: rgb(122 162 255 / 0.16);
+  --ambient-2: rgb(255 122 107 / 0.09);
+  --ambient-3: rgb(129 140 248 / 0.12);
+  --sheen: rgb(122 162 255 / 0.22);
+  --lightbox-halo: rgb(122 162 255 / 0.1);
+  --grain-opacity: 0.05;
+
+  color-scheme: dark;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   基础层
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--brand);
+    color: var(--brand-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+    line-height: 1.25;
+  }
+
+  p, li {
+    text-wrap: pretty;
+  }
+
+  /* 中文正文行高与字距：拉丁默认行高对中文偏紧。 */
+  p, li, dd, blockquote {
+    line-height: 1.75;
+    letter-spacing: 0.01em;
+  }
+
+  /* 数字一律等宽对齐，避免动画滚动时抖动。 */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   工具类 · 表面与材质
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* 卡片：1px 描边 + 极轻投影。层次靠线，不靠阴影堆叠。 */
+@utility surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card-value);
+}
+
+/* 档案纸：边注、回执单、清单用暖白纸面，与冷白灯箱区分。 */
+@utility surface-paper {
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+/* 片基：影像、负片、胶片条用深色底。
+   片基在亮暗两套里都是深色，所以它的前景色单独成组，不跟随主题。 */
+@utility surface-film {
+  background-color: var(--film);
+  border: 1px solid var(--film-line);
+  border-radius: var(--radius-lg);
+  color: var(--film-fg);
+}
+
+@utility surface-glass {
+  background-color: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* 灯箱：发光面 + 四角定位标记，内容压在它上面。 */
+@utility surface-lightbox {
+  position: relative;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background-image: radial-gradient(120% 90% at 50% 0%, var(--lightbox-halo), transparent 70%);
+}
+
+@utility hairline-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@utility dot-grid {
+  background-image: radial-gradient(circle at 1px 1px, var(--grid-line) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* 刻度线：一条细线 + 周期性短刻度，用作章节分隔与标尺。 */
+@utility tick-rule {
+  background-image:
+    linear-gradient(to right, var(--rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+  background-size: 12px 6px;
+  background-repeat: repeat-x;
+  background-position: left bottom;
+}
+
+/* 胶片颗粒：极低透明度的噪点，只在片基与纸面上出现。 */
+@utility grain {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+}
+
+/* 朱砂印章：只给形状与排版，颜色由 tone 决定（默认朱砂）。 */
+@utility seal-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-sm);
+  padding: 0.125rem 0.5rem;
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  transform: rotate(-2deg);
+  transition: transform var(--duration-fast) var(--ease-seal);
+}
+
+@utility seal-stamp-interactive {
+  &:hover,
+  &:focus-visible {
+    transform: rotate(-2deg) translateY(1px);
+  }
+}
+
+/* 微动效：刻度线从左延伸。用于链接与可交互标题。 */
+@utility tick-hover {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 100%;
+    background-color: var(--brand);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+/* 悬停聚光：只在可交互面上开启，强度远低于旧版。 */
+@utility spotlight {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      460px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      var(--spot),
+      transparent 62%
+    );
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--fg) 0%, var(--brand) 70%);
+  background-clip: text;
+  color: transparent;
+}
+
+/* 中文小标签：等宽 + 大字距是拉丁手法，中文这样排会散架。
+   中文一律走 sans + 0.04em；等宽只留给数字、DOI、哈希与代码（见 label-num）。 */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+/* 编号、日期、哈希、DOI：这些内容是拉丁与数字，等宽才有对齐价值。 */
+@utility label-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 区块间距三档 */
+@utility section-sm {
+  padding-block: var(--space-section-sm);
+}
+
+@utility section-md {
+  padding-block: var(--space-section-md);
+}
+
+@utility section-lg {
+  padding-block: var(--space-section-lg);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   工具类 · 动效（只有三级：换片 / 显影 / 微）
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* 显影：opacity + 模糊 + 对比度一起收束，像影像从显影液里出来。 */
+@keyframes develop {
+  from {
+    opacity: 0;
+    filter: blur(6px) contrast(0.9);
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0) contrast(1);
+    transform: none;
+  }
+}
+
+@utility animate-develop {
+  animation: develop var(--duration-slow) var(--ease-out) both;
+}
+
+/* 换片：新页像片子插上灯箱，亮度与轻微缩放一起到位。 */
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    filter: brightness(0.82);
+    transform: scale(0.994);
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1);
+    transform: none;
+  }
+}
+
+@utility animate-lightbox-in {
+  animation: lightbox-in var(--duration-base) var(--ease-out) both;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@utility marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   光感层 · 环境光 / 光扫 / 盖章波纹 / 边框光束 / 扫描行 / 倾斜
+   原则：只动 transform 与 opacity（合成层），不触发布局；全部有降级。
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@keyframes ambient-breathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes ambient-drift {
+  0%, 100% {
+    transform: translate3d(-2%, 1%, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(2.5%, -3%, 0) scale(0.94);
+  }
+}
+
+@utility ambient-breathe {
+  animation: ambient-breathe 18s ease-in-out infinite;
+}
+
+@utility ambient-drift {
+  animation: ambient-drift 26s ease-in-out infinite;
+}
+
+/* 光标灯：跟随指针的一盏灯，位置由 JS 写入 CSS 变量。 */
+@utility ambient-lamp {
+  background: radial-gradient(
+    560px circle at var(--lamp-x, 50%) var(--lamp-y, 30%),
+    var(--spot),
+    transparent 62%
+  );
+}
+
+/* 网格只在灯下显形：远离指针的地方看不到线。 */
+@utility ambient-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(
+    460px circle at var(--lamp-x, 50%) var(--lamp-y, 30%),
+    black 0%,
+    transparent 72%
+  );
+  -webkit-mask-image: radial-gradient(
+    460px circle at var(--lamp-x, 50%) var(--lamp-y, 30%),
+    black 0%,
+    transparent 72%
+  );
+}
+
+/* 光扫：hover 时一道光从左掠到右。 */
+@keyframes sheen-sweep {
+  from {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(230%) skewX(-18deg);
+  }
+}
+
+@utility sheen {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, var(--sheen), transparent);
+    transform: translateX(-130%) skewX(-18deg);
+    pointer-events: none;
+  }
+
+  &:hover::after {
+    animation: sheen-sweep 900ms var(--ease-out);
+  }
+}
+
+/* 盖章波纹：按下时从指针位置扩散一圈墨。 */
+@keyframes press-ripple {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.5;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(3.4);
+    opacity: 0;
+  }
+}
+
+.ripple-dot {
+  position: absolute;
+  border-radius: 9999px;
+  background-color: currentColor;
+  pointer-events: none;
+  animation: press-ripple 560ms var(--ease-out) forwards;
+}
+
+/* 按压：scale 用独立属性，和 magnetic 的 transform 互不冲突。 */
+.pressable {
+  transition:
+    transform 180ms var(--ease-out),
+    scale 140ms var(--ease-out),
+    background-color var(--duration-fast),
+    border-color var(--duration-fast),
+    box-shadow var(--duration-fast);
+}
+
+.pressable:active {
+  scale: 0.97;
+}
+
+/* 磁吸位移：JS 写入 --press-x / --press-y。 */
+.magnetic {
+  transform: translate3d(var(--press-x, 0px), var(--press-y, 0px), 0);
+  transition: transform 180ms var(--ease-out);
+}
+
+/* 边框光束：hover 时一段光沿边框绕行。 */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.border-beam {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(
+      from var(--beam-angle),
+      transparent 0deg 62%,
+      var(--brand) 82%,
+      transparent 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+    pointer-events: none;
+  }
+
+  &:hover::before,
+  &:focus-visible::before {
+    opacity: 1;
+    animation: beam-spin 2.6s linear infinite;
+  }
+}
+
+/* 倾斜：指针位置写入 --tilt-x / --tilt-y。 */
+.tilt-card {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 220ms var(--ease-out), border-color var(--duration-base);
+  will-change: transform;
+}
+
+/* 扫描行：表格行 hover 时左侧亮起一条测量线。 */
+.scan-row {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 2px;
+    background-color: var(--brand);
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform var(--duration-base) var(--ease-out);
+    pointer-events: none;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleY(1);
+  }
+
+  &:hover {
+    background-color: color-mix(in oklab, var(--brand) 7%, transparent);
+  }
+}
+
+/* 扫描线：入场时自上而下扫过一次。 */
+@keyframes scanline-sweep {
+  from {
+    transform: translateY(-100%);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(400%);
+    opacity: 0;
+  }
+}
+
+.scanline-once {
+  animation: scanline-sweep 1.3s var(--ease-out) 240ms both;
+}
+
+/* 定位标记呼吸：四角准星缓慢明暗。 */
+@keyframes mark-breathe {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.mark-breathe {
+  animation: mark-breathe 4.2s ease-in-out infinite;
+}
+
+/* 顶部进度刻度尺 */
+.ruler-progress {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--rule) 0 1px,
+    transparent 1px 8px
+  );
+}
+
+/* 拖动中：轨道与游标发光。 */
+[data-dragging="true"] .vernier-cursor {
+  box-shadow: 0 0 0 1px var(--brand), 0 0 24px -4px var(--brand);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   无障碍 · 动效降级（全局唯一入口）
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track,
+  .ambient-breathe,
+  .ambient-drift,
+  .mark-breathe,
+  .scanline-once {
+    animation: none !important;
+  }
+
+  .sheen::after,
+  .border-beam::before {
+    animation: none !important;
+  }
+
+  .ripple-dot {
+    display: none !important;
+  }
+}
+
+/* 高对比度偏好：线更实，去掉颗粒与聚光。 */
+@media (prefers-contrast: more) {
+  :root {
+    --line: #7c8b9b;
+    --line-strong: #4a5768;
+    --fg-subtle: #334155;
+    --grain-opacity: 0;
+  }
+
+  .dark {
+    --line: #64748b;
+    --line-strong: #94a3b8;
+    --fg-subtle: #cbd5e1;
+  }
+
+  .spotlight::before {
+    display: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   打印：报告单可以直接打印成纸质件
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@media print {
+  header,
+  nav,
+  footer,
+  [data-print-hidden="true"] {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .surface-card,
+  .surface-paper,
+  .surface-film {
+    border-color: #999999;
+    box-shadow: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Markdown 正文（白皮书 / 新闻）
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@utility prose-site {
+  color: var(--fg);
+  line-height: 1.8;
+  font-size: var(--text-base);
+
+  & > * + * {
+    margin-top: 1.15em;
+  }
+
+  & h1, & h2, & h3, & h4 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: var(--fg);
+  }
+
+  & h1 { font-size: var(--text-2xl); margin-top: 2em; }
+  & h2 { font-size: var(--text-xl); margin-top: 1.9em; }
+  & h3 { font-size: var(--text-lg); margin-top: 1.7em; }
+  & h4 { font-size: var(--text-base); margin-top: 1.5em; }
+
+  & h2, & h3 {
+    padding-bottom: 0.35em;
+    border-bottom: 1px solid var(--line);
+  }
+
+  & a {
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  & strong { color: var(--fg); font-weight: 650; }
+
+  & ul, & ol {
+    padding-left: 1.4em;
+  }
+
+  & ul { list-style: disc; }
+  & ol { list-style: decimal; }
+
+  & li::marker { color: var(--fg-subtle); }
+
+  & blockquote {
+    border-left: 2px solid var(--accent);
+    padding: 0.2em 0 0.2em 1.1em;
+    color: var(--fg-muted);
+    font-style: normal;
+  }
+
+  & code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 0.1em 0.38em;
+  }
+
+  & pre {
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.15rem;
+    overflow-x: auto;
+    font-size: var(--text-sm);
+    line-height: 1.65;
+  }
+
+  & pre code {
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & th, & td {
+    border: 1px solid var(--line);
+    padding: 0.55rem 0.75rem;
+    text-align: left;
+  }
+
+  & th {
+    background-color: var(--surface-2);
+    font-weight: 650;
+  }
+
+  & hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 2.2em 0;
+  }
+}

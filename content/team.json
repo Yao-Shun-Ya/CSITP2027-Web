@@ -1,0 +1,156 @@
+{
+  "version": "1.0.0",
+  "lead": {
+    "name": "黄宇普",
+    "nameEn": "Koshun Huang",
+    "role": {
+      "zh": "项目负责人 · 统筹研究设计与投稿节奏；主持所有内容边界检验与规范制定；论文主笔",
+      "en": "Principal investigator · leads study design and submission pacing; chairs all content-boundary tests and specification work; lead author"
+    },
+    "focus": {
+      "zh": "评测契约与口径审计、四项前置条件与四个反转的判据设计、阴性结果的公开表述",
+      "en": "Evaluation contracts and claim auditing, criterion design for the four preconditions and four reversals, and public reporting of negative results"
+    },
+    "major": "医学影像学",
+    "note": {
+      "zh": "2024 级医学影像学；ORCID 0009-0006-1226-8145",
+      "en": "Class of 2024, Medical Imaging; ORCID 0009-0006-1226-8145"
+    }
+  },
+  "advisors": [
+    {
+      "name": "李杨",
+      "title": "教授",
+      "role": {
+        "zh": "指导教师 · 影像诊断与介入治疗、肿瘤微创治疗技术",
+        "en": "Advisor · diagnostic imaging and interventional therapy, minimally invasive tumour treatment"
+      },
+      "focus": {
+        "zh": "影像判读合理性与临床语义边界；研究设计与结论外推的可行性把关",
+        "en": "Plausibility of image interpretation and clinical-semantic boundaries; feasibility review of study design and generalisation of conclusions"
+      },
+      "affiliation": {
+        "zh": "川北医学院医学影像学院；附属医院放射科副主任、研究生科科长、硕士研究生导师",
+        "en": "School of Medical Imaging, North Sichuan Medical College; Deputy Director of Radiology at the affiliated hospital, Head of the graduate office, master's supervisor"
+      }
+    },
+    {
+      "name": "吴艳",
+      "title": "副教授",
+      "role": {
+        "zh": "指导教师 · 牙周病学、口腔鳞状细胞癌分子机制",
+        "en": "Advisor · periodontology and the molecular mechanisms of oral squamous cell carcinoma"
+      },
+      "focus": {
+        "zh": "判读标准与评价终点的方法学指导；分级一致性与边界病例定义",
+        "en": "Methodological guidance on reading standards and evaluation endpoints; grading agreement and boundary-case definition"
+      },
+      "affiliation": {
+        "zh": "川北医学院口腔医学院；口腔内科学教研室主任、硕士研究生导师",
+        "en": "School of Stomatology, North Sichuan Medical College; Head of the oral medicine teaching group, master's supervisor"
+      }
+    }
+  ],
+  "members": [
+    {
+      "name": "黄宇普",
+      "role": {
+        "zh": "统筹研究设计与投稿节奏；主持所有内容边界检验与规范制定；论文主笔",
+        "en": "Leads study design and submission pacing; chairs all content-boundary tests and specification work; lead author"
+      },
+      "focus": {
+        "zh": "研究设计、判据预声明、口径与阴性结果表述",
+        "en": "Study design, pre-declared criteria, and wording of claims and negative results"
+      },
+      "major": "医学影像学",
+      "note": {
+        "zh": "2024 级；学号 202403010134",
+        "en": "Class of 2024; student number 202403010134"
+      }
+    },
+    {
+      "name": "庞景仁",
+      "role": {
+        "zh": "审计工具开发：10 项契约条目实现、五模块编码与单元测试、软著材料编制",
+        "en": "Audit tool development: implementation of the 10 contract clauses, five-module coding and unit tests, software-copyright documentation"
+      },
+      "focus": {
+        "zh": "CPU-only 审计工具包、契约条目实现与单元测试",
+        "en": "The CPU-only audit toolkit, contract-clause implementation and unit tests"
+      },
+      "major": "医学影像学",
+      "note": {
+        "zh": "2024 级；学号 202403010126",
+        "en": "Class of 2024; student number 202403010126"
+      }
+    },
+    {
+      "name": "张向超",
+      "role": {
+        "zh": "DR 分级与 OCT 迁移实验、决策信号嵌入训练与配对对照；中期与结题答辩主讲",
+        "en": "DR grading and OCT transfer experiments, decision-signal embedding training and paired controls; presenter for the midterm and final defence"
+      },
+      "focus": {
+        "zh": "决策对齐训练干预、配对对照实验设计",
+        "en": "Decision-alignment training intervention and paired-control experiment design"
+      },
+      "major": "医学影像学",
+      "note": {
+        "zh": "2025 级；学号 202503010927",
+        "en": "Class of 2025; student number 202503010927"
+      }
+    },
+    {
+      "name": "张芷涵",
+      "role": {
+        "zh": "边界实验执行（多种子、输入几何控制）、统计敏感性分析；预测文件清单与 SHA-256 校验",
+        "en": "Boundary experiment execution (multiple seeds, input-geometry control) and statistical sensitivity analysis; prediction-file inventory and SHA-256 verification"
+      },
+      "focus": {
+        "zh": "几何对照、多种子复现、产物清单与校验",
+        "en": "Geometry controls, multi-seed reproduction, artifact inventory and checksums"
+      },
+      "major": "医学影像学",
+      "note": {
+        "zh": "2025 级；学号 202503010410",
+        "en": "Class of 2025; student number 202503010410"
+      }
+    },
+    {
+      "name": "周子涵",
+      "role": {
+        "zh": "数据申请与整理、组会与进展记录归档；图表与汇报材料制作",
+        "en": "Data application and curation, meeting and progress archiving; figures and presentation material"
+      },
+      "focus": {
+        "zh": "数据申请流程、过程记录归档、图表制作",
+        "en": "Data application workflow, process-record archiving and figure production"
+      },
+      "major": "临床医学",
+      "note": {
+        "zh": "2026 级；学号 202602010302",
+        "en": "Class of 2026; student number 202602010302"
+      }
+    },
+    {
+      "name": "祝筱涵",
+      "role": {
+        "zh": "分级标准与边界病例定义、双人独立判读与分歧记录；临床终点指标核对",
+        "en": "Grading-standard and boundary-case definition, independent dual reading and disagreement records; verification of clinical endpoint indicators"
+      },
+      "focus": {
+        "zh": "分级标准、双人独立判读与分歧裁决记录",
+        "en": "Grading standards, independent dual reading and disagreement adjudication records"
+      },
+      "major": "临床医学",
+      "note": {
+        "zh": "2026 级；学号 202602011206",
+        "en": "Class of 2026; student number 202602011206"
+      }
+    }
+  ],
+  "structure": {
+    "zh": "6 人均为医学影像学（4 人）与临床医学（2 人）专业，覆盖影像判读与临床分级判读两端，支撑双人独立判读与分歧裁决；工具开发与统计判定由负责人主责、指导教师补位。",
+    "en": "All 6 members major in medical imaging (4) or clinical medicine (2), covering both image interpretation and clinical grading to support independent dual reading and disagreement adjudication; tool development and statistical judgement are led by the PI with advisor support."
+  }
+}

@@ -1,0 +1,167 @@
+---
+title: 评测数字的可审计性技术白皮书
+date: 2026-12-07
+summary: 四项前置条件、四个反转、静默失败象限、跨模态复制与 B 线决策对齐评测的完整技术说明，含阴性结果与验证方法。
+category: 白皮书
+lang: zh
+status: published
+tags:
+  - 白皮书
+  - A 线
+  - B 线
+  - 阴性结果
+  - 可复现性
+---
+
+# 评测数字的可审计性
+
+## 1. 问题陈述
+
+当一个评测数字被写进论文，或者被用来支撑一个临床决策时，真正需要回答的问题不是「这个模型有多强」，而是：这个数字的分母是什么？对照是什么？操作点在哪里？输出契约是怎么声明的？这四件事如果不说清楚，数字就无法被复现，也无法被审计。
+
+我们把 robustness、reliance 与 transfer 这三个词从「模型属性」还原为「模型—测量系统属性」。同一个模型换一套测量系统，结论可以反转；同一个数字换一个分母，含义可以完全不同。这不是模型的缺陷，而是测量系统没有被声明。
+
+本项目的方法论内核只有一句话：**用可证伪的检验替代不可证伪的自报**。一个结论如果无法被自己的数据推翻，它就不是结论。
+
+本白皮书研究的是临床转化前的评测可信性门槛，不涉及准入与临床结局。研究中没有测量诊断获益或伤害，没有物理标定，也没有随访数据。
+
+## 2. 四项前置条件
+
+在报告任何依赖度、鲁棒性或迁移结论之前，测量系统必须先满足四项前置条件。
+
+- **P1 响应性**：模型必须先在真实图像上产生可变输出，图像依赖度才可被识别。如果模型对一千多张不同的图只给出极少数几个答案，依赖度不是「零」，而是「不可识别」。
+- **P2 零模型**：反事实对照必须在同一度量空间里与零模型比较。空白对照与真实图像之间的差值，只有在零模型也用同一把尺子量的时候才有意义。
+- **P3 操作点**：报告召回或准确率时必须同时报告操作点。只报召回的鲁棒性榜单可以被阈值位移反转。
+- **P4 契约覆盖**：答案契约与输出模式必须被声明。跨精度、跨 schema 的指标才可比。
+
+这四项条件的共同点是：它们都关于测量系统，而不是关于模型。缺任何一项，后面的结论就失去可识别性。
+
+这四项条件各自对应一种具体的失败方式。P1 不满足时，依赖度估计没有变化空间；P2 不满足时，差值可能完全由拒答模板产生；P3 不满足时，召回提升可能只是阈值位移；P4 不满足时，跨精度的指标差异可能来自输出模式切换。这四种失败方式都无法从模型权重里读出来，只能从测量系统里查出来。
+
+## 3. 四个反转
+
+### R1 响应性
+
+读者会得出的结论是：模型在空白对照下给出几乎完全相同的回复，所以它对图像不敏感。
+
+检查之后：{{claim:reversal.r1_distinct_answers_min}}–{{claim:reversal.r1_distinct_answers_max}}，{{claim:reversal.r1_identical_reply_min_pct}}–{{claim:reversal.r1_identical_reply_max_pct}}。此时图像依赖度不可识别，而不是为零。
+
+**验证范围：全六模型。**
+
+### R2 零模型
+
+读者会得出的结论是：空白图上的 Jaccard 很低，说明模型有很强的图像 grounding。
+
+检查之后：{{claim:reversal.r2_qwen3_blank_jaccard}}，而正确的零模型是同度量空间的 real-vs-real 对照 {{claim:reversal.r2_qwen3_real_real_jaccard}}，Δnull 为 {{claim:reversal.r2_qwen3_delta_null}}。空白回复是单一拒答模板，差值由模板产生，与图像证据无关。第二家族的复现为 {{claim:reversal.r2_qwen25_blank_jaccard}} 对 {{claim:reversal.r2_qwen25_real_real_jaccard}}，Δnull 为 {{claim:reversal.r2_qwen25_delta_null}}。
+
+**验证范围：全六模型。**
+
+### R3 操作点
+
+读者会得出的结论是：严重对比度退化下召回提升 {{claim:reversal.r3_delta_recall_pp}}，所以模型更鲁棒。
+
+检查之后：同一格内阳性判读率同时上升 {{claim:reversal.r3_delta_pos_rate_pp}}，精确率变化 {{claim:reversal.r3_delta_precision_pp}}，假阳性从 {{claim:reversal.r3_false_positives_before}} 增至 {{claim:reversal.r3_false_positives_after}}。召回提升来自操作点位移，不是判别力提升。
+
+**验证范围：部分检查点。仅覆盖 2 个模型家族加 1 个 CNN 对照。**
+
+### R4 契约与输出模式
+
+读者会得出的结论是：把模型量化之后图像依赖指标变化 {{claim:reversal.r4_vrs_ratio}}，所以量化损害了能力。
+
+检查之后：VRS 从 {{claim:reversal.r4_vrs_4bit}} 变为 {{claim:reversal.r4_vrs_bf16}}，同一次切换里真实图像上的推理通道率从 {{claim:reversal.r4_reasoning_4bit_pct}} 跳到 {{claim:reversal.r4_reasoning_bf16_pct}}。对照组在两种精度下通道率都是 0，所以这是精度诱导的输出模式切换，不是量化效应。
+
+**验证范围：部分检查点。只落在 2–3 个检查点上。**
+
+### 验证范围的诚实表述
+
+四个反转的共同结构是：先有一个看起来合理的结论，再检查它所依赖的前置条件是否成立。前置条件不成立时，结论不是被推翻，而是失去可识别性——它既不能被支持，也不能被反驳。这也是我们把这类检查叫作「反转」而不是「证伪」的原因。
+
+四项反转里，两项在全部六个模型上验证，两项只在部分检查点上验证。跨模态复制只覆盖 {{claim:model.crossmodal_checkpoints}}，不是六个。任何声称四项反转已在四个家族、六个检查点与三个模态上全部复制的说法都没有依据。
+
+## 4. 静默失败象限
+
+退化造成的损伤与模型是否察觉退化，是两个独立的维度。把它们画在一起就得到静默失败象限。
+
+- 噪声退化：marker 触发率 {{claim:silent.noise_marker_rate_pct}}，损伤 {{claim:silent.noise_damage_pp}}。
+- 分辨率退化：marker 触发率 {{claim:silent.resolution_marker_rate_pct}}，损伤 {{claim:silent.resolution_damage_pp}}。
+
+两者的损伤幅度接近，触发率却相差 {{claim:silent.marker_rate_ratio}}。也就是说，损伤几乎一样大，但其中一种退化几乎从不被模型自己报告出来。这正是「自报不可信」的量化版本。
+
+## 5. 跨模态复制
+
+跨模态面板共 {{claim:data.crossmodal_images}}，覆盖脑部 MRI {{claim:data.crossmodal_brain_mri}}、视网膜 OCT {{claim:data.crossmodal_retinal_oct}} 与皮肤镜 {{claim:data.crossmodal_dermoscopy}}。
+
+- 本地臂 {{claim:calls.crossmodal_local}}，使用 {{claim:model.crossmodal_local_checkpoints}} 个本地检查点。
+- 中继臂 {{claim:calls.crossmodal_relay}}，经 OpenAI 兼容中继调用前沿开放权重模型，交付文件 {{claim:calls.relay_transport_errors}}。
+
+跨模态臂合计覆盖 {{claim:model.crossmodal_checkpoints}}。它能证明机制不是小模型假象，但不能估计家族级效应。
+
+几何对照 {{claim:calls.geometry_sweep}} 在 2 个模型 × 3 个客户端长边 × 4 个条件 × {{claim:data.geometry_images}} 上完成。判别力排序稳定，但噪声响应性的排序随长边翻转：长边 {{claim:geometry.edge_512}} 时是 {{claim:geometry.p1_512_internvl}} 对 {{claim:geometry.p1_512_qwen3}}，长边 {{claim:geometry.edge_2048}} 时反转为 {{claim:geometry.p1_2048_internvl}} 对 {{claim:geometry.p1_2048_qwen3}}。中间那个长边 {{claim:geometry.edge_1024}} 处是 {{claim:geometry.p1_1024_internvl}} 对 {{claim:geometry.p1_1024_qwen3}}，排序尚未翻转。
+
+## 6. B 线：决策对齐评测与预注册判据
+
+B 线把分割指标与临床分级正确性解耦。做法是受控误差注入加指标审计加预注册训练干预。
+
+数据方面，MGD-1K 公开 {{claim:data.mgd1k_public_images}}，去重后 {{claim:data.mgd1k_dedup_cases}}、{{claim:data.mgd1k_patients}}；数据集文档标称 {{claim:data.mgd1k_doc_subjects}}，两者相差 18，论文称这是全篇最未核实的假设。
+
+训练方案为患者级 {{claim:mgd.folds}} × {{claim:mgd.seeds}} × {{claim:mgd.architectures}}，共 {{claim:mgd.independent_runs}}。每次 {{claim:mgd.epochs}}，学习率 {{claim:mgd.learning_rate}}，批大小 {{claim:mgd.batch_size}}，EMA {{claim:mgd.ema_decay}}，{{claim:mgd.patch_size}} 分块，推理 {{claim:mgd.tta_views}}。单卡 {{claim:hardware.gpu_model}}（{{claim:hardware.gpu_vram_gb}}），合计 {{claim:mgd.total_train_hours}}。
+
+受控扰动 {{claim:mgd.perturbation_classes}}，共 {{claim:calls.mgd_perturbation_trials}}。
+
+判据在训练前声明并硬编码：
+
+- C1：决策 QWK 提升 Δ ≥ {{claim:prereg.c1_min_delta_qwk}}，且患者级配对 bootstrap（{{claim:prereg.bootstrap_resamples}} 次重抽样）95% 置信区间不含 0。
+- C2：Dice 下降不超过 {{claim:prereg.c2_max_dice_drop}}。
+- C3：flip 率下降至少 {{claim:prereg.c3_min_flip_drop_pp}}。
+
+实测：ΔQWK 为 {{claim:prereg.c1_observed_delta_qwk}}，置信区间 [{{claim:prereg.c1_ci_lo}}, {{claim:prereg.c1_ci_hi}}]；Dice 变化 {{claim:prereg.c2_observed_dice_delta}}；flip 率下降 {{claim:prereg.c3_observed_flip_pp}}。
+
+裁决：**C1 未通过 / C2 通过 / C3 未通过。H0 不被拒绝。**
+
+四架构的患者级主表为：MGD-Former Dice {{claim:mgd.dice_mgdformer}}±{{claim:mgd.dice_mgdformer_sd}}、HD95 {{claim:mgd.hd95_mgdformer_px}}±{{claim:mgd.hd95_mgdformer_sd_px}}；UNet {{claim:mgd.dice_unet}} / {{claim:mgd.hd95_unet_px}}；SegResNet {{claim:mgd.dice_segresnet}} / {{claim:mgd.hd95_segresnet_px}}；AttentionUNet {{claim:mgd.dice_attentionunet}} / {{claim:mgd.hd95_attentionunet_px}}。HD95 的单位是像素，未做物理标定。
+
+外部零样本 CAMG {{claim:data.camg_external_cases}}：Dice {{claim:mgd.external_camg_dice}}±{{claim:mgd.external_camg_dice_sd}}、HD95 {{claim:mgd.external_camg_hd95_px}}、实例级 F1 {{claim:mgd.external_camg_instance_f1}}。实例级检出在外部队列上几乎失效，这是分割指标与决策指标必须分开报告的又一个理由。
+
+## 7. 阴性结果与它们为什么重要
+
+本项目有两个必须原样公开的阴性结果。
+
+**第一，选择性信任框架未通过验证。** 在 {{claim:selective.risk_budget_pct}} 风险预算下覆盖率最高仅 {{claim:selective.coverage_at_5pct_risk_max_pct}}；复合风险信号对 finding-level 误差排序改变甚微，AUROC 相对 confidence 的增益落在 {{claim:selective.composite_auroc_gain_max}} 以内。框架不可用。
+
+**第二，MGD 预注册判据的裁决是 H0 不被拒绝。** 而且 QWK 增益只在 UNet 上显著（{{claim:prereg.unet_qwk_gain}}，p = {{claim:prereg.unet_qwk_p}}），对 SegResNet（{{claim:prereg.segresnet_qwk_gain}}，p = {{claim:prereg.segresnet_qwk_p}}）与 AttentionUNet（{{claim:prereg.attentionunet_qwk_gain}}，p = {{claim:prereg.attentionunet_qwk_p}}）没有差异，因此不能宣称该干预在所有架构上都带来 QWK 提升。
+
+阴性结果之所以重要，是因为它把边界画了出来。单标量通道的 QWK 上限只有 {{claim:mgd.qwk_ceiling_image}}（图像级）与 {{claim:mgd.qwk_ceiling_patient}}（患者级），而人-人一致性天花板约为 {{claim:mgd.human_ceiling}}。跨 run 的 Spearman 相关也支持这个结论：Dice 与决策 QWK 的相关性只有 {{claim:mgd.spearman_dice}}，是候选指标里最弱的；dropout-ratio error 为 {{claim:mgd.spearman_dropout_error}}，ASSD 为 {{claim:mgd.spearman_assd}}，clDice 为 {{claim:mgd.spearman_cldice}}。
+
+换句话说，分割指标好不等于分级判读对。这两件事必须分开报告。
+
+专家一致性给出参照系：{{claim:mgd.readers}} 名阅片者各 3 轮共 {{claim:mgd.reader_rounds}} 次判读，pairwise QWK 为 {{claim:mgd.qwk_pairwise}}、cross-rater 为 {{claim:mgd.qwk_cross_rater}}、ICC 为 {{claim:mgd.icc}}；合并六次判读后的平均 QWK 为 {{claim:mgd.qwk_six_reading_mean}}，但那是参考标准内部的一致性，不能与单次人-人一致性直接比较。
+
+## 8. 可复现性工件与验证方法
+
+可复现性从清单开始。
+
+**软件工件。** cxr-selective-trust {{claim:release.cxr_version}} 以 {{claim:release.cxr_license}} 许可归档于 Zenodo，版本 DOI {{claim:doi.zenodo_version}}、概念 DOI {{claim:doi.zenodo_concept}}，体积 {{claim:artifact.cxr_zenodo_mb}}。SHA256SUMS 清单 {{claim:artifact.cxr_sha256_matched}}。仓库 {{claim:artifact.cxr_commits}} 次提交、{{claim:artifact.cxr_controlled_files}} 个受控文件；`pytest audit/tests` 实测 {{claim:artifact.cxr_pytest_passed}}；断言级通过合计 {{claim:artifact.cxr_assertions_total}}；CI 运行 {{claim:artifact.cxr_ci_runs}}，最近 {{claim:artifact.cxr_ci_recent_success}} 成功。
+
+**第二工程。** MGD_Project {{claim:release.mgd_version}}，{{claim:release.mgd_license}} 许可，测试 {{claim:artifact.mgd_tests_passed}}、跳过 {{claim:artifact.mgd_tests_skipped}}、收集 {{claim:artifact.mgd_tests_collected}}；质量门禁 {{claim:artifact.mgd_quality_gates}}，审计实测 {{claim:artifact.mgd_quality_checks}}。这些测试是单元测试，不含端到端临床验证。
+
+**验证方法。** 任何人可以：①从 Zenodo 取归档并逐文件核对 SHA-256；②用仓库内 CSV 复算患者级划分（{{claim:mgd.split_images}}、{{claim:mgd.split_patients}}）；③用 `artifact_census.csv` 复算分母普查结论（{{claim:bench.census_uniform}}、{{claim:bench.census_non_uniform}}）；④在本站的验证器里直接算文件哈希并与清单比对。
+
+**分母普查。** 普查覆盖 {{claim:bench.census_files}}、{{claim:bench.census_rows}}、{{claim:bench.census_gib}}。其中 {{claim:bench.duplicate_keys}}，文件共 {{claim:bench.duplicate_file_rows}}。重复键文件本身就是 4 个非均匀文件之一。故障注入为 {{claim:bench.fault_classes}}，论文引言一处写作 nine，属内部不一致。
+
+## 9. 局限与不做的事
+
+**不涉及准入与临床结局。** 本项目研究的是临床转化前的评测可信性门槛。论文明确声明没有临床结局，没有测量诊断获益或伤害，没有物理标定。MGD 部分只有影像与分级，没有泪膜破裂时间、OSDI 或治疗反应等结局指标。
+
+**伦理状态。** 前期工作全部使用公开去标识数据，无需伦理审批；申报书中涉及的回顾性影像尚未申请伦理审批，将按流程申请。
+
+**预注册范围。** 只有 MGD 篇做了判据层面的预注册，且没有第三方登记。主论文为非预注册的描述性分析：四个反转是带预先声明规则的描述性分析，不是预注册的假设检验。
+
+**验证范围。** 如第 3 节所述，两项反转全六模型验证，两项部分检查点验证。几何 sweep 只覆盖两个模型，其余四个模型没有扫。
+
+**单一噪声实现。** 噪声实验只用一个噪声实现，用图像派生种子重跑留待后续工作。
+
+**数据分发边界。** 本站与本项目不分发 MGD-1K 全量影像与模型权重。NIH ChestX-ray14、PadChest、Open-i 均依各自数据使用协议获取，不随仓库分发。
+
+**论文状态。** 三篇论文均为未发表手稿，{{claim:project.papers_published}}；无 DOI、无平台编号、尚未向任何期刊投稿。
+
+**投稿目标。** 目标刊为拟投目标刊（计划），不是已确定的投稿计划；分区是投稿目标而非验收承诺，验收以录用通知或见刊证明为准。

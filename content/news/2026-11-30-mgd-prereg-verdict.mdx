@@ -1,0 +1,50 @@
+---
+title: MGD 预注册判据裁决：C1 未通过 / C2 通过 / C3 未通过
+date: 2026-11-30
+summary: 训练前声明的三条判据逐项裁决，margin-hinge 组实测未达阈值，结论是 H0 不被拒绝。
+category: 阴性结果
+lang: zh
+status: published
+tags:
+  - 阴性结果
+  - B 线
+  - 预注册
+---
+
+B 线的训练干预在训练之前就声明了三条判据，并把阈值硬编码进代码，结果出来之后不再修改。现在逐项裁决。
+
+## 三条判据
+
+- **C1**：决策 QWK 提升 Δ ≥ {{claim:prereg.c1_min_delta_qwk}}，且患者级配对 bootstrap 95% 置信区间不含 0。
+- **C2**：Dice 下降不超过 {{claim:prereg.c2_max_dice_drop}}。
+- **C3**：flip 率下降至少 {{claim:prereg.c3_min_flip_drop_pp}}。
+
+bootstrap 使用 {{claim:prereg.bootstrap_resamples}} 次重抽样。
+
+## 实测结果
+
+margin-hinge 组：
+
+- ΔQWK 为 {{claim:prereg.c1_observed_delta_qwk}}，置信区间 [{{claim:prereg.c1_ci_lo}}, {{claim:prereg.c1_ci_hi}}]。既未达阈值，区间也含 0。
+- Dice 变化为 {{claim:prereg.c2_observed_dice_delta}}。
+- flip 率只下降 {{claim:prereg.c3_observed_flip_pp}}，组内 flip 率为 {{claim:prereg.c3_observed_flip_rate_pct}}。
+
+## 裁决
+
+**C1 未通过 / C2 通过 / C3 未通过。结论：H0 不被拒绝。**
+
+## 一个必须说清楚的限定
+
+QWK 增益只在 UNet 上显著：{{claim:prereg.unet_qwk_gain}}，置信区间 [{{claim:prereg.unet_qwk_ci_lo}}, {{claim:prereg.unet_qwk_ci_hi}}]，p = {{claim:prereg.unet_qwk_p}}。对 SegResNet（{{claim:prereg.segresnet_qwk_gain}}，p = {{claim:prereg.segresnet_qwk_p}}）与 AttentionUNet（{{claim:prereg.attentionunet_qwk_gain}}，p = {{claim:prereg.attentionunet_qwk_p}}）没有差异。
+
+因此不能宣称该干预在所有架构上都带来 QWK 提升。
+
+## 为什么这个阴性结果重要
+
+分割指标与临床分级正确性是两件事。即使掩膜完美、切点在同一数据上拟合到最优，单标量通道的 QWK 上限也只有 {{claim:mgd.qwk_ceiling_image}}（图像级）与 {{claim:mgd.qwk_ceiling_patient}}（患者级）。而人-人一致性天花板约为 {{claim:mgd.human_ceiling}}。
+
+跨 run 的 Spearman 相关也支持这个结论：Dice 与决策 QWK 的相关性只有 {{claim:mgd.spearman_dice}}，是所有候选指标里最弱的；dropout-ratio error 为 {{claim:mgd.spearman_dropout_error}}，ASSD 为 {{claim:mgd.spearman_assd}}，clDice 为 {{claim:mgd.spearman_cldice}}。
+
+## 训练设置
+
+患者级 {{claim:mgd.folds}} × {{claim:mgd.seeds}} × {{claim:mgd.architectures}} 共 {{claim:mgd.independent_runs}}，每次 {{claim:mgd.epochs}}，学习率 {{claim:mgd.learning_rate}}，批大小 {{claim:mgd.batch_size}}，EMA {{claim:mgd.ema_decay}}，AMP 混合精度，{{claim:mgd.patch_size}} 分块，推理 {{claim:mgd.tta_views}}。单卡 {{claim:hardware.gpu_model}}，合计 {{claim:mgd.total_train_hours}}。

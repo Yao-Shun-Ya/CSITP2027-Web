@@ -1,0 +1,215 @@
+{
+  "version": "1.0.0",
+  "items": [
+    {
+      "id": "tl-notice",
+      "date": "2026-11-13",
+      "title": {
+        "zh": "学校发布大创项目申报通知",
+        "en": "The university issues the innovation-project application notice"
+      },
+      "description": {
+        "zh": "学校发布本年度大学生创新创业训练计划项目申报通知，明确网上申报截止时间为 2026-12-04 17:00、中期检查安排在 2027 年 4 月左右。",
+        "en": "The university issues the notice for this year's undergraduate innovation and entrepreneurship training programme, setting the online application deadline at 2026-12-04 17:00 and the midterm review at around April 2027."
+      },
+      "status": "done",
+      "category": "application",
+      "highlight": false
+    },
+    {
+      "id": "tl-mgd-test-snapshot",
+      "date": "2026-11-20",
+      "title": {
+        "zh": "MGD_Project 测试树实测（历史值）",
+        "en": "MGD_Project test-tree measurement (historical value)"
+      },
+      "description": {
+        "zh": "当日实测记录为 535 项；该数字是带日期的历史值，当前树收集 543 例，对外一律以当前值为准并注明日期。",
+        "en": "The measurement recorded on that day was 535; this is a dated historical value, the current tree collects 543 cases, and the current figure with its date is the only one used externally."
+      },
+      "status": "done",
+      "category": "research",
+      "highlight": false
+    },
+    {
+      "id": "tl-online-submission",
+      "date": "2026-11-24",
+      "title": {
+        "zh": "网上申报提交成功",
+        "en": "Online application submitted successfully"
+      },
+      "description": {
+        "zh": "项目完成网上申报提交并取得提交回执。同日 cxr-selective-trust v9 作为软件工件发布到 Zenodo，取得版本 DOI 与概念 DOI。",
+        "en": "The project completes the online application and obtains a submission receipt. On the same day cxr-selective-trust v9 is released to Zenodo as a software artifact with a version DOI and a concept DOI."
+      },
+      "status": "done",
+      "category": "application",
+      "highlight": true
+    },
+    {
+      "id": "tl-rename-period",
+      "date": "2026-11-25",
+      "title": {
+        "zh": "项目改名并调整执行期",
+        "en": "Project renamed and execution period adjusted"
+      },
+      "description": {
+        "zh": "项目名称统一为「医学影像人工智能临床准入前契约化审计与决策对齐训练研究」，执行期定为 2027-01-01 至 2028-12-31 共 24 个月。",
+        "en": "The project name is unified and the execution period is fixed at 2027-01-01 to 2028-12-31, 24 months in total."
+      },
+      "status": "done",
+      "category": "application",
+      "highlight": false
+    },
+    {
+      "id": "tl-signature-final",
+      "date": "2026-11-30",
+      "title": {
+        "zh": "签字完成与申报书 docx 定稿",
+        "en": "Signatures completed and the application docx finalised"
+      },
+      "description": {
+        "zh": "申报人与两位指导教师完成签字，申报书 docx 定稿保存；纸质材料在截止前完成盖章。",
+        "en": "The applicant and both advisors sign, and the application docx is finalised; the paper materials are stamped before the deadline."
+      },
+      "status": "done",
+      "category": "application",
+      "highlight": false
+    },
+    {
+      "id": "tl-deadline",
+      "date": "2026-12-04",
+      "title": {
+        "zh": "网上申报截止（17:00）",
+        "en": "Online application deadline (17:00)"
+      },
+      "description": {
+        "zh": "学校规定的网上申报截止时间，项目材料在此之前完成全部提交。",
+        "en": "The university's online application deadline; all project materials are submitted before it."
+      },
+      "status": "done",
+      "category": "submission",
+      "highlight": false
+    },
+    {
+      "id": "tl-department-selection",
+      "date": "2026-12-11",
+      "title": {
+        "zh": "院系遴选与公示",
+        "en": "Departmental selection and public notice"
+      },
+      "description": {
+        "zh": "院系在 2026-12-11 前完成遴选并公示结果；本项目在此阶段等待立项层级确认。",
+        "en": "The department completes selection and publishes the result before 2026-12-11; the project awaits confirmation of its funding tier at this stage."
+      },
+      "status": "active",
+      "category": "milestone",
+      "highlight": true
+    },
+    {
+      "id": "tl-freeze",
+      "date": "2027-01-01",
+      "title": {
+        "zh": "执行期启动与成果固化（2027-01 — 2027-03）",
+        "en": "Execution period starts and outputs are frozen (2027-01 to 2027-03)"
+      },
+      "description": {
+        "zh": "执行期第 1–3 个月用于固化前期成果：冻结预测文件清单与校验和、锁定预注册判据、整理图表与派生数据表，为中期检查准备可核材料。",
+        "en": "Months 1-3 of the execution period freeze the prior outputs: prediction-file inventories and checksums, locked pre-declared criteria, and curated figures and derived data tables for the midterm review."
+      },
+      "status": "planned",
+      "category": "research",
+      "highlight": false
+    },
+    {
+      "id": "tl-midterm",
+      "date": "2027-04-01",
+      "title": {
+        "zh": "校级中期检查",
+        "en": "University-level midterm review"
+      },
+      "description": {
+        "zh": "执行期第 4 个月进行校级中期检查，逐项对照申报书分工与进度表，并出示可复算的产物清单。",
+        "en": "The university-level midterm review takes place in month 4 of the execution period, checking the work split and schedule against the application and presenting a recomputable artifact inventory."
+      },
+      "status": "planned",
+      "category": "milestone",
+      "highlight": true
+    },
+    {
+      "id": "tl-submit-a2",
+      "date": "2027-08-01",
+      "title": {
+        "zh": "投稿排期：A2（benchmark 篇）",
+        "en": "Submission schedule: A2 (benchmark paper)"
+      },
+      "description": {
+        "zh": "计划于 2027 年 8 月投稿 benchmark 篇（分母审计方向）。目标刊为拟投目标刊（计划），分区为投稿目标而非验收承诺。",
+        "en": "The benchmark paper (denominator auditing) is scheduled for submission in August 2027. The target venue is a planned target, and the quartile is a submission goal rather than an acceptance commitment."
+      },
+      "status": "planned",
+      "category": "publication",
+      "highlight": false
+    },
+    {
+      "id": "tl-submit-a1",
+      "date": "2027-10-01",
+      "title": {
+        "zh": "投稿排期：A1（主论文）",
+        "en": "Submission schedule: A1 (main paper)"
+      },
+      "description": {
+        "zh": "计划于 2027 年 10 月投稿主论文（四项前置条件与四个反转）。目标刊为拟投目标刊（计划）。",
+        "en": "The main paper (four preconditions and four reversals) is scheduled for submission in October 2027. The target venue is a planned target."
+      },
+      "status": "planned",
+      "category": "publication",
+      "highlight": false
+    },
+    {
+      "id": "tl-submit-b1",
+      "date": "2027-12-01",
+      "title": {
+        "zh": "投稿排期：B1（MGD 篇）",
+        "en": "Submission schedule: B1 (MGD paper)"
+      },
+      "description": {
+        "zh": "计划于 2027 年 12 月投稿 MGD 篇（决策对齐评测与预注册判据，含阴性结果）。目标刊为拟投目标刊（计划）。",
+        "en": "The MGD paper (decision-alignment evaluation and pre-declared criteria, including the negative result) is scheduled for submission in December 2027. The target venue is a planned target."
+      },
+      "status": "planned",
+      "category": "publication",
+      "highlight": false
+    },
+    {
+      "id": "tl-close-school",
+      "date": "2027-12-31",
+      "title": {
+        "zh": "结题（若仅获校级立项）",
+        "en": "Project closure (if only university-level funding is granted)"
+      },
+      "description": {
+        "zh": "若项目仅获校级立项，则按《管理办法》第十五条在第 12 个月结题，以论文 1 篇为结题条件。",
+        "en": "If the project receives only university-level funding, it closes at month 12 under Article 15 of the management rules, with one paper as the completion condition."
+      },
+      "status": "planned",
+      "category": "milestone",
+      "highlight": false
+    },
+    {
+      "id": "tl-close-final",
+      "date": "2028-12-31",
+      "title": {
+        "zh": "结题验收",
+        "en": "Final acceptance and closure"
+      },
+      "description": {
+        "zh": "按《管理办法》第十六条，国家级与省级以「论文 2 篇或重要论文 1 篇」结题，且成果第一作者须为项目负责人并标注基金与项目编号；软件著作权属于成果但不在结题条件列举项内，不能单独结题。",
+        "en": "Under Article 16 of the management rules, national and provincial projects close with two papers or one important paper, the first author must be the PI and the funding and project number must be acknowledged; software copyrights count as outputs but are not among the listed completion conditions and cannot close the project on their own."
+      },
+      "status": "planned",
+      "category": "milestone",
+      "highlight": true
+    }
+  ]
+}

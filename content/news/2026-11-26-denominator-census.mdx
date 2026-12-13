@@ -1,0 +1,43 @@
+---
+title: 分母普查：在 259 个预测文件里发现 4 个非均匀分母
+date: 2026-11-26
+summary: 对全部预测文件做分母普查，255 个分母均匀、4 个非均匀，其中一个含 1,522 个重复键。
+category: 研究
+lang: zh
+status: published
+tags:
+  - 分母
+  - 审计
+  - A 线
+---
+
+评测数字的分母如果不均匀，同一个指标在不同文件之间就不可比。我们对全部预测文件做了一次分母普查，结果并不完美。
+
+## 普查范围与结果
+
+普查覆盖 {{claim:bench.census_files}}，合计 {{claim:bench.census_rows}}、{{claim:bench.census_gib}}。结论是：
+
+- {{claim:bench.census_uniform}}
+- {{claim:bench.census_non_uniform}}
+
+需要特别注意第二句的写法：含重复键的那个文件本身就是 4 个非均匀文件之一，不是额外的第 5 个。把重复键文件单独计数，会被读成多出一个问题文件。
+
+## 那个重复键文件
+
+{{claim:bench.duplicate_keys}}，文件共 {{claim:bench.duplicate_file_rows}}，解析率为 0.000，位于 39 文件 harness 矩阵之外。
+
+## harness 矩阵与普查范围不是一回事
+
+benchmark 篇自身的 harness 是 {{claim:bench.stage_entries}}、{{claim:bench.frozen_files}}、{{claim:bench.frozen_files_gib}}、{{claim:calls.bench_harness}}。普查的 259 个文件范围更大，两者不能混用。
+
+## 故障注入
+
+在操作系统调用边界注入 {{claim:bench.fault_classes}}。论文引言一处写作 nine，属论文内部不一致，对外一律以表格为准。
+
+## 为什么「能失败」比「永远通过」更重要
+
+审计工具的价值不在于它总是通过，而在于它能在真实产物上失败。这 4 个非均匀分母就是它失败的地方，也正因为失败，才能被记录、被复算、被第三方核对。
+
+## 可复算
+
+预测文件清单与 SHA-256 校验由团队成员负责维护。{{claim:artifact.cxr_sha256_matched}}，软件工件发布清单可以逐文件核对。

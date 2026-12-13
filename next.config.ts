@@ -1,0 +1,65 @@
+import type { NextConfig } from 'next';
+
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "worker-src 'self' blob:",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+
+const securityHeaders = [
+  { key: 'Content-Security-Policy', value: CSP },
+  { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
+  { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+];
+
+const nextConfig: NextConfig = {
+  reactStrictMode: true,
+  poweredByHeader: false,
+  compress: true,
+  /**
+   * Next 16 默认把 localhost 与 127.0.0.1 / 局域网 IP 视为不同 origin，
+   * 会以「cross-origin」为由拦掉 /_next/webpack-hmr 等 dev 资源；
+   * 一旦被拦，客户端不水合，而首屏组件在山形动画里等挂载，页面就整片空白。
+   * 把常用的本地入口显式放行，避免"用 IP 打开 dev 就白屏"这种假故障。
+   */
+  allowedDevOrigins: ['127.0.0.1', 'localhost', '192.168.31.100'],
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2560],
+    imageSizes: [64, 128, 256, 384],
+  },
+  serverExternalPackages: ['better-sqlite3', 'sharp'],
+  experimental: {
+    optimizePackageImports: ['lucide-react', 'motion', 'recharts'],
+  },
+  async headers() {
+    return [
+      { source: '/(.*)', headers: securityHeaders },
+      {
+        source: '/figures/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        source: '/papers/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=86400' },
+          { key: 'X-Robots-Tag', value: 'noindex' },
+        ],
+      },
+    ];
+  },
+};
+
+export default nextConfig;

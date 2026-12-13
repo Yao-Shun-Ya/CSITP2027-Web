@@ -1,0 +1,138 @@
+{
+  "version": "0.1.0",
+  "title": {
+    "zh": "医学影像人工智能临床准入前契约化审计与决策对齐训练研究",
+    "en": "Contractual Auditing and Decision-Alignment Training for Medical Imaging AI Before Clinical Translation"
+  },
+  "description": {
+    "zh": "当一个评测数字被写进论文、或用于临床决策时，它的分母、对照、操作点和输出契约是否可复现、可审计？本项目用可证伪的检验替代不可证伪的自报。",
+    "en": "When an evaluation number is written into a paper or used for a clinical decision, are its denominator, control, operating point and output contract reproducible and auditable? This project replaces unfalsifiable self-reports with falsifiable tests."
+  },
+  "project": {
+    "name": {
+      "zh": "医学影像人工智能临床准入前契约化审计与决策对齐训练研究",
+      "en": "Contractual Auditing and Decision-Alignment Training for Medical Imaging AI Before Clinical Translation"
+    },
+    "nameEn": "Contractual Auditing and Decision-Alignment Training for Medical Imaging AI Before Clinical Translation",
+    "type": "创新训练项目",
+    "period": {
+      "zh": "2027-01-01 — 2028-12-31（24 个月）",
+      "en": "2027-01-01 to 2028-12-31 (24 months)"
+    },
+    "status": {
+      "zh": "网上申报已于 2026-11-24 提交成功，2026-12-04 17:00 截止；当前处于院系遴选公示阶段",
+      "en": "The online application was submitted on 2026-11-24 ahead of the 2026-12-04 17:00 deadline; the project is currently in the departmental selection and public-notice stage"
+    }
+  },
+  "lead": {
+    "name": "黄宇普",
+    "nameEn": "Koshun Huang",
+    "orcid": "0009-0006-1226-8145",
+    "affiliation": {
+      "zh": "川北医学院医学影像学院 · 2024 级医学影像学",
+      "en": "School of Medical Imaging, North Sichuan Medical College · Class of 2024, Medical Imaging"
+    }
+  },
+  "advisors": [
+    {
+      "name": "李杨",
+      "title": "教授",
+      "affiliation": {
+        "zh": "川北医学院医学影像学院；附属医院放射科副主任、研究生科科长、硕士研究生导师",
+        "en": "School of Medical Imaging, North Sichuan Medical College; Deputy Director of Radiology at the affiliated hospital, Head of the graduate office, master's supervisor"
+      },
+      "focus": {
+        "zh": "影像诊断与介入治疗、肿瘤微创治疗技术",
+        "en": "Diagnostic imaging and interventional therapy, minimally invasive tumour treatment"
+      }
+    },
+    {
+      "name": "吴艳",
+      "title": "副教授",
+      "affiliation": {
+        "zh": "川北医学院口腔医学院；口腔内科学教研室主任、硕士研究生导师",
+        "en": "School of Stomatology, North Sichuan Medical College; Head of the oral medicine teaching group, master's supervisor"
+      },
+      "focus": {
+        "zh": "牙周病学、口腔鳞状细胞癌分子机制；在本项目中承担判读标准与评价终点的方法学指导",
+        "en": "Periodontology and the molecular mechanisms of oral squamous cell carcinoma; in this project she provides methodological guidance on reading standards and evaluation endpoints"
+      }
+    }
+  ],
+  "nav": [
+    { "href": "/", "label": { "zh": "首页", "en": "Home" } },
+    { "href": "/research", "label": { "zh": "研究", "en": "Research" } },
+    { "href": "/reversals", "label": { "zh": "四个反转", "en": "Four Reversals" } },
+    { "href": "/figures", "label": { "zh": "图表", "en": "Figures" } },
+    { "href": "/artifacts", "label": { "zh": "工件", "en": "Artifacts" } },
+    { "href": "/verify", "label": { "zh": "验证", "en": "Verify" } },
+    { "href": "/pulse", "label": { "zh": "脉搏", "en": "Pulse" } },
+    { "href": "/milestones", "label": { "zh": "里程碑", "en": "Milestones" } },
+    { "href": "/team", "label": { "zh": "团队", "en": "Team" } },
+    { "href": "/news", "label": { "zh": "动态", "en": "News" } },
+    { "href": "/guestbook", "label": { "zh": "留言", "en": "Guestbook" } },
+    { "href": "/compliance", "label": { "zh": "口径与声明", "en": "Compliance" } }
+  ],
+  "social": [
+    {
+      "kind": "github",
+      "href": "https://github.com/Yao-Shun-Ya/cxr-selective-trust",
+      "label": "cxr-selective-trust"
+    },
+    {
+      "kind": "github",
+      "href": "https://github.com/Yao-Shun-Ya/MGD_Project",
+      "label": "MGD_Project"
+    },
+    {
+      "kind": "doi",
+      "href": "https://doi.org/10.5281/zenodo.24483387",
+      "label": "Zenodo 10.5281/zenodo.24483387"
+    },
+    {
+      "kind": "orcid",
+      "href": "https://orcid.org/0009-0006-1226-8145",
+      "label": "ORCID 0009-0006-1226-8145"
+    }
+  ],
+  "repos": [
+    {
+      "name": "cxr-selective-trust",
+      "license": "MIT",
+      "version": "v9",
+      "href": "https://github.com/Yao-Shun-Ya/cxr-selective-trust",
+      "doi": "10.5281/zenodo.24483387",
+      "note": {
+        "zh": "CPU-only 审计工具包；软件工件已归档于 Zenodo，SHA256SUMS 清单可逐文件校验",
+        "en": "A CPU-only audit toolkit; the software artifact is archived on Zenodo and its SHA256SUMS manifest can be verified file by file"
+      }
+    },
+    {
+      "name": "MGD_Project",
+      "license": "Apache-2.0",
+      "version": "v2.8.0",
+      "href": "https://github.com/Yao-Shun-Ya/MGD_Project",
+      "doi": null,
+      "note": {
+        "zh": "睑板腺分割与量化平台；CITATION.cff 中的 DOI 字段仍为 TODO 占位，尚无可引用 DOI",
+        "en": "A meibomian gland segmentation and quantification platform; the DOI field in CITATION.cff is still a TODO placeholder, so there is no citable DOI yet"
+      }
+    },
+    {
+      "name": "Xian-Er-Yi-Jian-Web",
+      "license": "MIT",
+      "version": "Next.js 16.2.3",
+      "href": null,
+      "doi": null,
+      "note": {
+        "zh": "早期展示站工程；仓库地址未核实，故不提供链接。站点 xianeryijian.icu 在 2026-11-30 实测连续返回 502，因此不能据此声称该平台可用",
+        "en": "The earlier showcase site project; its repository URL is unverified, so no link is given. The site xianeryijian.icu returned consecutive 502 responses when measured on 2026-11-30, so the platform cannot be described as live"
+      }
+    }
+  ],
+  "license": {
+    "code": "MIT",
+    "fonts": "SIL OFL-1.1"
+  },
+  "updatedAt": "2026-12-07"
+}

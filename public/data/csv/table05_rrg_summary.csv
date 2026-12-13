@@ -1,0 +1,2 @@
+evidence_method,n_rows,n_images,overall_hallucination_rate,overall_negation_failure_rate,overall_omission_rate,overall_uncertain_rate
+rule_based_v0,2512,264,0.13535031847133758,0.005573248407643312,0.12221337579617834,0.09036624203821655

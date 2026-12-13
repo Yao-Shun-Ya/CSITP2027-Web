@@ -1,0 +1,167 @@
+---
+title: "Auditing the Numbers: A Technical Whitepaper"
+date: 2026-12-07
+summary: A full technical account of the four preconditions, the four reversals, the silent-failure quadrant, cross-modal replication and the line-B decision-alignment evaluation, including the negative results and the verification method.
+category: Whitepaper
+lang: en
+status: published
+tags:
+  - whitepaper
+  - line A
+  - line B
+  - negative results
+  - reproducibility
+---
+
+# Auditing the Numbers
+
+## 1. Problem statement
+
+When an evaluation number goes into a paper, or is used to support a clinical decision, the question that actually matters is not how strong the model is. It is: what is the denominator of this number? What is the control? Where is the operating point? How was the output contract declared? If those four things are not stated, the number cannot be reproduced and cannot be audited.
+
+We restore the words robustness, reliance and transfer from model properties to model-and-measurement-system properties. The same model under a different measurement system can yield a reversed conclusion; the same number under a different denominator can mean something entirely different. This is not a defect of the model. It is a measurement system that was never declared.
+
+The methodological core of this project is one sentence: **replace unfalsifiable self-reports with falsifiable tests.** A conclusion that its own data cannot overturn is not a conclusion.
+
+This whitepaper studies the trustworthiness threshold of evaluation before clinical translation. It does not involve admission or clinical outcomes. The work measures no diagnostic benefit or harm, performs no physical calibration and has no follow-up data.
+
+## 2. Four preconditions
+
+Before any reliance, robustness or transfer conclusion is reported, the measurement system must satisfy four preconditions.
+
+- **P1 Responsiveness.** The model must first produce variable outputs on real images before image reliance can be identified. If a model emits only a handful of distinct answers across more than a thousand different images, reliance is not zero; it is unidentifiable.
+- **P2 Null model.** The counterfactual contrast must be compared against a null in the same metric space. The gap between a blank control and real images only means something when the null is measured with the same ruler.
+- **P3 Operating point.** Recall or accuracy must be reported together with the operating point. A robustness leaderboard that reports recall alone can be reversed by a threshold shift.
+- **P4 Contract coverage.** The answer contract and the output mode must be declared. Only then are metrics comparable across precisions and schemas.
+
+What the four conditions share is that they are all about the measurement system, not about the model. Miss any one of them and the conclusions that follow lose identifiability.
+
+Each condition corresponds to one concrete failure mode. When P1 is not met, the reliance estimate has no room to vary. When P2 is not met, the gap may be produced entirely by a refusal template. When P3 is not met, a recall gain may be nothing more than a threshold shift. When P4 is not met, a metric difference across precisions may come from an output-mode switch. None of these four failure modes can be read off the model weights; all of them can only be found in the measurement system.
+
+## 3. The four reversals
+
+### R1 Responsiveness
+
+The conclusion a reader would draw: the model gives almost identical replies under the blank control, so it is insensitive to images.
+
+After checking: {{claim:reversal.r1_distinct_answers_min}} to {{claim:reversal.r1_distinct_answers_max}}, with {{claim:reversal.r1_identical_reply_min_pct}} to {{claim:reversal.r1_identical_reply_max_pct}}. Image reliance is unidentifiable rather than zero.
+
+**Validation scope: all six models.**
+
+### R2 Null model
+
+The conclusion a reader would draw: the Jaccard on blank images is low, so the model has strong image grounding.
+
+After checking: {{claim:reversal.r2_qwen3_blank_jaccard}}, while the correct null is the real-vs-real control in the same metric space at {{claim:reversal.r2_qwen3_real_real_jaccard}}, giving a delta-null of {{claim:reversal.r2_qwen3_delta_null}}. The blank reply is a single refusal template, so the gap is produced by the template and has nothing to do with image evidence. The second-family replication is {{claim:reversal.r2_qwen25_blank_jaccard}} against {{claim:reversal.r2_qwen25_real_real_jaccard}}, a delta-null of {{claim:reversal.r2_qwen25_delta_null}}.
+
+**Validation scope: all six models.**
+
+### R3 Operating point
+
+The conclusion a reader would draw: recall rises by {{claim:reversal.r3_delta_recall_pp}} under severe contrast degradation, so the model is more robust.
+
+After checking: in the same cell the positive-prediction rate rises by {{claim:reversal.r3_delta_pos_rate_pp}}, precision changes by {{claim:reversal.r3_delta_precision_pp}}, and false positives grow from {{claim:reversal.r3_false_positives_before}} to {{claim:reversal.r3_false_positives_after}}. The recall gain comes from an operating-point shift, not from improved discrimination.
+
+**Validation scope: a subset of checkpoints. It covers only 2 model families plus 1 CNN control.**
+
+### R4 Contract and output mode
+
+The conclusion a reader would draw: quantising the model changes the image-reliance metric by {{claim:reversal.r4_vrs_ratio}}, so quantisation damaged its capability.
+
+After checking: VRS moves from {{claim:reversal.r4_vrs_4bit}} to {{claim:reversal.r4_vrs_bf16}}, and within the same switch the reasoning-channel rate on real images jumps from {{claim:reversal.r4_reasoning_4bit_pct}} to {{claim:reversal.r4_reasoning_bf16_pct}}. The control model stays at a channel rate of 0 under both precisions, so this is a precision-induced output-mode switch rather than a quantisation effect.
+
+**Validation scope: a subset of checkpoints. It lands on only 2 to 3 checkpoints.**
+
+### An honest account of the validation scope
+
+All four reversals share one structure: first there is a conclusion that looks reasonable, and then the precondition it depends on is checked. When the precondition does not hold, the conclusion is not refuted; it loses identifiability, meaning it can neither be supported nor rejected. That is why we call this kind of check a reversal rather than a refutation.
+
+Of the four reversals, two are validated across all six models and two only on a subset of checkpoints. Cross-modal replication covers only {{claim:model.crossmodal_checkpoints}}, not six. Any claim that the four reversals were replicated across four families, six checkpoints and three modalities has no basis.
+
+## 4. The silent-failure quadrant
+
+The damage a degradation causes and whether the model notices it are two independent dimensions. Plotting them together yields the silent-failure quadrant.
+
+- Noise degradation: marker trigger rate {{claim:silent.noise_marker_rate_pct}}, damage {{claim:silent.noise_damage_pp}}.
+- Resolution degradation: marker trigger rate {{claim:silent.resolution_marker_rate_pct}}, damage {{claim:silent.resolution_damage_pp}}.
+
+The damage magnitudes are close, yet the trigger rates differ by {{claim:silent.marker_rate_ratio}}. In other words, the damage is almost the same, but one of the two degradations is almost never reported by the model itself. That is the quantified version of why self-reporting cannot be trusted.
+
+## 5. Cross-modal replication
+
+The cross-modal panel has {{claim:data.crossmodal_images}} images, covering {{claim:data.crossmodal_brain_mri}} brain MRI, {{claim:data.crossmodal_retinal_oct}} retinal OCT and {{claim:data.crossmodal_dermoscopy}} dermoscopy.
+
+- The local arm ran {{claim:calls.crossmodal_local}} on {{claim:model.crossmodal_local_checkpoints}} local checkpoints.
+- The relay arm ran {{claim:calls.crossmodal_relay}} through an OpenAI-compatible relay serving a frontier-class open-weight model, with {{claim:calls.relay_transport_errors}} in the delivered file.
+
+Together the cross-modal arms cover {{claim:model.crossmodal_checkpoints}}. They show that the mechanism is not an artefact of small models, but they cannot estimate a family-level effect.
+
+The geometry control ran {{claim:calls.geometry_sweep}} over 2 models, 3 client-side long edges, 4 conditions and {{claim:data.geometry_images}} images. The discrimination ordering stays stable, but the ordering of noise responsiveness flips with the long edge: at long edge {{claim:geometry.edge_512}} it is {{claim:geometry.p1_512_internvl}} against {{claim:geometry.p1_512_qwen3}}, and at long edge {{claim:geometry.edge_2048}} it reverses to {{claim:geometry.p1_2048_internvl}} against {{claim:geometry.p1_2048_qwen3}}. At the intermediate long edge {{claim:geometry.edge_1024}} it is {{claim:geometry.p1_1024_internvl}} against {{claim:geometry.p1_1024_qwen3}}, where the ordering has not yet flipped.
+
+## 6. Line B: decision-alignment evaluation and pre-declared criteria
+
+Line B decouples segmentation metrics from clinical grading correctness through controlled error injection, metric auditing and a pre-declared training intervention.
+
+On data, MGD-1K publishes {{claim:data.mgd1k_public_images}} images, which de-duplicate to {{claim:data.mgd1k_dedup_cases}} cases and {{claim:data.mgd1k_patients}} patient identifiers. The dataset documentation reports {{claim:data.mgd1k_doc_subjects}} subjects, a difference of 18 that the paper calls the least verified assumption in the study.
+
+The training protocol is patient-level {{claim:mgd.folds}} folds by {{claim:mgd.seeds}} seeds by {{claim:mgd.architectures}} architectures, giving {{claim:mgd.independent_runs}}. Each run trains for {{claim:mgd.epochs}} with learning rate {{claim:mgd.learning_rate}}, batch size {{claim:mgd.batch_size}}, EMA {{claim:mgd.ema_decay}}, {{claim:mgd.patch_size}} patches and {{claim:mgd.tta_views}} at inference. All of it ran on a single {{claim:hardware.gpu_model}} ({{claim:hardware.gpu_vram_gb}}) in {{claim:mgd.total_train_hours}}.
+
+Controlled perturbations number {{claim:mgd.perturbation_classes}}, for a total of {{claim:calls.mgd_perturbation_trials}}.
+
+The criteria were declared before training and hard-coded:
+
+- C1: decision QWK improves by at least {{claim:prereg.c1_min_delta_qwk}}, with a patient-level paired bootstrap ({{claim:prereg.bootstrap_resamples}} resamples) 95% confidence interval that excludes zero.
+- C2: Dice drops by no more than {{claim:prereg.c2_max_dice_drop}}.
+- C3: the flip rate drops by at least {{claim:prereg.c3_min_flip_drop_pp}}.
+
+Measured: delta QWK of {{claim:prereg.c1_observed_delta_qwk}} with confidence interval [{{claim:prereg.c1_ci_lo}}, {{claim:prereg.c1_ci_hi}}]; Dice change of {{claim:prereg.c2_observed_dice_delta}}; flip-rate drop of {{claim:prereg.c3_observed_flip_pp}}.
+
+Verdict: **C1 not met, C2 met, C3 not met. H0 is not rejected.**
+
+The patient-level main table across the four architectures is: MGD-Former Dice {{claim:mgd.dice_mgdformer}} plus or minus {{claim:mgd.dice_mgdformer_sd}} with HD95 {{claim:mgd.hd95_mgdformer_px}} plus or minus {{claim:mgd.hd95_mgdformer_sd_px}}; UNet {{claim:mgd.dice_unet}} over {{claim:mgd.hd95_unet_px}}; SegResNet {{claim:mgd.dice_segresnet}} over {{claim:mgd.hd95_segresnet_px}}; AttentionUNet {{claim:mgd.dice_attentionunet}} over {{claim:mgd.hd95_attentionunet_px}}. HD95 is measured in pixels and no physical calibration was performed.
+
+On the external zero-shot CAMG cohort of {{claim:data.camg_external_cases}} cases: Dice {{claim:mgd.external_camg_dice}} plus or minus {{claim:mgd.external_camg_dice_sd}}, HD95 {{claim:mgd.external_camg_hd95_px}} and instance-level F1 {{claim:mgd.external_camg_instance_f1}}. Instance-level detection essentially fails on the external cohort, which is one more reason why segmentation metrics and decision metrics must be reported separately.
+
+## 7. Negative results and why they matter
+
+This project has two negative results that must be published as they are.
+
+**First, the selective-trust framework failed validation.** Coverage reaches at most {{claim:selective.coverage_at_5pct_risk_max_pct}} at the {{claim:selective.risk_budget_pct}} risk budget, and the composite risk signal barely changes the finding-level error ranking, with an AUROC gain within {{claim:selective.composite_auroc_gain_max}} of confidence alone. The framework is not usable.
+
+**Second, the verdict on the MGD pre-declared criteria is that H0 is not rejected.** Moreover the QWK gain is significant only on UNet ({{claim:prereg.unet_qwk_gain}}, p = {{claim:prereg.unet_qwk_p}}) and shows no difference on SegResNet ({{claim:prereg.segresnet_qwk_gain}}, p = {{claim:prereg.segresnet_qwk_p}}) or AttentionUNet ({{claim:prereg.attentionunet_qwk_gain}}, p = {{claim:prereg.attentionunet_qwk_p}}), so it must not be claimed that the intervention improves QWK on every architecture.
+
+Negative results matter because they draw the boundary. The QWK ceiling of a single scalar channel is only {{claim:mgd.qwk_ceiling_image}} at image level and {{claim:mgd.qwk_ceiling_patient}} at patient level, while the human-human agreement ceiling is about {{claim:mgd.human_ceiling}}. The cross-run Spearman correlations support the same conclusion: Dice correlates with decision QWK at only {{claim:mgd.spearman_dice}}, the weakest of the candidate metrics, while dropout-ratio error reaches {{claim:mgd.spearman_dropout_error}}, ASSD {{claim:mgd.spearman_assd}} and clDice {{claim:mgd.spearman_cldice}}.
+
+In other words, good segmentation metrics do not imply correct grading. The two must be reported separately.
+
+Expert agreement provides the frame of reference: {{claim:mgd.readers}} readers each performed 3 rounds for a total of {{claim:mgd.reader_rounds}} readings, with a pairwise QWK of {{claim:mgd.qwk_pairwise}}, a cross-rater QWK of {{claim:mgd.qwk_cross_rater}} and an ICC of {{claim:mgd.icc}}; the mean QWK after pooling the six readings is {{claim:mgd.qwk_six_reading_mean}}, but that is the internal consistency of the reference standard and is not directly comparable with single human-human agreement.
+
+## 8. Reproducibility artifacts and the verification method
+
+Reproducibility starts from the manifest.
+
+**Software artifact.** cxr-selective-trust {{claim:release.cxr_version}} is archived on Zenodo under the {{claim:release.cxr_license}} license, with version DOI {{claim:doi.zenodo_version}} and concept DOI {{claim:doi.zenodo_concept}}, at {{claim:artifact.cxr_zenodo_mb}}. The SHA256SUMS manifest matches {{claim:artifact.cxr_sha256_matched}}. The repository has {{claim:artifact.cxr_commits}} commits and {{claim:artifact.cxr_controlled_files}} controlled files; `pytest audit/tests` measures {{claim:artifact.cxr_pytest_passed}}; assertion-level passes total {{claim:artifact.cxr_assertions_total}}; there are {{claim:artifact.cxr_ci_runs}} CI runs, of which the most recent {{claim:artifact.cxr_ci_recent_success}} succeeded.
+
+**Second project.** MGD_Project {{claim:release.mgd_version}} under the {{claim:release.mgd_license}} license, with {{claim:artifact.mgd_tests_passed}} tests passing, {{claim:artifact.mgd_tests_skipped}} skipped and {{claim:artifact.mgd_tests_collected}} collected; it defines {{claim:artifact.mgd_quality_gates}} quality gates, measured at {{claim:artifact.mgd_quality_checks}} in the audit. These are unit tests and do not include end-to-end clinical validation.
+
+**Verification method.** Anyone can: (1) fetch the archive from Zenodo and verify SHA-256 file by file; (2) recompute the patient-level split from the CSV files in the repository ({{claim:mgd.split_images}}, {{claim:mgd.split_patients}}); (3) recompute the denominator-census findings from `artifact_census.csv` ({{claim:bench.census_uniform}}, {{claim:bench.census_non_uniform}}); (4) compute a file hash directly in this site's verifier and compare it with the manifest.
+
+**Denominator census.** The census covers {{claim:bench.census_files}} files, {{claim:bench.census_rows}} rows and {{claim:bench.census_gib}}. One of the non-uniform files contains {{claim:bench.duplicate_keys}} and has {{claim:bench.duplicate_file_rows}} rows. That duplicate-key file is itself one of the four non-uniform files. Fault injection covers {{claim:bench.fault_classes}}; the paper's introduction says 'nine' in one place, an internal inconsistency.
+
+## 9. Limitations and what we do not do
+
+**No clinical admission and no clinical outcomes.** This project studies the trustworthiness threshold of evaluation before clinical translation. The papers state explicitly that there are no clinical outcomes, that no diagnostic benefit or harm is measured and that no physical calibration was performed. The MGD part has only imagery and grades, with no tear-film break-up time, OSDI or treatment response.
+
+**Ethics status.** All prior work used public de-identified data and required no ethics approval; the retrospective imagery mentioned in the application has not yet been submitted for ethics review and will be submitted through the proper process.
+
+**Scope of pre-registration.** Only the MGD paper performs criterion-level pre-registration, and there is no third-party registry entry. The main paper is a non-pre-registered descriptive analysis: the four reversals are descriptive analyses with pre-declared rules, not pre-registered hypothesis tests.
+
+**Validation scope.** As stated in section 3, two reversals are validated across all six models and two only on a subset of checkpoints. The geometry sweep covers only two models; the remaining four are not swept.
+
+**A single noise realisation.** The noise experiment uses one noise realisation; re-running those cells with image-derived seeds is left to future work.
+
+**Data distribution boundary.** This site and this project do not distribute the full MGD-1K imagery or model weights. NIH ChestX-ray14, PadChest and Open-i are obtained under their own data-use agreements and are not distributed with the repository.
+
+**Paper status.** All three papers are unpublished manuscripts, {{claim:project.papers_published}}; there is no DOI, no platform identifier and no submission to any journal.
+
+**Submission targets.** The target venues are planned targets, not a confirmed submission plan; the quartile is a submission goal rather than an acceptance commitment, and acceptance is judged by proof of acceptance or publication.

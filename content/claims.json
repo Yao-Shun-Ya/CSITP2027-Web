@@ -1,0 +1,3268 @@
+{
+  "$schema": "./claims.schema.json",
+  "version": "1.0.0",
+  "claims": [
+    {
+      "id": "calls.six_model_matrix",
+      "value": 270324,
+      "display": "270,324",
+      "unit": "calls",
+      "unitLabel": { "zh": "次", "en": "calls" },
+      "label": { "zh": "六模型 CXR 主矩阵交付 cell", "en": "Six-model CXR main matrix delivered cells" },
+      "context": {
+        "zh": "六模型 CXR 主矩阵完成 270,324 次调用（口径：主矩阵交付 cell，不含仅做报告生成的第七模型）",
+        "en": "The six-model CXR main matrix completed 270,324 calls (scope: main-matrix delivered cells, excluding the report-generation-only seventh model)"
+      },
+      "source": "resolve 摘要 / §3.2 / Table 23-24；01_申报书事实核验表.md §三",
+      "forbidden": ["六模型全部调用", "含第七模型的六模型", "270,324 个唯一 cell", "全部调用 270,324"]
+    },
+    {
+      "id": "calls.llava_med_seventh",
+      "value": 5294,
+      "display": "5,294",
+      "unit": "calls",
+      "unitLabel": { "zh": "次", "en": "calls" },
+      "label": { "zh": "LLaVA-Med 第七模型（仅报告生成）", "en": "LLaVA-Med seventh model (report generation only)" },
+      "context": {
+        "zh": "仅做报告生成的第七模型 LLaVA-Med 另完成 5,294 次调用（口径：prose-only，不参与模式合规矩阵）",
+        "en": "The report-generation-only seventh model LLaVA-Med added 5,294 calls (scope: prose-only, outside the schema-compliant matrix)"
+      },
+      "source": "resolve §3.2 / Table 24",
+      "forbidden": ["第七模型参与合规矩阵", "LLaVA-Med 六个模式合规"]
+    },
+    {
+      "id": "calls.six_plus_seventh",
+      "value": 275618,
+      "display": "275,618",
+      "unit": "calls",
+      "unitLabel": { "zh": "次", "en": "calls" },
+      "label": { "zh": "六模型 + 第七模型合计", "en": "Six models plus seventh model total" },
+      "context": {
+        "zh": "六个模式合规模型加仅做报告生成的第七模型，共 275,618 次调用（口径：270,324 + LLaVA-Med 5,294）",
+        "en": "Six schema-compliant models plus the report-generation-only seventh model total 275,618 calls (scope: 270,324 plus LLaVA-Med 5,294)"
+      },
+      "source": "resolve 摘要 / §3.2；benchmark §7.1 互证",
+      "forbidden": ["六模型 275,618", "六模型主矩阵 275,618 次"]
+    },
+    {
+      "id": "calls.bench_harness",
+      "value": 275218,
+      "display": "275,218",
+      "unit": "calls",
+      "unitLabel": { "zh": "次", "en": "calls" },
+      "label": { "zh": "benchmark 篇 harness 总计", "en": "Benchmark paper harness total" },
+      "context": {
+        "zh": "benchmark 篇自身的 harness 总计 275,218 次调用（口径：39 个冻结预测文件，与 275,618 不同源）",
+        "en": "The benchmark paper's own harness totals 275,218 calls (scope: 39 frozen prediction files, a different source from 275,618)"
+      },
+      "source": "benchmark 摘要 / §7.1",
+      "forbidden": ["六模型 275,218", "主矩阵 275,218", "与 275,618 混用"]
+    },
+    {
+      "id": "calls.stage41_census",
+      "value": 284695,
+      "display": "284,695",
+      "unit": "calls",
+      "unitLabel": { "zh": "次", "en": "calls" },
+      "label": { "zh": "41 阶段覆盖普查", "en": "41-stage coverage census" },
+      "context": {
+        "zh": "41 阶段覆盖普查口径 284,695 次调用（口径：普查口径，含第二推理 9,477 与 LLaVA 4,894，与交付口径不可并列）",
+        "en": "The 41-stage coverage census records 284,695 calls (scope: census accounting, including second inference 9,477 and LLaVA 4,894; not comparable with the delivery accounting)"
+      },
+      "source": "resolve Reproducibility p.33",
+      "forbidden": ["与 275,618 并列", "交付 284,695 个 cell"]
+    },
+    {
+      "id": "calls.second_inference",
+      "value": 9477,
+      "display": "9,477",
+      "unit": "calls",
+      "unitLabel": { "zh": "次", "en": "calls" },
+      "label": { "zh": "第二推理模型臂", "en": "Second inference model arm" },
+      "context": {
+        "zh": "第二推理模型臂完成 9,477 次调用（口径：Table 24 逐臂台账中的一项）",
+        "en": "The second inference model arm completed 9,477 calls (scope: one line of the per-arm ledger in Table 24)"
+      },
+      "source": "resolve Table 24",
+      "forbidden": ["第二推理 9,477 个唯一 cell"]
+    },
+    {
+      "id": "calls.budget_rerun",
+      "value": 151,
+      "display": "151",
+      "unit": "calls",
+      "unitLabel": { "zh": "次", "en": "calls" },
+      "label": { "zh": "预算补跑", "en": "Budget re-runs" },
+      "context": {
+        "zh": "预算补跑 151 次（口径：Table 24 逐臂台账中的一项）",
+        "en": "151 budget re-runs (scope: one line of the per-arm ledger in Table 24)"
+      },
+      "source": "resolve Table 24",
+      "forbidden": ["补跑 151 个唯一 cell"]
+    },
+    {
+      "id": "calls.delivered_cells",
+      "value": 326830,
+      "display": "326,830",
+      "unit": "cells",
+      "unitLabel": { "zh": "个唯一 cell", "en": "unique cells" },
+      "label": { "zh": "全臂合计交付唯一 cell", "en": "All-arm delivered unique cells" },
+      "context": {
+        "zh": "全臂合计交付 326,830 个唯一 cell（口径：交付单元数，不是调用次数，也不是六个检查点跨三个模态）",
+        "en": "All arms deliver 326,830 unique cells (scope: delivered units, not call counts and not six checkpoints across three modalities)"
+      },
+      "source": "resolve 摘要 / Table 24",
+      "forbidden": ["326,830 次调用", "六检查点三模态 326,830", "326,830 个 cell 在六检查点三模态上验证"]
+    },
+    {
+      "id": "calls.known_requests_lower_bound",
+      "value": 351329,
+      "display": "351,329",
+      "unit": "requests",
+      "unitLabel": { "zh": "次请求", "en": "requests" },
+      "label": { "zh": "已知请求总数下界", "en": "Known request total (lower bound)" },
+      "context": {
+        "zh": "含重跑与拒绝，已知请求 351,329 次（下界）（口径：论文明确该数为下界，未逐条计入早期 pilot 与传输级重试）",
+        "en": "Including re-runs and rejections, 351,329 known requests (lower bound) (scope: the paper states this is a lower bound; early pilots and transport-level retries are not itemised)"
+      },
+      "source": "resolve Table 24",
+      "forbidden": ["精确请求数 351,329", "351,329 次调用", "351,329 个唯一 cell"]
+    },
+    {
+      "id": "calls.quota_rejections",
+      "value": 2085,
+      "display": "2,085",
+      "unit": "cells",
+      "unitLabel": { "zh": "个 cell", "en": "cells" },
+      "label": { "zh": "提供方配额拒绝后重跑", "en": "Cells re-run after provider quota reset" },
+      "context": {
+        "zh": "提供方配额墙后 2,085 个 cell 被剔除并重跑（口径：中继臂内的重跑量，不计入交付唯一 cell）",
+        "en": "After the provider quota wall, 2,085 cells were discarded and re-run (scope: re-run volume inside the relay arm, not counted as delivered unique cells)"
+      },
+      "source": "resolve §5.13 / Reproducibility p.33",
+      "forbidden": ["2,085 次调用", "2,085 个唯一 cell"]
+    },
+    {
+      "id": "calls.stale_reruns",
+      "value": 149,
+      "display": "149",
+      "unit": "cells",
+      "unitLabel": { "zh": "个 cell", "en": "cells" },
+      "label": { "zh": "陈旧 provenance 重跑", "en": "Stale-provenance re-runs" },
+      "context": {
+        "zh": "149 个陈旧 provenance cell 被重跑（口径：请求下界中的附加项）",
+        "en": "149 stale-provenance cells were re-run (scope: an additive term inside the request lower bound)"
+      },
+      "source": "resolve Reproducibility p.33",
+      "forbidden": ["149 次调用"]
+    },
+    {
+      "id": "calls.crossmodal_local",
+      "value": 32184,
+      "display": "32,184",
+      "unit": "calls",
+      "unitLabel": { "zh": "次", "en": "calls" },
+      "label": { "zh": "跨模态本地臂", "en": "Cross-modal local arm" },
+      "context": {
+        "zh": "跨模态本地臂 32,184 次（口径：3 个本地检查点 × 1,788 图 × 6 格，不是六检查点）",
+        "en": "The cross-modal local arm ran 32,184 calls (scope: 3 local checkpoints × 1,788 images × 6 cells, not six checkpoints)"
+      },
+      "source": "resolve §5.14",
+      "forbidden": ["六检查点 32,184", "32,184 次六检查点", "跨模态六检查点"]
+    },
+    {
+      "id": "calls.crossmodal_relay",
+      "value": 9400,
+      "display": "9,400",
+      "unit": "calls",
+      "unitLabel": { "zh": "次", "en": "calls" },
+      "label": { "zh": "跨模态中继臂", "en": "Cross-modal relay arm" },
+      "context": {
+        "zh": "中继臂 9,400 次（口径：DeepSeek-V4.1-Flash 经 OpenAI 兼容中继，不是本地推理）",
+        "en": "The relay arm ran 9,400 calls (scope: DeepSeek-V4.1-Flash through an OpenAI-compatible relay, not local inference)"
+      },
+      "source": "resolve §5.13；benchmark §9",
+      "forbidden": ["本地 9,400", "本地臂 9,400 次", "9,400 次本地检查点"]
+    },
+    {
+      "id": "calls.relay_transport_errors",
+      "value": 0,
+      "display": "0",
+      "unit": "errors",
+      "unitLabel": { "zh": "个传输错误", "en": "transport errors" },
+      "label": { "zh": "中继臂传输错误", "en": "Relay-arm transport errors" },
+      "context": {
+        "zh": "中继臂交付文件为 0 个传输错误、9,400 个唯一键（口径：交付文件层面的传输错误计数）",
+        "en": "The relay-arm delivery file carries 0 transport errors and 9,400 unique keys (scope: transport-error count at the delivered-file level)"
+      },
+      "source": "benchmark 摘要 / §9",
+      "forbidden": ["中继全程可观测", "可审计到 provider 内部"]
+    },
+    {
+      "id": "calls.geometry_sweep",
+      "value": 9600,
+      "display": "9,600",
+      "unit": "calls",
+      "unitLabel": { "zh": "次", "en": "calls" },
+      "label": { "zh": "几何 sweep", "en": "Geometry sweep" },
+      "context": {
+        "zh": "几何对照 9,600 次（口径：2 模型 × 3 长边 × 4 条件 × 400 图）",
+        "en": "The geometry control ran 9,600 calls (scope: 2 models × 3 long edges × 4 conditions × 400 images)"
+      },
+      "source": "resolve §5.15.2",
+      "forbidden": ["六模型几何 sweep", "9,600 次六模型"]
+    },
+    {
+      "id": "calls.mgd_perturbation_trials",
+      "value": 33277,
+      "display": "33,277",
+      "unit": "trials",
+      "unitLabel": { "zh": "次试验", "en": "trials" },
+      "label": { "zh": "MGD 受控扰动试验", "en": "MGD controlled perturbation trials" },
+      "context": {
+        "zh": "33,277 次受控扰动试验（口径：17 类扰动施加于 999 例真值掩膜）",
+        "en": "33,277 controlled perturbation trials (scope: 17 perturbation classes applied to 999 ground-truth masks)"
+      },
+      "source": "mgd §5.8 / Table 8",
+      "forbidden": ["33,277 次模型调用", "33,277 次训练"]
+    },
+    {
+      "id": "calls.overview_approx",
+      "value": "27 万余次",
+      "display": "27 万余次",
+      "unit": "calls",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "概述口径调用量", "en": "Overview-figure call volume" },
+      "context": {
+        "zh": "前期完成 27 万余次模型调用（口径：仅用于概述，≈270k–285k，不得与 326,830 或 351,329 同句）",
+        "en": "Prior work completed roughly 270-odd thousand model calls (scope: overview wording only, about 270k-285k; never use in the same sentence as 326,830 or 351,329)"
+      },
+      "source": "01_申报书事实核验表.md §三",
+      "forbidden": ["27 万余次唯一 cell", "27 万余次请求"]
+    },
+    {
+      "id": "calls.gpu_hours_census",
+      "value": 300.56,
+      "display": "300.56",
+      "unit": "GPU-hours",
+      "unitLabel": { "zh": "GPU 小时", "en": "GPU-hours" },
+      "label": { "zh": "41 阶段普查 GPU 小时", "en": "GPU-hours of the 41-stage census" },
+      "context": {
+        "zh": "41 阶段普查合计 300.56 GPU 小时（口径：普查口径的算力账，与调用数分列）",
+        "en": "The 41-stage census totals 300.56 GPU-hours (scope: census-level compute accounting, reported separately from call counts)"
+      },
+      "source": "resolve Reproducibility p.33",
+      "forbidden": ["300.56 小时训练"]
+    },
+    {
+      "id": "data.nih_chestxray14_studies",
+      "value": 1506,
+      "display": "1,506",
+      "unit": "studies",
+      "unitLabel": { "zh": "例研究", "en": "studies" },
+      "label": { "zh": "NIH ChestX-ray14 评测研究", "en": "NIH ChestX-ray14 evaluation studies" },
+      "context": {
+        "zh": "NIH ChestX-ray14 评测集 1,506 例研究（口径：第一层数据，19 格退化网格）",
+        "en": "The NIH ChestX-ray14 evaluation set has 1,506 studies (scope: first data tier, 19-cell degradation grid)"
+      },
+      "source": "resolve §3.2；benchmark 摘要",
+      "forbidden": ["1,506 张图", "1,506 例患者"]
+    },
+    {
+      "id": "data.padchest_studies",
+      "value": 1500,
+      "display": "1,500",
+      "unit": "studies",
+      "unitLabel": { "zh": "例研究", "en": "studies" },
+      "label": { "zh": "PadChest 跨院研究", "en": "PadChest cross-hospital studies" },
+      "context": {
+        "zh": "PadChest 跨院层 1,500 例研究（口径：第二层数据，用于响应性反转）",
+        "en": "The PadChest cross-hospital tier has 1,500 studies (scope: second data tier, used for the responsiveness reversal)"
+      },
+      "source": "resolve §3.2；benchmark 摘要",
+      "forbidden": ["1,500 张图", "1,500 例患者"]
+    },
+    {
+      "id": "data.openi_studies",
+      "value": 947,
+      "display": "947",
+      "unit": "studies",
+      "unitLabel": { "zh": "例研究", "en": "studies" },
+      "label": { "zh": "Open-i 报告生成研究", "en": "Open-i report-generation studies" },
+      "context": {
+        "zh": "Open-i 报告生成层 947 例研究（口径：第三层数据，用于零模型反转）",
+        "en": "The Open-i report-generation tier has 947 studies (scope: third data tier, used for the null-model reversal)"
+      },
+      "source": "resolve §3.2；benchmark 摘要",
+      "forbidden": ["947 张图", "947 例患者"]
+    },
+    {
+      "id": "data.crossmodal_images",
+      "value": 1788,
+      "display": "1,788",
+      "unit": "images",
+      "unitLabel": { "zh": "幅图", "en": "images" },
+      "label": { "zh": "跨模态图像总数", "en": "Cross-modal image total" },
+      "context": {
+        "zh": "跨模态面板共 1,788 幅图（口径：600 脑 MRI + 600 视网膜 OCT + 588 皮肤镜）",
+        "en": "The cross-modal panel has 1,788 images (scope: 600 brain MRI + 600 retinal OCT + 588 dermoscopy)"
+      },
+      "source": "resolve §5.14",
+      "forbidden": ["1,788 例患者", "1,788 例研究"]
+    },
+    {
+      "id": "data.crossmodal_brain_mri",
+      "value": 600,
+      "display": "600",
+      "unit": "images",
+      "unitLabel": { "zh": "幅", "en": "images" },
+      "label": { "zh": "跨模态脑部 MRI", "en": "Cross-modal brain MRI" },
+      "context": {
+        "zh": "跨模态脑部 MRI 600 幅（口径：三模态之一）",
+        "en": "600 brain MRI images in the cross-modal panel (scope: one of three modalities)"
+      },
+      "source": "resolve §5.14",
+      "forbidden": ["600 例患者"]
+    },
+    {
+      "id": "data.crossmodal_retinal_oct",
+      "value": 600,
+      "display": "600",
+      "unit": "images",
+      "unitLabel": { "zh": "幅", "en": "images" },
+      "label": { "zh": "跨模态视网膜 OCT", "en": "Cross-modal retinal OCT" },
+      "context": {
+        "zh": "跨模态视网膜 OCT 600 幅（口径：三模态之一）",
+        "en": "600 retinal OCT images in the cross-modal panel (scope: one of three modalities)"
+      },
+      "source": "resolve §5.14",
+      "forbidden": ["600 例患者"]
+    },
+    {
+      "id": "data.crossmodal_dermoscopy",
+      "value": 588,
+      "display": "588",
+      "unit": "images",
+      "unitLabel": { "zh": "幅", "en": "images" },
+      "label": { "zh": "跨模态皮肤镜", "en": "Cross-modal dermoscopy" },
+      "context": {
+        "zh": "跨模态皮肤镜 588 幅（口径：三模态之一）",
+        "en": "588 dermoscopy images in the cross-modal panel (scope: one of three modalities)"
+      },
+      "source": "resolve §5.14",
+      "forbidden": ["588 例患者"]
+    },
+    {
+      "id": "data.geometry_images",
+      "value": 400,
+      "display": "400",
+      "unit": "images",
+      "unitLabel": { "zh": "幅 NIH 图", "en": "NIH images" },
+      "label": { "zh": "几何 sweep 图像数", "en": "Geometry sweep image count" },
+      "context": {
+        "zh": "几何 sweep 在同样 400 幅 NIH 评测图上进行（口径：2 模型共用同一图像集）",
+        "en": "The geometry sweep uses the same 400 NIH evaluation images (scope: both models share one image set)"
+      },
+      "source": "resolve §5.15.2",
+      "forbidden": ["400 例患者"]
+    },
+    {
+      "id": "data.mgd1k_public_images",
+      "value": 1000,
+      "display": "1,000",
+      "unit": "images",
+      "unitLabel": { "zh": "幅", "en": "images" },
+      "label": { "zh": "MGD-1K 公开影像数", "en": "MGD-1K published image count" },
+      "context": {
+        "zh": "MGD-1K 公开 1,000 幅影像（口径：公开数据集标称规模，去重后为 999 例）",
+        "en": "MGD-1K publishes 1,000 images (scope: the dataset's nominal size; de-duplication yields 999 cases)"
+      },
+      "source": "mgd 摘要 / §4.1",
+      "forbidden": ["1,000 例患者", "1,000 个受试者"]
+    },
+    {
+      "id": "data.mgd1k_dedup_cases",
+      "value": 999,
+      "display": "999",
+      "unit": "cases",
+      "unitLabel": { "zh": "例", "en": "cases" },
+      "label": { "zh": "MGD-1K 去重后病例", "en": "MGD-1K de-duplicated cases" },
+      "context": {
+        "zh": "去重后 MGD-1K 为 999 例（口径：按数值研究编号去重后的病例数）",
+        "en": "After de-duplication MGD-1K has 999 cases (scope: case count after de-duplicating numeric study identifiers)"
+      },
+      "source": "mgd 摘要 / §4.1",
+      "forbidden": ["999 例患者", "999 个受试者"]
+    },
+    {
+      "id": "data.mgd1k_patients",
+      "value": 338,
+      "display": "338",
+      "unit": "patients",
+      "unitLabel": { "zh": "个患者编号", "en": "patient identifiers" },
+      "label": { "zh": "MGD-1K 去重患者编号", "en": "MGD-1K de-duplicated patient identifiers" },
+      "context": {
+        "zh": "去重数值研究编号后得到 338 个患者编号（口径：论文称这是全篇最未核实的假设）",
+        "en": "De-duplicating numeric study identifiers yields 338 patient identifiers (scope: the paper calls this the least verified assumption in the study)"
+      },
+      "source": "mgd 摘要 / §4.1",
+      "forbidden": ["338 例患者已核实", "338 名受试者"]
+    },
+    {
+      "id": "data.mgd1k_doc_subjects",
+      "value": 320,
+      "display": "320",
+      "unit": "subjects",
+      "unitLabel": { "zh": "名受试者", "en": "subjects" },
+      "label": { "zh": "MGD-1K 文档标称受试者", "en": "MGD-1K documented subject count" },
+      "context": {
+        "zh": "MGD-1K 文档称 320 名受试者（口径：数据集文档标称值，与去重所得 338 个编号相差 18，论文无法核实该差异）",
+        "en": "MGD-1K documentation reports 320 subjects (scope: the dataset's documented figure; it differs from the 338 de-duplicated identifiers by 18 and the paper cannot verify the gap)"
+      },
+      "source": "mgd §4.1",
+      "forbidden": ["320 名受试者已核实", "320 个患者编号"]
+    },
+    {
+      "id": "data.camg_external_cases",
+      "value": 96,
+      "display": "96",
+      "unit": "cases",
+      "unitLabel": { "zh": "例", "en": "cases" },
+      "label": { "zh": "外部零样本 CAMG 病例", "en": "External zero-shot CAMG cases" },
+      "context": {
+        "zh": "外部零样本 CAMG 队列 96 例（口径：外部验证集，非训练分布）",
+        "en": "The external zero-shot CAMG cohort has 96 cases (scope: external validation set, outside the training distribution)"
+      },
+      "source": "mgd §5.9",
+      "forbidden": ["96 例患者", "96 例训练数据"]
+    },
+    {
+      "id": "bench.stage_entries",
+      "value": 38,
+      "display": "38",
+      "unit": "stages",
+      "unitLabel": { "zh": "个 stage", "en": "stage entries" },
+      "label": { "zh": "benchmark harness stage 条目", "en": "Benchmark harness stage entries" },
+      "context": {
+        "zh": "benchmark 篇 harness 共 38 个 stage 条目（口径：harness 自身的 stage 登记数，与 41 阶段普查不同）",
+        "en": "The benchmark harness has 38 stage entries (scope: the harness's own stage registry, distinct from the 41-stage census)"
+      },
+      "source": "benchmark 摘要",
+      "forbidden": ["38 阶段普查", "38 个阶段全部覆盖"]
+    },
+    {
+      "id": "bench.frozen_files",
+      "value": 39,
+      "display": "39",
+      "unit": "files",
+      "unitLabel": { "zh": "个冻结预测文件", "en": "frozen prediction files" },
+      "label": { "zh": "冻结预测文件数", "en": "Frozen prediction file count" },
+      "context": {
+        "zh": "benchmark 篇产出 39 个冻结预测文件（口径：harness 矩阵内的冻结文件，与 259 个分母普查文件不同范围）",
+        "en": "The benchmark paper produced 39 frozen prediction files (scope: frozen files inside the harness matrix, a different range from the 259-file denominator census)"
+      },
+      "source": "benchmark 摘要 / §7.1",
+      "forbidden": ["39 个文件全部通过", "39 个分母普查文件"]
+    },
+    {
+      "id": "bench.frozen_files_gib",
+      "value": 0.49,
+      "display": "0.49",
+      "unit": "GiB",
+      "unitLabel": { "zh": "GiB", "en": "GiB" },
+      "label": { "zh": "冻结预测文件体积", "en": "Frozen prediction file volume" },
+      "context": {
+        "zh": "39 个冻结预测文件合计 0.49 GiB（口径：论文正文另处记为 0.489 GiB）",
+        "en": "The 39 frozen prediction files total 0.49 GiB (scope: elsewhere in the paper the figure is given as 0.489 GiB)"
+      },
+      "source": "benchmark 摘要 / §7.1",
+      "forbidden": ["0.49 GB 影像", "0.49 GiB 影像数据"]
+    },
+    {
+      "id": "bench.fault_classes",
+      "value": 10,
+      "display": "10",
+      "unit": "classes",
+      "unitLabel": { "zh": "类", "en": "classes" },
+      "label": { "zh": "故障注入类别数", "en": "Injected fault classes" },
+      "context": {
+        "zh": "在操作系统调用边界注入 10 类故障（口径：Table 7 为 10 行；论文引言一处写作 nine，属论文内部不一致）",
+        "en": "Ten fault classes are injected at the operating-system call boundary (scope: Table 7 lists ten rows; the paper's introduction says nine, an internal inconsistency)"
+      },
+      "source": "benchmark §7.3 / Table 7",
+      "forbidden": ["9 类故障注入", "九类故障注入", "nine fault classes"]
+    },
+    {
+      "id": "bench.invariants",
+      "value": 5,
+      "display": "5",
+      "unit": "invariants",
+      "unitLabel": { "zh": "条可证伪不变量", "en": "falsifiable invariants" },
+      "label": { "zh": "可证伪不变量条数", "en": "Falsifiable invariant count" },
+      "context": {
+        "zh": "提出 5 条可证伪不变量（口径：唯一键、无确认行丢失、无静默 I/O 成功、无撕裂尾部被当作完整、无静默配置混合）",
+        "en": "Five falsifiable invariants are proposed (scope: unique keys, no acknowledged-row loss, no silent I/O success, no torn tail accepted as complete, no silent configuration mixture)"
+      },
+      "source": "benchmark §7.4",
+      "forbidden": ["5 条不变量全部实现", "5 条不变量已被验证"]
+    },
+    {
+      "id": "bench.census_files",
+      "value": 259,
+      "display": "259",
+      "unit": "files",
+      "unitLabel": { "zh": "个预测文件", "en": "prediction files" },
+      "label": { "zh": "分母普查文件数", "en": "Denominator census file count" },
+      "context": {
+        "zh": "对 259 个预测文件做分母普查（口径：普查范围大于 39 文件 harness 矩阵）",
+        "en": "The denominator census covers 259 prediction files (scope: a wider range than the 39-file harness matrix)"
+      },
+      "source": "benchmark §7.5",
+      "forbidden": ["259 个冻结文件", "259 个文件全部合规"]
+    },
+    {
+      "id": "bench.census_uniform",
+      "value": 255,
+      "display": "255",
+      "unit": "files",
+      "unitLabel": { "zh": "个分母均匀文件", "en": "files with a uniform denominator" },
+      "label": { "zh": "分母均匀文件数", "en": "Uniform-denominator file count" },
+      "context": {
+        "zh": "259 个文件中 255 个分母均匀（口径：普查结论，与 4 个非均匀文件并列）",
+        "en": "Of the 259 files, 255 have a uniform denominator (scope: census finding, stated alongside the 4 non-uniform files)"
+      },
+      "source": "benchmark §7.5",
+      "forbidden": ["255 个文件全部无问题"]
+    },
+    {
+      "id": "bench.census_non_uniform",
+      "value": 4,
+      "display": "4",
+      "unit": "files",
+      "unitLabel": { "zh": "个非均匀文件", "en": "non-uniform files" },
+      "label": { "zh": "非均匀分母文件数", "en": "Non-uniform denominator file count" },
+      "context": {
+        "zh": "259 个文件中 4 个非均匀，其中一个含 1,522 个重复键（口径：重复键文件本身就是 4 个非均匀之一，不是第 5 个）",
+        "en": "Of the 259 files, 4 are non-uniform, one of which contains 1,522 duplicate keys (scope: the duplicate-key file is itself one of the four non-uniform files, not a fifth)"
+      },
+      "source": "benchmark §7.5",
+      "forbidden": ["4 个非均匀分母 + 1 个重复键", "5 个问题文件", "4 个非均匀加 1 个重复键"]
+    },
+    {
+      "id": "bench.duplicate_keys",
+      "value": 1522,
+      "display": "1,522",
+      "unit": "keys",
+      "unitLabel": { "zh": "个重复键", "en": "duplicate keys" },
+      "label": { "zh": "重复键数量", "en": "Duplicate key count" },
+      "context": {
+        "zh": "一个非均匀文件含 1,522 个重复键（口径：thinking 归档文件，4,283 行，解析率 0.000，位于 39 文件 harness 矩阵之外）",
+        "en": "One non-uniform file contains 1,522 duplicate keys (scope: the thinking archive file, 4,283 rows, parse rate 0.000, outside the 39-file harness matrix)"
+      },
+      "source": "benchmark §7.5",
+      "forbidden": ["1,522 个重复键文件是第 5 个问题文件"]
+    },
+    {
+      "id": "bench.duplicate_file_rows",
+      "value": 4283,
+      "display": "4,283",
+      "unit": "rows",
+      "unitLabel": { "zh": "行", "en": "rows" },
+      "label": { "zh": "重复键文件行数", "en": "Duplicate-key file row count" },
+      "context": {
+        "zh": "含重复键的 thinking 归档文件共 4,283 行（口径：该文件解析率为 0.000）",
+        "en": "The thinking archive file with duplicate keys has 4,283 rows (scope: that file's parse rate is 0.000)"
+      },
+      "source": "benchmark §7.5",
+      "forbidden": ["4,283 行全部解析成功"]
+    },
+    {
+      "id": "bench.census_rows",
+      "value": 456790,
+      "display": "456,790",
+      "unit": "rows",
+      "unitLabel": { "zh": "行", "en": "rows" },
+      "label": { "zh": "分母普查总行数", "en": "Denominator census total rows" },
+      "context": {
+        "zh": "259 个预测文件合计 456,790 行（口径：分母普查口径）",
+        "en": "The 259 prediction files total 456,790 rows (scope: denominator-census accounting)"
+      },
+      "source": "01_申报书事实核验表.md F08 / benchmark §7.5",
+      "forbidden": ["456,790 次调用", "456,790 个 cell"]
+    },
+    {
+      "id": "bench.census_gib",
+      "value": 0.87,
+      "display": "0.87",
+      "unit": "GiB",
+      "unitLabel": { "zh": "GiB", "en": "GiB" },
+      "label": { "zh": "分母普查体积", "en": "Denominator census volume" },
+      "context": {
+        "zh": "259 个预测文件合计 0.87 GiB（口径：分母普查口径，与 39 文件 0.49 GiB 不同范围）",
+        "en": "The 259 prediction files total 0.87 GiB (scope: denominator-census accounting, a different range from the 39 files at 0.49 GiB)"
+      },
+      "source": "01_申报书事实核验表.md F08 / benchmark §7.5",
+      "forbidden": ["0.87 GiB 冻结矩阵", "0.87 GiB 影像数据"]
+    },
+    {
+      "id": "reversal.r1_distinct_answers_min",
+      "value": 1,
+      "display": "1",
+      "unit": "answers",
+      "unitLabel": { "zh": "个不同答案", "en": "distinct answers" },
+      "label": { "zh": "R1 不同答案数下界", "en": "R1 distinct-answer lower bound" },
+      "context": {
+        "zh": "PadChest 上 5/6 模型对 1,500 幅不同胸片只给出 1–20 个不同答案（口径：下界为 1）",
+        "en": "On PadChest, 5 of 6 models emit only 1-20 distinct answers for 1,500 images (scope: the lower bound is 1)"
+      },
+      "source": "resolve §1 p.2-3 / F04",
+      "forbidden": ["模型输出高度多样", "1 个不同答案代表无图像依赖"]
+    },
+    {
+      "id": "reversal.r1_distinct_answers_max",
+      "value": 20,
+      "display": "20",
+      "unit": "answers",
+      "unitLabel": { "zh": "个不同答案", "en": "distinct answers" },
+      "label": { "zh": "R1 不同答案数上界", "en": "R1 distinct-answer upper bound" },
+      "context": {
+        "zh": "PadChest 上 5/6 模型对 1,500 幅不同胸片只给出 1–20 个不同答案（口径：上界为 20）",
+        "en": "On PadChest, 5 of 6 models emit only 1-20 distinct answers for 1,500 images (scope: the upper bound is 20)"
+      },
+      "source": "resolve §1 p.2-3 / F04",
+      "forbidden": ["20 个答案足以支撑依赖度结论"]
+    },
+    {
+      "id": "reversal.r1_identical_reply_min_pct",
+      "value": 89,
+      "display": "89%",
+      "unit": "percent",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "R1 逐字节相同回复占比下界", "en": "R1 byte-identical reply share lower bound" },
+      "context": {
+        "zh": "空白对照下 89–100% 的回复逐字节相同（口径：下界为 89%）",
+        "en": "Under the blank control, 89-100% of replies are byte-identical (scope: the lower bound is 89%)"
+      },
+      "source": "resolve §1 / F04",
+      "forbidden": ["89% 回复完全相同证明模型图像盲"]
+    },
+    {
+      "id": "reversal.r1_identical_reply_max_pct",
+      "value": 100,
+      "display": "100%",
+      "unit": "percent",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "R1 逐字节相同回复占比上界", "en": "R1 byte-identical reply share upper bound" },
+      "context": {
+        "zh": "空白对照下 89–100% 的回复逐字节相同（口径：上界为 100%）",
+        "en": "Under the blank control, 89-100% of replies are byte-identical (scope: the upper bound is 100%)"
+      },
+      "source": "resolve §1 / F04",
+      "forbidden": ["100% 回复相同证明模型图像盲"]
+    },
+    {
+      "id": "reversal.r1_models_blind",
+      "value": 5,
+      "display": "5",
+      "unit": "models",
+      "unitLabel": { "zh": "个模型", "en": "models" },
+      "label": { "zh": "R1 受影响模型数", "en": "R1 affected model count" },
+      "context": {
+        "zh": "PadChest 上 5/6 模型落入该模式（口径：仅 MedGemma-1.5 保持 91 种答案）",
+        "en": "On PadChest, 5 of 6 models fall into this pattern (scope: only MedGemma-1.5 keeps 91 distinct answers)"
+      },
+      "source": "resolve §1 / F04",
+      "forbidden": ["六模型全部图像盲", "6/6 模型图像盲"]
+    },
+    {
+      "id": "reversal.r1_models_total",
+      "value": 6,
+      "display": "6",
+      "unit": "models",
+      "unitLabel": { "zh": "个模型", "en": "models" },
+      "label": { "zh": "R1 评测模型总数", "en": "R1 evaluated model total" },
+      "context": {
+        "zh": "R1 在 6 个开源检查点上评测（口径：四家族六检查点）",
+        "en": "R1 is evaluated on 6 open-weight checkpoints (scope: six checkpoints from four families)"
+      },
+      "source": "resolve 摘要 / §3.1",
+      "forbidden": ["六模型全部图像盲"]
+    },
+    {
+      "id": "reversal.r2_qwen3_blank_jaccard",
+      "value": 0.091,
+      "display": "0.091",
+      "unit": "jaccard",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "R2 Qwen3-VL 空白 Jaccard", "en": "R2 Qwen3-VL blank Jaccard" },
+      "context": {
+        "zh": "Qwen3-VL 在 Open-i 上的空白对照平均 Jaccard 为 0.091（口径：空白回复是单一拒答模板）",
+        "en": "Qwen3-VL's blank control on Open-i gives a mean Jaccard of 0.091 (scope: the blank reply is a single refusal template)"
+      },
+      "source": "resolve §1 p.2-3 / F04",
+      "forbidden": ["0.091 证明强 grounding", "0.091 证明模型看图"]
+    },
+    {
+      "id": "reversal.r2_qwen3_real_real_jaccard",
+      "value": 0.740,
+      "display": "0.740",
+      "unit": "jaccard",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "R2 Qwen3-VL real–real 零模型", "en": "R2 Qwen3-VL real-vs-real null" },
+      "context": {
+        "zh": "正确的零模型是同度量空间的 real-vs-real 对照，Qwen3-VL 为 0.740（口径：null 必须与被测条件同度量空间）",
+        "en": "The correct null is a real-vs-real control in the same metric space, 0.740 for Qwen3-VL (scope: the null must live in the same metric space as the tested condition)"
+      },
+      "source": "resolve §1 p.2-3 / F04",
+      "forbidden": ["uniform control", "0.740 为空白对照"]
+    },
+    {
+      "id": "reversal.r2_qwen3_delta_null",
+      "value": 0.648,
+      "display": "+0.648",
+      "unit": "jaccard",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "R2 Qwen3-VL Δnull", "en": "R2 Qwen3-VL delta-null" },
+      "context": {
+        "zh": "Qwen3-VL 的 Δnull 为 +0.648，且完全由拒答模板产生（口径：差值由模板造成，不是图像证据）",
+        "en": "Qwen3-VL's delta-null is +0.648 and is produced entirely by the refusal template (scope: the gap comes from the template, not from image evidence)"
+      },
+      "source": "resolve §1 p.2-3 / F04",
+      "forbidden": ["Δnull 证明 grounding 能力"]
+    },
+    {
+      "id": "reversal.r2_qwen25_blank_jaccard",
+      "value": 0.576,
+      "display": "0.576",
+      "unit": "jaccard",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "R2 Qwen2.5-VL 空白 Jaccard", "en": "R2 Qwen2.5-VL blank Jaccard" },
+      "context": {
+        "zh": "Qwen2.5-VL 空白对照 Jaccard 为 0.576（口径：同一空白对照协议的第二家族复现）",
+        "en": "Qwen2.5-VL's blank control Jaccard is 0.576 (scope: second-family replication under the same blank-control protocol)"
+      },
+      "source": "resolve §1 / F04",
+      "forbidden": ["0.576 证明强 grounding"]
+    },
+    {
+      "id": "reversal.r2_qwen25_real_real_jaccard",
+      "value": 0.770,
+      "display": "0.770",
+      "unit": "jaccard",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "R2 Qwen2.5-VL real–real 零模型", "en": "R2 Qwen2.5-VL real-vs-real null" },
+      "context": {
+        "zh": "Qwen2.5-VL 的 real-vs-real 零模型为 0.770（口径：同度量空间对照）",
+        "en": "Qwen2.5-VL's real-vs-real null is 0.770 (scope: control in the same metric space)"
+      },
+      "source": "resolve §1 / F04",
+      "forbidden": ["0.770 为空白对照"]
+    },
+    {
+      "id": "reversal.r2_qwen25_delta_null",
+      "value": 0.193,
+      "display": "+0.193",
+      "unit": "jaccard",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "R2 Qwen2.5-VL Δnull", "en": "R2 Qwen2.5-VL delta-null" },
+      "context": {
+        "zh": "Qwen2.5-VL 的 Δnull 为 +0.193（口径：第二家族复现，幅度小于 Qwen3-VL）",
+        "en": "Qwen2.5-VL's delta-null is +0.193 (scope: second-family replication, smaller in magnitude than Qwen3-VL)"
+      },
+      "source": "resolve §1 / F04",
+      "forbidden": ["Δnull 证明 grounding 能力"]
+    },
+    {
+      "id": "reversal.r3_delta_recall_pp",
+      "value": 4.69,
+      "display": "+4.69",
+      "unit": "pp",
+      "unitLabel": { "zh": "pp", "en": "pp" },
+      "label": { "zh": "R3 对比度退化 Δrecall", "en": "R3 contrast-degradation delta recall" },
+      "context": {
+        "zh": "NIH 严重对比度退化使 InternVL3.5 合并阳性召回 +4.69 pp [3.75, 5.56]（口径：只报 recall 不报操作点即可被反转）",
+        "en": "Severe NIH contrast degradation raises InternVL3.5's pooled positive recall by +4.69 pp [3.75, 5.56] (scope: reporting recall without the operating point is exactly what this reversal exploits)"
+      },
+      "source": "resolve §1 p.2-3 / F04",
+      "forbidden": ["+4.69 pp 证明模型更鲁棒", "召回提升证明鲁棒性"]
+    },
+    {
+      "id": "reversal.r3_delta_recall_ci_lo",
+      "value": 3.75,
+      "display": "3.75",
+      "unit": "pp",
+      "unitLabel": { "zh": "pp", "en": "pp" },
+      "label": { "zh": "R3 Δrecall 置信下界", "en": "R3 delta-recall CI lower bound" },
+      "context": {
+        "zh": "R3 Δrecall 的 95% 置信区间下界为 3.75 pp（口径：区间为 [3.75, 5.56]）",
+        "en": "The lower bound of the 95% confidence interval for R3 delta-recall is 3.75 pp (scope: the interval is [3.75, 5.56])"
+      },
+      "source": "resolve §1 / F04",
+      "forbidden": ["3.75 pp 证明鲁棒性"]
+    },
+    {
+      "id": "reversal.r3_delta_recall_ci_hi",
+      "value": 5.56,
+      "display": "5.56",
+      "unit": "pp",
+      "unitLabel": { "zh": "pp", "en": "pp" },
+      "label": { "zh": "R3 Δrecall 置信上界", "en": "R3 delta-recall CI upper bound" },
+      "context": {
+        "zh": "R3 Δrecall 的 95% 置信区间上界为 5.56 pp（口径：区间为 [3.75, 5.56]）",
+        "en": "The upper bound of the 95% confidence interval for R3 delta-recall is 5.56 pp (scope: the interval is [3.75, 5.56])"
+      },
+      "source": "resolve §1 / F04",
+      "forbidden": ["5.56 pp 证明鲁棒性"]
+    },
+    {
+      "id": "reversal.r3_delta_pos_rate_pp",
+      "value": 4.06,
+      "display": "+4.06",
+      "unit": "pp",
+      "unitLabel": { "zh": "pp", "en": "pp" },
+      "label": { "zh": "R3 阳性判读率变化", "en": "R3 positive-prediction rate change" },
+      "context": {
+        "zh": "同格阳性判读率 +4.06 pp（口径：操作点位移，召回提升由阈值移动而非判别力提升造成）",
+        "en": "The positive-prediction rate in the same cell rises by +4.06 pp (scope: an operating-point shift; the recall gain comes from threshold movement, not improved discrimination)"
+      },
+      "source": "resolve §1 p.2-3 / F04",
+      "forbidden": ["+4.06 pp 证明判别力提升"]
+    },
+    {
+      "id": "reversal.r3_delta_precision_pp",
+      "value": -1.38,
+      "display": "−1.38",
+      "unit": "pp",
+      "unitLabel": { "zh": "pp", "en": "pp" },
+      "label": { "zh": "R3 精确率变化", "en": "R3 precision change" },
+      "context": {
+        "zh": "同格精确率 −1.38 pp（口径：与召回提升同时出现，说明操作点而非能力变化）",
+        "en": "Precision in the same cell falls by 1.38 pp (scope: it moves together with the recall gain, indicating an operating-point change rather than a capability change)"
+      },
+      "source": "resolve §1 p.2-3 / F04",
+      "forbidden": ["精确率下降可忽略"]
+    },
+    {
+      "id": "reversal.r3_false_positives_before",
+      "value": 1646,
+      "display": "1,646",
+      "unit": "cases",
+      "unitLabel": { "zh": "个假阳性", "en": "false positives" },
+      "label": { "zh": "R3 退化前假阳性", "en": "R3 false positives before degradation" },
+      "context": {
+        "zh": "对比度退化前假阳性为 1,646（口径：同一评测格内的绝对计数）",
+        "en": "Before contrast degradation there are 1,646 false positives (scope: absolute count inside the same evaluation cell)"
+      },
+      "source": "resolve §1 p.2-3 / F04",
+      "forbidden": ["假阳性不变"]
+    },
+    {
+      "id": "reversal.r3_false_positives_after",
+      "value": 1905,
+      "display": "1,905",
+      "unit": "cases",
+      "unitLabel": { "zh": "个假阳性", "en": "false positives" },
+      "label": { "zh": "R3 退化后假阳性", "en": "R3 false positives after degradation" },
+      "context": {
+        "zh": "对比度退化后假阳性从 1,646 增至 1,905（口径：召回 +4.69 pp 的代价）",
+        "en": "After contrast degradation false positives grow from 1,646 to 1,905 (scope: the cost of the +4.69 pp recall gain)"
+      },
+      "source": "resolve §1 p.2-3 / F04",
+      "forbidden": ["假阳性不变", "召回提升无代价"]
+    },
+    {
+      "id": "reversal.r4_vrs_4bit",
+      "value": 0.129,
+      "display": "0.129",
+      "unit": "vrs",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "R4 4-bit 下 VRS", "en": "R4 VRS at 4-bit" },
+      "context": {
+        "zh": "MedGemma-1.5 在 4-bit 下 VRS 为 0.129（口径：同一模型同一评测，仅切换数值精度）",
+        "en": "MedGemma-1.5's VRS at 4-bit is 0.129 (scope: same model, same evaluation, only numeric precision switched)"
+      },
+      "source": "resolve §1 p.2-3 / F04",
+      "forbidden": ["0.129 证明量化损失"]
+    },
+    {
+      "id": "reversal.r4_vrs_bf16",
+      "value": 0.284,
+      "display": "0.284",
+      "unit": "vrs",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "R4 bf16 下 VRS", "en": "R4 VRS at bf16" },
+      "context": {
+        "zh": "同一模型切到 bf16 后 VRS 为 0.284（口径：2.21× 的变化来自输出模式切换而非量化本身）",
+        "en": "The same model at bf16 gives a VRS of 0.284 (scope: the 2.21x change comes from an output-mode switch, not from quantisation itself)"
+      },
+      "source": "resolve §1 p.2-3 / F04",
+      "forbidden": ["0.284 证明量化收益"]
+    },
+    {
+      "id": "reversal.r4_vrs_ratio",
+      "value": 2.21,
+      "display": "2.21×",
+      "unit": "ratio",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "R4 VRS 变化倍数", "en": "R4 VRS change ratio" },
+      "context": {
+        "zh": "VRS 从 0.129 变为 0.284，倍数 2.21×（口径：4-bit → bf16 切换）",
+        "en": "VRS moves from 0.129 to 0.284, a 2.21x change (scope: the 4-bit to bf16 switch)"
+      },
+      "source": "resolve §1 p.2-3 / F04",
+      "forbidden": ["2.21× 证明量化效应"]
+    },
+    {
+      "id": "reversal.r4_reasoning_4bit_pct",
+      "value": 0.13,
+      "display": "0.13%",
+      "unit": "percent",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "R4 4-bit 推理通道率", "en": "R4 reasoning-channel rate at 4-bit" },
+      "context": {
+        "zh": "4-bit 下真实图像的推理通道率为 0.13%（口径：输出模式指标）",
+        "en": "At 4-bit the reasoning-channel rate on real images is 0.13% (scope: an output-mode metric)"
+      },
+      "source": "resolve §1 p.2-3 / F04",
+      "forbidden": ["0.13% 证明模型不推理"]
+    },
+    {
+      "id": "reversal.r4_reasoning_bf16_pct",
+      "value": 99.07,
+      "display": "99.07%",
+      "unit": "percent",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "R4 bf16 推理通道率", "en": "R4 reasoning-channel rate at bf16" },
+      "context": {
+        "zh": "切到 bf16 后推理通道率从 0.13% 升至 99.07%（口径：对照 MedGemma-4B 两精度均为 0，故为精度诱导的模式切换）",
+        "en": "At bf16 the reasoning-channel rate rises from 0.13% to 99.07% (scope: the control MedGemma-4B stays at 0 under both precisions, so this is a precision-induced mode switch)"
+      },
+      "source": "resolve §1 p.2-3 / F04",
+      "forbidden": ["99.07% 证明量化效应", "99.07% 证明模型能力提升"]
+    },
+    {
+      "id": "silent.noise_marker_rate_pct",
+      "value": 0.46,
+      "display": "0.46%",
+      "unit": "percent",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "噪声 marker 触发率", "en": "Noise marker trigger rate" },
+      "context": {
+        "zh": "噪声退化下 marker 触发率仅 0.46%（口径：静默失败象限，与分辨率 71.98% 对照）",
+        "en": "Under noise degradation the marker trigger rate is only 0.46% (scope: the silent-failure quadrant, contrasted with 71.98% for resolution)"
+      },
+      "source": "resolve §5.15 / fig03_silent_failure",
+      "forbidden": ["噪声退化被模型察觉"]
+    },
+    {
+      "id": "silent.resolution_marker_rate_pct",
+      "value": 71.98,
+      "display": "71.98%",
+      "unit": "percent",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "分辨率 marker 触发率", "en": "Resolution marker trigger rate" },
+      "context": {
+        "zh": "分辨率退化下 marker 触发率为 71.98%（口径：静默失败象限，与噪声 0.46% 对照）",
+        "en": "Under resolution degradation the marker trigger rate is 71.98% (scope: the silent-failure quadrant, contrasted with 0.46% for noise)"
+      },
+      "source": "resolve §5.15 / fig03_silent_failure",
+      "forbidden": ["所有退化都会被模型察觉"]
+    },
+    {
+      "id": "silent.marker_rate_ratio",
+      "value": 156,
+      "display": "156×",
+      "unit": "ratio",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "marker 触发率倍数差", "en": "Marker trigger-rate ratio" },
+      "context": {
+        "zh": "分辨率与噪声的 marker 触发率相差 156×（口径：0.46% vs 71.98%）",
+        "en": "The marker trigger rate differs by 156x between resolution and noise (scope: 0.46% versus 71.98%)"
+      },
+      "source": "resolve §5.15 / fig03_silent_failure",
+      "forbidden": ["156× 证明噪声无害"]
+    },
+    {
+      "id": "silent.noise_damage_pp",
+      "value": -17.22,
+      "display": "−17.22",
+      "unit": "pp",
+      "unitLabel": { "zh": "pp", "en": "pp" },
+      "label": { "zh": "噪声退化损伤", "en": "Noise degradation damage" },
+      "context": {
+        "zh": "噪声退化造成 −17.22 pp 损伤（口径：与分辨率 −18.77 pp 几乎相当，但几乎不被察觉）",
+        "en": "Noise degradation causes 17.22 pp of damage (scope: comparable to the 18.77 pp from resolution, yet almost never noticed)"
+      },
+      "source": "resolve §5.15 / fig03_silent_failure",
+      "forbidden": ["−17.22 pp 损伤可忽略"]
+    },
+    {
+      "id": "silent.resolution_damage_pp",
+      "value": -18.77,
+      "display": "−18.77",
+      "unit": "pp",
+      "unitLabel": { "zh": "pp", "en": "pp" },
+      "label": { "zh": "分辨率退化损伤", "en": "Resolution degradation damage" },
+      "context": {
+        "zh": "分辨率退化造成 −18.77 pp 损伤（口径：与噪声 −17.22 pp 接近，但触发率高出两个数量级）",
+        "en": "Resolution degradation causes 18.77 pp of damage (scope: close to the 17.22 pp from noise, but with a trigger rate two orders of magnitude higher)"
+      },
+      "source": "resolve §5.15 / fig03_silent_failure",
+      "forbidden": ["−18.77 pp 损伤可忽略"]
+    },
+    {
+      "id": "geometry.edge_512",
+      "value": 512,
+      "display": "512",
+      "unit": "px",
+      "unitLabel": { "zh": "px", "en": "px" },
+      "label": { "zh": "几何 sweep 长边 512", "en": "Geometry sweep long edge 512" },
+      "context": {
+        "zh": "客户端长边 512 px（口径：几何 sweep 三个长边之一）",
+        "en": "Client-side long edge of 512 px (scope: one of the three long edges in the geometry sweep)"
+      },
+      "source": "resolve §5.15.2 / Table 19",
+      "forbidden": ["512 处 0.248", "512 px 为默认分辨率"]
+    },
+    {
+      "id": "geometry.edge_1024",
+      "value": 1024,
+      "display": "1,024",
+      "unit": "px",
+      "unitLabel": { "zh": "px", "en": "px" },
+      "label": { "zh": "几何 sweep 长边 1,024", "en": "Geometry sweep long edge 1,024" },
+      "context": {
+        "zh": "客户端长边 1,024 px（口径：该处 P1 为 0.425 vs 0.398，排序尚未翻转）",
+        "en": "Client-side long edge of 1,024 px (scope: at this edge P1 is 0.425 versus 0.398 and the ordering has not yet flipped)"
+      },
+      "source": "resolve §5.15.2 / Table 19",
+      "forbidden": ["1024 处 0.248 vs 0.443", "1,024 处 0.248", "1024 处排序翻转"]
+    },
+    {
+      "id": "geometry.edge_2048",
+      "value": 2048,
+      "display": "2,048",
+      "unit": "px",
+      "unitLabel": { "zh": "px", "en": "px" },
+      "label": { "zh": "几何 sweep 长边 2,048", "en": "Geometry sweep long edge 2,048" },
+      "context": {
+        "zh": "客户端长边 2,048 px（口径：0.248 出现在该长边，不是 1,024）",
+        "en": "Client-side long edge of 2,048 px (scope: 0.248 occurs at this edge, not at 1,024)"
+      },
+      "source": "resolve §5.15.2 / Table 19",
+      "forbidden": ["1024 处 0.248", "1,024 处 0.248 vs 0.443"]
+    },
+    {
+      "id": "geometry.p1_512_internvl",
+      "value": 0.625,
+      "display": "0.625",
+      "unit": "p1",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "512 处 InternVL3.5 噪声 P1", "en": "InternVL3.5 noise P1 at 512" },
+      "context": {
+        "zh": "长边 512 时 InternVL3.5 噪声 P1 为 0.625（口径：此时 InternVL3.5 更噪声敏感）",
+        "en": "At long edge 512 InternVL3.5's noise P1 is 0.625 (scope: at this edge InternVL3.5 is the more noise-responsive model)"
+      },
+      "source": "resolve §5.15.2 / Table 19",
+      "forbidden": ["512 处 Qwen3-VL 更敏感"]
+    },
+    {
+      "id": "geometry.p1_512_qwen3",
+      "value": 0.293,
+      "display": "0.293",
+      "unit": "p1",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "512 处 Qwen3-VL 噪声 P1", "en": "Qwen3-VL noise P1 at 512" },
+      "context": {
+        "zh": "长边 512 时 Qwen3-VL 噪声 P1 为 0.293（口径：0.625 vs 0.293，InternVL3.5 更敏感）",
+        "en": "At long edge 512 Qwen3-VL's noise P1 is 0.293 (scope: 0.625 versus 0.293, InternVL3.5 is more responsive)"
+      },
+      "source": "resolve §5.15.2 / Table 19",
+      "forbidden": ["512 处 Qwen3-VL 更敏感"]
+    },
+    {
+      "id": "geometry.p1_1024_internvl",
+      "value": 0.425,
+      "display": "0.425",
+      "unit": "p1",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "1,024 处 InternVL3.5 噪声 P1", "en": "InternVL3.5 noise P1 at 1,024" },
+      "context": {
+        "zh": "长边 1,024 时 InternVL3.5 噪声 P1 为 0.425（口径：该处为 0.425 vs 0.398，排序尚未翻转）",
+        "en": "At long edge 1,024 InternVL3.5's noise P1 is 0.425 (scope: 0.425 versus 0.398 at this edge; the ordering has not flipped)"
+      },
+      "source": "resolve §5.15.2 / Table 19",
+      "forbidden": ["1,024 处 0.248", "1024 处 0.248 vs 0.443"]
+    },
+    {
+      "id": "geometry.p1_1024_qwen3",
+      "value": 0.398,
+      "display": "0.398",
+      "unit": "p1",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "1,024 处 Qwen3-VL 噪声 P1", "en": "Qwen3-VL noise P1 at 1,024" },
+      "context": {
+        "zh": "长边 1,024 时 Qwen3-VL 噪声 P1 为 0.398（口径：该处仍低于 InternVL3.5 的 0.425）",
+        "en": "At long edge 1,024 Qwen3-VL's noise P1 is 0.398 (scope: still below InternVL3.5's 0.425 at this edge)"
+      },
+      "source": "resolve §5.15.2 / Table 19",
+      "forbidden": ["1,024 处 0.443", "1024 处 0.443"]
+    },
+    {
+      "id": "geometry.p1_2048_internvl",
+      "value": 0.248,
+      "display": "0.248",
+      "unit": "p1",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "2,048 处 InternVL3.5 噪声 P1", "en": "InternVL3.5 noise P1 at 2,048" },
+      "context": {
+        "zh": "长边 2,048 时 InternVL3.5 噪声 P1 为 0.248（口径：0.248 属于 2,048，不是 1,024）",
+        "en": "At long edge 2,048 InternVL3.5's noise P1 is 0.248 (scope: 0.248 belongs to 2,048, not to 1,024)"
+      },
+      "source": "resolve §5.15.2 / Table 19",
+      "forbidden": ["1024 处 0.248", "1,024 处 0.248", "1024 处 0.248 vs 0.443"]
+    },
+    {
+      "id": "geometry.p1_2048_qwen3",
+      "value": 0.443,
+      "display": "0.443",
+      "unit": "p1",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "2,048 处 Qwen3-VL 噪声 P1", "en": "Qwen3-VL noise P1 at 2,048" },
+      "context": {
+        "zh": "长边 2,048 时 Qwen3-VL 噪声 P1 为 0.443（口径：0.248 vs 0.443，排序在此翻转）",
+        "en": "At long edge 2,048 Qwen3-VL's noise P1 is 0.443 (scope: 0.248 versus 0.443, the ordering flips here)"
+      },
+      "source": "resolve §5.15.2 / Table 19",
+      "forbidden": ["1024 处 0.443", "1,024 处 0.443"]
+    },
+    {
+      "id": "geometry.internvl_clean_auroc_lo",
+      "value": 0.601,
+      "display": "0.601",
+      "unit": "auroc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "InternVL3.5 clean AUROC 下界", "en": "InternVL3.5 clean AUROC lower bound" },
+      "context": {
+        "zh": "InternVL3.5 的 clean AUROC 区间为 0.601–0.611（口径：下界）",
+        "en": "InternVL3.5's clean AUROC ranges 0.601-0.611 (scope: lower bound)"
+      },
+      "source": "resolve §5.15.2",
+      "forbidden": ["0.601 证明判别力良好"]
+    },
+    {
+      "id": "geometry.internvl_clean_auroc_hi",
+      "value": 0.611,
+      "display": "0.611",
+      "unit": "auroc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "InternVL3.5 clean AUROC 上界", "en": "InternVL3.5 clean AUROC upper bound" },
+      "context": {
+        "zh": "InternVL3.5 的 clean AUROC 区间为 0.601–0.611（口径：上界）",
+        "en": "InternVL3.5's clean AUROC ranges 0.601-0.611 (scope: upper bound)"
+      },
+      "source": "resolve §5.15.2",
+      "forbidden": ["0.611 证明判别力良好"]
+    },
+    {
+      "id": "geometry.qwen3_clean_auroc_lo",
+      "value": 0.520,
+      "display": "0.520",
+      "unit": "auroc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "Qwen3-VL clean AUROC 下界", "en": "Qwen3-VL clean AUROC lower bound" },
+      "context": {
+        "zh": "Qwen3-VL 的 clean AUROC 区间为 0.520–0.550（口径：下界）",
+        "en": "Qwen3-VL's clean AUROC ranges 0.520-0.550 (scope: lower bound)"
+      },
+      "source": "resolve §5.15.2",
+      "forbidden": ["0.520 证明判别力良好"]
+    },
+    {
+      "id": "geometry.qwen3_clean_auroc_hi",
+      "value": 0.550,
+      "display": "0.550",
+      "unit": "auroc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "Qwen3-VL clean AUROC 上界", "en": "Qwen3-VL clean AUROC upper bound" },
+      "context": {
+        "zh": "Qwen3-VL 的 clean AUROC 区间为 0.520–0.550（口径：上界）",
+        "en": "Qwen3-VL's clean AUROC ranges 0.520-0.550 (scope: upper bound)"
+      },
+      "source": "resolve §5.15.2",
+      "forbidden": ["0.550 证明判别力良好"]
+    },
+    {
+      "id": "probe.medgemma15_auroc",
+      "value": 0.703,
+      "display": "0.703",
+      "unit": "auroc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "MedGemma-1.5 冻结编码器探针 AUROC", "en": "MedGemma-1.5 frozen-encoder probe AUROC" },
+      "context": {
+        "zh": "冻结视觉塔加逻辑回归探针，MedGemma-1.5-4B 宏 AUROC 为 0.703 [0.688, 0.716]（口径：患者分组五折交叉验证）",
+        "en": "With a frozen vision tower and logistic-regression probe, MedGemma-1.5-4B reaches a macro AUROC of 0.703 [0.688, 0.716] (scope: patient-grouped five-fold cross-validation)"
+      },
+      "source": "resolve §5.15.1 / Table 18",
+      "forbidden": ["0.703 证明模型可用于临床", "0.703 证明模型诊断能力"]
+    },
+    {
+      "id": "probe.medgemma15_ci_lo",
+      "value": 0.688,
+      "display": "0.688",
+      "unit": "auroc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "MedGemma-1.5 探针置信下界", "en": "MedGemma-1.5 probe CI lower bound" },
+      "context": {
+        "zh": "MedGemma-1.5 探针 AUROC 的置信下界为 0.688（口径：区间 [0.688, 0.716]）",
+        "en": "The lower confidence bound of the MedGemma-1.5 probe AUROC is 0.688 (scope: interval [0.688, 0.716])"
+      },
+      "source": "resolve §5.15.1 / Table 18",
+      "forbidden": ["0.688 证明临床可用"]
+    },
+    {
+      "id": "probe.medgemma15_ci_hi",
+      "value": 0.716,
+      "display": "0.716",
+      "unit": "auroc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "MedGemma-1.5 探针置信上界", "en": "MedGemma-1.5 probe CI upper bound" },
+      "context": {
+        "zh": "MedGemma-1.5 探针 AUROC 的置信上界为 0.716（口径：区间 [0.688, 0.716]）",
+        "en": "The upper confidence bound of the MedGemma-1.5 probe AUROC is 0.716 (scope: interval [0.688, 0.716])"
+      },
+      "source": "resolve §5.15.1 / Table 18",
+      "forbidden": ["0.716 证明临床可用"]
+    },
+    {
+      "id": "probe.internvl35_auroc",
+      "value": 0.663,
+      "display": "0.663",
+      "unit": "auroc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "InternVL3.5 探针 AUROC", "en": "InternVL3.5 probe AUROC" },
+      "context": {
+        "zh": "InternVL3.5-8B 探针宏 AUROC 为 0.663（口径：1,024 维表征，患者分组五折）",
+        "en": "InternVL3.5-8B's probe macro AUROC is 0.663 (scope: 1,024-dimensional representation, patient-grouped five-fold)"
+      },
+      "source": "resolve §5.15.1 / Table 18",
+      "forbidden": ["0.663 证明临床可用"]
+    },
+    {
+      "id": "probe.qwen3vl_auroc",
+      "value": 0.651,
+      "display": "0.651",
+      "unit": "auroc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "Qwen3-VL 探针 AUROC", "en": "Qwen3-VL probe AUROC" },
+      "context": {
+        "zh": "Qwen3-VL-8B 探针宏 AUROC 为 0.651（口径：4,096 维表征，患者分组五折）",
+        "en": "Qwen3-VL-8B's probe macro AUROC is 0.651 (scope: 4,096-dimensional representation, patient-grouped five-fold)"
+      },
+      "source": "resolve §5.15.1 / Table 18",
+      "forbidden": ["0.651 证明临床可用"]
+    },
+    {
+      "id": "probe.medgemma15_prompted",
+      "value": 0.585,
+      "display": "0.585",
+      "unit": "auroc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "MedGemma-1.5 零样本提示读出", "en": "MedGemma-1.5 zero-shot prompted readout" },
+      "context": {
+        "zh": "同一模型零样本提示读出仅 0.585（口径：配对模型顺序 MedGemma-1.5 → InternVL3.5 → Qwen3-VL）",
+        "en": "The same model's zero-shot prompted readout is only 0.585 (scope: paired model order MedGemma-1.5, InternVL3.5, Qwen3-VL)"
+      },
+      "source": "resolve §5.15.1 / Table 18",
+      "forbidden": ["0.585 证明标签信息不在表征里"]
+    },
+    {
+      "id": "probe.internvl35_prompted",
+      "value": 0.607,
+      "display": "0.607",
+      "unit": "auroc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "InternVL3.5 零样本提示读出", "en": "InternVL3.5 zero-shot prompted readout" },
+      "context": {
+        "zh": "InternVL3.5 零样本提示读出为 0.607（口径：提示读出排序与探针排序不同，不能当作降序抄）",
+        "en": "InternVL3.5's zero-shot prompted readout is 0.607 (scope: the prompted ordering differs from the probe ordering and must not be copied as descending)"
+      },
+      "source": "resolve §5.15.1 / Table 18",
+      "forbidden": ["提示读出呈降序排列"]
+    },
+    {
+      "id": "probe.qwen3vl_prompted",
+      "value": 0.546,
+      "display": "0.546",
+      "unit": "auroc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "Qwen3-VL 零样本提示读出", "en": "Qwen3-VL zero-shot prompted readout" },
+      "context": {
+        "zh": "Qwen3-VL 零样本提示读出为 0.546（口径：与探针 0.651 配对，增益 +0.106）",
+        "en": "Qwen3-VL's zero-shot prompted readout is 0.546 (scope: paired with the 0.651 probe, a gain of +0.106)"
+      },
+      "source": "resolve §5.15.1 / Table 18",
+      "forbidden": ["0.546 证明标签信息不在表征里"]
+    },
+    {
+      "id": "probe.densenet121_macro_auroc",
+      "value": 0.733,
+      "display": "0.733",
+      "unit": "auroc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "DenseNet-121 监督基线", "en": "DenseNet-121 supervised baseline" },
+      "context": {
+        "zh": "DenseNet-121 监督基线宏 AUROC 为 0.733（口径：监督训练基线，高于全部 VLM 提示读出）",
+        "en": "The DenseNet-121 supervised baseline reaches a macro AUROC of 0.733 (scope: a supervised baseline, above every VLM prompted readout)"
+      },
+      "source": "resolve §5.15.1 / Table 18",
+      "forbidden": ["0.733 证明 VLM 优于监督基线"]
+    },
+    {
+      "id": "probe.vlm_macro_auroc_lo",
+      "value": 0.50,
+      "display": "0.50",
+      "unit": "auroc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "VLM 提示读出区间下界", "en": "VLM prompted readout range lower bound" },
+      "context": {
+        "zh": "六模型提示读出宏 AUROC 落在 0.50–0.63（口径：下界）",
+        "en": "The six models' prompted macro AUROC falls in 0.50-0.63 (scope: lower bound)"
+      },
+      "source": "resolve §5.15.1 / Table 18",
+      "forbidden": ["0.50 证明模型有效"]
+    },
+    {
+      "id": "probe.vlm_macro_auroc_hi",
+      "value": 0.63,
+      "display": "0.63",
+      "unit": "auroc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "VLM 提示读出区间上界", "en": "VLM prompted readout range upper bound" },
+      "context": {
+        "zh": "六模型提示读出宏 AUROC 落在 0.50–0.63（口径：上界，低于 DenseNet-121 的 0.733）",
+        "en": "The six models' prompted macro AUROC falls in 0.50-0.63 (scope: upper bound, below DenseNet-121's 0.733)"
+      },
+      "source": "resolve §5.15.1 / Table 18",
+      "forbidden": ["0.63 证明模型优于监督基线"]
+    },
+    {
+      "id": "selective.risk_budget_pct",
+      "value": 5,
+      "display": "5%",
+      "unit": "percent",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "选择性预测风险预算", "en": "Selective-prediction risk budget" },
+      "context": {
+        "zh": "选择性预测在 5% 风险预算下评估（口径：预声明的风险预算）",
+        "en": "Selective prediction is evaluated at a 5% risk budget (scope: the pre-declared risk budget)"
+      },
+      "source": "resolve §5.16 / fig07_risk_coverage",
+      "forbidden": ["5% 风险预算下覆盖率充足"]
+    },
+    {
+      "id": "selective.coverage_at_5pct_risk_max_pct",
+      "value": 9.3,
+      "display": "9.3%",
+      "unit": "percent",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "5% 风险预算下最高覆盖率", "en": "Maximum coverage at the 5% risk budget" },
+      "context": {
+        "zh": "选择性信任框架未通过验证：5% 风险预算下覆盖率最高仅 9.3%（口径：阴性结果，框架不可用）",
+        "en": "The selective-trust framework failed validation: coverage reaches at most 9.3% at the 5% risk budget (scope: a negative result; the framework is not usable)"
+      },
+      "source": "resolve §5.16 / fig07_risk_coverage",
+      "forbidden": ["选择性信任框架已验证", "9.3% 覆盖率可用", "选择性信任框架通过验证"]
+    },
+    {
+      "id": "selective.composite_auroc_gain_max",
+      "value": 0.034,
+      "display": "+0.034",
+      "unit": "auroc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "复合风险信号 AUROC 增益上限", "en": "Composite risk-signal AUROC gain ceiling" },
+      "context": {
+        "zh": "复合风险信号对 finding-level 误差排序改变甚微，AUROC 增益落在 confidence 的 +0.034 以内（口径：阴性结果）",
+        "en": "The composite risk signal barely changes finding-level error ranking; its AUROC gain stays within +0.034 of confidence alone (scope: a negative result)"
+      },
+      "source": "resolve §5.16 / fig06_selective",
+      "forbidden": ["复合风险信号显著提升排序", "复合风险信号有效"]
+    },
+    {
+      "id": "contract.schema_v1_compliant",
+      "value": 1506,
+      "display": "1,506",
+      "unit": "studies",
+      "unitLabel": { "zh": "例合规", "en": "studies compliant" },
+      "label": { "zh": "v1 schema 合规数", "en": "v1 schema compliant count" },
+      "context": {
+        "zh": "同一模型同一空白图，v1 schema 下 1,506/1,506 全部合规（口径：契约覆盖，输出模式依赖 schema）",
+        "en": "For the same model and the same blank image, 1,506 of 1,506 are compliant under the v1 schema (scope: contract coverage; the output mode depends on the schema)"
+      },
+      "source": "resolve §5.17 / F04",
+      "forbidden": ["1,506 例全部正确", "契约不影响输出"]
+    },
+    {
+      "id": "contract.schema_v1_abstain_pct",
+      "value": 75,
+      "display": "75%",
+      "unit": "percent",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "v1 schema 弃权率", "en": "v1 schema abstention rate" },
+      "context": {
+        "zh": "v1 schema 下空白图弃权率为 75%（口径：契约允许弃权时的行为）",
+        "en": "Under the v1 schema the abstention rate on blank images is 75% (scope: behaviour when the contract permits abstention)"
+      },
+      "source": "resolve §5.17 / F04",
+      "forbidden": ["75% 弃权证明模型可靠"]
+    },
+    {
+      "id": "contract.other_schemas_compliant",
+      "value": 0,
+      "display": "0",
+      "unit": "studies",
+      "unitLabel": { "zh": "例合规", "en": "studies compliant" },
+      "label": { "zh": "其余 schema 合规数", "en": "Compliant count under the other schemas" },
+      "context": {
+        "zh": "其余 4 个 schema 下 0/1,506 合规，却断言 no_finding 阳性（口径：契约缺失导致的无依据断言）",
+        "en": "Under the other four schemas, 0 of 1,506 are compliant yet the model asserts no_finding positives (scope: unsupported assertions caused by a missing contract)"
+      },
+      "source": "resolve §5.17 / F04",
+      "forbidden": ["其余 schema 输出正确", "0 合规仍可采信"]
+    },
+    {
+      "id": "model.clean_macro_auroc_min",
+      "value": 0.5001,
+      "display": "0.5001",
+      "unit": "auroc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "六模型 clean 宏 AUROC 下界", "en": "Six-model clean macro AUROC lower bound" },
+      "context": {
+        "zh": "六模型 clean 宏 AUROC 为 0.5001（CheXagent）– 0.6270（MedGemma-4B）（口径：下界，接近随机水平）",
+        "en": "The six models' clean macro AUROC ranges from 0.5001 (CheXagent) to 0.6270 (MedGemma-4B) (scope: lower bound, close to chance)"
+      },
+      "source": "resolve Table 18 / §5.15",
+      "forbidden": ["0.5001 证明模型有效", "六模型 clean AUROC 良好"]
+    },
+    {
+      "id": "model.clean_macro_auroc_max",
+      "value": 0.6270,
+      "display": "0.6270",
+      "unit": "auroc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "六模型 clean 宏 AUROC 上界", "en": "Six-model clean macro AUROC upper bound" },
+      "context": {
+        "zh": "六模型 clean 宏 AUROC 上界为 0.6270（MedGemma-4B）（口径：上限仍低于监督基线 0.733）",
+        "en": "The upper bound of the six models' clean macro AUROC is 0.6270 (MedGemma-4B) (scope: still below the 0.733 supervised baseline)"
+      },
+      "source": "resolve Table 18 / §5.15",
+      "forbidden": ["0.6270 证明临床可用"]
+    },
+    {
+      "id": "model.checkpoints",
+      "value": 6,
+      "display": "6",
+      "unit": "checkpoints",
+      "unitLabel": { "zh": "个检查点", "en": "checkpoints" },
+      "label": { "zh": "主矩阵检查点数", "en": "Main-matrix checkpoint count" },
+      "context": {
+        "zh": "主矩阵评测 6 个开源检查点（口径：四家族六检查点，仅指 CXR 主矩阵）",
+        "en": "The main matrix evaluates 6 open-weight checkpoints (scope: six checkpoints from four families, referring only to the CXR main matrix)"
+      },
+      "source": "resolve 摘要 / §3.1",
+      "forbidden": ["六检查点三模态", "三模态覆盖六检查点"]
+    },
+    {
+      "id": "model.families",
+      "value": 4,
+      "display": "4",
+      "unit": "families",
+      "unitLabel": { "zh": "个家族", "en": "families" },
+      "label": { "zh": "模型家族数", "en": "Model family count" },
+      "context": {
+        "zh": "6 个检查点分属 4 个家族（口径：MedGemma 2 + Qwen 2 + InternVL 1 + CheXagent 1）",
+        "en": "The 6 checkpoints come from 4 families (scope: MedGemma 2 + Qwen 2 + InternVL 1 + CheXagent 1)"
+      },
+      "source": "resolve 摘要 / §3.1",
+      "forbidden": ["四家族全部复制四项反转", "四家族六检查点全部复制"]
+    },
+    {
+      "id": "model.crossmodal_checkpoints",
+      "value": 4,
+      "display": "4",
+      "unit": "checkpoints",
+      "unitLabel": { "zh": "个检查点", "en": "checkpoints" },
+      "label": { "zh": "跨模态检查点数", "en": "Cross-modal checkpoint count" },
+      "context": {
+        "zh": "跨模态复制覆盖 4 个检查点（口径：3 本地 + 1 中继，不是六个）",
+        "en": "Cross-modal replication covers 4 checkpoints (scope: 3 local + 1 relay, not six)"
+      },
+      "source": "resolve §5.13 / §5.14 / F27",
+      "forbidden": ["三模态覆盖六检查点", "跨模态六检查点"]
+    },
+    {
+      "id": "model.crossmodal_local_checkpoints",
+      "value": 3,
+      "display": "3",
+      "unit": "checkpoints",
+      "unitLabel": { "zh": "个本地检查点", "en": "local checkpoints" },
+      "label": { "zh": "跨模态本地检查点数", "en": "Cross-modal local checkpoint count" },
+      "context": {
+        "zh": "跨模态本地臂使用 3 个本地检查点（口径：与 1 个中继检查点合计 4 个）",
+        "en": "The cross-modal local arm uses 3 local checkpoints (scope: together with 1 relay checkpoint this makes 4)"
+      },
+      "source": "resolve §5.14",
+      "forbidden": ["六检查点 32,184", "本地臂六检查点"]
+    },
+    {
+      "id": "mgd.architectures",
+      "value": 4,
+      "display": "4",
+      "unit": "architectures",
+      "unitLabel": { "zh": "种架构", "en": "architectures" },
+      "label": { "zh": "分割架构数", "en": "Segmentation architecture count" },
+      "context": {
+        "zh": "对比 4 种分割架构（口径：UNet / AttentionUNet / SegResNet / MGD-Former）",
+        "en": "Four segmentation architectures are compared (scope: UNet, AttentionUNet, SegResNet, MGD-Former)"
+      },
+      "source": "mgd Table 1 / §4.2",
+      "forbidden": ["4 种架构全部显著提升 QWK"]
+    },
+    {
+      "id": "mgd.independent_runs",
+      "value": 40,
+      "display": "40",
+      "unit": "runs",
+      "unitLabel": { "zh": "次独立训练", "en": "independent runs" },
+      "label": { "zh": "独立训练次数", "en": "Independent training runs" },
+      "context": {
+        "zh": "患者级 5 折 × 2 种子 × 4 架构共 40 次独立训练（口径：100 epoch、单卡 32 GB、合计 32.7 小时）",
+        "en": "Patient-level 5 folds × 2 seeds × 4 architectures give 40 independent runs (scope: 100 epochs, single 32 GB GPU, 32.7 hours in total)"
+      },
+      "source": "mgd 摘要 / §4.2 / §4.7",
+      "forbidden": ["9 小时训练预算完成 40 次训练", "8 GB 显存档位完成 40 次训练", "9 小时 40 次训练"]
+    },
+    {
+      "id": "mgd.folds",
+      "value": 5,
+      "display": "5",
+      "unit": "folds",
+      "unitLabel": { "zh": "折", "en": "folds" },
+      "label": { "zh": "患者级折数", "en": "Patient-level fold count" },
+      "context": {
+        "zh": "采用患者级 5 折划分（口径：患者级划分，避免同患者跨折泄漏）",
+        "en": "A patient-level 5-fold split is used (scope: patient-level splitting avoids same-patient leakage across folds)"
+      },
+      "source": "mgd §4.2",
+      "forbidden": ["图像级 5 折"]
+    },
+    {
+      "id": "mgd.seeds",
+      "value": 2,
+      "display": "2",
+      "unit": "seeds",
+      "unitLabel": { "zh": "个种子", "en": "seeds" },
+      "label": { "zh": "随机种子数", "en": "Random seed count" },
+      "context": {
+        "zh": "每折 2 个随机种子（口径：与 5 折 4 架构相乘得 40 次）",
+        "en": "Two random seeds per fold (scope: multiplied by 5 folds and 4 architectures this gives 40 runs)"
+      },
+      "source": "mgd §4.2",
+      "forbidden": ["单种子结论"]
+    },
+    {
+      "id": "mgd.epochs",
+      "value": 100,
+      "display": "100",
+      "unit": "epochs",
+      "unitLabel": { "zh": "epoch", "en": "epochs" },
+      "label": { "zh": "训练轮数", "en": "Training epochs" },
+      "context": {
+        "zh": "每次训练 100 epoch（口径：40 次训练的统一配方）",
+        "en": "Each run trains for 100 epochs (scope: the uniform recipe across all 40 runs)"
+      },
+      "source": "mgd §4.7",
+      "forbidden": ["9 小时预算 100 epoch", "1 epoch 完成 40 次训练"]
+    },
+    {
+      "id": "mgd.learning_rate",
+      "value": 0.0003,
+      "display": "3e-4",
+      "unit": "lr",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "学习率", "en": "Learning rate" },
+      "context": {
+        "zh": "学习率 3e-4（口径：40 次训练的统一配方）",
+        "en": "Learning rate 3e-4 (scope: the uniform recipe across all 40 runs)"
+      },
+      "source": "mgd §4.7",
+      "forbidden": ["学习率已调优至最优"]
+    },
+    {
+      "id": "mgd.batch_size",
+      "value": 16,
+      "display": "16",
+      "unit": "batch",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "批大小", "en": "Batch size" },
+      "context": {
+        "zh": "批大小 16（口径：40 次训练的统一配方，AMP 混合精度）",
+        "en": "Batch size 16 (scope: the uniform recipe across all 40 runs, with AMP mixed precision)"
+      },
+      "source": "mgd §4.7",
+      "forbidden": ["8 GB 显存 batch 16"]
+    },
+    {
+      "id": "mgd.ema_decay",
+      "value": 0.99,
+      "display": "0.99",
+      "unit": "ema",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "EMA 衰减", "en": "EMA decay" },
+      "context": {
+        "zh": "EMA 衰减 0.99（口径：40 次训练的统一配方）",
+        "en": "EMA decay 0.99 (scope: the uniform recipe across all 40 runs)"
+      },
+      "source": "mgd §4.7",
+      "forbidden": ["EMA 未使用"]
+    },
+    {
+      "id": "mgd.patch_size",
+      "value": "384×768",
+      "display": "384×768",
+      "unit": "px",
+      "unitLabel": { "zh": "分块", "en": "patch" },
+      "label": { "zh": "训练分块尺寸", "en": "Training patch size" },
+      "context": {
+        "zh": "训练使用 384×768 分块（口径：40 次训练的统一配方）",
+        "en": "Training uses 384×768 patches (scope: the uniform recipe across all 40 runs)"
+      },
+      "source": "mgd §4.7",
+      "forbidden": ["全图训练"]
+    },
+    {
+      "id": "mgd.tta_views",
+      "value": 8,
+      "display": "8",
+      "unit": "views",
+      "unitLabel": { "zh": "× TTA", "en": "x TTA" },
+      "label": { "zh": "测试时增强视图数", "en": "Test-time augmentation views" },
+      "context": {
+        "zh": "推理使用 8× TTA（口径：40 次训练的统一评测配方）",
+        "en": "Inference uses 8x TTA (scope: the uniform evaluation recipe across all 40 runs)"
+      },
+      "source": "mgd §4.7",
+      "forbidden": ["单次推理无增强"]
+    },
+    {
+      "id": "mgd.total_train_hours",
+      "value": 32.7,
+      "display": "32.7",
+      "unit": "hours",
+      "unitLabel": { "zh": "小时", "en": "hours" },
+      "label": { "zh": "40 次训练合计时长", "en": "Total time for the 40 runs" },
+      "context": {
+        "zh": "40 次训练连同测试评估合计 32.7 小时（口径：单卡 RTX 4080 SUPER 32 GB；并非 9 小时预算，也不是小显存档位）",
+        "en": "All 40 runs plus their test evaluations took 32.7 hours (scope: a single RTX 4080 SUPER 32 GB; not a 9-hour budget and not a small-memory tier)"
+      },
+      "source": "mgd §4.7",
+      "forbidden": ["9 小时完成 40 次训练", "8 GB 完成 40 次训练", "9 小时训练预算"]
+    },
+    {
+      "id": "mgd.perturbation_classes",
+      "value": 17,
+      "display": "17",
+      "unit": "classes",
+      "unitLabel": { "zh": "类扰动", "en": "perturbation classes" },
+      "label": { "zh": "受控扰动类别数", "en": "Controlled perturbation classes" },
+      "context": {
+        "zh": "对 999 例真值掩膜施加 17 类受控扰动（口径：共 33,277 次试验）",
+        "en": "17 controlled perturbation classes are applied to the 999 ground-truth masks (scope: 33,277 trials in total)"
+      },
+      "source": "mgd 摘要 / §5.8",
+      "forbidden": ["17 类扰动覆盖全部临床变异"]
+    },
+    {
+      "id": "mgd.qwk_ceiling_image",
+      "value": 0.490,
+      "display": "0.490",
+      "unit": "qwk",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "单标量通道 QWK 上限（图像级）", "en": "Single-scalar-channel QWK ceiling (image level)" },
+      "context": {
+        "zh": "即使掩膜完美、切点在同一数据上拟合到最优，图像级 QWK 上限仅 0.490（口径：单标量通道的信息上限）",
+        "en": "Even with perfect masks and cut-points fitted to optimality on the same data, image-level QWK reaches only 0.490 (scope: the information ceiling of a single scalar channel)"
+      },
+      "source": "mgd 摘要 / §5.6",
+      "forbidden": ["0.490 证明分割指标足够", "分割指标可替代分级正确性"]
+    },
+    {
+      "id": "mgd.qwk_ceiling_patient",
+      "value": 0.536,
+      "display": "0.536",
+      "unit": "qwk",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "单标量通道 QWK 上限（患者级）", "en": "Single-scalar-channel QWK ceiling (patient level)" },
+      "context": {
+        "zh": "患者级 QWK 上限为 0.536（口径：单标量通道的信息上限）",
+        "en": "The patient-level QWK ceiling is 0.536 (scope: the information ceiling of a single scalar channel)"
+      },
+      "source": "mgd 摘要 / §5.6",
+      "forbidden": ["0.536 证明分割指标足够"]
+    },
+    {
+      "id": "mgd.spearman_dice",
+      "value": 0.56,
+      "display": "0.56",
+      "unit": "spearman",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "Dice 与决策 QWK 的跨 run Spearman", "en": "Cross-run Spearman of Dice with decision QWK" },
+      "context": {
+        "zh": "Dice 是最弱的模型选择指标，与决策 QWK 的跨 run Spearman 仅 0.56（口径：低于 dropout-ratio error、ASSD 与 clDice）",
+        "en": "Dice is the weakest model-selection metric, with a cross-run Spearman of only 0.56 against decision QWK (scope: below dropout-ratio error, ASSD and clDice)"
+      },
+      "source": "mgd 摘要 / §6.5",
+      "forbidden": ["Dice 是最佳模型选择指标", "Dice 可预测分级正确性"]
+    },
+    {
+      "id": "mgd.spearman_dropout_error",
+      "value": -0.83,
+      "display": "−0.83",
+      "unit": "spearman",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "dropout-ratio error 跨 run Spearman", "en": "Cross-run Spearman of dropout-ratio error" },
+      "context": {
+        "zh": "dropout-ratio error 与决策 QWK 的跨 run Spearman 为 −0.83（口径：相关性最强，但方向为负）",
+        "en": "The cross-run Spearman of dropout-ratio error with decision QWK is -0.83 (scope: the strongest correlation, but negative in sign)"
+      },
+      "source": "mgd 摘要 / §6.5",
+      "forbidden": ["−0.83 证明 Dice 有效"]
+    },
+    {
+      "id": "mgd.spearman_assd",
+      "value": -0.73,
+      "display": "−0.73",
+      "unit": "spearman",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "ASSD 跨 run Spearman", "en": "Cross-run Spearman of ASSD" },
+      "context": {
+        "zh": "ASSD 与决策 QWK 的跨 run Spearman 为 −0.73（口径：ASSD 单位为像素）",
+        "en": "The cross-run Spearman of ASSD with decision QWK is -0.73 (scope: ASSD is measured in pixels)"
+      },
+      "source": "mgd 摘要 / §6.5",
+      "forbidden": ["−0.73 证明 Dice 有效"]
+    },
+    {
+      "id": "mgd.spearman_cldice",
+      "value": 0.71,
+      "display": "0.71",
+      "unit": "spearman",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "clDice 跨 run Spearman", "en": "Cross-run Spearman of clDice" },
+      "context": {
+        "zh": "clDice 与决策 QWK 的跨 run Spearman 为 0.71（口径：高于 Dice 的 0.56）",
+        "en": "The cross-run Spearman of clDice with decision QWK is 0.71 (scope: above Dice's 0.56)"
+      },
+      "source": "mgd 摘要 / §6.5",
+      "forbidden": ["clDice 与 Dice 等价"]
+    },
+    {
+      "id": "mgd.dice_mgdformer",
+      "value": 0.8257,
+      "display": "0.8257",
+      "unit": "dice",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "MGD-Former 患者级 Dice", "en": "MGD-Former patient-level Dice" },
+      "context": {
+        "zh": "MGD-Former 患者级 Dice 为 0.8257±0.0042（口径：患者级评测，40 次训练）",
+        "en": "MGD-Former reaches a patient-level Dice of 0.8257 +/- 0.0042 (scope: patient-level evaluation over the 40 runs)"
+      },
+      "source": "mgd Table 1",
+      "forbidden": ["0.8257 证明临床分级正确", "Dice 最高即临床最优"]
+    },
+    {
+      "id": "mgd.dice_mgdformer_sd",
+      "value": 0.0042,
+      "display": "0.0042",
+      "unit": "dice",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "MGD-Former Dice 标准差", "en": "MGD-Former Dice standard deviation" },
+      "context": {
+        "zh": "MGD-Former 患者级 Dice 标准差为 0.0042（口径：40 次训练的标准差）",
+        "en": "The standard deviation of MGD-Former's patient-level Dice is 0.0042 (scope: across the 40 runs)"
+      },
+      "source": "mgd Table 1",
+      "forbidden": ["0.0042 证明结果稳定可靠"]
+    },
+    {
+      "id": "mgd.hd95_mgdformer_px",
+      "value": 28.4,
+      "display": "28.4",
+      "unit": "px",
+      "unitLabel": { "zh": "px", "en": "px" },
+      "label": { "zh": "MGD-Former 患者级 HD95", "en": "MGD-Former patient-level HD95" },
+      "context": {
+        "zh": "MGD-Former 患者级 HD95 为 28.4±3.0 px（口径：HD95 单位是像素，未做物理标定）",
+        "en": "MGD-Former's patient-level HD95 is 28.4 +/- 3.0 px (scope: HD95 is in pixels; no physical calibration was performed)"
+      },
+      "source": "mgd Table 1 / Limitations",
+      "forbidden": ["HD95 单位为毫米", "28.4 mm"]
+    },
+    {
+      "id": "mgd.hd95_mgdformer_sd_px",
+      "value": 3.0,
+      "display": "3.0",
+      "unit": "px",
+      "unitLabel": { "zh": "px", "en": "px" },
+      "label": { "zh": "MGD-Former HD95 标准差", "en": "MGD-Former HD95 standard deviation" },
+      "context": {
+        "zh": "MGD-Former 患者级 HD95 标准差为 3.0 px（口径：40 次训练的标准差）",
+        "en": "The standard deviation of MGD-Former's patient-level HD95 is 3.0 px (scope: across the 40 runs)"
+      },
+      "source": "mgd Table 1",
+      "forbidden": ["3.0 mm"]
+    },
+    {
+      "id": "mgd.dice_unet",
+      "value": 0.8108,
+      "display": "0.8108",
+      "unit": "dice",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "UNet 患者级 Dice", "en": "UNet patient-level Dice" },
+      "context": {
+        "zh": "UNet 患者级 Dice 为 0.8108±0.0076（口径：患者级评测）",
+        "en": "UNet reaches a patient-level Dice of 0.8108 +/- 0.0076 (scope: patient-level evaluation)"
+      },
+      "source": "mgd Table 1",
+      "forbidden": ["UNet Dice 最高"]
+    },
+    {
+      "id": "mgd.hd95_unet_px",
+      "value": 88.4,
+      "display": "88.4",
+      "unit": "px",
+      "unitLabel": { "zh": "px", "en": "px" },
+      "label": { "zh": "UNet 患者级 HD95", "en": "UNet patient-level HD95" },
+      "context": {
+        "zh": "UNet 患者级 HD95 为 88.4±14.2 px（口径：HD95 单位是像素）",
+        "en": "UNet's patient-level HD95 is 88.4 +/- 14.2 px (scope: HD95 is in pixels)"
+      },
+      "source": "mgd Table 1",
+      "forbidden": ["88.4 mm"]
+    },
+    {
+      "id": "mgd.dice_segresnet",
+      "value": 0.8207,
+      "display": "0.8207",
+      "unit": "dice",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "SegResNet 患者级 Dice", "en": "SegResNet patient-level Dice" },
+      "context": {
+        "zh": "SegResNet 患者级 Dice 为 0.8207±0.0058（口径：患者级评测）",
+        "en": "SegResNet reaches a patient-level Dice of 0.8207 +/- 0.0058 (scope: patient-level evaluation)"
+      },
+      "source": "mgd Table 1",
+      "forbidden": ["SegResNet Dice 最高"]
+    },
+    {
+      "id": "mgd.hd95_segresnet_px",
+      "value": 59.5,
+      "display": "59.5",
+      "unit": "px",
+      "unitLabel": { "zh": "px", "en": "px" },
+      "label": { "zh": "SegResNet 患者级 HD95", "en": "SegResNet patient-level HD95" },
+      "context": {
+        "zh": "SegResNet 患者级 HD95 为 59.5±7.2 px（口径：HD95 单位是像素）",
+        "en": "SegResNet's patient-level HD95 is 59.5 +/- 7.2 px (scope: HD95 is in pixels)"
+      },
+      "source": "mgd Table 1",
+      "forbidden": ["59.5 mm"]
+    },
+    {
+      "id": "mgd.dice_attentionunet",
+      "value": 0.8179,
+      "display": "0.8179",
+      "unit": "dice",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "AttentionUNet 患者级 Dice", "en": "AttentionUNet patient-level Dice" },
+      "context": {
+        "zh": "AttentionUNet 患者级 Dice 为 0.8179±0.0049（口径：患者级评测）",
+        "en": "AttentionUNet reaches a patient-level Dice of 0.8179 +/- 0.0049 (scope: patient-level evaluation)"
+      },
+      "source": "mgd Table 1",
+      "forbidden": ["AttentionUNet Dice 最高"]
+    },
+    {
+      "id": "mgd.hd95_attentionunet_px",
+      "value": 54.3,
+      "display": "54.3",
+      "unit": "px",
+      "unitLabel": { "zh": "px", "en": "px" },
+      "label": { "zh": "AttentionUNet 患者级 HD95", "en": "AttentionUNet patient-level HD95" },
+      "context": {
+        "zh": "AttentionUNet 患者级 HD95 为 54.3±6.8 px（口径：HD95 单位是像素）",
+        "en": "AttentionUNet's patient-level HD95 is 54.3 +/- 6.8 px (scope: HD95 is in pixels)"
+      },
+      "source": "mgd Table 1",
+      "forbidden": ["54.3 mm"]
+    },
+    {
+      "id": "mgd.external_camg_dice",
+      "value": 0.619,
+      "display": "0.619",
+      "unit": "dice",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "外部零样本 CAMG Dice", "en": "External zero-shot CAMG Dice" },
+      "context": {
+        "zh": "外部零样本 CAMG 96 例 Dice 为 0.619±0.168（口径：零样本外部队列，非训练分布）",
+        "en": "On the 96-case external zero-shot CAMG cohort Dice is 0.619 +/- 0.168 (scope: zero-shot external cohort, outside the training distribution)"
+      },
+      "source": "mgd §5.9",
+      "forbidden": ["0.619 证明外部泛化良好", "外部验证通过"]
+    },
+    {
+      "id": "mgd.external_camg_dice_sd",
+      "value": 0.168,
+      "display": "0.168",
+      "unit": "dice",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "外部零样本 CAMG Dice 标准差", "en": "External zero-shot CAMG Dice standard deviation" },
+      "context": {
+        "zh": "外部零样本 CAMG Dice 标准差为 0.168（口径：离散度远大于内部评测）",
+        "en": "The standard deviation of the external zero-shot CAMG Dice is 0.168 (scope: far more dispersed than the internal evaluation)"
+      },
+      "source": "mgd §5.9",
+      "forbidden": ["0.168 证明结果稳定"]
+    },
+    {
+      "id": "mgd.external_camg_hd95_px",
+      "value": 41.6,
+      "display": "41.6",
+      "unit": "px",
+      "unitLabel": { "zh": "px", "en": "px" },
+      "label": { "zh": "外部零样本 CAMG HD95", "en": "External zero-shot CAMG HD95" },
+      "context": {
+        "zh": "外部零样本 CAMG HD95 为 41.6 px（口径：HD95 单位是像素）",
+        "en": "The external zero-shot CAMG HD95 is 41.6 px (scope: HD95 is in pixels)"
+      },
+      "source": "mgd §5.9",
+      "forbidden": ["41.6 mm"]
+    },
+    {
+      "id": "mgd.external_camg_instance_f1",
+      "value": 0.039,
+      "display": "0.039",
+      "unit": "f1",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "外部零样本 CAMG 实例 F1", "en": "External zero-shot CAMG instance F1" },
+      "context": {
+        "zh": "外部零样本 CAMG 实例级 F1 仅 0.039（口径：实例级检出几乎失效）",
+        "en": "The external zero-shot CAMG instance-level F1 is only 0.039 (scope: instance-level detection essentially fails)"
+      },
+      "source": "mgd §5.9",
+      "forbidden": ["0.039 证明实例检出可用", "外部泛化良好"]
+    },
+    {
+      "id": "mgd.readers",
+      "value": 2,
+      "display": "2",
+      "unit": "readers",
+      "unitLabel": { "zh": "名阅片者", "en": "readers" },
+      "label": { "zh": "专家阅片者数", "en": "Expert reader count" },
+      "context": {
+        "zh": "参考标准由 2 名阅片者各 3 轮共 6 次判读构成（口径：数据集自带的参考标准，非本项目实施判读）",
+        "en": "The reference standard consists of 2 readers × 3 rounds = 6 readings (scope: the dataset's own reference standard, not readings performed by this project)"
+      },
+      "source": "mgd 摘要 / §4.1 / Limitations",
+      "forbidden": ["Meiboscore 由本项目判读", "本项目实施专家判读", "Meiboscore 是临床终点"]
+    },
+    {
+      "id": "mgd.reader_rounds",
+      "value": 6,
+      "display": "6",
+      "unit": "readings",
+      "unitLabel": { "zh": "次判读", "en": "readings" },
+      "label": { "zh": "专家判读次数", "en": "Expert reading count" },
+      "context": {
+        "zh": "数据集自带的 6 轮专家分级参考标准（口径：2 阅片者 × 3 轮，Meiboscore 为数据集自带）",
+        "en": "The dataset ships a 6-reading expert grading reference standard (scope: 2 readers × 3 rounds; Meiboscore comes with the dataset)"
+      },
+      "source": "mgd 摘要 / §4.1",
+      "forbidden": ["Meiboscore 是我们做的临床判读", "本项目采集 6 轮专家判读"]
+    },
+    {
+      "id": "mgd.qwk_pairwise",
+      "value": 0.6518,
+      "display": "0.6518",
+      "unit": "qwk",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "阅片者间 pairwise QWK", "en": "Inter-reader pairwise QWK" },
+      "context": {
+        "zh": "2 阅片者 × 3 轮的 pairwise QWK 为 0.6518（口径：专家一致性，非模型性能）",
+        "en": "The pairwise QWK across 2 readers × 3 rounds is 0.6518 (scope: expert agreement, not model performance)"
+      },
+      "source": "mgd §5.10",
+      "forbidden": ["0.6518 证明模型达到专家水平"]
+    },
+    {
+      "id": "mgd.qwk_cross_rater",
+      "value": 0.5802,
+      "display": "0.5802",
+      "unit": "qwk",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "cross-rater QWK", "en": "Cross-rater QWK" },
+      "context": {
+        "zh": "cross-rater QWK 为 0.5802（口径：跨阅片者一致性）",
+        "en": "The cross-rater QWK is 0.5802 (scope: agreement across raters)"
+      },
+      "source": "mgd §5.10",
+      "forbidden": ["0.5802 证明模型达到专家水平"]
+    },
+    {
+      "id": "mgd.icc",
+      "value": 0.6468,
+      "display": "0.6468",
+      "unit": "icc",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "专家一致性 ICC", "en": "Expert-agreement ICC" },
+      "context": {
+        "zh": "专家一致性 ICC 为 0.6468（口径：2 阅片者 × 3 轮）",
+        "en": "The expert-agreement ICC is 0.6468 (scope: 2 readers × 3 rounds)"
+      },
+      "source": "mgd §5.10",
+      "forbidden": ["0.6468 证明模型达到专家水平"]
+    },
+    {
+      "id": "mgd.qwk_six_reading_mean",
+      "value": 0.9166,
+      "display": "0.9166",
+      "unit": "qwk",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "6 次判读平均 QWK", "en": "Six-reading mean QWK" },
+      "context": {
+        "zh": "6 次判读合并后的平均 QWK 为 0.9166（口径：合并多轮判读后的参考标准内部一致性，不能与单次人-人一致性比较）",
+        "en": "The mean QWK after pooling the six readings is 0.9166 (scope: internal consistency of the pooled reference standard; not comparable with single human-human agreement)"
+      },
+      "source": "mgd §5.10",
+      "forbidden": ["0.9166 证明人-人天花板", "0.9166 为人-人天花板"]
+    },
+    {
+      "id": "mgd.human_ceiling",
+      "value": 0.607,
+      "display": "0.607",
+      "unit": "qwk",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "人-人天花板", "en": "Human-human ceiling" },
+      "context": {
+        "zh": "人-人一致性天花板约 0.607（口径：模型 QWK 的参照上限，来自专家间一致性）",
+        "en": "The human-human agreement ceiling is about 0.607 (scope: the reference upper bound for model QWK, derived from inter-expert agreement)"
+      },
+      "source": "mgd §5.10",
+      "forbidden": ["模型已超过人-人天花板", "0.607 为模型性能"]
+    },
+    {
+      "id": "mgd.split_images",
+      "value": "694 / 153 / 152",
+      "display": "694 / 153 / 152",
+      "unit": "images",
+      "unitLabel": { "zh": "幅（训练/验证/测试）", "en": "images (train/val/test)" },
+      "label": { "zh": "患者级划分图像数", "en": "Patient-level split image counts" },
+      "context": {
+        "zh": "患者级划分图像数为 694 / 153 / 152（口径：训练/验证/测试，可用仓库内 CSV 第三方复算）",
+        "en": "The patient-level split has 694 / 153 / 152 images (scope: train/val/test; recomputable by a third party from the CSV files in the repository)"
+      },
+      "source": "MGDproject README §2.2；核验表独立复算",
+      "forbidden": ["图像级划分", "划分存在泄漏"]
+    },
+    {
+      "id": "mgd.split_patients",
+      "value": "239 / 50 / 49",
+      "display": "239 / 50 / 49",
+      "unit": "patients",
+      "unitLabel": { "zh": "个患者（训练/验证/测试）", "en": "patients (train/val/test)" },
+      "label": { "zh": "患者级划分患者数", "en": "Patient-level split patient counts" },
+      "context": {
+        "zh": "患者级划分患者数为 239 / 50 / 49（口径：训练/验证/测试，按患者编号划分）",
+        "en": "The patient-level split has 239 / 50 / 49 patients (scope: train/val/test, split by patient identifier)"
+      },
+      "source": "MGDproject README §2.2；核验表独立复算",
+      "forbidden": ["患者级划分未验证"]
+    },
+    {
+      "id": "prereg.c1_min_delta_qwk",
+      "value": 0.030,
+      "display": "0.030",
+      "unit": "qwk",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "C1 判据阈值 ΔQWK", "en": "C1 criterion threshold delta QWK" },
+      "context": {
+        "zh": "预注册判据 C1 要求决策 QWK 提升 Δ ≥ 0.030 且患者级配对 bootstrap 的 95% 置信区间不包含 0（口径：训练前判据，代码中硬编码不得改动）",
+        "en": "Pre-declared criterion C1 requires a decision-QWK gain of at least 0.030 with a patient-level paired bootstrap 95% CI excluding zero (scope: a pre-training criterion, hard-coded and not to be modified)"
+      },
+      "source": "mgd §5.11；tools/eval_dal.py 预注册阈值",
+      "forbidden": ["判据在结果后调整", "C1 阈值事后修改"]
+    },
+    {
+      "id": "prereg.c2_max_dice_drop",
+      "value": 0.005,
+      "display": "0.005",
+      "unit": "dice",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "C2 判据阈值 Dice 下降上限", "en": "C2 criterion maximum Dice drop" },
+      "context": {
+        "zh": "预注册判据 C2 要求 Dice 下降不超过 0.005（口径：训练前判据）",
+        "en": "Pre-declared criterion C2 requires the Dice drop to be no more than 0.005 (scope: a pre-training criterion)"
+      },
+      "source": "mgd §5.11；tools/eval_dal.py 预注册阈值",
+      "forbidden": ["C2 阈值事后修改"]
+    },
+    {
+      "id": "prereg.c3_min_flip_drop_pp",
+      "value": 5,
+      "display": "5",
+      "unit": "pp",
+      "unitLabel": { "zh": "pp", "en": "pp" },
+      "label": { "zh": "C3 判据阈值 flip 下降", "en": "C3 criterion minimum flip-rate drop" },
+      "context": {
+        "zh": "预注册判据 C3 要求 flip 率下降至少 5 pp（口径：训练前判据）",
+        "en": "Pre-declared criterion C3 requires the flip rate to drop by at least 5 pp (scope: a pre-training criterion)"
+      },
+      "source": "mgd §5.11；tools/eval_dal.py 预注册阈值",
+      "forbidden": ["C3 阈值事后修改"]
+    },
+    {
+      "id": "prereg.bootstrap_resamples",
+      "value": 4000,
+      "display": "4,000",
+      "unit": "resamples",
+      "unitLabel": { "zh": "次重抽样", "en": "resamples" },
+      "label": { "zh": "配对 bootstrap 重抽样次数", "en": "Paired bootstrap resamples" },
+      "context": {
+        "zh": "患者级配对 bootstrap 使用 4,000 次重抽样（口径：预注册判据的统计设置）",
+        "en": "The patient-level paired bootstrap uses 4,000 resamples (scope: the statistical setting of the pre-declared criteria)"
+      },
+      "source": "mgd §5.11；tools/eval_dal.py",
+      "forbidden": ["bootstrap 次数事后调整"]
+    },
+    {
+      "id": "prereg.c1_observed_delta_qwk",
+      "value": 0.012,
+      "display": "+0.012",
+      "unit": "qwk",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "C1 实测 ΔQWK", "en": "C1 observed delta QWK" },
+      "context": {
+        "zh": "margin-hinge 组实测 ΔQWK 为 +0.012（CI [−0.009, +0.032]），未达 0.030 阈值且 CI 含 0（口径：C1 FAIL）",
+        "en": "The margin-hinge arm shows an observed delta QWK of +0.012 (CI [-0.009, +0.032]), below the 0.030 threshold with a CI containing zero (scope: C1 FAIL)"
+      },
+      "source": "mgd §5.11",
+      "forbidden": ["ΔQWK 显著提升", "C1 通过", "QWK 全面领先"]
+    },
+    {
+      "id": "prereg.c1_ci_lo",
+      "value": -0.009,
+      "display": "−0.009",
+      "unit": "qwk",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "C1 实测置信下界", "en": "C1 observed CI lower bound" },
+      "context": {
+        "zh": "实测 ΔQWK 的 95% 置信下界为 −0.009（口径：区间含 0，故不能拒绝 H0）",
+        "en": "The lower 95% confidence bound of the observed delta QWK is -0.009 (scope: the interval contains zero, so H0 cannot be rejected)"
+      },
+      "source": "mgd §5.11",
+      "forbidden": ["CI 不含 0", "C1 通过"]
+    },
+    {
+      "id": "prereg.c1_ci_hi",
+      "value": 0.032,
+      "display": "+0.032",
+      "unit": "qwk",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "C1 实测置信上界", "en": "C1 observed CI upper bound" },
+      "context": {
+        "zh": "实测 ΔQWK 的 95% 置信上界为 +0.032（口径：区间含 0，故不能拒绝 H0）",
+        "en": "The upper 95% confidence bound of the observed delta QWK is +0.032 (scope: the interval contains zero, so H0 cannot be rejected)"
+      },
+      "source": "mgd §5.11",
+      "forbidden": ["CI 不含 0", "C1 通过"]
+    },
+    {
+      "id": "prereg.c2_observed_dice_delta",
+      "value": -0.0019,
+      "display": "−0.0019",
+      "unit": "dice",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "C2 实测 Dice 变化", "en": "C2 observed Dice change" },
+      "context": {
+        "zh": "实测 Dice 变化为 −0.0019，下降幅度未超过 0.005（口径：C2 PASS）",
+        "en": "The observed Dice change is -0.0019, a drop within the 0.005 allowance (scope: C2 PASS)"
+      },
+      "source": "mgd §5.11",
+      "forbidden": ["C2 失败", "Dice 显著下降"]
+    },
+    {
+      "id": "prereg.c3_observed_flip_pp",
+      "value": -1.4,
+      "display": "−1.4",
+      "unit": "pp",
+      "unitLabel": { "zh": "pp", "en": "pp" },
+      "label": { "zh": "C3 实测 flip 变化", "en": "C3 observed flip change" },
+      "context": {
+        "zh": "实测 flip 率仅下降 1.4 pp，未达 5 pp 阈值（口径：C3 FAIL）",
+        "en": "The observed flip rate drops by only 1.4 pp, below the 5 pp threshold (scope: C3 FAIL)"
+      },
+      "source": "mgd §5.11",
+      "forbidden": ["C3 通过", "flip 率显著下降"]
+    },
+    {
+      "id": "prereg.c3_observed_flip_rate_pct",
+      "value": 33.3,
+      "display": "33.3%",
+      "unit": "percent",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "margin-hinge 组 flip 率", "en": "Margin-hinge arm flip rate" },
+      "context": {
+        "zh": "margin-hinge 组 flip 率为 33.3%（口径：B2 干预组的实测值）",
+        "en": "The margin-hinge arm's flip rate is 33.3% (scope: the observed value for the B2 intervention arm)"
+      },
+      "source": "mgd §5.11",
+      "forbidden": ["flip 率已降至可接受水平"]
+    },
+    {
+      "id": "prereg.unet_qwk_gain",
+      "value": 0.2307,
+      "display": "+0.2307",
+      "unit": "qwk",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "UNet 上 QWK 增益", "en": "QWK gain on UNet" },
+      "context": {
+        "zh": "QWK 增益只在 UNet 上显著：+0.2307 [+0.177, +0.285]，p = 1.95e-03（口径：不得宣称该干预在所有架构上都带来 QWK 提升）",
+        "en": "The QWK gain is significant only on UNet: +0.2307 [+0.177, +0.285], p = 1.95e-03 (scope: it must not be claimed that QWK leads across the board)"
+      },
+      "source": "mgd §5.11",
+      "forbidden": ["QWK 全面领先", "四架构 QWK 均显著提升", "QWK 在全部架构上显著"]
+    },
+    {
+      "id": "prereg.unet_qwk_ci_lo",
+      "value": 0.177,
+      "display": "0.177",
+      "unit": "qwk",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "UNet QWK 增益置信下界", "en": "UNet QWK gain CI lower bound" },
+      "context": {
+        "zh": "UNet 上 QWK 增益的置信下界为 0.177（口径：区间 [0.177, 0.285]）",
+        "en": "The lower confidence bound of the UNet QWK gain is 0.177 (scope: interval [0.177, 0.285])"
+      },
+      "source": "mgd §5.11",
+      "forbidden": ["QWK 全面领先"]
+    },
+    {
+      "id": "prereg.unet_qwk_ci_hi",
+      "value": 0.285,
+      "display": "0.285",
+      "unit": "qwk",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "UNet QWK 增益置信上界", "en": "UNet QWK gain CI upper bound" },
+      "context": {
+        "zh": "UNet 上 QWK 增益的置信上界为 0.285（口径：区间 [0.177, 0.285]）",
+        "en": "The upper confidence bound of the UNet QWK gain is 0.285 (scope: interval [0.177, 0.285])"
+      },
+      "source": "mgd §5.11",
+      "forbidden": ["QWK 全面领先"]
+    },
+    {
+      "id": "prereg.unet_qwk_p",
+      "value": 0.00195,
+      "display": "1.95e-03",
+      "unit": "p",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "UNet QWK 增益 p 值", "en": "UNet QWK gain p-value" },
+      "context": {
+        "zh": "UNet 上 QWK 增益的 p 值为 1.95e-03（口径：仅 UNet 显著）",
+        "en": "The p-value of the UNet QWK gain is 1.95e-03 (scope: significant on UNet only)"
+      },
+      "source": "mgd §5.11",
+      "forbidden": ["QWK 全面领先"]
+    },
+    {
+      "id": "prereg.segresnet_qwk_gain",
+      "value": 0.0056,
+      "display": "+0.0056",
+      "unit": "qwk",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "SegResNet 上 QWK 增益", "en": "QWK gain on SegResNet" },
+      "context": {
+        "zh": "SegResNet 上 QWK 增益为 +0.0056，p = 1.00，无差异（口径：不得宣称该干预在所有架构上都带来 QWK 提升）",
+        "en": "The QWK gain on SegResNet is +0.0056 with p = 1.00, i.e. no difference (scope: it must not be claimed that QWK leads across the board)"
+      },
+      "source": "mgd §5.11",
+      "forbidden": ["QWK 全面领先", "SegResNet QWK 显著提升"]
+    },
+    {
+      "id": "prereg.segresnet_qwk_p",
+      "value": 1.0,
+      "display": "1.00",
+      "unit": "p",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "SegResNet QWK 增益 p 值", "en": "SegResNet QWK gain p-value" },
+      "context": {
+        "zh": "SegResNet 上 QWK 增益的 p 值为 1.00（口径：无差异）",
+        "en": "The p-value of the SegResNet QWK gain is 1.00 (scope: no difference)"
+      },
+      "source": "mgd §5.11",
+      "forbidden": ["QWK 全面领先"]
+    },
+    {
+      "id": "prereg.attentionunet_qwk_gain",
+      "value": 0.0168,
+      "display": "+0.0168",
+      "unit": "qwk",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "AttentionUNet 上 QWK 增益", "en": "QWK gain on AttentionUNet" },
+      "context": {
+        "zh": "AttentionUNet 上 QWK 增益为 +0.0168，p = 0.432，无差异（口径：不得宣称该干预在所有架构上都带来 QWK 提升）",
+        "en": "The QWK gain on AttentionUNet is +0.0168 with p = 0.432, i.e. no difference (scope: it must not be claimed that QWK leads across the board)"
+      },
+      "source": "mgd §5.11",
+      "forbidden": ["QWK 全面领先", "AttentionUNet QWK 显著提升"]
+    },
+    {
+      "id": "prereg.attentionunet_qwk_p",
+      "value": 0.432,
+      "display": "0.432",
+      "unit": "p",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "AttentionUNet QWK 增益 p 值", "en": "AttentionUNet QWK gain p-value" },
+      "context": {
+        "zh": "AttentionUNet 上 QWK 增益的 p 值为 0.432（口径：无差异）",
+        "en": "The p-value of the AttentionUNet QWK gain is 0.432 (scope: no difference)"
+      },
+      "source": "mgd §5.11",
+      "forbidden": ["QWK 全面领先"]
+    },
+    {
+      "id": "artifact.cxr_commits",
+      "value": 28,
+      "display": "28",
+      "unit": "commits",
+      "unitLabel": { "zh": "次提交", "en": "commits" },
+      "label": { "zh": "cxr-selective-trust 提交数", "en": "cxr-selective-trust commit count" },
+      "context": {
+        "zh": "cxr-selective-trust 共 28 次提交（口径：2026-12-07 实测 git rev-list）",
+        "en": "cxr-selective-trust has 28 commits (scope: measured with git rev-list on 2026-12-07)"
+      },
+      "source": "git rev-list --count HEAD（2026-12-07 实测）",
+      "forbidden": ["28 次 CI 运行"]
+    },
+    {
+      "id": "artifact.cxr_controlled_files",
+      "value": 585,
+      "display": "585",
+      "unit": "files",
+      "unitLabel": { "zh": "个受控文件", "en": "controlled files" },
+      "label": { "zh": "cxr-selective-trust 受控文件", "en": "cxr-selective-trust controlled files" },
+      "context": {
+        "zh": "cxr-selective-trust 仓库含 585 个受控文件（口径：2026-12-07 实测 git ls-files）",
+        "en": "The cxr-selective-trust repository holds 585 controlled files (scope: measured with git ls-files on 2026-12-07)"
+      },
+      "source": "git ls-files（2026-12-07 实测）",
+      "forbidden": ["585 个文件全部经过人工审阅"]
+    },
+    {
+      "id": "artifact.cxr_pytest_passed",
+      "value": 4,
+      "display": "4",
+      "unit": "tests",
+      "unitLabel": { "zh": "项通过", "en": "passed" },
+      "label": { "zh": "pytest audit/tests 通过数", "en": "pytest audit/tests passing count" },
+      "context": {
+        "zh": "在临时副本上实测 pytest audit/tests 为 4 项通过（口径：CPU-only 审计工具的单元测试，不含端到端临床验证）",
+        "en": "Running pytest audit/tests on a temporary copy gives 4 passing tests (scope: unit tests of the CPU-only audit tool, not end-to-end clinical validation)"
+      },
+      "source": "01_申报书事实核验表.md 独立复算；audit/README.md",
+      "forbidden": ["4 项测试覆盖全部功能", "测试通过证明临床有效"]
+    },
+    {
+      "id": "artifact.cxr_assertions_total",
+      "value": 147,
+      "display": "147",
+      "unit": "assertions",
+      "unitLabel": { "zh": "条断言级通过", "en": "assertion-level passes" },
+      "label": { "zh": "cxr 断言级通过总数", "en": "cxr total assertion-level passes" },
+      "context": {
+        "zh": "cxr-selective-trust 共 147 条断言级通过（口径：21 条 pytest + 126 条脚本断言）",
+        "en": "cxr-selective-trust has 147 assertion-level passes in total (scope: 21 pytest plus 126 script assertions)"
+      },
+      "source": "02_仓库工程调查报告.md §A",
+      "forbidden": ["147 项测试", "147 条端到端验证"]
+    },
+    {
+      "id": "artifact.cxr_pytest_assertions",
+      "value": 21,
+      "display": "21",
+      "unit": "assertions",
+      "unitLabel": { "zh": "条 pytest 断言", "en": "pytest assertions" },
+      "label": { "zh": "cxr pytest 断言数", "en": "cxr pytest assertion count" },
+      "context": {
+        "zh": "cxr-selective-trust 的 pytest 部分为 21 条断言（口径：147 条断言级通过的一部分）",
+        "en": "The pytest part of cxr-selective-trust contributes 21 assertions (scope: part of the 147 assertion-level passes)"
+      },
+      "source": "02_仓库工程调查报告.md §A",
+      "forbidden": ["21 项测试"]
+    },
+    {
+      "id": "artifact.cxr_script_assertions",
+      "value": 126,
+      "display": "126",
+      "unit": "assertions",
+      "unitLabel": { "zh": "条脚本断言", "en": "script assertions" },
+      "label": { "zh": "cxr 脚本断言数", "en": "cxr script assertion count" },
+      "context": {
+        "zh": "cxr-selective-trust 的脚本自检部分为 126 条断言（口径：147 条断言级通过的一部分）",
+        "en": "The script self-check part of cxr-selective-trust contributes 126 assertions (scope: part of the 147 assertion-level passes)"
+      },
+      "source": "02_仓库工程调查报告.md §A",
+      "forbidden": ["126 项测试"]
+    },
+    {
+      "id": "artifact.cxr_ci_runs",
+      "value": 14,
+      "display": "14",
+      "unit": "ci-runs",
+      "unitLabel": { "zh": "次 CI 运行", "en": "CI runs" },
+      "label": { "zh": "cxr CI 运行次数", "en": "cxr CI run count" },
+      "context": {
+        "zh": "cxr-selective-trust 共 14 次 CI 运行（口径：GitHub Actions 运行记录）",
+        "en": "cxr-selective-trust has 14 CI runs (scope: GitHub Actions run history)"
+      },
+      "source": "02_仓库工程调查报告.md §A",
+      "forbidden": ["14 次 CI 全部成功", "MGD 的 CI 在 GitHub 执行"]
+    },
+    {
+      "id": "artifact.cxr_ci_recent_success",
+      "value": 4,
+      "display": "4",
+      "unit": "ci-runs",
+      "unitLabel": { "zh": "次成功", "en": "successful runs" },
+      "label": { "zh": "cxr 最近成功 CI 次数", "en": "cxr recent successful CI runs" },
+      "context": {
+        "zh": "最近 4 次 CI 运行成功（口径：14 次运行中的最近 4 次）",
+        "en": "The most recent 4 CI runs succeeded (scope: the latest 4 of the 14 runs)"
+      },
+      "source": "02_仓库工程调查报告.md §A",
+      "forbidden": ["全部 CI 运行成功", "14 次 CI 全部成功"]
+    },
+    {
+      "id": "artifact.cxr_sha256_matched",
+      "value": 218,
+      "display": "218",
+      "unit": "checksum",
+      "unitLabel": { "zh": "个一致", "en": "matched" },
+      "label": { "zh": "SHA256SUMS 一致数", "en": "SHA256SUMS matched count" },
+      "context": {
+        "zh": "SHA256SUMS 清单 218/218 全部一致（口径：软件工件发布清单逐文件校验）",
+        "en": "The SHA256SUMS manifest matches 218 of 218 (scope: per-file verification of the software-artifact release manifest)"
+      },
+      "source": "02_仓库工程调查报告.md §A",
+      "forbidden": ["218 个文件全部经过人工审阅", "交付包与主树 95 个文件一致"]
+    },
+    {
+      "id": "artifact.cxr_sha256_total",
+      "value": 218,
+      "display": "218",
+      "unit": "checksum",
+      "unitLabel": { "zh": "个条目", "en": "entries" },
+      "label": { "zh": "SHA256SUMS 条目总数", "en": "SHA256SUMS total entries" },
+      "context": {
+        "zh": "SHA256SUMS 清单共 218 个条目（口径：软件工件发布清单）",
+        "en": "The SHA256SUMS manifest has 218 entries in total (scope: the software-artifact release manifest)"
+      },
+      "source": "02_仓库工程调查报告.md §A",
+      "forbidden": ["218 个文件全部经过人工审阅"]
+    },
+    {
+      "id": "artifact.cxr_zenodo_mb",
+      "value": 70.1,
+      "display": "70.1",
+      "unit": "MB",
+      "unitLabel": { "zh": "MB", "en": "MB" },
+      "label": { "zh": "Zenodo v9 归档体积", "en": "Zenodo v9 archive size" },
+      "context": {
+        "zh": "Zenodo 上的 cxr-selective-trust v9 归档为 70.1 MB（口径：软件工件归档体积）",
+        "en": "The Zenodo archive of cxr-selective-trust v9 is 70.1 MB (scope: software-artifact archive size)"
+      },
+      "source": "02_仓库工程调查报告.md §A",
+      "forbidden": ["70.1 MB 影像数据", "70.1 MB 论文"]
+    },
+    {
+      "id": "artifact.mgd_commits",
+      "value": 35,
+      "display": "35",
+      "unit": "commits",
+      "unitLabel": { "zh": "次提交", "en": "commits" },
+      "label": { "zh": "MGD_Project 提交数（审计快照）", "en": "MGD_Project commit count (audit snapshot)" },
+      "context": {
+        "zh": "MGD_Project 在 2026-11-30 审计快照为 35 次提交（口径：快照值；2026-12-07 实测当前树为 41 次，仓库在 v2.8.0 发布后继续演进）",
+        "en": "MGD_Project had 35 commits at the 2026-11-30 audit snapshot (scope: snapshot value; the current tree measures 41 on 2026-12-07 because the repository kept evolving after the v2.8.0 release)"
+      },
+      "source": "04_指导教师意见_定稿.md L207（2026-11-30 快照）；2026-12-07 实测为 41",
+      "forbidden": ["35 次提交为当前值", "提交次数证明代码质量"]
+    },
+    {
+      "id": "artifact.mgd_controlled_files",
+      "value": 980,
+      "display": "980",
+      "unit": "files",
+      "unitLabel": { "zh": "个受控文件", "en": "controlled files" },
+      "label": { "zh": "MGD_Project 受控文件（审计快照）", "en": "MGD_Project controlled files (audit snapshot)" },
+      "context": {
+        "zh": "MGD_Project 在 2026-11-30 审计快照为 980 个受控文件（口径：快照值；2026-12-07 实测 git 跟踪文件为 1,034 个）",
+        "en": "MGD_Project had 980 controlled files at the 2026-11-30 audit snapshot (scope: snapshot value; git tracks 1,034 files on 2026-12-07)"
+      },
+      "source": "02_仓库工程调查报告.md §A（2026-11-30 快照）；2026-12-07 实测为 1,034",
+      "forbidden": ["980 个文件为当前值", "980 个文件全部经过人工审阅"]
+    },
+    {
+      "id": "artifact.mgd_subpackages",
+      "value": 19,
+      "display": "19",
+      "unit": "packages",
+      "unitLabel": { "zh": "个子包", "en": "subpackages" },
+      "label": { "zh": "MGD_Project 子包数", "en": "MGD_Project subpackage count" },
+      "context": {
+        "zh": "MGD_Project 含 19 个子包（口径：2026-11-30 审计快照，本次未独立复算）",
+        "en": "MGD_Project contains 19 subpackages (scope: 2026-11-30 audit snapshot; not independently recomputed in this pass)"
+      },
+      "source": "02_仓库工程调查报告.md §A（本次未独立复算）",
+      "forbidden": ["19 个子包全部经过审阅"]
+    },
+    {
+      "id": "artifact.mgd_cli_entrypoints",
+      "value": 15,
+      "display": "15",
+      "unit": "commands",
+      "unitLabel": { "zh": "个 CLI 入口", "en": "CLI entrypoints" },
+      "label": { "zh": "MGD_Project CLI 入口数（审计快照）", "en": "MGD_Project CLI entrypoint count (audit snapshot)" },
+      "context": {
+        "zh": "MGD_Project 在 2026-11-30 审计快照为 15 个 CLI 入口（口径：快照值；2026-12-07 实测 pyproject 已声明 16 个）",
+        "en": "MGD_Project had 15 CLI entrypoints at the 2026-11-30 audit snapshot (scope: snapshot value; pyproject declares 16 on 2026-12-07)"
+      },
+      "source": "02_仓库工程调查报告.md §A（2026-11-30 快照）；2026-12-07 实测为 16",
+      "forbidden": ["15 个 CLI 入口为当前值"]
+    },
+    {
+      "id": "artifact.mgd_webui_partitions",
+      "value": 17,
+      "display": "17",
+      "unit": "partitions",
+      "unitLabel": { "zh": "个 WebUI 分区", "en": "WebUI partitions" },
+      "label": { "zh": "MGD_Project WebUI 分区数", "en": "MGD_Project WebUI partition count" },
+      "context": {
+        "zh": "MGD_Project 图形界面含 17 个分区（口径：2026-11-30 审计快照，本次未独立复算）",
+        "en": "The MGD_Project graphical interface has 17 partitions (scope: 2026-11-30 audit snapshot; not independently recomputed in this pass)"
+      },
+      "source": "02_仓库工程调查报告.md §A（本次未独立复算）",
+      "forbidden": ["17 个分区全部上线"]
+    },
+    {
+      "id": "artifact.mgd_tests_passed",
+      "value": 541,
+      "display": "541",
+      "unit": "tests",
+      "unitLabel": { "zh": "项通过", "en": "passed" },
+      "label": { "zh": "MGD_Project 测试通过数", "en": "MGD_Project passing test count" },
+      "context": {
+        "zh": "MGD_Project 当前树实测 541 项通过、3 项跳过、0 失败（口径：单元测试，收集 543 例，不含端到端临床验证）",
+        "en": "MGD_Project's current tree measures 541 passed, 3 skipped and 0 failed (scope: unit tests, 543 collected, excluding end-to-end clinical validation)"
+      },
+      "source": "02_仓库工程调查报告.md §A（干净导出树实测）",
+      "forbidden": ["535 项测试通过", "541 项端到端验证", "测试通过证明临床有效"]
+    },
+    {
+      "id": "artifact.mgd_tests_skipped",
+      "value": 3,
+      "display": "3",
+      "unit": "tests",
+      "unitLabel": { "zh": "项跳过", "en": "skipped" },
+      "label": { "zh": "MGD_Project 跳过测试数", "en": "MGD_Project skipped test count" },
+      "context": {
+        "zh": "MGD_Project 有 3 项测试因缺少可选依赖而跳过（口径：与 541 项通过并列）",
+        "en": "MGD_Project has 3 tests skipped for a missing optional dependency (scope: stated alongside the 541 passing tests)"
+      },
+      "source": "02_仓库工程调查报告.md §A",
+      "forbidden": ["3 项跳过为失败", "0 项跳过"]
+    },
+    {
+      "id": "artifact.mgd_tests_collected",
+      "value": 543,
+      "display": "543",
+      "unit": "tests",
+      "unitLabel": { "zh": "例收集", "en": "collected" },
+      "label": { "zh": "MGD_Project 测试收集数", "en": "MGD_Project collected test count" },
+      "context": {
+        "zh": "MGD_Project 当前树收集 543 例（口径：收集数，含跳过的 3 例）",
+        "en": "MGD_Project's current tree collects 543 test cases (scope: the collected count, including the 3 skipped cases)"
+      },
+      "source": "01_申报书事实核验表.md 独立复算；.pytest_cache nodeids",
+      "forbidden": ["543 项全部通过"]
+    },
+    {
+      "id": "artifact.mgd_tests_historical",
+      "value": 535,
+      "display": "535",
+      "unit": "tests",
+      "unitLabel": { "zh": "项（历史值）", "en": "(historical value)" },
+      "label": { "zh": "MGD_Project 历史测试数", "en": "MGD_Project historical test count" },
+      "context": {
+        "zh": "2026-11-20 为 535 项；当前树 543 例（口径：535 是带日期的历史值，不得作为当前值使用）",
+        "en": "On 2026-11-20 the figure was 535; the current tree collects 543 (scope: 535 is a dated historical value and must not be used as the current figure)"
+      },
+      "source": "MGDproject README:55（2026-11-20 实测）",
+      "forbidden": ["535 项测试通过", "当前 535 项"]
+    },
+    {
+      "id": "artifact.mgd_quality_gates",
+      "value": 19,
+      "display": "19",
+      "unit": "gates",
+      "unitLabel": { "zh": "道质量门禁", "en": "quality gates" },
+      "label": { "zh": "MGD_Project 质量门禁数", "en": "MGD_Project quality gate count" },
+      "context": {
+        "zh": "MGD_Project 设有 19 道质量门禁（口径：门禁数量稳定，检查项数随门禁演进而变）",
+        "en": "MGD_Project defines 19 quality gates (scope: the gate count is stable; the number of checks changes as the gates evolve)"
+      },
+      "source": "quality/reports/last_run.json；02_仓库工程调查报告.md §A",
+      "forbidden": ["19 道门禁全部在 CI 执行"]
+    },
+    {
+      "id": "artifact.mgd_quality_checks",
+      "value": 435,
+      "display": "435",
+      "unit": "checks",
+      "unitLabel": { "zh": "项检查", "en": "checks" },
+      "label": { "zh": "MGD_Project 质量门禁检查项（审计实测）", "en": "MGD_Project quality-gate checks (audit measurement)" },
+      "context": {
+        "zh": "19 道质量门禁在 2026-11-30 审计实测为 435 项检查（口径：审计实测值；仓库 2026-12-06 缓存报告为 445 项，随门禁演进而变）",
+        "en": "The 19 quality gates measured 435 checks in the 2026-11-30 audit (scope: audit measurement; the repository's 2026-12-06 cached report shows 445, which changes as the gates evolve)"
+      },
+      "source": "02_仓库工程调查报告.md §A（2026-11-30 实测）；quality/reports/last_run.json（2026-12-06 为 445）",
+      "forbidden": ["435 项检查为当前值", "435 项检查在 CI 执行"]
+    },
+    {
+      "id": "artifact.first_party_python_lines",
+      "value": 66600,
+      "display": "约 6.66 万",
+      "unit": "lines",
+      "unitLabel": { "zh": "行", "en": "lines" },
+      "label": { "zh": "第一方 Python 代码行数", "en": "First-party Python line count" },
+      "context": {
+        "zh": "第一方 Python 合计约 6.66 万行（口径：Paper 32,102 + MGD 34,539，脚本统计）",
+        "en": "First-party Python totals roughly 66,600 lines (scope: Paper 32,102 plus MGD 34,539, counted by script)"
+      },
+      "source": "02_仓库工程调查报告.md §A",
+      "forbidden": ["6.66 万行全部为原创", "代码行数证明研究质量"]
+    },
+    {
+      "id": "artifact.ts_lines",
+      "value": 8321,
+      "display": "8,321",
+      "unit": "lines",
+      "unitLabel": { "zh": "行", "en": "lines" },
+      "label": { "zh": "TypeScript/TSX 代码行数", "en": "TypeScript/TSX line count" },
+      "context": {
+        "zh": "TypeScript/TSX 合计 8,321 行（口径：脚本统计）",
+        "en": "TypeScript and TSX total 8,321 lines (scope: counted by script)"
+      },
+      "source": "02_仓库工程调查报告.md §A",
+      "forbidden": ["8,321 行全部为原创"]
+    },
+    {
+      "id": "release.cxr_version",
+      "value": "v9",
+      "display": "v9",
+      "unit": "version",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "cxr-selective-trust 版本", "en": "cxr-selective-trust version" },
+      "context": {
+        "zh": "cxr-selective-trust 当前发布版为 v9（口径：软件工件版本，非论文版本）",
+        "en": "The current cxr-selective-trust release is v9 (scope: the software-artifact version, not a paper version)"
+      },
+      "source": "CITATION.cff；README §9",
+      "forbidden": ["论文 v9", "v9 为论文版本"]
+    },
+    {
+      "id": "release.mgd_version",
+      "value": "v2.8.0",
+      "display": "v2.8.0",
+      "unit": "version",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "MGD_Project 版本", "en": "MGD_Project version" },
+      "context": {
+        "zh": "MGD_Project 当前版本为 v2.8.0（口径：mgd.__version__ 与 CITATION.cff 一致）",
+        "en": "MGD_Project's current version is v2.8.0 (scope: mgd.__version__ agrees with CITATION.cff)"
+      },
+      "source": "mgd/__init__.py；CITATION.cff",
+      "forbidden": ["v2.8.0 为论文版本"]
+    },
+    {
+      "id": "release.cxr_license",
+      "value": "MIT",
+      "display": "MIT",
+      "unit": "license",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "cxr-selective-trust 许可", "en": "cxr-selective-trust license" },
+      "context": {
+        "zh": "cxr-selective-trust 以 MIT 许可发布（口径：软件工件许可）",
+        "en": "cxr-selective-trust is released under the MIT license (scope: software-artifact license)"
+      },
+      "source": "LICENSE；CITATION.cff",
+      "forbidden": ["MIT 许可覆盖影像数据"]
+    },
+    {
+      "id": "release.mgd_license",
+      "value": "Apache-2.0",
+      "display": "Apache-2.0",
+      "unit": "license",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "MGD_Project 许可", "en": "MGD_Project license" },
+      "context": {
+        "zh": "MGD_Project 以 Apache-2.0 许可发布（口径：软件工件许可，不覆盖受限影像）",
+        "en": "MGD_Project is released under the Apache-2.0 license (scope: software-artifact license; it does not cover restricted imagery)"
+      },
+      "source": "LICENSE；CITATION.cff",
+      "forbidden": ["Apache-2.0 许可覆盖影像数据"]
+    },
+    {
+      "id": "doi.zenodo_version",
+      "value": "10.5281/zenodo.24483387",
+      "display": "10.5281/zenodo.24483387",
+      "unit": "doi",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "Zenodo 版本 DOI", "en": "Zenodo version DOI" },
+      "context": {
+        "zh": "cxr-selective-trust v9 的 Zenodo 版本 DOI 为 10.5281/zenodo.24483387（口径：软件工件 DOI，是本项目唯一可引用的 DOI）",
+        "en": "The Zenodo version DOI of cxr-selective-trust v9 is 10.5281/zenodo.24483387 (scope: a software-artifact DOI, the only citable DOI in this project)"
+      },
+      "source": "CITATION.cff；.zenodo.json；README §9",
+      "forbidden": ["论文 DOI", "10.5281/zenodo.24483387 为论文 DOI"]
+    },
+    {
+      "id": "doi.zenodo_concept",
+      "value": "10.5281/zenodo.24483386",
+      "display": "10.5281/zenodo.24483386",
+      "unit": "doi",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "Zenodo 概念 DOI", "en": "Zenodo concept DOI" },
+      "context": {
+        "zh": "cxr-selective-trust 的 Zenodo 概念 DOI 为 10.5281/zenodo.24483386（口径：软件工件概念 DOI）",
+        "en": "The Zenodo concept DOI of cxr-selective-trust is 10.5281/zenodo.24483386 (scope: software-artifact concept DOI)"
+      },
+      "source": "README §9；CITATION.cff",
+      "forbidden": ["论文 DOI", "10.5281/zenodo.24483386 为论文 DOI"]
+    },
+    {
+      "id": "project.duration_months",
+      "value": 24,
+      "display": "24",
+      "unit": "months",
+      "unitLabel": { "zh": "个月", "en": "months" },
+      "label": { "zh": "项目执行期", "en": "Project duration" },
+      "context": {
+        "zh": "执行期 24 个月（口径：2027-01-01 至 2028-12-31，与网上申报一致）",
+        "en": "The execution period is 24 months (scope: 2027-01-01 to 2028-12-31, consistent with the online application)"
+      },
+      "source": "项目申报书.docx；网上申报填报",
+      "forbidden": ["执行期 12 个月", "24 个月已完成"]
+    },
+    {
+      "id": "project.team_size",
+      "value": 6,
+      "display": "6",
+      "unit": "persons",
+      "unitLabel": { "zh": "人", "en": "people" },
+      "label": { "zh": "团队规模", "en": "Team size" },
+      "context": {
+        "zh": "团队共 6 人（口径：4 人医学影像学 + 2 人临床医学；无计算机类或统计类专业成员）",
+        "en": "The team has 6 members (scope: 4 in medical imaging and 2 in clinical medicine; no computer-science or statistics majors)"
+      },
+      "source": "Team_and_Roles.md §二；项目申报书.docx 表1",
+      "forbidden": ["团队含计算机", "含统计专业成员", "计算机/统计专业"]
+    },
+    {
+      "id": "project.team_medical_imaging",
+      "value": 4,
+      "display": "4",
+      "unit": "persons",
+      "unitLabel": { "zh": "人", "en": "people" },
+      "label": { "zh": "医学影像专业成员数", "en": "Medical imaging members" },
+      "context": {
+        "zh": "团队中 4 人为医学影像学专业（口径：学科结构，工具开发与统计判定由负责人主责、指导教师补位）",
+        "en": "Four team members major in medical imaging (scope: disciplinary structure; tool development and statistical judgement are led by the PI with advisor support)"
+      },
+      "source": "Team_and_Roles.md §二",
+      "forbidden": ["团队含计算机", "含统计专业成员"]
+    },
+    {
+      "id": "project.team_clinical_medicine",
+      "value": 2,
+      "display": "2",
+      "unit": "persons",
+      "unitLabel": { "zh": "人", "en": "people" },
+      "label": { "zh": "临床医学专业成员数", "en": "Clinical medicine members" },
+      "context": {
+        "zh": "团队中 2 人为临床医学专业（口径：支撑双人独立判读与分歧裁决）",
+        "en": "Two team members major in clinical medicine (scope: they support independent dual reading and disagreement adjudication)"
+      },
+      "source": "Team_and_Roles.md §二",
+      "forbidden": ["团队含计算机", "含统计专业成员"]
+    },
+    {
+      "id": "project.advisors",
+      "value": 2,
+      "display": "2",
+      "unit": "persons",
+      "unitLabel": { "zh": "名指导教师", "en": "advisors" },
+      "label": { "zh": "指导教师人数", "en": "Advisor count" },
+      "context": {
+        "zh": "指导教师 2 名（口径：李杨教授与吴艳副教授，符合《管理办法》第十条 1–3 名）",
+        "en": "There are 2 advisors (scope: Professor Li Yang and Associate Professor Wu Yan, within the 1-3 range required by Article 10 of the management rules)"
+      },
+      "source": "项目申报书.docx 封面与表1；承诺书.docx",
+      "forbidden": ["魏小琴", "指导教师 1 名"]
+    },
+    {
+      "id": "project.papers",
+      "value": 3,
+      "display": "3",
+      "unit": "papers",
+      "unitLabel": { "zh": "篇手稿", "en": "manuscripts" },
+      "label": { "zh": "论文手稿数", "en": "Manuscript count" },
+      "context": {
+        "zh": "共 3 篇未发表手稿（口径：无 DOI、无平台编号、尚未向任何期刊投稿）",
+        "en": "There are 3 unpublished manuscripts (scope: no DOI, no platform identifier, not yet submitted to any journal)"
+      },
+      "source": "01_申报书事实核验表.md F01",
+      "forbidden": ["三篇论文已发表", "三篇论文已录用", "三篇论文已预注册"]
+    },
+    {
+      "id": "project.papers_published",
+      "value": 0,
+      "display": "0",
+      "unit": "papers",
+      "unitLabel": { "zh": "篇（正式发表或录用）", "en": "published or accepted" },
+      "label": { "zh": "正式发表或录用的论文数", "en": "Published or accepted paper count" },
+      "context": {
+        "zh": "0 篇已发表或已录用（口径：三篇手稿均尚未公开、尚无平台编号、尚未正式发表）",
+        "en": "Zero papers are published or accepted (scope: all three manuscripts are not yet public, have no platform identifier and are not formally published)"
+      },
+      "source": "01_申报书事实核验表.md F01；Publication_Tracker",
+      "forbidden": ["已有论文正式发表", "已有论文被录用", "论文已被 SCI 收录", "论文已见刊"]
+    },
+    {
+      "id": "project.software_copyrights",
+      "value": 0,
+      "display": "0",
+      "unit": "items",
+      "unitLabel": { "zh": "项软著", "en": "software copyrights" },
+      "label": { "zh": "已获软件著作权数", "en": "Granted software copyright count" },
+      "context": {
+        "zh": "当前 0 项软件著作权（口径：预期 2 项，属成果但不在结题条件列举项内，不能单独结题）",
+        "en": "There are currently 0 software copyrights (scope: 2 are expected; they count as outputs but are not among the listed completion conditions and cannot close the project on their own)"
+      },
+      "source": "01_申报书事实核验表.md F38；《管理办法》第十六条",
+      "forbidden": ["软著可单独结题", "已获 2 项软著"]
+    },
+    {
+      "id": "project.patents",
+      "value": 0,
+      "display": "0",
+      "unit": "items",
+      "unitLabel": { "zh": "项专利", "en": "patents" },
+      "label": { "zh": "专利数量", "en": "Granted patent count" },
+      "context": {
+        "zh": "当前 0 项专利（口径：截至本申报日）",
+        "en": "There are currently 0 patents (scope: as of the application date)"
+      },
+      "source": "01_申报书事实核验表.md F38",
+      "forbidden": ["已获专利"]
+    },
+    {
+      "id": "project.competitions",
+      "value": 0,
+      "display": "0",
+      "unit": "items",
+      "unitLabel": { "zh": "项竞赛", "en": "competition awards" },
+      "label": { "zh": "竞赛奖项数量", "en": "Competition award count" },
+      "context": {
+        "zh": "当前 0 项竞赛奖项（口径：截至本申报日）",
+        "en": "There are currently 0 competition awards (scope: as of the application date)"
+      },
+      "source": "01_申报书事实核验表.md F38",
+      "forbidden": ["已获竞赛奖项"]
+    },
+    {
+      "id": "project.expected_papers_q1",
+      "value": 1,
+      "display": "1",
+      "unit": "papers",
+      "unitLabel": { "zh": "篇一区（投稿目标）", "en": "Q1 paper (submission target)" },
+      "label": { "zh": "预期一区论文数", "en": "Expected Q1 paper count" },
+      "context": {
+        "zh": "预期成果含一区论文 1 篇（口径：分区为投稿目标而非验收承诺，验收以录用或见刊为准）",
+        "en": "The expected outputs include 1 Q1 paper (scope: the quartile is a submission target rather than an acceptance commitment; acceptance is judged by proof of acceptance or publication)"
+      },
+      "source": "项目申报书.docx 七、预期提供的成果形式",
+      "forbidden": ["一区论文已确定", "一区为验收承诺"]
+    },
+    {
+      "id": "project.expected_papers_q2",
+      "value": 1,
+      "display": "1",
+      "unit": "papers",
+      "unitLabel": { "zh": "篇二区（投稿目标）", "en": "Q2 paper (submission target)" },
+      "label": { "zh": "预期二区论文数", "en": "Expected Q2 paper count" },
+      "context": {
+        "zh": "预期成果含二区论文 1 篇（口径：分区为投稿目标而非验收承诺）",
+        "en": "The expected outputs include 1 Q2 paper (scope: the quartile is a submission target rather than an acceptance commitment)"
+      },
+      "source": "项目申报书.docx 七、预期提供的成果形式",
+      "forbidden": ["二区论文已确定", "二区为验收承诺"]
+    },
+    {
+      "id": "project.expected_papers_q23",
+      "value": 1,
+      "display": "1",
+      "unit": "papers",
+      "unitLabel": { "zh": "篇二三区（投稿目标）", "en": "Q2/Q3 paper (submission target)" },
+      "label": { "zh": "预期二三区论文数", "en": "Expected Q2/Q3 paper count" },
+      "context": {
+        "zh": "预期成果含二三区论文 1 篇（口径：分区为投稿目标而非验收承诺）",
+        "en": "The expected outputs include 1 Q2/Q3 paper (scope: the quartile is a submission target rather than an acceptance commitment)"
+      },
+      "source": "项目申报书.docx 七、预期提供的成果形式",
+      "forbidden": ["二三区论文已确定"]
+    },
+    {
+      "id": "project.expected_software_copyrights",
+      "value": 2,
+      "display": "2",
+      "unit": "items",
+      "unitLabel": { "zh": "项软著（预期）", "en": "software copyrights (expected)" },
+      "label": { "zh": "预期软件著作权数", "en": "Expected software copyright count" },
+      "context": {
+        "zh": "预期成果含软件著作权 2 项（口径：属成果但不在《管理办法》第十六条结题条件列举项内，不能单独结题）",
+        "en": "The expected outputs include 2 software copyrights (scope: they are outputs but are not among the completion conditions listed in Article 16 and cannot close the project on their own)"
+      },
+      "source": "项目申报书.docx；01_申报书事实核验表.md F38",
+      "forbidden": ["软著可单独结题", "已获 2 项软著"]
+    },
+    {
+      "id": "project.budget_total",
+      "value": 20000,
+      "display": "20,000",
+      "unit": "CNY",
+      "unitLabel": { "zh": "元", "en": "CNY" },
+      "label": { "zh": "项目预算总额", "en": "Total project budget" },
+      "context": {
+        "zh": "项目预算总额 20,000 元（口径：申报书预算表合计）",
+        "en": "The total project budget is 20,000 CNY (scope: the total of the application budget table)"
+      },
+      "source": "项目申报书.docx 预算表",
+      "forbidden": ["预算已全部执行"]
+    },
+    {
+      "id": "project.budget_publication",
+      "value": 11500,
+      "display": "11,500",
+      "unit": "CNY",
+      "unitLabel": { "zh": "元", "en": "CNY" },
+      "label": { "zh": "出版/文献/信息传播/知识产权事务费", "en": "Publication, literature, communication and IP costs" },
+      "context": {
+        "zh": "出版/文献/信息传播/知识产权事务费 11,500 元（口径：3 篇版面费 9,000 + 2 项软著 2,000 + 文献 500）",
+        "en": "Publication, literature, communication and IP costs are 11,500 CNY (scope: 9,000 for three page charges, 2,000 for two software copyrights, 500 for literature)"
+      },
+      "source": "项目申报书.docx 预算表",
+      "forbidden": ["版面费已支付"]
+    },
+    {
+      "id": "project.budget_paper_fees",
+      "value": 9000,
+      "display": "9,000",
+      "unit": "CNY",
+      "unitLabel": { "zh": "元", "en": "CNY" },
+      "label": { "zh": "论文版面费预算", "en": "Paper page-charge budget" },
+      "context": {
+        "zh": "3 篇论文版面费预算 9,000 元（口径：出版事务费的一部分）",
+        "en": "The page-charge budget for 3 papers is 9,000 CNY (scope: part of the publication costs)"
+      },
+      "source": "项目申报书.docx 预算表",
+      "forbidden": ["版面费已支付"]
+    },
+    {
+      "id": "project.budget_software_copyright",
+      "value": 2000,
+      "display": "2,000",
+      "unit": "CNY",
+      "unitLabel": { "zh": "元", "en": "CNY" },
+      "label": { "zh": "软件著作权预算", "en": "Software copyright budget" },
+      "context": {
+        "zh": "2 项软件著作权预算 2,000 元（口径：知识产权事务费的一部分）",
+        "en": "The budget for 2 software copyrights is 2,000 CNY (scope: part of the IP costs)"
+      },
+      "source": "项目申报书.docx 预算表",
+      "forbidden": ["软著已登记"]
+    },
+    {
+      "id": "project.budget_literature",
+      "value": 500,
+      "display": "500",
+      "unit": "CNY",
+      "unitLabel": { "zh": "元", "en": "CNY" },
+      "label": { "zh": "文献费预算", "en": "Literature budget" },
+      "context": {
+        "zh": "文献费预算 500 元（口径：出版事务费的一部分）",
+        "en": "The literature budget is 500 CNY (scope: part of the publication costs)"
+      },
+      "source": "项目申报书.docx 预算表",
+      "forbidden": ["文献费已支出"]
+    },
+    {
+      "id": "project.budget_compute",
+      "value": 3000,
+      "display": "3,000",
+      "unit": "CNY",
+      "unitLabel": { "zh": "元", "en": "CNY" },
+      "label": { "zh": "计算分析测试费", "en": "Compute and analysis testing cost" },
+      "context": {
+        "zh": "计算分析测试费 3,000 元（口径：预算表科目）",
+        "en": "Compute and analysis testing costs are 3,000 CNY (scope: a budget line item)"
+      },
+      "source": "项目申报书.docx 预算表",
+      "forbidden": ["算力费用已支出"]
+    },
+    {
+      "id": "project.budget_materials",
+      "value": 2000,
+      "display": "2,000",
+      "unit": "CNY",
+      "unitLabel": { "zh": "元", "en": "CNY" },
+      "label": { "zh": "材料费", "en": "Materials cost" },
+      "context": {
+        "zh": "材料费 2,000 元（口径：预算表科目）",
+        "en": "Materials cost is 2,000 CNY (scope: a budget line item)"
+      },
+      "source": "项目申报书.docx 预算表",
+      "forbidden": ["材料费已支出"]
+    },
+    {
+      "id": "project.budget_travel",
+      "value": 1500,
+      "display": "1,500",
+      "unit": "CNY",
+      "unitLabel": { "zh": "元", "en": "CNY" },
+      "label": { "zh": "差旅费", "en": "Travel cost" },
+      "context": {
+        "zh": "差旅费 1,500 元（口径：预算表科目）",
+        "en": "Travel cost is 1,500 CNY (scope: a budget line item)"
+      },
+      "source": "项目申报书.docx 预算表",
+      "forbidden": ["差旅费已支出"]
+    },
+    {
+      "id": "project.budget_conference",
+      "value": 1000,
+      "display": "1,000",
+      "unit": "CNY",
+      "unitLabel": { "zh": "元", "en": "CNY" },
+      "label": { "zh": "会议费", "en": "Conference cost" },
+      "context": {
+        "zh": "会议费 1,000 元（口径：预算表科目）",
+        "en": "Conference cost is 1,000 CNY (scope: a budget line item)"
+      },
+      "source": "项目申报书.docx 预算表",
+      "forbidden": ["会议费已支出"]
+    },
+    {
+      "id": "project.budget_consultation",
+      "value": 1000,
+      "display": "1,000",
+      "unit": "CNY",
+      "unitLabel": { "zh": "元", "en": "CNY" },
+      "label": { "zh": "专家咨询费", "en": "Expert consultation cost" },
+      "context": {
+        "zh": "专家咨询费 1,000 元（口径：预算表科目）",
+        "en": "Expert consultation cost is 1,000 CNY (scope: a budget line item)"
+      },
+      "source": "项目申报书.docx 预算表",
+      "forbidden": ["专家咨询费已支出"]
+    },
+    {
+      "id": "project.budget_equipment",
+      "value": 0,
+      "display": "0",
+      "unit": "CNY",
+      "unitLabel": { "zh": "元", "en": "CNY" },
+      "label": { "zh": "设备费等 6 项", "en": "Equipment and five other items" },
+      "context": {
+        "zh": "设备费等 6 项预算为 0 元（口径：预算表中未申请经费的科目）",
+        "en": "Equipment and five other budget items are 0 CNY (scope: line items for which no funding is requested)"
+      },
+      "source": "项目申报书.docx 预算表",
+      "forbidden": ["设备费已支出"]
+    },
+    {
+      "id": "project.extension_topics",
+      "value": 46,
+      "display": "46",
+      "unit": "topics",
+      "unitLabel": { "zh": "个候选课题", "en": "candidate topics" },
+      "label": { "zh": "延伸候选课题数", "en": "Extension candidate topic count" },
+      "context": {
+        "zh": "延伸方向共评估 46 个候选课题（口径：课题组合评估，含立即做、可修补、降级与不做四档）",
+        "en": "46 candidate topics were assessed for extension work (scope: a portfolio review with four tiers: do now, patchable, downgrade and drop)"
+      },
+      "source": "08_Research_Extensions/01_Topic_Portfolio",
+      "forbidden": ["46 个课题全部立项"]
+    },
+    {
+      "id": "project.extension_tiers",
+      "value": "5 / 12 / 15 / 14",
+      "display": "5 / 12 / 15 / 14",
+      "unit": "topics",
+      "unitLabel": { "zh": "个（立即做/可修补/降级/不做）", "en": "(do now / patchable / downgrade / drop)" },
+      "label": { "zh": "延伸课题分档", "en": "Extension topic tiers" },
+      "context": {
+        "zh": "46 个候选课题分为 5 个立即做、12 个可修补、15 个降级、14 个不做（口径：课题组合评估分档）",
+        "en": "The 46 candidate topics split into 5 to do now, 12 patchable, 15 downgraded and 14 dropped (scope: the portfolio review tiers)"
+      },
+      "source": "08_Research_Extensions/01_Topic_Portfolio",
+      "forbidden": ["46 个课题全部立项", "5 个课题已启动"]
+    },
+    {
+      "id": "project.solo_first_author_q1_papers",
+      "value": 23,
+      "display": "23",
+      "unit": "papers",
+      "unitLabel": { "zh": "篇单作者", "en": "single-author papers" },
+      "label": { "zh": "一区单作者研究类文章数", "en": "Single-author Q1 research articles" },
+      "context": {
+        "zh": "MIA/TMI/npj DM 共 5,736 篇研究类文章中单作者仅 23 篇（口径：期刊文献计量，可归因本科生的为 0 篇）",
+        "en": "Among 5,736 research articles in MIA, TMI and npj DM only 23 are single-author (scope: journal bibliometrics; none is attributable to an undergraduate)"
+      },
+      "source": "08_Research_Extensions/04_Venues/Venue_Landscape.md",
+      "forbidden": ["本科生单作者发一区概率高"]
+    },
+    {
+      "id": "project.solo_first_author_q1_total",
+      "value": 5736,
+      "display": "5,736",
+      "unit": "papers",
+      "unitLabel": { "zh": "篇研究类文章", "en": "research articles" },
+      "label": { "zh": "一区目标刊研究类文章总数", "en": "Total Q1 target-journal research articles" },
+      "context": {
+        "zh": "MIA/TMI/npj DM 三刊共 5,736 篇研究类文章（口径：文献计量分母）",
+        "en": "MIA, TMI and npj DM together published 5,736 research articles (scope: the bibliometric denominator)"
+      },
+      "source": "08_Research_Extensions/04_Venues/Venue_Landscape.md",
+      "forbidden": ["5,736 篇为全部论文"]
+    },
+    {
+      "id": "project.solo_first_author_q1_rate_pct",
+      "value": 0.40,
+      "display": "0.40%",
+      "unit": "percent",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "一区单作者占比", "en": "Single-author share in Q1" },
+      "context": {
+        "zh": "一区单作者占比 0.40%，本科生单作者发一区概率 ≤5%（口径：硬约束，用于选题与投稿策略）",
+        "en": "Single-author papers account for 0.40% of Q1 output, and the probability of an undergraduate publishing a single-author Q1 paper is at most 5% (scope: a hard constraint used for topic and submission strategy)"
+      },
+      "source": "08_Research_Extensions/04_Venues/Venue_Landscape.md",
+      "forbidden": ["本科生单作者发一区概率高", "一区投稿无风险"]
+    },
+    {
+      "id": "hardware.ram_gb",
+      "value": 64,
+      "display": "64",
+      "unit": "GB",
+      "unitLabel": { "zh": "GB", "en": "GB" },
+      "label": { "zh": "内存容量", "en": "Memory capacity" },
+      "context": {
+        "zh": "实验机内存为 64 GB DDR5-6000（口径：仓库文档可查的硬件规格）",
+        "en": "The experiment machine has 64 GB DDR5-6000 memory (scope: hardware specification verifiable in the repository documentation)"
+      },
+      "source": "D:\\Paper\\docs\\38_session_handoff.md；docs/44_batch_sweep_matrix.md",
+      "forbidden": ["63.4 GB", "63.4GB", "420 GB", "420GB"]
+    },
+    {
+      "id": "hardware.ram_spec",
+      "value": "DDR5-6000",
+      "display": "DDR5-6000",
+      "unit": "spec",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "内存规格", "en": "Memory specification" },
+      "context": {
+        "zh": "内存规格为 DDR5-6000（口径：仓库文档可查的硬件规格）",
+        "en": "The memory specification is DDR5-6000 (scope: hardware specification verifiable in the repository documentation)"
+      },
+      "source": "D:\\Paper\\docs\\38_session_handoff.md",
+      "forbidden": ["DDR4"]
+    },
+    {
+      "id": "hardware.gpu_model",
+      "value": "RTX 4080 SUPER",
+      "display": "RTX 4080 SUPER",
+      "unit": "model",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "GPU 型号", "en": "GPU model" },
+      "context": {
+        "zh": "实验机 GPU 为 RTX 4080 SUPER（口径：单卡，Windows WDDM）",
+        "en": "The experiment machine uses a single RTX 4080 SUPER (scope: one GPU under Windows WDDM)"
+      },
+      "source": "mgd §4.7；D:\\Paper\\docs\\44_batch_sweep_matrix.md",
+      "forbidden": ["多卡训练", "RTX 4060"]
+    },
+    {
+      "id": "hardware.gpu_vram_gb",
+      "value": 32,
+      "display": "32",
+      "unit": "GB",
+      "unitLabel": { "zh": "GB", "en": "GB" },
+      "label": { "zh": "GPU 显存容量", "en": "GPU memory capacity" },
+      "context": {
+        "zh": "GPU 显存为 32 GB（口径：RTX 4080 SUPER；并非小显存档位）",
+        "en": "The GPU has 32 GB of memory (scope: RTX 4080 SUPER; not a small-memory tier)"
+      },
+      "source": "mgd §4.7；D:\\Paper\\docs\\44_batch_sweep_matrix.md",
+      "forbidden": ["8 GB 显存", "8GB 显存"]
+    },
+    {
+      "id": "hardware.gpu_vram_mib",
+      "value": 32760,
+      "display": "32,760",
+      "unit": "MiB",
+      "unitLabel": { "zh": "MiB", "en": "MiB" },
+      "label": { "zh": "GPU 显存（MiB）", "en": "GPU memory (MiB)" },
+      "context": {
+        "zh": "GPU 显存实测为 32,760 MiB（口径：仓库文档记载值）",
+        "en": "The GPU memory measures 32,760 MiB (scope: the value recorded in the repository documentation)"
+      },
+      "source": "D:\\Paper\\docs\\44_batch_sweep_matrix.md",
+      "forbidden": ["32,760 GB"]
+    },
+    {
+      "id": "hardware.cpu_model",
+      "value": "Core Ultra 7 270K Plus",
+      "display": "Core Ultra 7 270K Plus",
+      "unit": "model",
+      "unitLabel": { "zh": "", "en": "" },
+      "label": { "zh": "CPU 型号", "en": "CPU model" },
+      "context": {
+        "zh": "实验机 CPU 为 Core Ultra 7 270K Plus（口径：仓库文档可查的硬件规格）",
+        "en": "The experiment machine's CPU is a Core Ultra 7 270K Plus (scope: hardware specification verifiable in the repository documentation)"
+      },
+      "source": "D:\\Paper\\docs\\38_session_handoff.md",
+      "forbidden": ["24 核 24 线程", "24核24线程"]
+    }
+  ]
+}

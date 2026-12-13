@@ -1,0 +1,247 @@
+{
+  "version": "1.0.0",
+  "figures": [
+    {
+      "id": "main-fig01-four-reversals",
+      "group": "main",
+      "src": "/figures/main/fig01_four_reversals.png",
+      "thumb": "/figures/main/fig01_four_reversals.thumb.png",
+      "pdf": "/figures/main/fig01_four_reversals.pdf",
+      "width": 1686,
+      "height": 785,
+      "bytes": 122723,
+      "sha256": "8e8478e61b752401773422a0c58124da6edb9ddf2cf051be85fd517a527969fe"
+    },
+    {
+      "id": "main-fig02-responsiveness",
+      "group": "main",
+      "src": "/figures/main/fig02_responsiveness.png",
+      "thumb": "/figures/main/fig02_responsiveness.thumb.png",
+      "pdf": "/figures/main/fig02_responsiveness.pdf",
+      "width": 1827,
+      "height": 934,
+      "bytes": 125584,
+      "sha256": "a1bad9e15e700915607536f261925ad925532fd9a81e85001139e00a8d58ef89"
+    },
+    {
+      "id": "main-fig03-silent-failure",
+      "group": "main",
+      "src": "/figures/main/fig03_silent_failure.png",
+      "thumb": "/figures/main/fig03_silent_failure.thumb.png",
+      "pdf": "/figures/main/fig03_silent_failure.pdf",
+      "width": 1117,
+      "height": 795,
+      "bytes": 65318,
+      "sha256": "4daf148d53edca0ab3ccad33680662d5e3fdad591933d037e5927e78ec45d272"
+    },
+    {
+      "id": "main-fig04-transfer",
+      "group": "main",
+      "src": "/figures/main/fig04_transfer.png",
+      "thumb": "/figures/main/fig04_transfer.thumb.png",
+      "pdf": "/figures/main/fig04_transfer.pdf",
+      "width": 1874,
+      "height": 869,
+      "bytes": 66672,
+      "sha256": "8716c1fdb36b14ba295eafc9e1b287fb57ce270449793c74aa73297a17aee2c7"
+    },
+    {
+      "id": "main-fig05-blank-null",
+      "group": "main",
+      "src": "/figures/main/fig05_blank_null.png",
+      "thumb": "/figures/main/fig05_blank_null.thumb.png",
+      "pdf": "/figures/main/fig05_blank_null.pdf",
+      "width": 1286,
+      "height": 1076,
+      "bytes": 112733,
+      "sha256": "c87fbac93072c2d7cb9242c22a5edacc39eb19ddd99db5488fc5cdbe92d57567"
+    },
+    {
+      "id": "main-fig06-selective",
+      "group": "main",
+      "src": "/figures/main/fig06_selective.png",
+      "thumb": "/figures/main/fig06_selective.thumb.png",
+      "pdf": "/figures/main/fig06_selective.pdf",
+      "width": 1955,
+      "height": 800,
+      "bytes": 135725,
+      "sha256": "9222b80905e1a85cb214535eb9f2f74cf90c06c5133248d20d6fb08be4efe2a8"
+    },
+    {
+      "id": "main-fig07-risk-coverage",
+      "group": "main",
+      "src": "/figures/main/fig07_risk_coverage.png",
+      "thumb": "/figures/main/fig07_risk_coverage.thumb.png",
+      "pdf": "/figures/main/fig07_risk_coverage.pdf",
+      "width": 1244,
+      "height": 962,
+      "bytes": 193902,
+      "sha256": "ca92c0e7126531944547d0e553ee474d406e951ce489522073cab8720822367b"
+    },
+    {
+      "id": "bench-fig1-calls",
+      "group": "bench",
+      "src": "/figures/bench/fig1_calls.png",
+      "thumb": "/figures/bench/fig1_calls.thumb.png",
+      "pdf": "/figures/bench/fig1_calls.pdf",
+      "width": 1187,
+      "height": 677,
+      "bytes": 56295,
+      "sha256": "eb7dbc7f5449db4face6e4bc68bd796a62eebb9c2979f443ed7ab8aad22e4cd8"
+    },
+    {
+      "id": "bench-fig2-coverage",
+      "group": "bench",
+      "src": "/figures/bench/fig2_coverage.png",
+      "thumb": "/figures/bench/fig2_coverage.thumb.png",
+      "pdf": "/figures/bench/fig2_coverage.pdf",
+      "width": 1440,
+      "height": 750,
+      "bytes": 110154,
+      "sha256": "d70ffbb068cbfe49024962233b0a19d1246194830fdf8216351a2d4ab6095626"
+    },
+    {
+      "id": "bench-fig3-batch",
+      "group": "bench",
+      "src": "/figures/bench/fig3_batch.png",
+      "thumb": "/figures/bench/fig3_batch.thumb.png",
+      "pdf": "/figures/bench/fig3_batch.pdf",
+      "width": 1200,
+      "height": 780,
+      "bytes": 77905,
+      "sha256": "14f754c11f1e2d1ac31f54f910578377861900fca6b5f4ce0455332e3e4a6e1a"
+    },
+    {
+      "id": "stage2-fig01-framework",
+      "group": "stage2",
+      "src": "/figures/stage2/fig01_framework.png",
+      "thumb": "/figures/stage2/fig01_framework.thumb.png",
+      "pdf": "/figures/stage2/fig01_framework.pdf",
+      "width": 3082,
+      "height": 1907,
+      "bytes": 252509,
+      "sha256": "5e10a4e16394f5d33958d734c7e2367971414a1e952690837e7e76188e867658"
+    },
+    {
+      "id": "stage2-fig02-image-reliance-main",
+      "group": "stage2",
+      "src": "/figures/stage2/fig02_image_reliance_main.png",
+      "thumb": "/figures/stage2/fig02_image_reliance_main.thumb.png",
+      "pdf": "/figures/stage2/fig02_image_reliance_main.pdf",
+      "width": 3085,
+      "height": 1495,
+      "bytes": 168910,
+      "sha256": "76e799f089cb95b3f87335d77ed0851e0b77ae9dd07ab9c63317af6225455c69"
+    },
+    {
+      "id": "stage2-fig03-shift-auroc-severity",
+      "group": "stage2",
+      "src": "/figures/stage2/fig03_shift_auroc_severity.png",
+      "thumb": "/figures/stage2/fig03_shift_auroc_severity.thumb.png",
+      "pdf": "/figures/stage2/fig03_shift_auroc_severity.pdf",
+      "width": 3622,
+      "height": 1496,
+      "bytes": 332602,
+      "sha256": "989b618856b845d0026a603349268fcae9942be614c8338cea6d3fc3cccb6554"
+    },
+    {
+      "id": "stage2-fig04-shift-ece-severity",
+      "group": "stage2",
+      "src": "/figures/stage2/fig04_shift_ece_severity.png",
+      "thumb": "/figures/stage2/fig04_shift_ece_severity.thumb.png",
+      "pdf": "/figures/stage2/fig04_shift_ece_severity.pdf",
+      "width": 3622,
+      "height": 1496,
+      "bytes": 338012,
+      "sha256": "0f615332142f471da07232ae335b272d2c445d7051432c3facb4f2a1be90e1b8"
+    },
+    {
+      "id": "stage2-fig05-shift-image-sensitivity",
+      "group": "stage2",
+      "src": "/figures/stage2/fig05_shift_image_sensitivity.png",
+      "thumb": "/figures/stage2/fig05_shift_image_sensitivity.thumb.png",
+      "pdf": "/figures/stage2/fig05_shift_image_sensitivity.pdf",
+      "width": 3585,
+      "height": 1496,
+      "bytes": 213987,
+      "sha256": "386a090045bc9523571dac0bd28c59c924de8eed2c7c6e48f34dfa9da7dd27f8"
+    },
+    {
+      "id": "stage2-fig06-risk-coverage",
+      "group": "stage2",
+      "src": "/figures/stage2/fig06_risk_coverage.png",
+      "thumb": "/figures/stage2/fig06_risk_coverage.thumb.png",
+      "pdf": "/figures/stage2/fig06_risk_coverage.pdf",
+      "width": 1922,
+      "height": 1726,
+      "bytes": 173258,
+      "sha256": "c85aa1bdd3927b9c774a9e2af48307bdaf6c6c5e56081875beef6b9501d79a3a"
+    },
+    {
+      "id": "stage2-fig07-rrg-report-errors",
+      "group": "stage2",
+      "src": "/figures/stage2/fig07_rrg_report_errors.png",
+      "thumb": "/figures/stage2/fig07_rrg_report_errors.thumb.png",
+      "pdf": "/figures/stage2/fig07_rrg_report_errors.pdf",
+      "width": 2618,
+      "height": 1762,
+      "bytes": 242528,
+      "sha256": "d944a48dc5444190236ebe9ae94ae94fd9f895caa07e980456d79d9ad2641cee"
+    },
+    {
+      "id": "stage2-fig08-shift-macro-auroc-heatmap",
+      "group": "stage2",
+      "src": "/figures/stage2/fig08_shift_macro_auroc_heatmap.png",
+      "thumb": "/figures/stage2/fig08_shift_macro_auroc_heatmap.thumb.png",
+      "pdf": "/figures/stage2/fig08_shift_macro_auroc_heatmap.pdf",
+      "width": 2339,
+      "height": 1497,
+      "bytes": 226107,
+      "sha256": "4c6d62d377e94c773b72f580a87e33ec12660f5b1b33b5fec6c69a2fb57c9172"
+    },
+    {
+      "id": "stage2-fig09-selective-trust-method",
+      "group": "stage2",
+      "src": "/figures/stage2/fig09_selective_trust_method.png",
+      "thumb": "/figures/stage2/fig09_selective_trust_method.thumb.png",
+      "pdf": "/figures/stage2/fig09_selective_trust_method.pdf",
+      "width": 3315,
+      "height": 2149,
+      "bytes": 383695,
+      "sha256": "bf795dcb8eb51f0ba07963b8c1db947a866a8078d0fcb13ada7c8e0bd48561f7"
+    },
+    {
+      "id": "stage2-fig10-clinical-workflow",
+      "group": "stage2",
+      "src": "/figures/stage2/fig10_clinical_workflow.png",
+      "thumb": "/figures/stage2/fig10_clinical_workflow.thumb.png",
+      "pdf": "/figures/stage2/fig10_clinical_workflow.pdf",
+      "width": 3082,
+      "height": 1677,
+      "bytes": 182200,
+      "sha256": "a58cf4ced6a24bfa3af76e3f62d317159eff307a18b1902d371a90793c72d45b"
+    },
+    {
+      "id": "mgd-qualitative",
+      "group": "mgd",
+      "src": "/figures/mgd/qualitative_v2.png",
+      "thumb": "/figures/mgd/qualitative_v2.thumb.png",
+      "pdf": "/figures/mgd/qualitative_v2.pdf",
+      "width": 2679,
+      "height": 2478,
+      "bytes": 1576406,
+      "sha256": "97f158f4604f29879eb9ecd11b1909db87a77f957946bb88dad1db9d49abd046"
+    },
+    {
+      "id": "mgd-flip-curve",
+      "group": "mgd",
+      "src": "/figures/mgd/fig_flip_curve.png",
+      "thumb": "/figures/mgd/fig_flip_curve.thumb.png",
+      "pdf": "/figures/mgd/fig_flip_curve.pdf",
+      "width": 2578,
+      "height": 899,
+      "bytes": 262579,
+      "sha256": "10bee01b8f09fa60b4f1a144cd760eb13696a7ba83766ab9922706ce23b9ccd9"
+    }
+  ]
+}

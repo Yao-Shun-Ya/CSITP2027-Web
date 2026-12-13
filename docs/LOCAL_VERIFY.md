@@ -1,0 +1,117 @@
+# 本地验证清单
+
+> 本地**不挂 pm2**。这里只验证构建产物与运行行为；pm2 与 Caddy 配置见 `docs/DEPLOY.md`。
+
+---
+
+## 一、一次性准备
+
+```powershell
+cd D:\CSITP2027\09_Web
+
+# 装包（本机需要走 17890 代理）
+$env:HTTPS_PROXY='http://127.0.0.1:17890'; $env:HTTP_PROXY=$env:HTTPS_PROXY
+pnpm install
+Remove-Item Env:HTTPS_PROXY, Env:HTTP_PROXY
+
+# 环境变量
+Copy-Item .env.example .env.local
+# 然后编辑 .env.local，至少填 SESSION_SECRET / ADMIN_PASSWORD / IP_SALT / NEXT_PUBLIC_SITE_URL
+# 生成密钥：node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+
+# 数据库
+pnpm db:migrate
+```
+
+预期：迁移输出 `Applied migrations: 0001_content, 0002_guestbook, 0003_analytics`；再跑一次输出 `No pending migrations.`。
+
+---
+
+## 二、静态关
+
+```powershell
+pnpm verify
+```
+
+`verify` = `typecheck && lint && test && check:boot && check:content && check:claims && assets:check`，七项全绿才算过。逐项含义：
+
+| 命令 | 拦什么 |
+|---|---|
+| `typecheck` | 类型错误（含 `noUncheckedIndexedAccess`） |
+| `lint` | 裸色值、`framer-motion`、`dangerouslySetInnerHTML`、未用变量；`--max-warnings 0` |
+| `test` | 数据层 38 个测试（迁移/会话/鉴权/限流/仓储/在线） |
+| `check:boot` | **启动链**：根布局是否 import `globals.css`、`globals.css` 是否消费 Tailwind 4、构建产物里是否有含 token 的 CSS。漏了全局样式时页面仍返回 200，只有这一项能拦住 |
+| `check:content` | content JSON 的 zod 校验、MDX frontmatter、素材存在性、claim 引用完整性 |
+| `check:claims` | **裸数字字面量**与 19 条禁写词，命中即失败 |
+| `assets:check` | 素材 SHA-256 与 manifest 一致、CSV 表头与声明列匹配、影像三层 stem 对齐 |
+
+> ⚠️ **样式没生效的症状**：`npm run dev` 后页面能看到文字，但布局全丢——导航竖排、卡片没圆角没阴影、图片按原始尺寸撑开。这不是"没渲染"，是全局 CSS 没被引入。先跑 `pnpm check:boot` 定位。
+
+---
+
+## 三、动态关
+
+```powershell
+pnpm dev     # http://localhost:3000
+```
+
+逐页过一遍。**重点验交互**：
+
+| 页面 | 要验的行为 |
+|---|---|
+| `/` | Hero 文字先绘、WebGL 不阻塞首屏；「分母透视」五个刻度悬停显示口径与禁止用法 |
+| `/reversals` | **四个滑块/开关拖动时不掉帧**（`useMotionValue`，零 React 重渲染）；R1 方格网格随滑块点亮且颜色只有少数几种；R2 阈值竖线移动；R3 双面板游标同步；R4 切换时双环跳变 |
+| `/figures` | 22 张图分组筛选、搜索、图/数据视图切换、灯箱放大、PNG/PDF 下载 |
+| `/artifacts` | DOI 一键复制、包结构树逐层展开、三个 PDF 可下载 |
+| `/verify` | 拖文件算 SHA-256 并逐行打勾；「用示例清单试跑」可跑通；标注区分「源文件哈希」与「落地文件哈希」 |
+| `/pulse` | SSE 在线数实时；断开后显示「实时连接不可用」+ 重试按钮；数据库未初始化时降级为空态 |
+| `/guestbook` | 提交后进入待审核；连续 6 次提交第 6 次应被限流提示；表情回应乐观更新 |
+| `/research/a-line` `/research/b-line` | B 线影像三层叠加对比器的图层滑块与三态切换 |
+| `/compliance` | 19 条禁写清单表格完整 |
+| `/admin` | 未登录跳 `/login`；登录后四个后台页可用；内容发布/归档/版本回溯；留言审核；看板出数 |
+
+**还要验**：
+- 亮/暗主题切换（右上角），全站无色块错乱
+- 系统开启「减少动态效果」后动效退化、Canvas 停帧
+- 浏览器控制台无报错
+
+---
+
+## 四、生产关
+
+```powershell
+pnpm build
+pnpm start    # http://localhost:3000
+```
+
+预期 `build` 输出 24 个路由全部编译通过。生产模式下额外检查：
+
+- `/sitemap.xml`、`/robots.txt`、`/manifest.webmanifest` 可访问
+- `/api/og?title=测试` 返回 1200×630 图片
+- `/api/health` 返回 200 与 `{"status":"ok","db":"ok",...}`
+- 页面源码里 JSON-LD 存在且合法（`ScholarlyArticle` **不含** `datePublished`/DOI/期刊名）
+- Server Actions 正常（留言提交、表情回应、后台操作）
+
+---
+
+## 五、已知降级与限制
+
+| 项 | 说明 |
+|---|---|
+| 中文字体 | 当前用 `next/font/google` 在**构建期**下载 Noto Sans/Serif SC。服务器若不能访问 Google Fonts，构建会失败；此时把 `app/fonts/index.ts` 改为返回空字符串，依赖 `globals.css` 里的系统回退链（`PingFang SC` / `Microsoft YaHei`）。子集化脚本 `pnpm fonts:subset` 需要 `pip install fonttools brotli` |
+| 站点图标 | `public/icons/` 未生成 PNG，因此 `manifest.webmanifest` 的 `icons` 为空数组、`layout.tsx` 不设 `icons`。需要图标时自行放入 `public/icons/` 并更新 `app/manifest.ts` |
+| 影像哈希 | `public/data/manifest.json` 里影像的 SHA-256 记录的是**落地文件**（JPG 被重编码），与源文件哈希不同；图表与 CSV 的哈希等于源文件哈希。`/verify` 页已区分标注 |
+| 团队仓库链接 | `Xian-Er-Yi-Jian-Web` 的仓库地址未核实，`site.json` 里 `href` 为 `null`，页面不渲染链接 |
+| 数据库未初始化 | `/pulse`、`/guestbook`、后台各页都会降级为空态而非 500 |
+
+---
+
+## 六、上传服务器前的检查
+
+```powershell
+pnpm verify          # 六项全绿
+pnpm build           # 24 路由编译通过
+git status           # 确认没有把 .env.local / *.db 带进提交
+```
+
+然后按 `docs/DEPLOY.md` 第四节首次部署。
