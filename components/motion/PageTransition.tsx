@@ -33,12 +33,19 @@ export function PageTransition({ children, className }: PageTransitionProps): Re
 
   if (reduced) {
     // 降级：完全不动，直接交给浏览器排版。
-    return <div className={className}>{children}</div>;
+    // data-motion-page 让 globals.css 的 reduced-motion 兜底也能清掉 SSR 写进来的
+    // filter:brightness(0.86) / scale(0.996) 内联样式（motion 不会替我们移除它们）。
+    return (
+      <div data-motion-page="" className={className}>
+        {children}
+      </div>
+    );
   }
 
   return (
     <motion.div
       key={pathname}
+      data-motion-page=""
       className={className}
       initial={{ filter: 'brightness(0.86)', scale: 0.996 }}
       animate={{ filter: 'brightness(1)', scale: 1 }}

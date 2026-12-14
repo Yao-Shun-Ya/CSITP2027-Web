@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Section } from '@/components/layout/Section';
 import { getSite, getTeam } from '@/lib/content';
+import { OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/components/dossier';
 import { getFolioByHref } from '@/lib/folio';
 import type { Locale } from '@/lib/i18n/config';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getServerDictionary();
+  const [t, locale] = await Promise.all([getServerDictionary(), getLocale()]);
   const title = t['team.title'];
   const description = t['team.subtitle'];
 
@@ -17,10 +18,13 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     alternates: { canonical: '/team' },
     openGraph: {
+      type: 'website',
+      locale: OG_LOCALE[locale],
+      siteName: OG_SITE_NAME[locale],
+      url: '/team',
       title,
       description,
-      url: '/team',
-      images: [`/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(description)}&kicker=Team`],
+      images: [ogImagePath({ title, subtitle: description, kicker: 'Team', locale })],
     },
     twitter: { card: 'summary_large_image', title, description },
   };

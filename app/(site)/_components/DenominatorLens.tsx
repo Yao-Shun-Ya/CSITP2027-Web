@@ -129,7 +129,6 @@ export function DenominatorLens({ entries, labels, className }: DenominatorLensP
                 }}
                 className={cn(
                   'flex w-full flex-col gap-1 py-3 text-left transition-colors duration-fast sm:flex-row sm:items-baseline sm:gap-4',
-                  'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
                   '[@media(pointer:coarse)]:min-h-11',
                   selected ? 'text-fg' : 'text-fg-muted hover:text-fg',
                 )}

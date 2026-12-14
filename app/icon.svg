@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!--
+    站点图标：十字游标（测量系统）× 靶心圆环（影像视野）× 朱砂印（裁决）。
+    与 components/art/LogoMark 同一母题，缩到 16px 仍读得出「准星 + 红印」。
+    色值取暗色主题：底 #050a14、纸白 #e6edf7、准星青 #22d3ee、朱砂 #b3261e。
+  -->
+  <rect width="64" height="64" rx="13" fill="#050a14"/>
+  <g fill="none" stroke-linecap="round">
+    <circle cx="32" cy="32" r="19" stroke="#e6edf7" stroke-width="3" opacity="0.92"/>
+    <path d="M32 5v7M32 52v7M5 32h7M52 32h7" stroke="#22d3ee" stroke-width="3"/>
+  </g>
+  <rect x="21" y="21" width="22" height="22" rx="3" fill="#b3261e"/>
+  <g fill="none" stroke="#f3f5f7" stroke-width="3" stroke-linecap="round">
+    <path d="M32 25.5v13M25.5 32h13"/>
+  </g>
+  <circle cx="32" cy="32" r="2" fill="#22d3ee"/>
+</svg>

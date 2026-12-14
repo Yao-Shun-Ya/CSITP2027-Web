@@ -128,7 +128,7 @@ B 线把分割指标与临床分级正确性解耦。做法是受控误差注入
 
 **第一，选择性信任框架未通过验证。** 在 {{claim:selective.risk_budget_pct}} 风险预算下覆盖率最高仅 {{claim:selective.coverage_at_5pct_risk_max_pct}}；复合风险信号对 finding-level 误差排序改变甚微，AUROC 相对 confidence 的增益落在 {{claim:selective.composite_auroc_gain_max}} 以内。框架不可用。
 
-**第二，MGD 预注册判据的裁决是 H0 不被拒绝。** 而且 QWK 增益只在 UNet 上显著（{{claim:prereg.unet_qwk_gain}}，p = {{claim:prereg.unet_qwk_p}}），对 SegResNet（{{claim:prereg.segresnet_qwk_gain}}，p = {{claim:prereg.segresnet_qwk_p}}）与 AttentionUNet（{{claim:prereg.attentionunet_qwk_gain}}，p = {{claim:prereg.attentionunet_qwk_p}}）没有差异，因此不能宣称该干预在所有架构上都带来 QWK 提升。
+**第二，MGD 预注册判据的裁决是 H0 不被拒绝。** 而且 QWK 增益只在 UNet 上显著（{{claim:prereg.unet_qwk_gain}}，p = {{claim:prereg.unet_qwk_p}}），对 SegResNet（{{claim:prereg.segresnet_qwk_gain}}，p = {{claim:prereg.segresnet_qwk_p}}）与 AttentionUNet（{{claim:prereg.attentionunet_qwk_gain}}，p = {{claim:prereg.attentionunet_qwk_p}}）未检测到显著增益，因此不能宣称该干预在所有架构上都带来 QWK 提升。
 
 阴性结果之所以重要，是因为它把边界画了出来。单标量通道的 QWK 上限只有 {{claim:mgd.qwk_ceiling_image}}（图像级）与 {{claim:mgd.qwk_ceiling_patient}}（患者级），而人-人一致性天花板约为 {{claim:mgd.human_ceiling}}。跨 run 的 Spearman 相关也支持这个结论：Dice 与决策 QWK 的相关性只有 {{claim:mgd.spearman_dice}}，是候选指标里最弱的；dropout-ratio error 为 {{claim:mgd.spearman_dropout_error}}，ASSD 为 {{claim:mgd.spearman_assd}}，clDice 为 {{claim:mgd.spearman_cldice}}。
 
@@ -142,7 +142,7 @@ B 线把分割指标与临床分级正确性解耦。做法是受控误差注入
 
 **软件工件。** cxr-selective-trust {{claim:release.cxr_version}} 以 {{claim:release.cxr_license}} 许可归档于 Zenodo，版本 DOI {{claim:doi.zenodo_version}}、概念 DOI {{claim:doi.zenodo_concept}}，体积 {{claim:artifact.cxr_zenodo_mb}}。SHA256SUMS 清单 {{claim:artifact.cxr_sha256_matched}}。仓库 {{claim:artifact.cxr_commits}} 次提交、{{claim:artifact.cxr_controlled_files}} 个受控文件；`pytest audit/tests` 实测 {{claim:artifact.cxr_pytest_passed}}；断言级通过合计 {{claim:artifact.cxr_assertions_total}}；CI 运行 {{claim:artifact.cxr_ci_runs}}，最近 {{claim:artifact.cxr_ci_recent_success}} 成功。
 
-**第二工程。** MGD_Project {{claim:release.mgd_version}}，{{claim:release.mgd_license}} 许可，测试 {{claim:artifact.mgd_tests_passed}}、跳过 {{claim:artifact.mgd_tests_skipped}}、收集 {{claim:artifact.mgd_tests_collected}}；质量门禁 {{claim:artifact.mgd_quality_gates}}，审计实测 {{claim:artifact.mgd_quality_checks}}。这些测试是单元测试，不含端到端临床验证。
+**第二工程。** MGD_Project {{claim:release.mgd_version}}，{{claim:release.mgd_license}} 许可，测试（2026-11-30 审计快照）{{claim:artifact.mgd_tests_passed}}、{{claim:artifact.mgd_tests_skipped}}、{{claim:artifact.mgd_tests_collected}}（原始记录与 541+3 相差 1，待复核）；质量门禁 {{claim:artifact.mgd_quality_gates}}，审计实测 {{claim:artifact.mgd_quality_checks}}。这些测试是单元测试，不含端到端临床验证。
 
 **验证方法。** 任何人可以：①从 Zenodo 取归档并逐文件核对 SHA-256；②用仓库内 CSV 复算患者级划分（{{claim:mgd.split_images}}、{{claim:mgd.split_patients}}）；③用 `artifact_census.csv` 复算分母普查结论（{{claim:bench.census_uniform}}、{{claim:bench.census_non_uniform}}）；④在本站的验证器里直接算文件哈希并与清单比对。
 

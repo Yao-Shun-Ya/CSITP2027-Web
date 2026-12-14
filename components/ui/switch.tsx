@@ -13,7 +13,6 @@ export function SwitchRoot({ className, ...props }: SwitchProps): ReactNode {
         'peer inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-line bg-surface-3',
         'transition-colors duration-fast ease-out',
         'data-[state=checked]:border-brand data-[state=checked]:bg-brand',
-        'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-bg focus-visible:outline-none',
         'disabled:cursor-not-allowed disabled:opacity-50',
         className,
       )}

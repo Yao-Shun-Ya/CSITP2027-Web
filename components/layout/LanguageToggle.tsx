@@ -34,7 +34,6 @@ export function LanguageToggle({ className, label }: LanguageToggleProps): React
       className={cn(
         'inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-surface-2 px-2.5 text-fg-muted',
         'transition-colors duration-fast ease-out hover:bg-surface-3 hover:text-fg',
-        'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
         className,
       )}
     >

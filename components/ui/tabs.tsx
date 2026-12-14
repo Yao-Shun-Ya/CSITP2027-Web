@@ -74,7 +74,6 @@ export function TabsTrigger({ className, children, value, ...props }: TabsTrigge
         'relative inline-flex items-center justify-center rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap',
         'text-fg-muted transition-colors duration-fast ease-out',
         'hover:text-fg data-[state=active]:text-fg',
-        'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
         'disabled:pointer-events-none disabled:opacity-50',
         className,
       )}
@@ -99,10 +98,7 @@ export type TabsContentProps = ComponentProps<typeof TabsPrimitive.Content>;
 
 export function TabsContent({ className, ...props }: TabsContentProps): ReactNode {
   return (
-    <TabsPrimitive.Content
-      className={cn('focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none', className)}
-      {...props}
-    />
+    <TabsPrimitive.Content className={className} {...props} />
   );
 }
 TabsContent.displayName = 'TabsContent';

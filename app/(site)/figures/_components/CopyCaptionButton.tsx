@@ -10,6 +10,11 @@ export interface CopyCaptionButtonProps {
   label: string;
   copiedLabel: string;
   failedLabel: string;
+  /**
+   * 可访问名。页面上有 22 个「复制图注」按钮，只写 label 读屏列表里无法区分；
+   * 调用方传带图标题的名字（如「复制图注：图 01 …」），可见文案仍保持 label。
+   */
+  ariaLabel?: string;
   className?: string;
 }
 
@@ -47,6 +52,7 @@ export function CopyCaptionButton({
   label,
   copiedLabel,
   failedLabel,
+  ariaLabel,
   className,
 }: CopyCaptionButtonProps): ReactNode {
   const [status, setStatus] = useState<Status>('idle');
@@ -95,11 +101,11 @@ export function CopyCaptionButton({
         onClick={() => {
           void handleCopy();
         }}
-        aria-label={label}
+        aria-label={ariaLabel ?? label}
         className={cn(
           'inline-flex items-center gap-1.5 rounded-sm border border-line px-2 py-1 text-xs text-fg-muted',
           'transition-colors duration-fast ease-out hover:border-line-strong hover:text-fg',
-          'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
+          '[@media(pointer:coarse)]:min-h-11',
           status === 'copied' && 'border-ok text-ok',
           status === 'failed' && 'border-danger text-danger',
           className,

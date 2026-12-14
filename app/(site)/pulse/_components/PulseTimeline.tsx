@@ -1,10 +1,11 @@
 'use client';
 
 import { useRef, useState, type ReactNode } from 'react';
-import { motion, useScroll, useSpring, useTransform } from 'motion/react';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/components/ui/cn';
+import { useI18n } from '@/lib/i18n/provider';
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -58,9 +59,20 @@ export function PulseTimeline({
   const fillScale = useTransform(fill, [0, 1], [0, 1]);
 
   const [expanded, setExpanded] = useState<string | null>(null);
+  // 降级：入场位移与展开动画都直接落到终态（SSR 残留由 globals.css 的 data-motion-pulse 兜底）。
+  const reduced = useReducedMotion() === true;
+  const { locale } = useI18n();
+  /** 按钮的可访问名要带上条目标题：页面上同时存在多个「展开」，读屏列表里才能区分。 */
+  const withTitle = (label: string, title: string): string =>
+    locale === 'en' ? `${label}: ${title}` : `${label}：${title}`;
 
   return (
-    <ol ref={containerRef} aria-label={ariaLabel} className="relative flex flex-col gap-8 pl-8">
+    <ol
+      ref={containerRef}
+      data-motion-pulse=""
+      aria-label={ariaLabel}
+      className="relative flex flex-col gap-8 pl-8"
+    >
       {/* 轴线：底轨常驻，填充随滚动推进 */}
       <span aria-hidden="true" className="absolute top-2 bottom-2 left-2 w-px bg-line" />
       <motion.span
@@ -76,10 +88,10 @@ export function PulseTimeline({
         return (
           <motion.li
             key={event.id}
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={reduced ? false : { opacity: 0, x: 24 }}
+            whileInView={reduced ? undefined : { opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-10% 0px' }}
-            transition={{ duration: 0.45, ease: EASE, delay: Math.min(index, 6) * 0.05 }}
+            transition={reduced ? { duration: 0 } : { duration: 0.45, ease: EASE, delay: Math.min(index, 6) * 0.05 }}
             className="relative flex flex-col gap-2"
           >
             <span
@@ -89,7 +101,7 @@ export function PulseTimeline({
             />
 
             <div className="flex flex-wrap items-baseline gap-3">
-              <span className="font-mono text-xs text-fg-subtle tabular">{event.at}</span>
+              <span className="font-mono text-xs whitespace-nowrap text-fg-subtle tabular">{event.at}</span>
               <Badge variant={tone === 'brand' ? 'brand' : tone === 'accent' ? 'accent' : tone === 'ok' ? 'ok' : tone === 'warn' ? 'warn' : 'danger'}>
                 {event.tone === undefined ? eventLabel : toneLabels[tone]}
               </Badge>
@@ -105,9 +117,10 @@ export function PulseTimeline({
                     setExpanded(isOpen ? null : event.id);
                   }}
                   aria-expanded={isOpen}
+                  aria-label={withTitle(isOpen ? collapseLabel : expandLabel, event.title)}
                   className={cn(
                     'flex w-fit items-center gap-1.5 text-sm text-fg-muted transition-colors duration-fast hover:text-fg',
-                    'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
+                    '[@media(pointer:coarse)]:min-h-11',
                   )}
                 >
                   {isOpen ? collapseLabel : expandLabel}
@@ -119,9 +132,9 @@ export function PulseTimeline({
 
                 {isOpen ? (
                   <motion.p
-                    initial={{ opacity: 0, height: 0 }}
+                    initial={reduced ? false : { opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
-                    transition={{ duration: 0.3, ease: EASE }}
+                    transition={reduced ? { duration: 0 } : { duration: 0.3, ease: EASE }}
                     className="overflow-hidden text-sm leading-relaxed text-fg-muted"
                   >
                     {event.detail}

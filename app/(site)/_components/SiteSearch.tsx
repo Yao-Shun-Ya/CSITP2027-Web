@@ -96,7 +96,7 @@ export function SiteSearch({ items, labels }: SiteSearchProps): ReactNode {
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="flex items-baseline gap-3 py-3 transition-colors duration-fast hover:text-brand focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none"
+                className="flex items-baseline gap-3 py-3 transition-colors duration-fast hover:text-brand"
               >
                 <span className="label-num shrink-0 text-fg-subtle">{item.no}</span>
                 <span className="flex min-w-0 flex-col gap-0.5">

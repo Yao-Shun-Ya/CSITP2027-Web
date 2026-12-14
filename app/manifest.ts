@@ -20,7 +20,7 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: '#050a14',
     background_color: '#050a14',
     lang: 'zh-CN',
-    // public/icons/ 下没有 PNG：留空数组，避免浏览器请求不存在的图标而拿到 404。
-    icons: [],
+    // 站点图标：app/icon.svg（朱砂印 + 靶心圆环 + 十字游标），Next 会自动注入 <link rel="icon">。
+    icons: [{ src: '/icon.svg', type: 'image/svg+xml', sizes: 'any' }],
   };
 }

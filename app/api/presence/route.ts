@@ -1,6 +1,6 @@
 import { PRESENCE_ACTIVE_WINDOW_MS, SSE_MAX_CONNECTIONS } from '@/lib/shared/constants';
 import { consumeToken } from '@/lib/server/rate-limit';
-import { getClientIp, getRequestMeta, hashIp } from '@/lib/server/request';
+import { getClientIp, getRequestMeta, hashIp, readJsonBody } from '@/lib/server/request';
 import {
   countActive,
   listActive,
@@ -14,6 +14,11 @@ const PUSH_INTERVAL_MS = 3000;
 const RECENT_LIMIT = 8;
 const MAX_SESSION_ID_LENGTH = 64;
 const MAX_PATH_LENGTH = 200;
+/**
+ * 心跳合法 payload 只有 sessionId + path（合计几百字节）；8 KB 留足余量，
+ * 超限直接 413，不再把任意大小的 body 读进内存（E-9）。
+ */
+const MAX_BODY_BYTES = 8 * 1024;
 /** 与 SSE_MAX_CONNECTIONS 解耦：连接上限是「允许多少条 SSE」，列表上限只决定一帧里最多列多少行。 */
 const PRESENCE_LIST_LIMIT = 50;
 
@@ -285,7 +290,15 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   try {
-    const body: unknown = await request.json();
+    // 限流之后再读 body；先按 Content-Length 预检、再流式限读，超限返回 413（E-9）。
+    const parsedBody = await readJsonBody(request, MAX_BODY_BYTES);
+    if (!parsedBody.ok) {
+      return parsedBody.reason === 'too_large'
+        ? new Response(null, { status: 413, headers: { 'Cache-Control': 'no-store' } })
+        : new Response(null, { status: 400 });
+    }
+
+    const body: unknown = parsedBody.body;
     if (typeof body !== 'object' || body === null) {
       return new Response(null, { status: 400 });
     }

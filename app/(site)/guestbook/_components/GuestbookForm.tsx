@@ -8,7 +8,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { GUESTBOOK_AFFILIATION_MAX, GUESTBOOK_MESSAGE_MAX, GUESTBOOK_NAME_MAX } from '@/lib/shared/constants';
-import { GUESTBOOK_INITIAL_STATE, submitGuestbook, type GuestbookFormState } from '@/app/actions/public/guestbook';
+import { submitGuestbook } from '@/app/actions/public/guestbook';
+import { GUESTBOOK_INITIAL_STATE, type GuestbookFormState } from '@/app/actions/public/guestbook-state';
 
 type FieldName = 'displayName' | 'affiliation' | 'message';
 type FieldErrors = Partial<Record<FieldName, string>>;
@@ -127,6 +128,10 @@ function GuestbookFields({
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
+    // 提交中按钮用 aria-disabled（保持可聚焦），这里再守一道，防止回车/连点重复提交。
+    if (pending) {
+      return;
+    }
     const data = new FormData(event.currentTarget);
     const next = validate(data);
 
@@ -158,7 +163,7 @@ function GuestbookFields({
         : `${countText} · ${fill(labels.counterRemaining, { remaining })}`;
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
+    <form onSubmit={handleSubmit} aria-busy={pending || undefined} className="flex flex-col gap-5" noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <Label htmlFor={FIELD_ID.displayName}>
@@ -258,7 +263,13 @@ function GuestbookFields({
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" variant="primary" disabled={pending}>
+        {/*
+         * 不用原生 disabled：焦点在按钮上时一旦 disabled，浏览器会把焦点丢到 BODY，
+         * 提交结束（尤其服务端报错）后下一次 Tab 会直接跳过整个表单。
+         * aria-disabled + aria-busy 保留可聚焦语义，点击/回车由 aria-disabled:pointer-events-none
+         * 与 handleSubmit 里的 pending 守卫拦住。
+         */}
+        <Button type="submit" variant="primary" aria-disabled={pending || undefined} aria-busy={pending || undefined}>
           {pending ? (
             <>
               <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
@@ -314,11 +325,15 @@ export function GuestbookForm({ labels }: GuestbookFormProps): ReactNode {
   const formError = failed ? (state.retryAfterSeconds === undefined ? labels.errorGeneric : labels.errorRateLimited) : null;
 
   useEffect(() => {
-    if (success) {
-      // 播报之外再把焦点送到状态区：只靠 live region 时，键盘用户的焦点会停在已消失的提交按钮上。
+    if (state.status === 'success' || state.status === 'error') {
+      /*
+       * 播报之外再把焦点送到状态区（成功/失败都送）：
+       * - 成功时焦点不能停在已消失/重置的提交按钮上；
+       * - 失败时状态区在表单之前，下一次 Tab 会从第一个字段重新开始，而不是跳到表单之后。
+       */
       statusRef.current?.focus();
     }
-  }, [success]);
+  }, [state]);
 
   return (
     <Card>
@@ -328,7 +343,7 @@ export function GuestbookForm({ labels }: GuestbookFormProps): ReactNode {
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {/* live region 常驻：内容后到时才播报，不能等到有消息了才挂上去。 */}
-        <div ref={statusRef} tabIndex={-1} className="flex flex-col gap-1 focus-visible:outline-none">
+        <div ref={statusRef} tabIndex={-1} className="flex flex-col gap-1">
           <p role="status" aria-live="polite" className="text-sm">
             {success ? (
               <span className="flex items-center gap-1.5 text-ok">

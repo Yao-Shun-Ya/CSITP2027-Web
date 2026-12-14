@@ -43,7 +43,6 @@ export function PathFinder({ question, groups, className }: PathFinderProps): Re
                 }}
                 className={cn(
                   'pressable border-beam rounded-md border px-3 py-2 text-sm transition-colors duration-fast',
-                  'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
                   '[@media(pointer:coarse)]:min-h-11',
                   selected
                     ? 'border-brand bg-brand-soft text-brand shadow-[0_0_20px_-8px_var(--brand)]'

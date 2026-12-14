@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { motion, useReducedMotion, type Variants } from 'motion/react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { cn } from '@/components/ui/cn';
@@ -79,6 +79,7 @@ export function Waterfall({
 
   return (
     <motion.ol
+      data-motion-waterfall=""
       aria-label={description}
       className={cn('flex flex-col gap-2', className)}
       variants={reduced ? undefined : LIST}
@@ -113,10 +114,12 @@ export function Waterfall({
             <div className="relative h-2 w-full overflow-hidden rounded-full bg-surface-3">
               <motion.span
                 aria-hidden="true"
+                data-motion-bar=""
                 className="absolute inset-y-0 left-0 origin-left rounded-full bg-brand"
+                style={{ '--wf-ratio': ratio } as CSSProperties}
                 initial={reduced ? false : { scaleX: 0 }}
                 animate={{ scaleX: ratio }}
-                transition={{ duration: 0.6, ease: EASE }}
+                transition={reduced ? { duration: 0 } : { duration: 0.6, ease: EASE }}
               />
             </div>
             {step.note === undefined ? null : (

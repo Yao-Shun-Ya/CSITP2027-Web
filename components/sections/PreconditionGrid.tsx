@@ -72,7 +72,6 @@ export function PreconditionGrid({ items, onSelect, className }: PreconditionGri
                   'surface-card spotlight flex w-full items-start gap-3 p-5 text-left',
                   'transition-[transform,box-shadow,border-color] duration-base ease-out',
                   'hover:-translate-y-0.5 hover:border-line-strong hover:shadow-raised',
-                  'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
                 )}
               >
                 {body}

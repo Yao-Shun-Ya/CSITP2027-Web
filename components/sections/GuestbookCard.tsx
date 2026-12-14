@@ -118,7 +118,6 @@ export function GuestbookCard({
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface-2 px-2 py-1 text-xs text-fg-muted',
                 'transition-colors duration-fast ease-out hover:border-line-strong hover:text-fg',
-                'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
               )}
             >
               <span aria-hidden="true">{REACTION_EMOJI[emoji]}</span>

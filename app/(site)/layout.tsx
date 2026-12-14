@@ -57,7 +57,14 @@ export default async function SiteLayout({
       <main id="main-content" className="flex-1 pt-16 pb-20 lg:pb-0">
         <PageTransition>{children}</PageTransition>
       </main>
-      <SiteFooter site={footerSite} folios={folios} disclaimer={t['footer.disclaimer']} />
+      {/* 移动端底栏（SealRail）固定高 95px，且不占文档流：给页脚留出 6rem 安全区（V-10）。
+          lg 起底栏换成右侧竖排，不再需要这段留白。 */}
+      <SiteFooter
+        site={footerSite}
+        folios={folios}
+        disclaimer={t['footer.disclaimer']}
+        className="pb-[calc(6rem_+_env(safe-area-inset-bottom))] lg:pb-0"
+      />
     </div>
   );
 }

@@ -24,8 +24,8 @@
         "en": "MGD_Project test-tree measurement (historical value)"
       },
       "description": {
-        "zh": "当日实测记录为 535 项；该数字是带日期的历史值，当前树收集 543 例，对外一律以当前值为准并注明日期。",
-        "en": "The measurement recorded on that day was 535; this is a dated historical value, the current tree collects 543 cases, and the current figure with its date is the only one used externally."
+        "zh": "当日实测记录为 535 项；该数字是带日期的历史值。2026-11-30 审计快照为 541 项通过、3 项跳过（原始记录写作 543 例，与 541+3 相差 1，待复核）；公开仓库 2026-12-06 的 README 为 686 collected，与快照口径不同。对外一律注明日期与口径。",
+        "en": "The measurement recorded on that day was 535; this is a dated historical value. The 2026-11-30 audit snapshot records 541 passed and 3 skipped (the original record lists 543, one short of 541+3, pending review); the public repository README (2026-12-06) reports 686 collected, a different snapshot. Always state the date and scope externally."
       },
       "status": "done",
       "category": "research",

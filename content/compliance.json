@@ -64,7 +64,7 @@
         "zh": "B 线的训练干预在训练前声明了三条判据。margin-hinge 组实测 ΔQWK 为 +0.012（CI [−0.009, +0.032]），flip 率仅下降 1.4 pp，Dice 变化 −0.0019。据此裁决为 C1 未通过、C2 通过、C3 未通过，结论是 H0 不被拒绝。此外 QWK 增益只在 UNet 上显著，对 SegResNet 与 AttentionUNet 未检测到显著增益，因此不得宣称该干预在所有架构上都带来 QWK 提升。",
         "en": "The line-B training intervention declared three criteria before training. The margin-hinge arm measured a delta QWK of +0.012 (CI [-0.009, +0.032]), a flip-rate drop of only 1.4 pp and a Dice change of -0.0019. The verdict is therefore C1 not met, C2 met, C3 not met, and the conclusion is that H0 is not rejected. Moreover the QWK gain is significant only on UNet and detects no significant gain on SegResNet or AttentionUNet, so it must not be claimed that QWK leads across the board."
       },
-      "basis": "mgd §5.11；eval_dal.py 预注册阈值"
+      "basis": "mgd §5.11；tools/eval_dal.py 预注册阈值（尚未入库，暂不可公开核对；公开仓库未包含 tools/，需补入公开树后才能由第三方核对）"
     },
     {
       "id": "scope.reversal_validation",
@@ -155,7 +155,7 @@
         "zh": "只有 MGD 篇做了判据层面的预注册，即训练前在代码中硬编码三条判据阈值；这没有第三方登记。主论文为非预注册的描述性分析，四个反转是带预先声明规则的描述性分析，不是预注册的假设检验。",
         "en": "Only the MGD paper performs criterion-level pre-registration, namely hard-coding three criterion thresholds in code before training; there is no third-party registry entry. The main paper is a non-pre-registered descriptive analysis: the four reversals are descriptive analyses with pre-declared rules, not pre-registered hypothesis tests."
       },
-      "basis": "resolve Limitations 第 18 条；eval_dal.py"
+      "basis": "resolve Limitations 第 18 条；tools/eval_dal.py（尚未入库，暂不可公开核对；公开仓库未包含 tools/，需补入公开树后才能由第三方核对）"
     },
     {
       "id": "scope.hardware",
@@ -254,12 +254,12 @@
         "en": "535 tests passed (without stating a date)"
       },
       "reason": {
-        "zh": "当前树收集 543 例",
-        "en": "The current tree collects 543 cases"
+        "zh": "2026-11-30 审计快照为 541 项通过、3 项跳过（合计 544 项；原始记录 543 例与其相差 1，待复核）；公开仓库 2026-12-06 的 README 为 686 collected，与快照口径不同",
+        "en": "The 2026-11-30 audit snapshot records 541 passed and 3 skipped (544 in total; the original record lists 543, one short, pending review); the public repository README (2026-12-06) reports 686 collected, a different snapshot"
       },
       "replacement": {
-        "zh": "2026-11-20 为 535 项；当前树 543 例",
-        "en": "535 tests as of 2026-11-20; the current tree collects 543 cases"
+        "zh": "2026-11-20 为 535 项；2026-11-30 快照为 541 项通过、3 项跳过（原记录 543 例相差 1，待复核）；公开仓库 2026-12-06 的 README 为 686 collected",
+        "en": "535 tests as of 2026-11-20; the 2026-11-30 snapshot records 541 passed and 3 skipped (543 in the original record, one short, pending review); the public repository README (2026-12-06) reports 686 collected"
       }
     },
     {

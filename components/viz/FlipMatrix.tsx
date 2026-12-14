@@ -60,7 +60,6 @@ export function FlipMatrix({ items, activeIndex, onSelect, className }: FlipMatr
                 className={cn(
                   'relative flex w-full items-start gap-3 rounded-md px-3 py-2.5 text-left',
                   'transition-colors duration-fast ease-out',
-                  'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
                   selected ? 'text-fg' : 'text-fg-muted hover:bg-surface-2 hover:text-fg',
                 )}
               >

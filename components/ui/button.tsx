@@ -10,8 +10,10 @@ export const buttonVariants = cva(
     'group relative inline-flex shrink-0 items-center justify-center gap-2 overflow-hidden rounded-md',
     'font-medium whitespace-nowrap select-none',
     'pressable magnetic',
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
+    // 焦点样式统一交给 globals.css 的 :focus-visible outline（2px 实色品牌色、外扩 2px）：
+    // outline 由按钮自己绘制，不受外层 ripple 裁切层影响，forced-colors 下也仍可见。
     'disabled:pointer-events-none disabled:opacity-50',
+    'aria-disabled:pointer-events-none aria-disabled:opacity-50',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0',
     // 触屏上保证 44px 的最小触控高度。
     '[@media(pointer:coarse)]:min-h-11',
@@ -140,25 +142,31 @@ export function Button({
   return (
     <span
       ref={host}
-      className="relative inline-flex overflow-hidden rounded-md"
+      className="relative inline-flex rounded-md"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
       <Comp className={classes} {...props} />
-      {ripples.map((ripple) => (
-        <span
-          key={ripple.id}
-          aria-hidden="true"
-          className="ripple-dot"
-          style={{
-            left: `${ripple.x.toFixed(1)}px`,
-            top: `${ripple.y.toFixed(1)}px`,
-            width: `${ripple.size.toFixed(1)}px`,
-            height: `${ripple.size.toFixed(1)}px`,
-          }}
-        />
-      ))}
+      {/*
+       * 装饰性裁切只放在 ripple 层：早前外层的 overflow-hidden 把按钮的 ring / outline
+       * 一起裁掉，主 CTA 聚焦时完全没有可见焦点。外层不再裁切，焦点环就能画到按钮盒外。
+       * ripple 坐标相对 host 计算，层用 inset-0 覆盖同一区域，视觉位置不变。
+       */}
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-md">
+        {ripples.map((ripple) => (
+          <span
+            key={ripple.id}
+            className="ripple-dot"
+            style={{
+              left: `${ripple.x.toFixed(1)}px`,
+              top: `${ripple.y.toFixed(1)}px`,
+              width: `${ripple.size.toFixed(1)}px`,
+              height: `${ripple.size.toFixed(1)}px`,
+            }}
+          />
+        ))}
+      </span>
     </span>
   );
 }

@@ -1,0 +1,50 @@
+---
+title: "Six-model CXR main matrix completed"
+date: 2026-11-25
+summary: "Six open-weight checkpoints completed the main-matrix evaluation on three chest X-ray data layers, with delivered cells and request counts reported in separate columns."
+category: 研究
+lang: en
+status: published
+tags:
+  - line A
+  - call ledger
+  - scope
+---
+
+The main body of the prior work is the main-matrix evaluation of six open-weight checkpoints on three chest X-ray data layers. This post sets out the call-volume accounting in one place, because these numbers are the ones most easily mixed up.
+
+## Three data layers
+
+- NIH ChestX-ray14: {{claim:data.nih_chestxray14_studies}}
+- PadChest (cross-hospital): {{claim:data.padchest_studies}}
+- Open-i (report generation): {{claim:data.openi_studies}}
+
+## Call ledger
+
+{{claim:calls.six_model_matrix}}
+
+{{claim:calls.six_plus_seventh}}
+
+{{claim:calls.delivered_cells}}
+
+{{claim:calls.known_requests_lower_bound}}
+
+These numbers are not the same thing:
+
+- **Delivered unique cells** and the **known request count** must be reported separately. The latter includes budget reruns, quota refusals and stale-provenance reruns; the paper explicitly states that it is a lower bound.
+- **The six-model main matrix** and **six models plus a seventh** are two different scopes. The seventh model, LLaVA-Med, is used for report generation only ({{claim:calls.llava_med_seventh}}) and does not enter the modality-compliance matrix.
+- **The 41-stage coverage census** is yet another accounting basis ({{claim:calls.stage41_census}}) and cannot be listed alongside the delivery accounting without an explanation.
+
+## Cross-modal and geometry controls
+
+Cross-modal replication covers three modalities — brain MRI, retinal OCT and dermoscopy — with {{claim:data.crossmodal_images}} in total. The local arm ran {{claim:calls.crossmodal_local}}, and the frontier open-weight model arm ran {{claim:calls.crossmodal_relay}} through an OpenAI-compatible relay. Cross-modal replication covers only {{claim:model.crossmodal_checkpoints}}, not six.
+
+The geometry control ran {{claim:calls.geometry_sweep}}, over 2 models × 3 client-side long edges × 4 conditions × {{claim:data.geometry_images}}.
+
+## Overview wording
+
+If only a rough figure is needed, one may write "{{claim:calls.overview_approx}} calls". But it may be used only for an overview and must never appear in the same sentence as 326,830 or 351,329.
+
+## Discrimination
+
+The six-model clean macro-AUROC ranges from {{claim:model.clean_macro_auroc_min}} (CheXagent) to {{claim:model.clean_macro_auroc_max}} (MedGemma-4B). A frozen vision tower with a logistic-regression probe can raise the macro-AUROC of the same models to {{claim:probe.medgemma15_auroc}}, {{claim:probe.internvl35_auroc}} and {{claim:probe.qwen3vl_auroc}}, whereas zero-shot prompted readout for the same models reaches only {{claim:probe.medgemma15_prompted}}, {{claim:probe.internvl35_prompted}} and {{claim:probe.qwen3vl_prompted}}. This shows that the label information is in the representation; the loss happens at the prompted-readout stage.

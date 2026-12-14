@@ -195,7 +195,6 @@ export function VernierSlider({
         onKeyDown={onKeyDown}
         className={cn(
           'group relative flex h-11 cursor-ew-resize touch-none items-center select-none',
-          'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
         )}
       >
         {/* 轨道底线 */}

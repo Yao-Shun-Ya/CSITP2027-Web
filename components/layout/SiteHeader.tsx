@@ -59,7 +59,7 @@ export function SiteHeader({
   githubLabel,
   brandLabel = 'CSITP2027',
 }: SiteHeaderProps): ReactNode {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const pathname = usePathname();
   const scrolled = useSyncExternalStore(subscribeScroll, getScrolledSnapshot, getScrolledServerSnapshot);
 
@@ -75,7 +75,7 @@ export function SiteHeader({
       <div className="mx-auto flex h-16 w-full max-w-[96rem] items-center gap-6 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2.5 rounded-md focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none"
+          className="flex shrink-0 items-center gap-2.5 rounded-md"
         >
           <LogoMark className="size-7 text-brand" />
           <span className="label-num font-semibold text-fg">{brandLabel}</span>
@@ -93,7 +93,6 @@ export function SiteHeader({
                     className={cn(
                       'tick-hover group relative inline-flex h-9 items-center text-sm whitespace-nowrap',
                       'transition-colors duration-fast ease-out',
-                      'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
                       active ? 'text-fg' : 'text-fg-muted hover:text-brand',
                     )}
                   >
@@ -114,7 +113,6 @@ export function SiteHeader({
               className={cn(
                 'pressable inline-flex h-9 cursor-pointer list-none items-center gap-1.5 rounded-md border border-line px-2.5 text-fg-muted',
                 'transition-colors duration-fast ease-out hover:border-line-strong hover:text-fg',
-                'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
                 '[&::-webkit-details-marker]:hidden',
                 '[@media(pointer:coarse)]:min-h-11',
               )}
@@ -132,11 +130,15 @@ export function SiteHeader({
             href={githubHref}
             target="_blank"
             rel="noreferrer noopener"
-            aria-label={githubLabel ?? t('a11y.externalLink')}
+            aria-label={
+              githubLabel ??
+              (locale === 'en'
+                ? 'Project GitHub repository (opens in a new tab)'
+                : '项目 GitHub 仓库（在新标签页打开）')
+            }
             className={cn(
               'pressable inline-flex size-9 items-center justify-center rounded-md border border-line text-fg-muted',
               'transition-colors duration-fast ease-out hover:border-line-strong hover:text-fg',
-              'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
               '[@media(pointer:coarse)]:size-11',
             )}
           >

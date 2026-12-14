@@ -137,7 +137,11 @@ export function SealRail({ folios, className }: SealRailProps): ReactNode {
             </DialogContent>
           </Dialog>
         </div>
-        <ul className="flex gap-1 px-3 pb-2">
+        {/*
+         * 12 卷等分：320 宽时 px-3 + gap-1 只剩 21px/格（低于 24px 触控基准，只靠间距例外擦线）。
+         * 只在 <360 档收紧水平内边距与格间距，每格回到 ~24.4px；不换行、不横向滚动。
+         */}
+        <ul className="flex gap-1 px-3 pb-2 max-[359px]:gap-px max-[359px]:px-2">
           {folios.map((folio) => {
             const active = isActive(pathname, folio.href);
             return (

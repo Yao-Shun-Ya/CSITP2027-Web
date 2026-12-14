@@ -80,6 +80,12 @@ interface Row {
   actual: string | null;
   origin: 'source' | 'landed' | null;
   status: RowStatus;
+  /**
+   * 同名候选条目。浏览器的 File 只有 basename、没有目录，而清单里的路径带目录
+   * （/figures/main/…、/data/gland_masks/…）；且 gland 与 eyelid 掩膜**同 basename**
+   * （不同目录、不同哈希）。所以按 basename 找到候选集合后，要用「算出来的哈希命中哪一个」来定。
+   */
+  candidates?: readonly ManifestEntry[];
 }
 
 type Phase = 'idle' | 'hashing' | 'done' | 'error';
@@ -188,15 +194,33 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
       }
 
       const byPath = new Map(entries.map((entry) => [entry.path, entry]));
+      // 真实站内素材在清单里的 path 带目录（/figures/main/…），而拖进来的 File 只有 basename。
+      // 只按 /name 查会全部 miss —— 实测拖 fig01_four_reversals.png 会被判「清单里没有」。
+      const byName = new Map<string, ManifestEntry[]>();
+      for (const entry of entries) {
+        const base = entry.path.split('/').pop();
+        if (base === undefined || base.length === 0) {
+          continue;
+        }
+        const list = byName.get(base) ?? [];
+        list.push(entry);
+        byName.set(base, list);
+      }
+
       const initial: Row[] = files.map((file) => {
-        const entry = byPath.get(`/${file.name}`) ?? byPath.get(file.name) ?? null;
+        const direct = byPath.get(`/${file.name}`) ?? byPath.get(file.name) ?? null;
+        // 没有全路径命中时按 basename 找候选（gland 与 eyelid 掩膜同 basename、不同目录不同哈希，
+        // 所以留候选集合，等算完哈希再决定命中哪一条）。
+        const candidates = direct === null ? (byName.get(file.name) ?? []) : [direct];
+        const first = candidates[0];
 
         return {
           name: file.name,
-          expected: entry?.sha256 ?? null,
+          expected: first?.sha256 ?? null,
           actual: null,
-          origin: entry?.origin ?? null,
+          origin: first?.origin ?? null,
           status: 'pending',
+          candidates,
         };
       });
 
@@ -218,8 +242,18 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
 
         const digest = await hashBuffer(await file.arrayBuffer());
         row.actual = digest;
-        row.status =
-          digest === null ? 'too-large' : row.expected === null ? 'unknown' : digest === row.expected ? 'pass' : 'fail';
+        const candidates = row.candidates ?? [];
+        const hit = digest === null ? undefined : candidates.find((candidate) => candidate.sha256 === digest);
+        if (digest === null) {
+          row.status = 'too-large';
+        } else if (hit !== undefined) {
+          // 命中：把展示用的清单值/来源对齐到真正匹配的那一条（同名多条目时很关键）。
+          row.expected = hit.sha256;
+          row.origin = hit.origin;
+          row.status = 'pass';
+        } else {
+          row.status = candidates.length === 0 ? 'unknown' : 'fail';
+        }
         setRows([...next]);
       }
 
@@ -374,7 +408,7 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
             className={cn(
               buttonVariants({ variant: 'primary', size: 'md' }),
               'cursor-pointer',
-              'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/40 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-bg',
+              'has-[:focus-visible]:[outline:2px_solid_var(--brand)] has-[:focus-visible]:[outline-offset:2px]',
               'has-[:disabled]:pointer-events-none has-[:disabled]:opacity-50',
             )}
           >

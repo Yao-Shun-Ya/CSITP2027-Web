@@ -14,6 +14,7 @@ export interface Claim {
   id: string;
   value: number | string;
   display: string;
+  displayEn?: string;
   unit: string;
   unitLabel: LocalizedText;
   label: LocalizedText;
@@ -73,12 +74,19 @@ export function getClaim(id: ClaimId, lang: Locale): Claim {
   return claim;
 }
 
-/** 返回「数字 + 单位」，例如「270,324 次」。单位为空时只返回数字。 */
+/**
+ * 返回「数字 + 单位」，例如「270,324 次」。单位为空时只返回数字。
+ *
+ * 少数 claim 的 display 本身就是中文表述（「27 万余次」「约 6.66 万」），
+ * 英文页会原样渲染出中文。这类 claim 用 `displayEn` 提供英文显示；
+ * 没有 displayEn 的 claim 回退到 display（数值型 display 语言无关，不需要）。
+ */
 export function formatClaim(id: ClaimId, lang: Locale): string {
   const claim = getClaim(id, lang);
   const suffix = claim.unitLabel[lang];
+  const display = lang === 'en' ? (claim.displayEn ?? claim.display) : claim.display;
 
-  return suffix.length > 0 ? `${claim.display} ${suffix}` : claim.display;
+  return suffix.length > 0 ? `${display} ${suffix}` : display;
 }
 
 /** 返回带口径短语的完整句，用于需要把限定条件一起说清楚的场合。 */

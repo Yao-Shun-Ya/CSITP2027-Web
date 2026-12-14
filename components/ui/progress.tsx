@@ -2,7 +2,7 @@
 
 import type { ComponentProps, ReactNode } from 'react';
 import { Progress as ProgressPrimitive } from 'radix-ui';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { cn } from './cn';
 
 export type Tone = 'brand' | 'accent' | 'ok' | 'warn' | 'danger';
@@ -42,6 +42,8 @@ export function Progress({
 }: ProgressProps): ReactNode {
   const current = value ?? 0;
   const percent = max === 0 ? 0 : Math.min(100, Math.max(0, (current / max) * 100));
+  // 降级：motion 只在非 reduced 时播入场；reduced 下第一时间落到最终宽度，不再动。
+  const reduced = useReducedMotion() === true;
 
   return (
     <ProgressPrimitive.Root
@@ -53,9 +55,9 @@ export function Progress({
       <motion.div
         aria-hidden="true"
         className={cn('h-full rounded-full', TONE_BG[tone])}
-        initial={{ width: 0 }}
+        initial={reduced ? false : { width: 0 }}
         animate={{ width: `${String(percent)}%` }}
-        transition={{ duration: 0.6, ease: EASE }}
+        transition={reduced ? { duration: 0 } : { duration: 0.6, ease: EASE }}
       />
     </ProgressPrimitive.Root>
   );
@@ -87,6 +89,8 @@ export function ProgressRing({
   const percent = max === 0 ? 0 : Math.min(1, Math.max(0, value / max));
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
+  // 降级：不做 0.7s 的描边入场，直接呈现最终进度。
+  const reduced = useReducedMotion() === true;
 
   return (
     <svg
@@ -115,9 +119,9 @@ export function ProgressRing({
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeDasharray={circumference}
-        initial={{ strokeDashoffset: circumference }}
+        initial={reduced ? false : { strokeDashoffset: circumference }}
         animate={{ strokeDashoffset: circumference * (1 - percent) }}
-        transition={{ duration: 0.7, ease: EASE }}
+        transition={reduced ? { duration: 0 } : { duration: 0.7, ease: EASE }}
       />
     </svg>
   );

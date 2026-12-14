@@ -35,9 +35,7 @@ margin-hinge 组：
 
 ## 一个必须说清楚的限定
 
-QWK 增益只在 UNet 上显著：{{claim:prereg.unet_qwk_gain}}，置信区间 [{{claim:prereg.unet_qwk_ci_lo}}, {{claim:prereg.unet_qwk_ci_hi}}]，p = {{claim:prereg.unet_qwk_p}}。对 SegResNet（{{claim:prereg.segresnet_qwk_gain}}，p = {{claim:prereg.segresnet_qwk_p}}）与 AttentionUNet（{{claim:prereg.attentionunet_qwk_gain}}，p = {{claim:prereg.attentionunet_qwk_p}}）没有差异。
-
-因此不能宣称该干预在所有架构上都带来 QWK 提升。
+QWK 增益只在 UNet 上显著：{{claim:prereg.unet_qwk_gain}}，置信区间 [{{claim:prereg.unet_qwk_ci_lo}}, {{claim:prereg.unet_qwk_ci_hi}}]，p = {{claim:prereg.unet_qwk_p}}。对 SegResNet（点估计 {{claim:prereg.segresnet_qwk_gain}}，p = {{claim:prereg.segresnet_qwk_p}}）与 AttentionUNet（点估计 {{claim:prereg.attentionunet_qwk_gain}}，p = {{claim:prereg.attentionunet_qwk_p}}）**未检测到显著增益**；这不足以断言两者无差异，也不能据此宣称该干预在所有架构上都带来 QWK 提升。
 
 ## 为什么这个阴性结果重要
 

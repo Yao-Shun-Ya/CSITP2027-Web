@@ -217,7 +217,6 @@ export function DataTable({
                       aria-label={describeAction(column, direction === 'asc' ? 'desc' : 'asc')}
                       className={cn(
                         'inline-flex items-center gap-1 rounded-sm text-left transition-colors duration-fast hover:text-fg',
-                        'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
                         column.align === 'right' && 'flex-row-reverse',
                       )}
                     >
@@ -256,7 +255,7 @@ export function DataTable({
                 'transition-colors duration-fast',
                 clickable && 'cursor-pointer',
                 highlightRow === index && 'bg-brand-soft',
-                clickable && 'focus-visible:bg-surface-2 focus-visible:outline-none',
+                clickable && 'focus-visible:bg-surface-2',
               )}
             >
               {columns.map((column) => (

@@ -130,7 +130,6 @@ function TreeBranch({
         aria-controls={listId}
         className={cn(
           'flex items-start gap-2 rounded-md py-1 pr-2 text-left transition-colors duration-fast hover:bg-surface-2',
-          'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
         )}
       >
         {/* +/− 是明确的可操作符号；旋转箭头只表示方向，不表示「点这里」。 */}

@@ -34,6 +34,7 @@ export function Stagger({ children, step = 0.06, delay = 0, className }: Stagger
 
   return (
     <motion.div
+      data-motion-stagger=""
       className={className}
       variants={variants}
       initial="hidden"

@@ -7,6 +7,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Section } from '@/components/layout/Section';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { formatClaim } from '@/lib/claims';
+import { OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import type { Locale } from '@/lib/i18n/config';
 import { HashVerifier, type HashVerifierLabels, type ManifestEntry } from './_components/HashVerifier';
@@ -14,7 +15,7 @@ import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/component
 import { getFolioByHref } from '@/lib/folio';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getServerDictionary();
+  const [t, locale] = await Promise.all([getServerDictionary(), getLocale()]);
   const title = t['verify.title'];
   const description = t['verify.subtitle'];
 
@@ -23,10 +24,13 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     alternates: { canonical: '/verify' },
     openGraph: {
+      type: 'website',
+      locale: OG_LOCALE[locale],
+      siteName: OG_SITE_NAME[locale],
+      url: '/verify',
       title,
       description,
-      url: '/verify',
-      images: [`/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(description)}&kicker=Verify`],
+      images: [ogImagePath({ title, subtitle: description, kicker: 'Verify', locale })],
     },
     twitter: { card: 'summary_large_image', title, description },
   };

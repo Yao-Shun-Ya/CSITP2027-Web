@@ -66,7 +66,6 @@ export function IndexCard({
       className={cn(
         'surface-card tilt-card spotlight border-beam group flex h-full flex-col gap-2 p-4',
         'hover:border-line-strong hover:shadow-raised',
-        'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
         className,
       )}
     >

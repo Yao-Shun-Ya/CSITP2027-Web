@@ -14,12 +14,14 @@
  * 已挂进 `pnpm verify`。
  */
 import { readdir, readFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join, extname, relative, basename } from 'node:path';
 import { stripComments } from './strip-comments';
 
 const ROOT = process.cwd();
 const CHARSET = join(ROOT, 'app', 'fonts', 'charset.txt');
+/** serif 专用字符集（标题/引文字符 + 全部非 CJK 兜底）。 */
+const CHARSET_SERIF = join(ROOT, 'app', 'fonts', 'charset-serif.txt');
 
 /** 与 collect-charset.ts 保持一致：扫描这些目录下的文本文件。 */
 const SCAN_DIRS = ['content', 'messages', 'app', 'components', 'lib'];
@@ -52,6 +54,33 @@ async function walk(dir: string, out: string[]): Promise<void> {
       out.push(full);
     }
   }
+}
+
+/**
+ * serif 字符集守卫：必须存在、且必须是全量字符集的子集。
+ *
+ * 为什么不能像 sans 那样对全文做「源字符 ⊆ 字符集」的比对：serif 只渲染标题与引文，
+ * 哪些字会进 serif 是运行时排版决定的，静态源码扫不出来。所以 serif 字符集由
+ * scripts/collect-serif-charset.mjs 在浏览器里实扫得到并提交。
+ * 这里守两条底线：
+ *   1. 文件存在；
+ *   2. 它是 charset.txt 的子集（不可能出现全量字符集里没有的字）。
+ * 新增标题文案后请重跑 collect-serif-charset + subset-fonts（docs/FONTS.md 有说明）。
+ */
+function checkSerifCharset(covered: Set<string>): void {
+  if (!existsSync(CHARSET_SERIF)) {
+    console.error(`✗ 缺少 ${relative(ROOT, CHARSET_SERIF)}：serif 会用全量字符集或缺失字形。`);
+    console.error('  修法：node scripts/collect-serif-charset.mjs && node --import ./scripts/ts-resolve.mjs scripts/subset-fonts.ts');
+    process.exit(1);
+  }
+  const serif = new Set(readFileSync(CHARSET_SERIF, 'utf8'));
+  const outside = [...serif].filter((ch) => !covered.has(ch));
+  if (outside.length > 0) {
+    console.error(`✗ charset-serif.txt 里有 ${String(outside.length)} 个字符不在 charset.txt 里：${outside.slice(0, 20).join('')}`);
+    console.error('  修法：重跑 collect-charset.ts → collect-serif-charset.mjs → subset-fonts.ts');
+    process.exit(1);
+  }
+  console.log(`✓ serif 字符集 ${String(serif.size)} 个字符（全量 ${String(covered.size)} 的 ${((serif.size / covered.size) * 100).toFixed(0)}%），是 charset.txt 的子集`);
 }
 
 async function main(): Promise<void> {
@@ -91,6 +120,7 @@ async function main(): Promise<void> {
 
   if (missing.size === 0) {
     console.log(`✓ 字体字符集已覆盖全部 ${String(files.length)} 个文本文件（charset.txt ${String(covered.size)} 个字符）`);
+    checkSerifCharset(covered);
     return;
   }
 

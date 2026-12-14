@@ -4,15 +4,8 @@ import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 import { getRequestMeta } from '@/lib/server/request';
 import { submitEntry } from '@/lib/server/services/guestbook-service';
-
-export interface GuestbookFormState {
-  status: 'idle' | 'success' | 'error';
-  message?: string;
-  fieldErrors?: Partial<Record<'displayName' | 'affiliation' | 'message', string>>;
-  retryAfterSeconds?: number;
-}
-
-export const GUESTBOOK_INITIAL_STATE: GuestbookFormState = { status: 'idle' };
+// 状态类型与初始值必须来自普通模块（'use server' 只能导出 async 函数）。
+import type { GuestbookFormState } from './guestbook-state';
 
 /**
  * Server Action 统一不 throw：生产环境里抛出的异常会被 React 掩码成 digest，

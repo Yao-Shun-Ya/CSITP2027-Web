@@ -3,6 +3,7 @@ import type { ReactElement } from 'react';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Section } from '@/components/layout/Section';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
+import { OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import type { GuestbookListItem, ReactionSummary } from '@/lib/shared/types';
 import { GuestbookForm } from './_components/GuestbookForm';
 import { GuestbookWall } from './_components/GuestbookWall';
@@ -124,7 +125,7 @@ async function readWall(sort: 'new' | 'top', page: number): Promise<WallData> {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getServerDictionary();
+  const [t, locale] = await Promise.all([getServerDictionary(), getLocale()]);
   const title = t['guestbook.title'];
   const description = t['guestbook.subtitle'];
 
@@ -133,10 +134,13 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     alternates: { canonical: '/guestbook' },
     openGraph: {
+      type: 'website',
+      locale: OG_LOCALE[locale],
+      siteName: OG_SITE_NAME[locale],
+      url: '/guestbook',
       title,
       description,
-      url: '/guestbook',
-      images: [`/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(description)}&kicker=Guestbook`],
+      images: [ogImagePath({ title, subtitle: description, kicker: 'Guestbook', locale })],
     },
     twitter: { card: 'summary_large_image', title, description },
   };
@@ -176,7 +180,7 @@ export default async function GuestbookPage({ searchParams }: PageProps): Promis
           </>
         ) : (
           <>
-            Every number is emitted through <code className="label-num">lib/claims</code> with its source.
+            Key numbers are emitted through <code className="label-num">lib/claims</code> with their basis.
           </>
         )}
       </MarginalNote>

@@ -1,0 +1,36 @@
+---
+title: "Negative result: selective-trust framework failed validation"
+date: 2026-11-27
+summary: "Coverage reaches at most 9.3% at the 5% risk budget, and the composite risk signal barely changes error ranking. The framework is published as a negative result."
+category: 阴性结果
+lang: en
+status: published
+tags:
+  - negative result
+  - line A
+  - selective prediction
+---
+
+The selective-trust framework proposed on Line A failed validation. We publish this result as it is.
+
+## Coverage is not usable
+
+At the {{claim:selective.risk_budget_pct}} risk budget, finding-level coverage for every model reaches at most {{claim:selective.coverage_at_5pct_risk_max_pct}}. This means the framework almost always abstains and cannot provide usable selective prediction.
+
+## The composite risk signal brings almost no gain
+
+We combined uncertainty, shift scores and image-reliance signals into one risk score, hoping it would pick out errors better than confidence alone. Measured, the ranking of finding-level errors barely changes: the AUROC gain over confidence stays within {{claim:selective.composite_auroc_gain_max}}.
+
+## Why we still publish it
+
+The methodological core is to replace unfalsifiable self-reports with falsifiable tests. A framework that holds only inside its own assumptions is not a framework but a narrative. The value of a negative result is that it draws the boundary: in this measurement system, the usable room for selective prediction is far smaller than expected.
+
+## What this means
+
+- The framework must not be claimed to be usable, and it must not support any deployment conclusion.
+- The related workflow proposal (automated reading for low-risk cases, human-machine review for medium risk, immediate manual reading for high risk) is currently only a methodological proposal, not an implemented deployment.
+- This project studies the trustworthiness threshold of evaluation before clinical translation; it does not involve admission or clinical outcomes.
+
+## Related scope
+
+Pre-registration scope: only the MGD paper performs criterion-level pre-registration; the main paper is a non-pre-registered descriptive analysis, and the four reversals are descriptive analyses with pre-declared rules, not pre-registered hypothesis tests.

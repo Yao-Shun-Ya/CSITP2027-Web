@@ -8,7 +8,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { LOGIN_INITIAL_STATE, loginAction, type LoginFormState } from '@/app/actions/admin/auth';
+import { loginAction } from '@/app/actions/admin/auth';
+import { LOGIN_INITIAL_STATE, type LoginFormState } from '@/app/actions/admin/auth-state';
 
 export interface LoginFormLabels {
   title: string;
@@ -107,7 +108,7 @@ export function LoginForm({ next, labels }: LoginFormProps): ReactNode {
                 }}
                 aria-pressed={revealed}
                 aria-label={revealed ? labels.hidePassword : labels.showPassword}
-                className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center rounded-md text-fg-subtle transition-colors duration-fast hover:text-fg focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none"
+                className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center rounded-md text-fg-subtle transition-colors duration-fast hover:text-fg"
               >
                 {revealed ? (
                   <EyeOff className="size-4" aria-hidden="true" />

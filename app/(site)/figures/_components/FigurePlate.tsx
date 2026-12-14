@@ -5,6 +5,7 @@ import { ThemedImage, darkFigureSrc } from '@/components/media/ThemedImage';
 import { Download, Maximize2, Table } from 'lucide-react';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { cn } from '@/components/ui/cn';
+import { useI18n } from '@/lib/i18n/provider';
 import { CopyCaptionButton } from './CopyCaptionButton';
 import type { FiguresCopy } from './labels';
 import type { GalleryFigure } from './types';
@@ -35,6 +36,10 @@ function joinItems(items: readonly { label: string; value: string }[]): string {
  */
 export function FigurePlate({ figure, copy, labels, onOpenData }: FigurePlateProps): ReactNode {
   const [open, setOpen] = useState(false);
+  const { locale } = useI18n();
+  const sep = locale === 'en' ? ': ' : '：';
+  /** 同一页有 22 张图：复制/PDF/数据表按钮的可访问名必须带图标题，读屏列表里才能区分。 */
+  const withTitle = (label: string): string => `${label}${sep}${figure.title}`;
 
   const nText = figure.meta.n.length === 0 ? copy.sampleSizeMissing : joinItems(figure.meta.n);
   const statText = figure.meta.statistics.length === 0 ? '—' : joinItems(figure.meta.statistics);
@@ -56,10 +61,7 @@ export function FigurePlate({ figure, copy, labels, onOpenData }: FigurePlatePro
           <button
             type="button"
             aria-label={`${figure.title} — ${figure.alt}`}
-            className={cn(
-              'group relative aspect-[16/10] w-full overflow-hidden rounded-t-lg border-b border-line bg-surface-2',
-              'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
-            )}
+            className="group relative aspect-[16/10] w-full overflow-hidden rounded-t-lg border-b border-line bg-surface-2"
           >
             <ThemedImage
               src={figure.src}
@@ -121,6 +123,7 @@ export function FigurePlate({ figure, copy, labels, onOpenData }: FigurePlatePro
             <CopyCaptionButton
               text={citation}
               label={copy.copyCaption}
+              ariaLabel={withTitle(copy.copyCaption)}
               copiedLabel={labels.copied}
               failedLabel={labels.copyFailed}
             />
@@ -128,7 +131,8 @@ export function FigurePlate({ figure, copy, labels, onOpenData }: FigurePlatePro
               <a
                 href={figure.pdf}
                 download
-                className="inline-flex items-center gap-1.5 text-xs text-fg-muted transition-colors duration-fast hover:text-fg"
+                aria-label={locale === 'en' ? `Download PDF: ${figure.title}` : `下载《${figure.title}》PDF`}
+                className="inline-flex items-center gap-1.5 text-xs text-fg-muted transition-colors duration-fast hover:text-fg [@media(pointer:coarse)]:min-h-11"
               >
                 <Download className="size-3.5" aria-hidden="true" />
                 PDF
@@ -140,7 +144,8 @@ export function FigurePlate({ figure, copy, labels, onOpenData }: FigurePlatePro
                 onClick={() => {
                   onOpenData(figure.dataset?.id ?? '');
                 }}
-                className="inline-flex items-center gap-1.5 text-xs text-fg-muted transition-colors duration-fast hover:text-fg"
+                aria-label={withTitle(copy.dataLink)}
+                className="inline-flex items-center gap-1.5 text-xs text-fg-muted transition-colors duration-fast hover:text-fg [@media(pointer:coarse)]:min-h-11"
               >
                 <Table className="size-3.5" aria-hidden="true" />
                 {copy.dataLink}

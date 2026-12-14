@@ -7,6 +7,7 @@ import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/component
 import type { DataTableColumn } from '@/components/viz';
 import { getDatasets, getFigures } from '@/lib/content';
 import { getFolioByHref } from '@/lib/folio';
+import { OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import type { Locale } from '@/lib/i18n/config';
 import { FigureGallery } from './_components/FigureGallery';
@@ -32,7 +33,7 @@ async function readCsvRowCounts(): Promise<Map<string, number>> {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getServerDictionary();
+  const [t, locale] = await Promise.all([getServerDictionary(), getLocale()]);
   const title = t['figures.title'];
   const description = t['figures.subtitle'];
 
@@ -41,10 +42,13 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     alternates: { canonical: '/figures' },
     openGraph: {
+      type: 'website',
+      locale: OG_LOCALE[locale],
+      siteName: OG_SITE_NAME[locale],
+      url: '/figures',
       title,
       description,
-      url: '/figures',
-      images: [`/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(description)}&kicker=Figures`],
+      images: [ogImagePath({ title, subtitle: description, kicker: 'Figures', locale })],
     },
     twitter: { card: 'summary_large_image', title, description },
   };

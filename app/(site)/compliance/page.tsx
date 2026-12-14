@@ -10,6 +10,7 @@ import { claimContext } from '@/lib/claims';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import { DossierCover, FolioLayout, Marginalia, MarginalNote, Stamp } from '@/components/dossier';
 import { getFolioByHref } from '@/lib/folio';
+import { getSiteUrl, OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import type { Locale } from '@/lib/i18n/config';
 
 /**
@@ -38,10 +39,13 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     alternates: { canonical: '/compliance' },
     openGraph: {
+      type: 'website',
+      locale: OG_LOCALE[locale],
+      siteName: OG_SITE_NAME[locale],
+      url: '/compliance',
       title,
       description,
-      url: '/compliance',
-      images: [`/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(description)}&kicker=Compliance`],
+      images: [ogImagePath({ title, subtitle: description, kicker: 'Compliance', locale })],
     },
     twitter: { card: 'summary_large_image', title, description },
   };
@@ -132,7 +136,7 @@ const COPY: Record<Locale, ComplianceCopy> = {
     forbiddenLangNote:
       '禁止的是中文逐字写法，构建期扫描的也是这些中文原句；中文原文（content/compliance.json）为准，本表的译文只是说明，不是被禁止的模式本身。',
     forbiddenNote:
-      '这张表是自检工具，不是免责声明：站内每个对外数字都经由统一的口径源输出，构建期会扫描是否出现左列的写法，命中即失败。',
+      '这张表是自检工具，不是免责声明：站内关键数字都经由统一的口径源输出，构建期会扫描是否出现左列的写法，命中即失败。',
     citeEyebrow: '引用',
     citeTitle: '如何引用本页',
     citeDesc: '引用只填四项已核实的字段：项目名、负责人、年份、URL。本项目没有可引用的论文 DOI，也没有期刊与分区信息。',
@@ -140,7 +144,7 @@ const COPY: Record<Locale, ComplianceCopy> = {
     citeTextLabel: '纯文本',
     citeCopy: '复制引用格式',
     citeNote:
-      '年份取内容更新时间；URL 取站点根地址加本页路径，部署时由 NEXT_PUBLIC_SITE_URL 决定。若该变量未设置，下面的地址就是相对路径，请按实际部署地址补全后再对外引用。',
+      '年份取内容更新时间；URL 取站点根地址加本页路径，部署时由 NEXT_PUBLIC_SITE_URL 决定。若该变量未设置，地址会回退为本机 http://localhost:3000，仅供本地预览，上线前必须设置。',
     basisLabel: '依据（仓库内路径）',
     aside: {
       independence: '本卷自成一份，不依赖其他卷。',
@@ -170,7 +174,7 @@ const COPY: Record<Locale, ComplianceCopy> = {
     forbiddenLangNote:
       'What is banned is the exact Chinese wording, and the build scans source text for those literal strings; the Chinese original in content/compliance.json stays authoritative, and any English text in this table is an explanation rather than the banned pattern itself.',
     forbiddenNote:
-      'This table is a self-check tool, not a disclaimer: every outward-facing number goes through the single source of claim wording, and the build scans for the left column and fails on a hit.',
+      'This table is a self-check tool, not a disclaimer: key numbers go through the single source of claim wording, and the build scans for the left column and fails on a hit.',
     citeEyebrow: 'Citation',
     citeTitle: 'How to cite this page',
     citeDesc:
@@ -179,7 +183,7 @@ const COPY: Record<Locale, ComplianceCopy> = {
     citeTextLabel: 'Plain text',
     citeCopy: 'Copy citation',
     citeNote:
-      'The year is the content update year; the URL is the site root plus this page path, determined at build time by NEXT_PUBLIC_SITE_URL. If that variable is unset the path below is relative — complete it with the real deployment address before citing.',
+      'The year is the content update year; the URL is the site root plus this page path, determined at build time by NEXT_PUBLIC_SITE_URL. If that variable is unset the URL falls back to http://localhost:3000 for local preview only; it must be set before a public release.',
     basisLabel: 'Basis (repository path)',
     aside: {
       independence: 'This volume stands on its own; no other volume is required.',
@@ -238,11 +242,10 @@ export default async function CompliancePage(): Promise<React.ReactElement> {
   ];
 
   /**
-   * 引用块只使用已核实字段。URL 不编造域名：部署时的根地址由环境变量给出，
-   * 未设置时如实显示相对路径，让读者知道还需要补什么。
+   * 引用块只使用已核实字段。URL 不编造域名：部署时的根地址由
+   * NEXT_PUBLIC_SITE_URL 决定（与 sitemap / robots / metadataBase 共用 getSiteUrl()）。
    */
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? '').replace(/\/$/, '');
-  const pageUrl = `${siteUrl}/compliance`;
+  const pageUrl = `${getSiteUrl()}/compliance`;
   const year = site.updatedAt.slice(0, 4);
   const projectName = locale === 'zh' ? site.project.name.zh : site.project.name.en;
   // BibTeX 按拉丁名惯例写；纯文本引用按当前语言用对应姓名。两者都是站内已核实字段。
@@ -408,25 +411,35 @@ export default async function CompliancePage(): Promise<React.ReactElement> {
         description={copy.citeDesc}
       >
         <div className="grid gap-6 lg:grid-cols-2">
-          <Card>
-            <CardContent className="flex flex-col gap-3 pt-5">
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="eyebrow text-fg-subtle">{copy.citeBibLabel}</h3>
-                <CopyButton value={bibtex} label={copy.citeCopy} />
+          {/*
+           * 窄屏防溢出：grid 子项默认 min-width:auto，BibTeX 的长行会把轨道撑到 746px，
+           * 卡片右半与复制按钮一起跑到屏外。min-w-0 让卡片能收缩，pre 自己内部横向滚动。
+           */}
+          <Card className="min-w-0">
+            <CardContent className="flex min-w-0 flex-col gap-3 pt-5">
+              <div className="flex min-w-0 items-center justify-between gap-3">
+                <h3 className="eyebrow min-w-0 text-fg-subtle">{copy.citeBibLabel}</h3>
+                <CopyButton
+                  value={bibtex}
+                  label={locale === 'en' ? `${copy.citeCopy}: ${copy.citeBibLabel}` : `${copy.citeCopy}：${copy.citeBibLabel}`}
+                />
               </div>
-              <pre tabIndex={0} className="overflow-x-auto rounded-md border border-line bg-surface-2 p-4 font-mono text-xs leading-relaxed text-fg">
+              <pre tabIndex={0} className="max-w-full min-w-0 overflow-x-auto rounded-md border border-line bg-surface-2 p-4 font-mono text-xs leading-relaxed whitespace-pre text-fg">
                 <code>{bibtex}</code>
               </pre>
             </CardContent>
           </Card>
 
-          <Card>
-            <CardContent className="flex flex-col gap-3 pt-5">
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="eyebrow text-fg-subtle">{copy.citeTextLabel}</h3>
-                <CopyButton value={plainCitation} label={copy.citeCopy} />
+          <Card className="min-w-0">
+            <CardContent className="flex min-w-0 flex-col gap-3 pt-5">
+              <div className="flex min-w-0 items-center justify-between gap-3">
+                <h3 className="eyebrow min-w-0 text-fg-subtle">{copy.citeTextLabel}</h3>
+                <CopyButton
+                  value={plainCitation}
+                  label={locale === 'en' ? `${copy.citeCopy}: ${copy.citeTextLabel}` : `${copy.citeCopy}：${copy.citeTextLabel}`}
+                />
               </div>
-              <pre tabIndex={0} className="overflow-x-auto rounded-md border border-line bg-surface-2 p-4 font-sans text-sm leading-relaxed whitespace-pre-wrap text-fg">
+              <pre tabIndex={0} className="max-w-full min-w-0 overflow-x-auto rounded-md border border-line bg-surface-2 p-4 font-sans text-sm leading-relaxed whitespace-pre-wrap text-fg">
                 <code className="font-sans">{plainCitation}</code>
               </pre>
             </CardContent>

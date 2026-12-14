@@ -261,10 +261,32 @@
     color: var(--brand-fg);
   }
 
+  /*
+   * 全站键盘焦点统一走 outline：2px 实色品牌蓝、外扩 2px。
+   * 对比度在亮/暗两套 token 上都 ≥6:1（不用 40% 透明 ring，那只有 ~1.9–2.5:1）。
+   * outline 不受元素自身 overflow-hidden 裁切；元素自带圆角时浏览器会沿圆角描边，
+   * 所以这里不再改元素自身的 border-radius（那会让聚焦瞬间按钮变方）。
+   * 不要再在可聚焦元素上写 focus-visible:outline-none —— 否则这一层兜底会失效。
+   */
   :focus-visible {
     outline: 2px solid var(--brand);
     outline-offset: 2px;
-    border-radius: var(--radius-sm);
+  }
+
+  /* 片基（始终深色）上的可聚焦控件：换成片基前景色，避免亮色主题下深蓝描边压在深底上。 */
+  .surface-film:focus-visible,
+  .surface-film :focus-visible {
+    outline-color: var(--film-fg);
+  }
+
+  /* Windows 高对比度 / forced-colors：outline 由系统强制为 Highlight，ring 型焦点会消失。 */
+  @media (forced-colors: active) {
+    :focus-visible,
+    .surface-film:focus-visible,
+    .surface-film :focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
   }
 
   h1, h2, h3, h4 {
@@ -902,6 +924,30 @@
 
   .ripple-dot {
     display: none !important;
+  }
+
+  /*
+   * 动效容器兜底：SSR 会把 motion 的初始样式（opacity:0 / blur / translateY / brightness）
+   * 写进 HTML；客户端 useReducedMotion() 为 true 后，motion 不会替我们清掉这些已写入的
+   * 样式。这里只对带 data-motion-* 标记的动画容器强制归零，不碰 dialog、下拉、sr-only
+   * 等真正需要隐藏的内容：
+   *   - Reveal / StaggerItem：显影（opacity + blur + translateY）
+   *   - Waterfall 的 li：逐级上移；进度条按 --wf-ratio 直接落到最终宽度
+   *   - PageTransition：brightness(0.86) + scale(0.996)
+   *   - PulseTimeline 的 li：横向位移
+   */
+  [data-motion-reveal],
+  [data-motion-page],
+  [data-motion-stagger] > *,
+  [data-motion-waterfall] > li,
+  [data-motion-pulse] > li {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  [data-motion-waterfall] [data-motion-bar] {
+    transform: scaleX(var(--wf-ratio, 1)) !important;
   }
 }
 

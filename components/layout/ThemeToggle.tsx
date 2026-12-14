@@ -106,7 +106,6 @@ export function ThemeToggle({ className, label = '切换主题' }: ThemeTogglePr
       className={cn(
         'inline-flex size-9 items-center justify-center rounded-md border border-line bg-surface-2 text-fg-muted',
         'transition-colors duration-fast ease-out hover:bg-surface-3 hover:text-fg',
-        'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
         className,
       )}
     >

@@ -5,8 +5,9 @@ import type { Locale } from '@/lib/i18n/config';
 
 /**
  * 「三步复现」的一步。
- * body 里可以有 {releaseEntries} / {siteEntries} 两个占位符，渲染时由页面用
- * claims 与清单里数出来的真实数字替换——这样文案不必硬编码 218 / 56。
+ * body 里可以有 {releaseEntries} / {siteEntries} / {siteFigures} / {siteCsvs} /
+ * {siteDemoImages} / {siteMasks} 占位符，渲染时由页面用 claims 与清单里数出来
+ * 的真实数字替换——这样文案不必硬编码 218 / 56 或站内素材的分项。
  */
 export interface ArtifactsStep {
   title: string;
@@ -102,13 +103,13 @@ export const ARTIFACTS_COPY: Record<Locale, ArtifactsCopy> = {
       },
       {
         title: '校验',
-        body: '解压 v9 归档包，在本地运行下面这条命令，逐行核对 {releaseEntries} 个条目；或把归档包里的图表 / CSV / 演示掩膜文件拖进本站验证器，与站内素材清单（{siteEntries} 个条目）比对。两份清单不同，验证器不覆盖发布包。',
+        body: '解压 v9 归档包，在本地运行下面这条命令，逐行核对 {releaseEntries} 个条目；或从本站下载站内素材（{siteFigures} 张图 + {siteCsvs} 个 CSV + {siteDemoImages} 幅演示图与 {siteMasks} 张掩膜 = {siteEntries} 条），把下载的文件拖进验证器逐行比对。归档包只与这份清单重合 8 个 CSV，不含图表 PNG 与演示影像/掩膜；两份清单不同，验证器不覆盖发布包。',
         command: 'sha256sum -c SHA256SUMS.txt',
         cta: '打开验证器',
       },
       {
         title: '跑命令',
-        body: '按包内 REPRODUCING.md 逐表重算；code/ 下是全部脚本。环境依赖与确切命令以包内文档为准，本页不复述。',
+        body: '按包内 REPRODUCING.md 逐表重算；重算脚本在 program/scripts/（20 个），审计 CLI 在 audit/。环境依赖与确切命令以包内文档为准，本页不复述。',
         cta: '看包结构',
       },
     ],
@@ -136,7 +137,7 @@ export const ARTIFACTS_COPY: Record<Locale, ArtifactsCopy> = {
     doiTitle: '两个 DOI：一个指向版本，一个指向概念',
     checksumTitle: '逐文件校验和',
     treeTitle: '发布包结构',
-    treeDescription: '包里不含影像与模型权重；清单、冻结预测、派生 CSV、手稿与重算脚本各占一层。',
+    treeDescription: '归档解压后为 cxr_trust_artifacts_v9/ 目录；包内不含影像与模型权重，其下为 program/、papers/、audit/、release/ 与根文档。',
     papersTitle: '论文 PDF',
     modulesTitle: 'cxr_trust 模块清单',
 
@@ -156,7 +157,7 @@ export const ARTIFACTS_COPY: Record<Locale, ArtifactsCopy> = {
 
     tree: {
       itemCount: '{count} 项',
-      totalCount: '共 {count} 个条目',
+      totalCount: '共 {count} 个节点',
       hint: '点 +/− 展开或收起，方向键 →/← 等价；默认展开到第二层。整棵树只用 Tab 就能走完。',
     },
 
@@ -182,7 +183,7 @@ export const ARTIFACTS_COPY: Record<Locale, ArtifactsCopy> = {
     asideTitle: 'Marginalia',
     asideEvidence: 'The checksum results, the package layout and the module inventory are all on this page, so this text never has to be trusted.',
     asideKeyPoint: 'The only citable DOI belongs to the software artifact, not to a paper.',
-    asideScope: 'Key numbers are emitted through lib/claims with their source.',
+    asideScope: 'Key numbers are emitted through lib/claims with their basis.',
 
     stepsHeading: 'Want to reproduce it? Three steps: download → verify → run',
     stepsIntro:
@@ -195,13 +196,13 @@ export const ARTIFACTS_COPY: Record<Locale, ArtifactsCopy> = {
       },
       {
         title: 'Verify',
-        body: 'Unpack the v9 archive and run the command below locally to check its {releaseEntries} entries; or drop the figures / CSVs / demo masks from the archive into this site\'s verifier, which checks the site-asset manifest ({siteEntries} entries). These are two different manifests; the verifier does not cover the release package.',
+        body: 'Unpack the v9 archive and run the command below locally to check its {releaseEntries} entries; or download the site assets from this site ({siteFigures} figures + {siteCsvs} CSVs + {siteDemoImages} demo images + {siteMasks} masks = {siteEntries} entries) and drop them into the verifier. The archive overlaps this manifest in only 8 CSVs and contains no figure PNGs or demo images/masks; the two manifests differ and the verifier does not cover the release package.',
         command: 'sha256sum -c SHA256SUMS.txt',
         cta: 'Open the verifier',
       },
       {
         title: 'Run',
-        body: 'Follow REPRODUCING.md inside the package to recompute each table; every script lives under code/. The environment and exact commands are documented in the package, not restated here.',
+        body: 'Follow REPRODUCING.md inside the package to recompute each table; the recomputation scripts are under program/scripts/ (20 files) and the audit CLI is under audit/. The environment and exact commands are documented in the package, not restated here.',
         cta: 'See the package layout',
       },
     ],
@@ -229,7 +230,7 @@ export const ARTIFACTS_COPY: Record<Locale, ArtifactsCopy> = {
     doiTitle: 'Two DOIs: one points at a version, one at the concept',
     checksumTitle: 'Per-file checksums',
     treeTitle: 'Release package layout',
-    treeDescription: 'The package contains no images and no model weights; manifests, frozen predictions, derived CSVs, manuscripts and recomputation scripts each take one level.',
+    treeDescription: 'The archive unpacks to a cxr_trust_artifacts_v9/ directory; the package contains no images and no model weights, and under it are program/, papers/, audit/, release/ and the root documents.',
     papersTitle: 'Paper PDFs',
     modulesTitle: 'cxr_trust module inventory',
 
@@ -249,7 +250,7 @@ export const ARTIFACTS_COPY: Record<Locale, ArtifactsCopy> = {
 
     tree: {
       itemCount: '{count} items',
-      totalCount: '{count} entries in total',
+      totalCount: '{count} nodes in total',
       hint: 'Use +/− to expand or collapse (arrow keys →/← do the same); two levels start expanded. The whole tree is reachable with Tab alone.',
     },
 

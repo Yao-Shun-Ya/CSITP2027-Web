@@ -3,7 +3,7 @@ import path from 'node:path';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Download } from 'lucide-react';
-import { Ruler } from '@/components/art/Ruler';
+import { Ruler, type RulerMark } from '@/components/art/Ruler';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Section } from '@/components/layout/Section';
 import { Badge } from '@/components/ui/badge';
@@ -14,6 +14,7 @@ import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/component
 import { getSite } from '@/lib/content';
 import { formatClaim, getClaim, type ClaimId } from '@/lib/claims';
 import { getFolioByHref } from '@/lib/folio';
+import { OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import type { Locale } from '@/lib/i18n/config';
 import { CopyField } from './_components/CopyField';
@@ -22,7 +23,7 @@ import { PackageTree, type TreeNode } from './_components/PackageTree';
 import { ARTIFACTS_COPY } from './_components/labels';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getServerDictionary();
+  const [t, locale] = await Promise.all([getServerDictionary(), getLocale()]);
   const title = t['artifacts.title'];
   const description = t['artifacts.subtitle'];
 
@@ -31,10 +32,13 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     alternates: { canonical: '/artifacts' },
     openGraph: {
+      type: 'website',
+      locale: OG_LOCALE[locale],
+      siteName: OG_SITE_NAME[locale],
+      url: '/artifacts',
       title,
       description,
-      url: '/artifacts',
-      images: [`/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(description)}&kicker=Artifacts`],
+      images: [ogImagePath({ title, subtitle: description, kicker: 'Artifacts', locale })],
     },
     twitter: { card: 'summary_large_image', title, description },
   };
@@ -51,55 +55,124 @@ interface LocalizedTreeNode {
   children?: LocalizedTreeNode[];
 }
 
-/** 发布包结构逐字来自 D:\Paper\release\README.md，不做补充推测。 */
+/**
+ * 发布包结构来自 v9 归档包实测（cxr_trust_artifacts_v9.zip，2026-12-15 复验）。
+ * 解压后顶层是 program/、papers/、audit/、release/ 与根文件；没有独立的
+ * manifests/、predictions/、analysis/、paper/、code/ 目录：清单与冻结输出都在
+ * program/ 下，重算脚本在 program/scripts/，审计 CLI 在 audit/。
+ */
 const PACKAGE_TREE: readonly LocalizedTreeNode[] = [
   {
-    name: 'manifests/',
-    note: { zh: '四份评测清单、三份跨模态清单与 MANIFEST_SHA256.json', en: 'Four evaluation manifests, three cross-modal manifests and MANIFEST_SHA256.json' },
+    name: 'program/',
+    note: {
+      zh: '数据清单、冻结输出、源码、重算脚本与依赖锁',
+      en: 'Data manifests, frozen outputs, source, recomputation scripts and dependency locks',
+    },
     children: [
-      { name: 'MANIFEST_SHA256.json', note: { zh: '清单的字节数与 SHA-256，CI 逐项校验', en: 'Byte sizes and SHA-256 of the manifests; CI verifies every entry' } },
-      { name: 'evaluation manifests ×4', note: { zh: '评测清单', en: 'Evaluation manifests' } },
-      { name: 'cross-modal manifests ×3', note: { zh: '跨模态清单', en: 'Cross-modal manifests' } },
+      {
+        name: 'data/',
+        note: {
+          zh: 'manifests/：四份评测清单、三份跨模态清单与 MANIFEST_SHA256.json',
+          en: 'manifests/: four evaluation manifests, three cross-modal manifests and MANIFEST_SHA256.json',
+        },
+      },
+      {
+        name: 'outputs/',
+        note: {
+          zh: '冻结预测与派生输出：matrix/、crossmodal/、geometry/、probe/、analysis_* 等',
+          en: 'Frozen predictions and derived outputs: matrix/, crossmodal/, geometry/, probe/, analysis_* and more',
+        },
+      },
+      {
+        name: 'src/',
+        note: {
+          zh: 'cxr_trust/ 源码：inference/、models/、evaluation/、data/ 等',
+          en: 'cxr_trust/ source: inference/, models/, evaluation/, data/ and more',
+        },
+      },
+      {
+        name: 'scripts/',
+        note: {
+          zh: '重算脚本 120–130、api_probe/ 与队列脚本，共 20 个文件',
+          en: 'Recomputation scripts 120-130, api_probe/ and queue scripts, 20 files in total',
+        },
+      },
+      {
+        name: 'env/',
+        note: {
+          zh: '三份依赖锁：lock-chexagent.txt、lock-modern.txt、lock-vl.txt',
+          en: 'Three dependency lock files: lock-chexagent.txt, lock-modern.txt, lock-vl.txt',
+        },
+      },
     ],
   },
   {
-    name: 'predictions/',
-    note: { zh: '冻结预测 JSONL：CXR 矩阵、跨模态面板与中继臂', en: 'Frozen prediction JSONL: CXR matrix, cross-modal panel and relay arm' },
+    name: 'papers/',
+    note: {
+      zh: '两篇手稿的 PDF 与 LaTeX 源树',
+      en: 'PDFs and LaTeX source trees for two manuscripts',
+    },
     children: [
-      { name: 'CXR matrix JSONL', note: { zh: '六模型主矩阵', en: 'Six-model main matrix' } },
-      { name: 'cross-modal panel JSONL', note: { zh: '三模态本地臂', en: 'Three-modality local arm' } },
-      { name: 'relay arm JSONL', note: { zh: '中继臂，零传输错误', en: 'Relay arm, zero transport errors' } },
+      {
+        name: 'main_v9/',
+        note: {
+          zh: 'main.pdf、main.tex、main.bbl、sections/、figures/、refs.bib',
+          en: 'main.pdf, main.tex, main.bbl, sections/, figures/, refs.bib',
+        },
+      },
+      {
+        name: 'bench_v3/',
+        note: {
+          zh: 'main.pdf、main.tex、main.bbl、sections/、figures/、refs.bib',
+          en: 'main.pdf, main.tex, main.bbl, sections/, figures/, refs.bib',
+        },
+      },
     ],
   },
   {
-    name: 'analysis/',
-    note: { zh: '表格背后的派生 CSV', en: 'Derived CSVs behind the tables' },
+    name: 'audit/',
+    note: {
+      zh: '可安装的 CPU-only 审计 CLI（cxr_audit）与测试',
+      en: 'Installable CPU-only audit CLI (cxr_audit) and tests',
+    },
     children: [
-      { name: 'analysis_crossmodal/', note: { zh: '跨模态 P1/P2/P3', en: 'Cross-modal P1/P2/P3' } },
-      { name: 'analysis_harness/', note: { zh: '工件普查、成本与故障注入', en: 'Artifact census, cost and fault injection' } },
-      { name: 'analysis_geometry/', note: { zh: '几何对照汇总', en: 'Geometry sweep summary' } },
-      { name: 'probe/', note: { zh: '冻结编码器线性探针 AUROC', en: 'Frozen-encoder linear-probe AUROC' } },
+      {
+        name: 'cxr_audit/',
+        note: {
+          zh: 'CLI 与审计模块：cli、census、responsiveness、selective、io 等',
+          en: 'CLI and audit modules: cli, census, responsiveness, selective, io and more',
+        },
+      },
+      {
+        name: 'tests/',
+        note: { zh: 'test_audit.py', en: 'test_audit.py' },
+      },
+      {
+        name: 'README.md · pyproject.toml',
+        note: { zh: '说明与打包配置', en: 'Notes and packaging config' },
+      },
     ],
   },
   {
-    name: 'paper/',
-    note: { zh: 'main_v9.pdf 与 LaTeX 源树', en: 'main_v9.pdf and the LaTeX source tree' },
+    name: 'release/',
+    note: {
+      zh: '发布元数据：CITATION.cff 与 README.md',
+      en: 'Release metadata: CITATION.cff and README.md',
+    },
     children: [
-      { name: 'main_v9.pdf', note: { zh: '未发表手稿', en: 'Unpublished manuscript' } },
-      { name: 'LaTeX source tree', note: { zh: 'sections / figures / refs.bib', en: 'sections / figures / refs.bib' } },
+      { name: 'CITATION.cff', note: { zh: '引用元数据', en: 'Citation metadata' } },
+      { name: 'README.md', note: { zh: '发布说明', en: 'Release notes' } },
     ],
   },
   {
-    name: 'code/',
-    note: { zh: '重算每张表所需的全部脚本', en: 'Every script needed to recompute each table' },
-    children: [
-      { name: '120–130', note: { zh: '重算脚本', en: 'Recomputation scripts' } },
-      { name: 'api_probe/', note: { zh: '探针实验', en: 'Probe experiments' } },
-      { name: 'audit/', note: { zh: '可安装的 CPU-only 审计 CLI（cxr-audit）', en: 'Installable CPU-only audit CLI (cxr-audit)' } },
-    ],
+    name: 'REPRODUCING.md',
+    note: {
+      zh: '包根的复现说明；重算入口在 program/scripts/',
+      en: 'Reproduction instructions at the package root; recomputation entry points are in program/scripts/',
+    },
   },
-  { name: 'SHA256SUMS.txt', note: { zh: '包内每个文件的 SHA-256', en: 'SHA-256 of every file in the package' } },
-  { name: 'README.md · REPRODUCING.md · CONTRIBUTING.md · CHANGELOG.md', note: { zh: '文档', en: 'Documentation' } },
+  { name: 'SHA256SUMS.txt', note: { zh: '除本文件外，包内每个文件的 SHA-256', en: 'SHA-256 of every file in the package except this file' } },
+  { name: 'README.md · CONTRIBUTING.md · CHANGELOG.md', note: { zh: '文档', en: 'Documentation' } },
   { name: 'LICENSE · NOTICE · CITATION.cff · .zenodo.json', note: { zh: '许可与引用元数据', en: 'Licence and citation metadata' } },
 ];
 
@@ -132,13 +205,27 @@ async function readSiteJson<T>(file: string): Promise<T | null> {
   }
 }
 
+interface SiteAssetCounts {
+  /** 图表条目数（figures/manifest.json）。 */
+  figures: number;
+  /** CSV 条目数（data/manifest.json）。 */
+  csvs: number;
+  /** 演示影像原图数（每幅各一条哈希）。 */
+  demoImages: number;
+  /** 演示影像的两层掩膜数（腺体 + 睑缘，每层各一条哈希）。 */
+  masks: number;
+  /** 与 /verify 的 loadEntries 一致的条目总数：图表 + CSV + 原图 + 两层掩膜。 */
+  total: number;
+}
+
 /**
  * 站内素材清单的条目数。口径与 /verify 的 loadEntries 一致：
  * 图表一条、CSV 一条、每条演示影像按「原图 + 两层掩膜」各一条哈希展开。
- * 这里只数条数，所以从同一份 public JSON 现算，不把条目数写进文案。
+ * 这里从同一份 public JSON 现算，不把条目数写进文案；同时返回分项，
+ * 供三步复现里说明「站内素材由哪几类构成」。
  * 若 /verify 的 loadEntries 改了展开方式，这里要同步（交付说明里已列出，建议后续抽到 lib/ 共享）。
  */
-async function countSiteAssetEntries(): Promise<number> {
+async function countSiteAssetEntries(): Promise<SiteAssetCounts> {
   const [figures, data] = await Promise.all([
     readSiteJson<SiteFigureManifest>('figures/manifest.json'),
     readSiteJson<SiteDataManifest>('data/manifest.json'),
@@ -146,18 +233,29 @@ async function countSiteAssetEntries(): Promise<number> {
 
   const figureCount = figures?.figures?.length ?? 0;
   const csvCount = data?.csv?.length ?? 0;
-  const imageCount = (data?.images ?? []).reduce((sum, image) => {
-    const layers = [image.sha256.image, image.sha256.gland, image.sha256.eyelid].filter(
+  let demoImages = 0;
+  let masks = 0;
+
+  for (const image of data?.images ?? []) {
+    const imageLayers = [image.sha256.image].filter((hash) => typeof hash === 'string' && hash.length > 0);
+    const maskLayers = [image.sha256.gland, image.sha256.eyelid].filter(
       (hash) => typeof hash === 'string' && hash.length > 0,
     );
 
-    return sum + layers.length;
-  }, 0);
+    demoImages += imageLayers.length;
+    masks += maskLayers.length;
+  }
 
-  return figureCount + csvCount + imageCount;
+  return {
+    figures: figureCount,
+    csvs: csvCount,
+    demoImages,
+    masks,
+    total: figureCount + csvCount + demoImages + masks,
+  };
 }
 
-/** 把文案里的 {releaseEntries} / {siteEntries} 换成页面现算的数字。 */
+/** 把文案里的 {releaseEntries} / {siteEntries} / {siteFigures} / {siteCsvs} / {siteDemoImages} / {siteMasks} 换成页面现算的数字。 */
 function fillManifestTokens(template: string, values: Record<string, string>): string {
   return Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{${key}}`, value), template);
 }
@@ -291,7 +389,7 @@ const LEDGER_IDS: readonly ClaimId[] = [
 ];
 
 export default async function ArtifactsPage(): Promise<React.ReactElement> {
-  const [locale, t, site, siteEntries] = await Promise.all([
+  const [locale, t, site, siteAssetCounts] = await Promise.all([
     getLocale(),
     getServerDictionary(),
     getSite(),
@@ -299,6 +397,7 @@ export default async function ArtifactsPage(): Promise<React.ReactElement> {
   ]);
 
   const copy = ARTIFACTS_COPY[locale];
+  const tableScrollHint = locale === 'zh' ? '← 左右滑动查看完整表格 →' : '← Swipe to see the full table →';
   const num = (id: ClaimId): number => Number(getClaim(id, locale).value);
   const fmt = (id: ClaimId): string => formatClaim(id, locale);
 
@@ -307,6 +406,19 @@ export default async function ArtifactsPage(): Promise<React.ReactElement> {
   const matchedDisplay = getClaim('artifact.cxr_sha256_matched', locale).display;
   const totalDisplay = getClaim('artifact.cxr_sha256_total', locale).display;
   const matchedContext = getClaim('artifact.cxr_sha256_matched', locale).context[locale];
+  const matchedUnit = getClaim('artifact.cxr_sha256_matched', locale).unitLabel[locale];
+  // 218 / 218 时两个 mark 落同一点：合并成一个标签，避免「218 个一致」「218 个条目」叠字。
+  const checksumMarks: RulerMark[] =
+    matched === total
+      ? [
+          { value: 0, label: '0' },
+          { value: total, label: `${matchedDisplay} / ${totalDisplay} ${matchedUnit}` },
+        ]
+      : [
+          { value: 0, label: '0' },
+          { value: matched, label: fmt('artifact.cxr_sha256_matched') },
+          { value: total, label: fmt('artifact.cxr_sha256_total') },
+        ];
 
   const versionDoi = getClaim('doi.zenodo_version', locale);
   const conceptDoi = getClaim('doi.zenodo_concept', locale);
@@ -382,7 +494,16 @@ export default async function ArtifactsPage(): Promise<React.ReactElement> {
                 <span className="label-num text-fg-subtle">{String(index + 1).padStart(2, '0')}</span>
                 <span className="font-medium text-fg">{step.title}</span>
                 <span className="flex flex-1 flex-col gap-2 text-xs leading-relaxed text-fg-muted">
-                  <span>{fillManifestTokens(step.body, { releaseEntries: totalDisplay, siteEntries: String(siteEntries) })}</span>
+                  <span>
+                    {fillManifestTokens(step.body, {
+                      releaseEntries: totalDisplay,
+                      siteEntries: String(siteAssetCounts.total),
+                      siteFigures: String(siteAssetCounts.figures),
+                      siteCsvs: String(siteAssetCounts.csvs),
+                      siteDemoImages: String(siteAssetCounts.demoImages),
+                      siteMasks: String(siteAssetCounts.masks),
+                    })}
+                  </span>
                   {step.command === undefined ? null : (
                     <code className="label-num w-fit max-w-full rounded-sm border border-line bg-surface-2 px-2 py-1 text-xs text-fg">
                       {step.command}
@@ -410,10 +531,11 @@ export default async function ArtifactsPage(): Promise<React.ReactElement> {
             );
           })}
         </ol>
-        <ManifestScope copy={copy.manifestScope} siteEntries={siteEntries} releaseEntries={totalDisplay} />
+        <ManifestScope copy={copy.manifestScope} siteEntries={siteAssetCounts.total} releaseEntries={totalDisplay} />
       </section>
 
       <Section index="01" id="s1" eyebrow={t['artifacts.license']} title={copy.tableTitle}>
+        <div className="flex flex-col gap-2">
         <div className="surface-card overflow-x-auto">
           <table className="w-full min-w-[44rem] border-collapse text-sm">
             <caption className="px-4 py-3 text-left text-xs leading-relaxed text-fg-subtle">
@@ -483,6 +605,11 @@ export default async function ArtifactsPage(): Promise<React.ReactElement> {
             </tbody>
           </table>
         </div>
+        {/* 报告建议 2：390/320 下这张表在卡片内横滑，给一条可见提示（读屏由表格 caption 说明）。 */}
+        <p aria-hidden="true" className="text-xs text-fg-subtle sm:hidden">
+          {tableScrollHint}
+        </p>
+        </div>
       </Section>
 
       <Section index="02" id="s2" eyebrow={t['artifacts.doi']} title={copy.doiTitle}>
@@ -551,12 +678,13 @@ export default async function ArtifactsPage(): Promise<React.ReactElement> {
       </Section>
 
       <Section index="03" id="checksums" eyebrow={t['artifacts.checksum']} title={copy.checksumTitle}>
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:items-start">
+        {/* 左列 24rem：56px mono 下「218 / 218」约 302px，20rem 减 p-5 只有 280px 会把数字拆行（V-6）。 */}
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:items-start">
           <div className="surface-card flex flex-col gap-2 p-5">
             <p className="eyebrow text-fg-subtle">{copy.checksum.headline}</p>
             {/* label-num 负责等宽与字距，内层负责字号：列表数字与正文数字同一套字形。 */}
             <p className="label-num leading-none text-ok">
-              <span className="font-mono text-4xl font-bold tabular">
+              <span className="font-mono text-4xl font-bold whitespace-nowrap tabular">
                 {matchedDisplay} / {totalDisplay}
               </span>
             </p>
@@ -572,11 +700,7 @@ export default async function ArtifactsPage(): Promise<React.ReactElement> {
                   ? `SHA-256 一致文件数 ${matchedDisplay} / ${totalDisplay}`
                   : `SHA-256 matched files ${matchedDisplay} / ${totalDisplay}`
               }
-              marks={[
-                { value: 0, label: '0' },
-                { value: matched, label: fmt('artifact.cxr_sha256_matched') },
-                { value: total, label: fmt('artifact.cxr_sha256_total') },
-              ]}
+              marks={checksumMarks}
             />
             <p className="text-xs leading-relaxed text-fg-subtle">{copy.checksum.rulerHint}</p>
           </div>
@@ -647,14 +771,19 @@ export default async function ArtifactsPage(): Promise<React.ReactElement> {
       </Section>
 
       <Section index="06" id="s6" eyebrow="cxr_trust" title={copy.modulesTitle}>
-        <DataTable
-          columns={moduleColumns}
-          rows={CXR_MODULES.map((row) => ({ module: row.module, path: row.path, duty: row.duty[locale] }))}
-          caption={copy.modules.caption}
-          captionHint={copy.modules.sortHint}
-          sortable
-          sortLabels={copy.modules.sortLabels}
-        />
+        <div className="flex flex-col gap-2">
+          <DataTable
+            columns={moduleColumns}
+            rows={CXR_MODULES.map((row) => ({ module: row.module, path: row.path, duty: row.duty[locale] }))}
+            caption={copy.modules.caption}
+            captionHint={copy.modules.sortHint}
+            sortable
+            sortLabels={copy.modules.sortLabels}
+          />
+          <p aria-hidden="true" className="text-xs text-fg-subtle sm:hidden">
+            {tableScrollHint}
+          </p>
+        </div>
       </Section>
 
       <Section index="07" id="s7" eyebrow={t['nav.verify']} title={copy.verify.title} description={copy.verify.body}>

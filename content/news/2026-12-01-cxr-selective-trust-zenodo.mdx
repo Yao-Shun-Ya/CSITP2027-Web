@@ -26,11 +26,11 @@ cxr-selective-trust {{claim:release.cxr_version}} 已作为软件工件归档到
 
 ## 工程规模
 
-- 提交 {{claim:artifact.cxr_commits}}
-- 受控文件 {{claim:artifact.cxr_controlled_files}}
+- {{claim:artifact.cxr_commits}}
+- {{claim:artifact.cxr_controlled_files}}
 - `pytest audit/tests` 实测 {{claim:artifact.cxr_pytest_passed}}
-- 断言级通过合计 {{claim:artifact.cxr_assertions_total}}，其中 pytest 部分 {{claim:artifact.cxr_pytest_assertions}}、脚本自检部分 {{claim:artifact.cxr_script_assertions}}
-- CI 运行 {{claim:artifact.cxr_ci_runs}}，最近 {{claim:artifact.cxr_ci_recent_success}} 成功
+- 断言合计：{{claim:artifact.cxr_assertions_total}}（{{claim:artifact.cxr_pytest_assertions}}、{{claim:artifact.cxr_script_assertions}}）
+- {{claim:artifact.cxr_ci_runs}}，最近 {{claim:artifact.cxr_ci_recent_success}}
 
 ## 三个开源工程
 
@@ -44,9 +44,9 @@ MGD_Project 的 CITATION.cff 中 DOI 字段仍是 TODO 占位，因此在论文�
 
 ## MGD_Project 的工程状态
 
-- 测试 {{claim:artifact.mgd_tests_passed}}、跳过 {{claim:artifact.mgd_tests_skipped}}、收集 {{claim:artifact.mgd_tests_collected}}
-- 质量门禁 {{claim:artifact.mgd_quality_gates}}
-- CLI 入口 {{claim:artifact.mgd_cli_entrypoints}}、WebUI 分区 {{claim:artifact.mgd_webui_partitions}}
-- 第一方代码约 {{claim:artifact.first_party_python_lines}} Python，另有 {{claim:artifact.ts_lines}} TypeScript/TSX
+- 测试（2026-11-30 审计快照）：{{claim:artifact.mgd_tests_passed}}、{{claim:artifact.mgd_tests_skipped}}、{{claim:artifact.mgd_tests_collected}}（原始记录与 541+3 相差 1，待复核）
+- {{claim:artifact.mgd_quality_gates}}
+- {{claim:artifact.mgd_cli_entrypoints}}、{{claim:artifact.mgd_webui_partitions}}
+- 第一方代码 {{claim:artifact.first_party_python_lines}} Python，另有 {{claim:artifact.ts_lines}} TypeScript/TSX
 
 需要说明的是：这些测试是单元测试，不含端到端临床验证。

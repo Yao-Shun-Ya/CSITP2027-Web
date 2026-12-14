@@ -6,13 +6,14 @@ import { Section } from '@/components/layout/Section';
 import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/ui/empty-state';
 import { getNewsList } from '@/lib/content';
+import { OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/components/dossier';
 import { getFolioByHref } from '@/lib/folio';
 import type { Locale } from '@/lib/i18n/config';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getServerDictionary();
+  const [t, locale] = await Promise.all([getServerDictionary(), getLocale()]);
   const title = t['news.title'];
   const description = t['news.subtitle'];
 
@@ -21,10 +22,13 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     alternates: { canonical: '/news' },
     openGraph: {
+      type: 'website',
+      locale: OG_LOCALE[locale],
+      siteName: OG_SITE_NAME[locale],
+      url: '/news',
       title,
       description,
-      url: '/news',
-      images: [`/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(description)}&kicker=News`],
+      images: [ogImagePath({ title, subtitle: description, kicker: 'News', locale })],
     },
     twitter: { card: 'summary_large_image', title, description },
   };
@@ -50,14 +54,14 @@ const COPY: Record<Locale, NewsCopy> = {
     count: '共 {count} 篇已发布记录',
     emptyTitle: '当前语言下还没有动态',
     emptyDescWithCount:
-      '动态目前以中文撰写与发布。用顶栏的「切换语言」切回中文，可以读到 {count} 篇已发布进展。',
+      '当前语言下暂时没有已发布记录。用顶栏的「切换语言」切到另一种语言，可以读到 {count} 篇已发布进展。',
     emptyDescPlain: '还没有已发布的进展记录。每一条动态都会在审核后按日期归档到这里。',
     readMore: '阅读全文',
     categoryLabel: '分类',
     dateLabel: '日期',
     aside: {
       independence: '本卷自成一份，不依赖其他卷。',
-      status: '三篇论文为未发表手稿，动态里不写已发表。',
+      status: '三篇论文为未发表手稿、尚未投稿、尚无平台编号；动态里不写已发表。',
       scope: '关键数字经 lib/claims 输出，带口径与禁止用法。',
     },
   },
@@ -67,18 +71,34 @@ const COPY: Record<Locale, NewsCopy> = {
     count: '{count} published entries',
     emptyTitle: 'No news in this language yet',
     emptyDescWithCount:
-      'News entries are written and published in Chinese for now. Switch the language in the header to read {count} published posts.',
+      'No published entries in this language yet. Switch the language in the header to read {count} published posts in the other language.',
     emptyDescPlain: 'No published progress notes yet. Each entry is archived here by date after review.',
     readMore: 'Read the full post',
     categoryLabel: 'Category',
     dateLabel: 'Date',
     aside: {
       independence: 'This volume stands on its own; no other volume is required.',
-      status: 'The three papers are unpublished manuscripts; news entries never describe them as published.',
+      status:
+        'The three papers are unpublished manuscripts, not submitted and with no platform identifier; news entries never describe them as published.',
       scope: 'Key numbers are emitted through lib/claims with their basis.',
     },
   },
 };
+
+/**
+ * 动态的 `category` 是中文自由文本（英文稿沿用中文值，与里程碑 `.en.mdx` 的先例一致），
+ * 因此在英文页渲染前映射成英文徽章；将来出现未收录的分类就原样显示，不猜。
+ */
+const NEWS_CATEGORY_LABELS: Readonly<Record<string, string>> = {
+  申报: 'Application',
+  研究: 'Research',
+  阴性结果: 'Negative result',
+  开源: 'Open source',
+};
+
+function newsCategoryLabel(category: string, locale: Locale): string {
+  return locale === 'en' ? (NEWS_CATEGORY_LABELS[category] ?? category) : category;
+}
 
 function fill(template: string, count: number): string {
   return template.replace('{count}', String(count));
@@ -147,7 +167,7 @@ export default async function NewsListPage(): Promise<React.ReactElement> {
                     </time>
                     <Badge variant="brand">
                       <span className="sr-only">{copy.categoryLabel}</span>
-                      {doc.frontmatter.category}
+                      {newsCategoryLabel(doc.frontmatter.category, locale)}
                     </Badge>
                   </div>
 

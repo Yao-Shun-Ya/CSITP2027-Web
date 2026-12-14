@@ -24,6 +24,7 @@ import type { VizTone } from '@/components/viz/shared';
 import { getReversals } from '@/lib/content';
 import { getClaim, type ClaimId } from '@/lib/claims';
 import { getFolioByHref } from '@/lib/folio';
+import { OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import { ClaimNumber } from './_components/ClaimStat';
 import { LeadChapter } from './_components/LeadChapter';
@@ -80,11 +81,13 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     openGraph: {
+      type: 'website',
+      locale: OG_LOCALE[locale],
+      siteName: OG_SITE_NAME[locale],
+      url: '/research',
       title,
       description,
-      images: [
-        `/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(description)}&kicker=${encodeURIComponent(copy.meta.kicker)}`,
-      ],
+      images: [ogImagePath({ title, subtitle: description, kicker: copy.meta.kicker, locale })],
     },
     twitter: { card: 'summary_large_image', title, description },
     alternates: { canonical: '/research' },

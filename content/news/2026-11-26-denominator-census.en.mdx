@@ -1,0 +1,43 @@
+---
+title: "Denominator census: 4 non-uniform files among 259 predictions"
+date: 2026-11-26
+summary: "A census of all prediction files found 255 with uniform denominators and 4 non-uniform, one of which contains 1,522 duplicate keys."
+category: 研究
+lang: en
+status: published
+tags:
+  - denominator
+  - audit
+  - line A
+---
+
+If the denominator of an evaluation number is not uniform, the same metric is not comparable across files. We ran a denominator census over all prediction files, and the result is not perfect.
+
+## Census scope and results
+
+The census covers {{claim:bench.census_files}}, {{claim:bench.census_rows}} and {{claim:bench.census_gib}} in total. The findings are:
+
+- {{claim:bench.census_uniform}}
+- {{claim:bench.census_non_uniform}}
+
+Pay particular attention to how the second item is written: the file with duplicate keys is itself one of the 4 non-uniform files, not an additional fifth. Counting the duplicate-key file separately would read as one extra problematic file.
+
+## The duplicate-key file
+
+It contains {{claim:bench.duplicate_keys}}; the file has {{claim:bench.duplicate_file_rows}} in total, its parse rate is 0.000, and it sits outside the 39-file harness matrix.
+
+## The harness matrix and the census scope are not the same thing
+
+The benchmark paper's own harness consists of {{claim:bench.stage_entries}}, {{claim:bench.frozen_files}}, {{claim:bench.frozen_files_gib}} and {{claim:calls.bench_harness}}. The census covers 259 files, a wider scope; the two must not be mixed.
+
+## Fault injection
+
+{{claim:bench.fault_classes}} are injected at the operating-system call boundary. The paper's introduction writes "nine" in one place, an internal inconsistency; externally the table is authoritative.
+
+## Why "can fail" matters more than "always passes"
+
+The value of an audit tool is not that it always passes, but that it can fail on real artifacts. These 4 non-uniform denominators are where it failed, and precisely because it failed, they can be recorded, recomputed and checked by a third party.
+
+## Recomputation
+
+The prediction-file list and SHA-256 verification are maintained by team members. The SHA256SUMS manifest shows {{claim:artifact.cxr_sha256_matched}}, so the software-artifact release manifest can be verified file by file.

@@ -175,6 +175,11 @@ export interface LabSliderProps {
   /** 初始值（复位用）。 */
   initialValue: number;
   resetLabel: string;
+  /**
+   * 额外挂到 aria-describedby 的说明（例如 R2 的「阈值落在两条读数之间」状态句）。
+   * 状态句仍会随拖动实时更新，但只在跨区时通过 role="status" 播报一次，避免逐键刷屏。
+   */
+  describedBy?: string;
 }
 
 /**
@@ -196,6 +201,7 @@ function LabSlider({
   progress,
   initialValue,
   resetLabel,
+  describedBy,
 }: LabSliderProps): ReactNode {
   const labelId = useId();
   const hintId = useId();
@@ -209,13 +215,36 @@ function LabSlider({
   const cursorLeft = useTransform(progress, (ratio) => `${(ratio * 100).toFixed(2)}%`);
   const fillScale = useTransform(progress, (ratio) => ratio);
 
-  const valueText = useCallback(
-    (ratio: number): string => {
+  /** 步长对应的小数位：避免 0.001 步长累加出 0.30000000000000004 这类 aria 值。 */
+  const stepDigits = Math.max(0, Math.min(6, Math.ceil(-Math.log10(step))));
+  const quantize = useCallback(
+    (ratio: number): number => {
       const raw = min + ratio * span;
       const stepped = Math.round(raw / step) * step;
-      const value = Math.min(max, Math.max(min, stepped));
+      const clamped = Math.min(max, Math.max(min, stepped));
+
+      return Number(clamped.toFixed(stepDigits));
+    },
+    [max, min, span, step, stepDigits],
+  );
+  const formatValue = useCallback(
+    (value: number): string => {
       const text = formatReadout(value, decimals);
-      const withUnit = unit.length === 0 ? text : `${text} ${unit}`;
+
+      return unit.length === 0 ? text : `${text} ${unit}`;
+    },
+    [decimals, unit],
+  );
+
+  /**
+   * 把滑块当前值同时写进：标题里的视觉数值、aria-valuenow、aria-valuetext。
+   * 关键：必须订阅 progress 的 change；只在挂载时调用一次会让读屏值永远停在初值。
+   * 直接写 DOM 而不 setState，拖动 1,500 帧也不会触发整页重渲染。
+   */
+  const syncValue = useCallback(
+    (ratio: number): void => {
+      const value = quantize(ratio);
+      const withUnit = formatValue(value);
 
       if (valueRef.current !== null) {
         valueRef.current.textContent = withUnit;
@@ -224,15 +253,19 @@ function LabSlider({
         trackRef.current.setAttribute('aria-valuenow', String(value));
         trackRef.current.setAttribute('aria-valuetext', withUnit);
       }
-
-      return withUnit;
     },
-    [decimals, max, min, span, step, unit],
+    [formatValue, quantize],
   );
 
+  useMotionValueEvent(progress, 'change', syncValue);
   useEffect(() => {
-    valueText(progress.get());
-  }, [progress, valueText]);
+    syncValue(progress.get());
+  }, [progress, syncValue]);
+
+  // 再渲染（例如 R2 的播报 state 变化）时用 progress 当前值，不能退回 initialValue。
+  const renderedValue = quantize(progress.get());
+  const renderedText = formatValue(renderedValue);
+  const describedByIds = describedBy === undefined ? hintId : `${hintId} ${describedBy}`;
 
   const commitRatio = useCallback(
     (ratio: number): void => {
@@ -318,8 +351,7 @@ function LabSlider({
         <span className="flex items-baseline gap-2">
           <span className="text-2xl font-semibold text-brand">
             <span ref={valueRef} className="font-mono tabular">
-              {formatReadout(initialValue, decimals)}
-              {unit.length === 0 ? '' : ` ${unit}`}
+              {renderedText}
             </span>
           </span>
           <span className="label-num text-fg-subtle">
@@ -331,7 +363,7 @@ function LabSlider({
             onClick={() => {
               commitRatio(initialRatio);
             }}
-            className="label-num inline-flex min-h-6 items-center rounded-xs px-1 text-fg-subtle transition-colors duration-fast hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:px-2"
+            className="label-num inline-flex min-h-6 items-center rounded-xs px-1 text-fg-subtle transition-colors duration-fast hover:text-fg [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:px-2"
           >
             {resetLabel}
           </button>
@@ -343,11 +375,11 @@ function LabSlider({
         role="slider"
         tabIndex={0}
         aria-labelledby={labelId}
-        aria-describedby={hintId}
+        aria-describedby={describedByIds}
         aria-valuemin={min}
         aria-valuemax={max}
-        aria-valuenow={initialValue}
-        aria-valuetext={unit.length === 0 ? formatReadout(initialValue, decimals) : `${formatReadout(initialValue, decimals)} ${unit}`}
+        aria-valuenow={renderedValue}
+        aria-valuetext={renderedText}
         aria-orientation="horizontal"
         data-dragging={active ? 'true' : 'false'}
         onPointerDown={onPointerDown}
@@ -355,7 +387,7 @@ function LabSlider({
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
         onKeyDown={onKeyDown}
-        className="group relative flex h-11 cursor-ew-resize touch-pan-y items-center select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+        className="group relative flex h-11 cursor-ew-resize touch-pan-y items-center select-none"
       >
         {/* 轨道 */}
         <span aria-hidden="true" className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-surface-3" />
@@ -706,30 +738,64 @@ const R2_BAR_HEIGHT = 28;
 const R2_LABEL_WIDTH = 150;
 const R2_TICK_COUNT = 4;
 
+type R2Zone = 'below' | 'between' | 'above';
+
 export function R2Lab(props: R2Props): ReactNode {
   const progress = useMotionValue(0.5);
   const copy = LAB_COPY[props.locale];
   const threshold = useTransform(progress, [0, 1], [0, 1]);
   const statusRef = useRef<HTMLParagraphElement>(null);
+  const statusId = useId();
+  const initialThreshold = 0.5;
 
   const blankX = (props.blankJaccard / 1) * (R2_VIEW_WIDTH - R2_LABEL_WIDTH);
   const realX = (props.realRealJaccard / 1) * (R2_VIEW_WIDTH - R2_LABEL_WIDTH);
   const cursorX = useTransform(threshold, (value) => R2_LABEL_WIDTH + value * (R2_VIEW_WIDTH - R2_LABEL_WIDTH));
 
-  const describeState = (value: number): string =>
-    value < props.blankJaccard
-      ? copy.r2Status('below')
-      : value > props.realRealJaccard
-        ? copy.r2Status('above')
-        : copy.r2Status('between');
+  const zoneOf = (value: number): R2Zone =>
+    value < props.blankJaccard ? 'below' : value > props.realRealJaccard ? 'above' : 'between';
+  const describeState = (value: number): string => copy.r2Status(zoneOf(value));
+
+  /*
+   * R2 的状态句有两个出口：
+   * 1) 可见的那句 <p> 实时更新，并挂进滑块的 aria-describedby（读屏聚焦滑块时能读到当前状态）；
+   * 2) 跨区（低于 / 之间 / 高于）时，用一个 260ms 防抖的 role="status" 播报一次，
+   *    连续按方向键穿过区间时不会逐键刷屏。
+   */
+  const [announcement, setAnnouncement] = useState('');
+  const zoneRef = useRef<R2Zone>(zoneOf(initialThreshold));
+  const announceTimer = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (announceTimer.current !== null) {
+        window.clearTimeout(announceTimer.current);
+      }
+    },
+    [],
+  );
 
   useMotionValueEvent(progress, 'change', (ratio) => {
     if (statusRef.current !== null) {
       statusRef.current.textContent = describeState(ratio);
     }
-  });
 
-  const initialThreshold = 0.5;
+    const zone = zoneOf(ratio);
+    if (zone === zoneRef.current) {
+      return;
+    }
+    zoneRef.current = zone;
+
+    if (announceTimer.current !== null) {
+      window.clearTimeout(announceTimer.current);
+    }
+    // 先清空再写回：同一状态句反复进入时 live region 也会重新播报。
+    setAnnouncement('');
+    announceTimer.current = window.setTimeout(() => {
+      announceTimer.current = null;
+      setAnnouncement(copy.r2Status(zone));
+    }, 260);
+  });
 
   return (
     <Card>
@@ -752,11 +818,15 @@ export function R2Lab(props: R2Props): ReactNode {
           progress={progress}
           initialValue={initialThreshold}
           resetLabel={props.resetLabel}
+          describedBy={statusId}
         />
 
         {/* 拖动时真正需要看到的是「阈值把两条读数分开了没有」，一句静态状态比三条曲线都直观。 */}
-        <p ref={statusRef} aria-live="off" className="text-sm leading-relaxed text-fg">
+        <p ref={statusRef} id={statusId} aria-live="off" className="text-sm leading-relaxed text-fg">
           {describeState(initialThreshold)}
+        </p>
+        <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+          {announcement}
         </p>
 
         <svg
@@ -1178,6 +1248,7 @@ export function R4Lab(props: R4Props): ReactNode {
   const [mode, setMode] = useState<'4bit' | 'bf16'>('4bit');
   const bf16 = mode === 'bf16';
   const copy = LAB_COPY[props.locale];
+  const reduced = useReducedMotion() === true;
 
   // 弹簧承载的是「切换进度」，读数由它映射到真实指标值，避免把进度本身当数值显示。
   const vrsProgress = useSpring(bf16 ? 1 : 0, SPRING);
@@ -1185,13 +1256,19 @@ export function R4Lab(props: R4Props): ReactNode {
   const vrs = useTransform(vrsProgress, [0, 1], [props.vrs4bit, props.vrsBf16]);
   const reasoning = useTransform(reasoningProgress, [0, 1], [props.reasoning4bitPct, props.reasoningBf16Pct]);
 
+  const vrsValue = bf16 ? props.vrsBf16 : props.vrs4bit;
+  const reasoningValue = bf16 ? props.reasoningBf16Pct : props.reasoning4bitPct;
+
+  // 降级：读数不做弹簧过渡，直接落到目标值（否则数字仍会逐帧滚动，ProgressRing 同步受弹簧驱动）。
+  const instantVrs = useMotionValue(vrsValue);
+  const instantReasoning = useMotionValue(reasoningValue);
+
   useEffect(() => {
     vrsProgress.set(bf16 ? 1 : 0);
     reasoningProgress.set(bf16 ? 1 : 0);
-  }, [bf16, vrsProgress, reasoningProgress]);
-
-  const vrsValue = bf16 ? props.vrsBf16 : props.vrs4bit;
-  const reasoningValue = bf16 ? props.reasoningBf16Pct : props.reasoning4bitPct;
+    instantVrs.set(vrsValue);
+    instantReasoning.set(reasoningValue);
+  }, [bf16, vrsProgress, reasoningProgress, instantVrs, instantReasoning, vrsValue, reasoningValue]);
 
   return (
     <Card>
@@ -1224,7 +1301,7 @@ export function R4Lab(props: R4Props): ReactNode {
             onClick={() => {
               setMode('4bit');
             }}
-            className="label-num inline-flex min-h-6 items-center rounded-xs px-1 text-fg-subtle transition-colors duration-fast hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:px-2"
+            className="label-num inline-flex min-h-6 items-center rounded-xs px-1 text-fg-subtle transition-colors duration-fast hover:text-fg [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:px-2"
           >
             {props.resetLabel}
           </button>
@@ -1241,7 +1318,7 @@ export function R4Lab(props: R4Props): ReactNode {
             <div className="flex flex-col gap-1.5">
               <span className="eyebrow text-fg-subtle">{props.vrsLabel}</span>
               <p className="text-2xl font-semibold text-fg">
-                <LiveReadout source={vrs} decimals={3} unit="" />
+                <LiveReadout source={reduced ? instantVrs : vrs} decimals={3} unit="" />
               </p>
               <p className="text-xs leading-relaxed text-fg-muted">{props.vrsNote}</p>
             </div>
@@ -1256,7 +1333,7 @@ export function R4Lab(props: R4Props): ReactNode {
             <div className="flex flex-col gap-1.5">
               <span className="eyebrow text-fg-subtle">{props.reasoningLabel}</span>
               <p className="text-2xl font-semibold text-fg">
-                <LiveReadout source={reasoning} decimals={2} unit={props.reasoningUnit} />
+                <LiveReadout source={reduced ? instantReasoning : reasoning} decimals={2} unit={props.reasoningUnit} />
               </p>
               <p className="text-xs leading-relaxed text-fg-muted">{props.reasoningNote}</p>
             </div>

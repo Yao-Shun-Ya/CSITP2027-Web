@@ -9,6 +9,7 @@ import { ProgressRing } from '@/components/ui/progress';
 import { getTimeline } from '@/lib/content';
 import { formatClaim } from '@/lib/claims';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
+import { OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import { PresenceStream } from './_components/PresenceStream';
 import { PulseTimeline, type PulseEvent, type PulseTone } from './_components/PulseTimeline';
 import { DossierCover, FolioLayout, Marginalia, MarginalNote, Trace } from '@/components/dossier';
@@ -250,7 +251,7 @@ async function readHeat(): Promise<HeatEntry[]> {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getServerDictionary();
+  const [t, locale] = await Promise.all([getServerDictionary(), getLocale()]);
   const title = t['pulse.title'];
   const description = t['pulse.subtitle'];
 
@@ -259,10 +260,13 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     alternates: { canonical: '/pulse' },
     openGraph: {
+      type: 'website',
+      locale: OG_LOCALE[locale],
+      siteName: OG_SITE_NAME[locale],
+      url: '/pulse',
       title,
       description,
-      url: '/pulse',
-      images: [`/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(description)}&kicker=Pulse`],
+      images: [ogImagePath({ title, subtitle: description, kicker: 'Pulse', locale })],
     },
     twitter: { card: 'summary_large_image', title, description },
   };
@@ -334,7 +338,7 @@ export default async function PulsePage(): Promise<ReactElement> {
           </>
         ) : (
           <>
-            Every number is emitted through <code className="label-num">lib/claims</code> with its source.
+            Key numbers are emitted through <code className="label-num">lib/claims</code> with their basis.
           </>
         )}
       </MarginalNote>
@@ -396,10 +400,12 @@ export default async function PulsePage(): Promise<ReactElement> {
               </CardHeader>
               <CardContent className="flex items-center gap-6">
                 <ProgressRing value={progressPercent} label={t['pulse.milestones']} tone="brand" size={96} />
-                <ul className="flex flex-col gap-2">
+                <ul className="flex min-w-0 flex-col gap-2">
                   {nextSteps.map((item) => (
-                    <li key={item.id} className="flex items-baseline gap-2">
-                      <span className="label-num text-fg-subtle">{item.date}</span>
+                    /* 日期整串不折行（V-9）；窄屏放不下时日期单独一行、标题在下方，
+                       避免日期 min-content 把整张卡片在 320 下撑出视口。 */
+                    <li key={item.id} className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-2">
+                      <span className="label-num shrink-0 whitespace-nowrap text-fg-subtle">{item.date}</span>
                       <span className="text-sm text-fg-muted">{item.title[locale]}</span>
                     </li>
                   ))}
@@ -466,7 +472,7 @@ export default async function PulsePage(): Promise<ReactElement> {
           {nextSteps.map((item) => (
             <Card key={item.id}>
               <CardHeader>
-                <span className="label-num text-fg-subtle">{item.date}</span>
+                <span className="label-num whitespace-nowrap text-fg-subtle">{item.date}</span>
                 <CardTitle className="text-base">{item.title[locale]}</CardTitle>
                 <CardDescription>{item.description[locale]}</CardDescription>
               </CardHeader>

@@ -54,6 +54,7 @@ export function Reveal({
 
   return (
     <Tag
+      data-motion-reveal=""
       className={className}
       initial={initial}
       whileInView={shown}

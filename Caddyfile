@@ -2,6 +2,14 @@
 #
 # 把 example.com 换成实际域名；Caddy 会自动申请与续期 Let's Encrypt 证书。
 # 证书签发要求 80/443 端口对公网可达，且域名已解析到本机。
+#
+# 缓存口径（E-11）必须与 next.config.ts 一致：
+# - /_next/static/* 文件名带内容哈希 → 一年 immutable；
+# - /figures/*、/data/* 文件名不带内容哈希且约定不能改名 → 7 天，靠 ETag/Last-Modified 重新验证；
+# - /figures/manifest.json、/data/manifest.json → no-cache（每次带 ETag 重新验证）。
+# 注意：Caddy 的 header 在反代前写入，reverse_proxy 再把上游的同名头 Add 进来，
+# 所以若这里仍给 /figures/* 或 /data/* 打 immutable，会与 Next 的 7 天头叠加，
+# 浏览器/中间缓存可能按一年处理——不要把这两类路径加回 @immutable。
 
 example.com {
 	encode zstd gzip
@@ -21,9 +29,20 @@ example.com {
 		-Server
 	}
 
-	# 静态产物与素材：内容不变（文件名带哈希或已归档），可以长缓存。
-	@immutable path /_next/static/* /figures/* /data/*
+	# 构建产物：文件名带内容哈希，可以长缓存。
+	@immutable path /_next/static/*
 	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	# 素材：7 天 + ETag/Last-Modified 重新验证（与 next.config.ts 的 /figures/:path+ 一致）。
+	@figures path /figures/*
+	header @figures Cache-Control "public, max-age=604800"
+
+	@data path /data/*
+	header @data Cache-Control "public, max-age=604800"
+
+	# 清单：每次重新验证。放在 @figures/@data 之后，后写的 header 覆盖前者。
+	@manifests path /figures/manifest.json /data/manifest.json
+	header @manifests Cache-Control "no-cache"
 
 	# 论文 PDF：内容可能更新，缓存一天；且不让搜索引擎收录。
 	@papers path /papers/*
@@ -31,6 +50,7 @@ example.com {
 	header @papers X-Robots-Tag "noindex"
 
 	# SSE 必须关掉反代缓冲，否则实时在线数会被攒着一次性吐出。
+	# /api/og 不在此列：其 Cache-Control 由 Next 路由自带，Caddy 不覆盖。
 	@sse path /api/presence
 	header @sse {
 		Cache-Control "no-cache, no-transform"

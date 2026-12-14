@@ -449,7 +449,8 @@ export function HeroLightbox({ className }: HeroLightboxProps): ReactNode {
         onKeyDown={onPlateKeyDown}
         className={cn(
           'relative aspect-[16/10] w-full cursor-crosshair touch-none',
-          'focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none',
+          // 片基容器 overflow-hidden，焦点框向内收 4px 才不会被裁掉；颜色由 .surface-film 规则给片基前景色。
+          'focus-visible:[outline-offset:-4px]',
         )}
       >
         <canvas ref={canvasRef} aria-hidden="true" className="size-full" />
@@ -546,7 +547,6 @@ export function HeroLightbox({ className }: HeroLightboxProps): ReactNode {
               }}
               className={cn(
                 'pressable rounded-sm border px-2 py-1 text-xs transition-colors duration-fast',
-                'focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none',
                 '[@media(pointer:coarse)]:min-h-11',
                 activePreset === item.id
                   ? 'border-brand bg-brand/15 text-brand'

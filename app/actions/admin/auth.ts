@@ -5,14 +5,9 @@ import { cookies, headers } from 'next/headers';
 import { getRequestMeta } from '@/lib/server/request';
 import { login, logout } from '@/lib/server/services/auth-service';
 import { SESSION_COOKIE } from '@/lib/shared/constants';
-
-export interface LoginFormState {
-  status: 'idle' | 'error' | 'success';
-  message?: string;
-  retryAfterSeconds?: number;
-}
-
-export const LOGIN_INITIAL_STATE: LoginFormState = { status: 'idle' };
+// 状态类型与初始值必须来自普通模块：'use server' 文件只能导出 async 函数，
+// 导出对象常量会在运行时抛错、让 POST /login 直接 500（见 auth-state.ts 的说明）。
+import type { LoginFormState } from './auth-state';
 
 export async function loginAction(_previous: LoginFormState, formData: FormData): Promise<LoginFormState> {
   try {

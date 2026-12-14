@@ -20,25 +20,25 @@ const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, '日期必须为 YYYY-MM
 
 // ---------- site.json ----------
 
-export const navItemSchema = z.object({
+export const navItemSchema = z.strictObject({
   href: z.string().min(1),
   label: localizedTextSchema,
 });
 
-export const socialItemSchema = z.object({
+export const socialItemSchema = z.strictObject({
   kind: z.enum(['github', 'doi', 'orcid', 'email']),
   href: z.string().min(1),
   label: z.string().min(1),
 });
 
-export const advisorSchema = z.object({
+export const advisorSchema = z.strictObject({
   name: z.string().min(1),
   title: z.string().min(1),
   affiliation: localizedTextSchema,
   focus: localizedTextSchema,
 });
 
-export const repoSchema = z.object({
+export const repoSchema = z.strictObject({
   name: z.string().min(1),
   license: z.string().min(1),
   version: z.string().min(1),
@@ -47,18 +47,18 @@ export const repoSchema = z.object({
   note: localizedTextSchema,
 });
 
-export const siteSchema = z.object({
+export const siteSchema = z.strictObject({
   version: z.string().min(1),
   title: localizedTextSchema,
   description: localizedTextSchema,
-  project: z.object({
+  project: z.strictObject({
     name: localizedTextSchema,
     nameEn: z.string().min(1),
     type: z.string().min(1),
     period: localizedTextSchema,
     status: localizedTextSchema,
   }),
-  lead: z.object({
+  lead: z.strictObject({
     name: z.string().min(1),
     nameEn: z.string().min(1),
     orcid: z.string().min(1),
@@ -68,7 +68,7 @@ export const siteSchema = z.object({
   nav: z.array(navItemSchema).min(1),
   social: z.array(socialItemSchema),
   repos: z.array(repoSchema).min(1),
-  license: z.object({
+  license: z.strictObject({
     code: z.string().min(1),
     fonts: z.string().min(1),
   }),
@@ -77,7 +77,7 @@ export const siteSchema = z.object({
 
 // ---------- figures.json ----------
 
-export const figureSchema = z.object({
+export const figureSchema = z.strictObject({
   id: z.string().min(1),
   group: z.enum(['main', 'bench', 'stage2', 'mgd']),
   title: localizedTextSchema,
@@ -90,21 +90,21 @@ export const figureSchema = z.object({
   relatedClaims: z.array(z.string().min(1)),
 });
 
-export const figuresFileSchema = z.object({
+export const figuresFileSchema = z.strictObject({
   version: z.string().min(1),
   figures: z.array(figureSchema).min(1),
 });
 
 // ---------- datasets.json ----------
 
-export const datasetColumnSchema = z.object({
+export const datasetColumnSchema = z.strictObject({
   key: z.string().min(1),
   label: localizedTextSchema,
   unit: z.string().min(1).optional(),
   type: z.enum(['number', 'string']),
 });
 
-export const datasetSchema = z.object({
+export const datasetSchema = z.strictObject({
   id: z.string().min(1),
   title: localizedTextSchema,
   description: localizedTextSchema,
@@ -115,14 +115,14 @@ export const datasetSchema = z.object({
   relatedClaims: z.array(z.string().min(1)),
 });
 
-export const datasetsFileSchema = z.object({
+export const datasetsFileSchema = z.strictObject({
   version: z.string().min(1),
   datasets: z.array(datasetSchema).min(1),
 });
 
 // ---------- reversals.json ----------
 
-const linearReadoutSchema = z.object({
+const linearReadoutSchema = z.strictObject({
   id: z.string().min(1),
   mode: z.literal('linear'),
   label: localizedTextSchema,
@@ -132,7 +132,7 @@ const linearReadoutSchema = z.object({
   note: localizedTextSchema.optional(),
 });
 
-const constantReadoutSchema = z.object({
+const constantReadoutSchema = z.strictObject({
   id: z.string().min(1),
   mode: z.literal('constant'),
   label: localizedTextSchema,
@@ -141,7 +141,7 @@ const constantReadoutSchema = z.object({
   note: localizedTextSchema.optional(),
 });
 
-const stepReadoutSchema = z.object({
+const stepReadoutSchema = z.strictObject({
   id: z.string().min(1),
   mode: z.literal('step'),
   label: localizedTextSchema,
@@ -156,9 +156,9 @@ export const readoutSchema = z.discriminatedUnion('mode', [
   stepReadoutSchema,
 ]);
 
-const sliderInteractiveSchema = z.object({
+const sliderInteractiveSchema = z.strictObject({
   kind: z.literal('slider'),
-  control: z.object({
+  control: z.strictObject({
     label: localizedTextSchema,
     min: z.number(),
     max: z.number(),
@@ -170,15 +170,15 @@ const sliderInteractiveSchema = z.object({
   readouts: z.array(readoutSchema).min(1),
 });
 
-const toggleInteractiveSchema = z.object({
+const toggleInteractiveSchema = z.strictObject({
   kind: z.literal('toggle'),
-  control: z.object({
+  control: z.strictObject({
     label: localizedTextSchema,
     options: z
       .array(
-        z.object({
+        z.strictObject({
           // 可能是纯字符串，也可能是 {zh,en}（英文站要能读复合文字量）。
-  value: z.union([z.string().min(1), localizedTextSchema]),
+          value: z.union([z.string().min(1), localizedTextSchema]),
           label: localizedTextSchema,
         }),
       )
@@ -194,7 +194,7 @@ export const interactiveSchema = z.discriminatedUnion('kind', [
   toggleInteractiveSchema,
 ]);
 
-export const evidenceSchema = z.object({
+export const evidenceSchema = z.strictObject({
   label: localizedTextSchema,
   // 可能是纯字符串，也可能是 {zh,en}（英文站要能读「91 种答案 / 众数 34.7%」这类复合文字量）。
   value: z.union([z.string().min(1), localizedTextSchema]),
@@ -202,7 +202,7 @@ export const evidenceSchema = z.object({
   note: localizedTextSchema.optional(),
 });
 
-export const reversalSchema = z.object({
+export const reversalSchema = z.strictObject({
   id: z.enum(['r1', 'r2', 'r3', 'r4']),
   code: z.enum(['P1', 'P2', 'P3', 'P4']),
   title: localizedTextSchema,
@@ -216,14 +216,14 @@ export const reversalSchema = z.object({
   interactive: interactiveSchema,
 });
 
-export const reversalsFileSchema = z.object({
+export const reversalsFileSchema = z.strictObject({
   version: z.string().min(1),
   reversals: z.array(reversalSchema).min(4).max(4),
 });
 
 // ---------- timeline.json ----------
 
-export const timelineItemSchema = z.object({
+export const timelineItemSchema = z.strictObject({
   id: z.string().min(1),
   date: isoDate,
   title: localizedTextSchema,
@@ -233,14 +233,14 @@ export const timelineItemSchema = z.object({
   highlight: z.boolean(),
 });
 
-export const timelineFileSchema = z.object({
+export const timelineFileSchema = z.strictObject({
   version: z.string().min(1),
   items: z.array(timelineItemSchema).min(1),
 });
 
 // ---------- team.json ----------
 
-const leadSchema = z.object({
+const leadSchema = z.strictObject({
   name: z.string().min(1),
   nameEn: z.string().min(1),
   role: localizedTextSchema,
@@ -249,7 +249,7 @@ const leadSchema = z.object({
   note: localizedTextSchema.optional(),
 });
 
-const teamAdvisorSchema = z.object({
+const teamAdvisorSchema = z.strictObject({
   name: z.string().min(1),
   title: z.string().min(1),
   role: localizedTextSchema,
@@ -257,7 +257,7 @@ const teamAdvisorSchema = z.object({
   affiliation: localizedTextSchema,
 });
 
-const memberSchema = z.object({
+const memberSchema = z.strictObject({
   name: z.string().min(1),
   role: localizedTextSchema,
   focus: localizedTextSchema,
@@ -265,7 +265,7 @@ const memberSchema = z.object({
   note: localizedTextSchema.optional(),
 });
 
-export const teamSchema = z.object({
+export const teamSchema = z.strictObject({
   version: z.string().min(1),
   lead: leadSchema,
   advisors: z.array(teamAdvisorSchema).min(1),
@@ -275,7 +275,7 @@ export const teamSchema = z.object({
 
 // ---------- compliance.json ----------
 
-export const complianceStatementSchema = z.object({
+export const complianceStatementSchema = z.strictObject({
   id: z.string().min(1),
   category: z.enum(['status', 'negative', 'scope', 'license', 'ethics']),
   title: localizedTextSchema,
@@ -283,7 +283,7 @@ export const complianceStatementSchema = z.object({
   basis: z.string().min(1),
 });
 
-export const forbiddenItemSchema = z.object({
+export const forbiddenItemSchema = z.strictObject({
   id: z.string().min(1),
   // 这三条以前是 zhOnlyText：数据层虽然写了 en，zod 会在 loader 里把它剥掉，
   // 于是英文站的「不可写清单」整表中文。改成 localizedTextSchema 后，数据补 en 即生效。
@@ -292,7 +292,7 @@ export const forbiddenItemSchema = z.object({
   replacement: localizedTextSchema,
 });
 
-export const complianceSchema = z.object({
+export const complianceSchema = z.strictObject({
   version: z.string().min(1),
   statements: z.array(complianceStatementSchema).min(1),
   forbidden: z.array(forbiddenItemSchema).min(1),
@@ -319,7 +319,7 @@ const frontmatterDate = z.preprocess((value) => {
   return value;
 }, isoDate);
 
-export const mdxFrontmatterSchema = z.object({
+export const mdxFrontmatterSchema = z.strictObject({
   title: frontmatterString,
   date: frontmatterDate,
   summary: frontmatterString,

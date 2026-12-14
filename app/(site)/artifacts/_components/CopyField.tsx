@@ -92,7 +92,12 @@ export function CopyField({
   const Icon = status === 'copied' ? Check : status === 'failed' ? TriangleAlert : Copy;
 
   return (
-    <span className={cn('inline-flex min-w-0 items-center gap-2', className)}>
+    /*
+     * relative：把下方 sr-only 状态节点的包含块留在单元格内。否则它按静态位置
+     * 落到 inline-flex 末尾，包含块是带 transform 的 PageTransition、不在表格的
+     * 滚动容器里，会像 V-3 那样把整页 scrollWidth 撑出视口。
+     */
+    <span className={cn('relative inline-flex min-w-0 items-center gap-2', className)}>
       <code
         className={cn(
           'min-w-0 font-mono break-all text-fg tabular',
@@ -110,7 +115,6 @@ export function CopyField({
         className={cn(
           'inline-flex shrink-0 items-center gap-1 rounded-sm border border-line px-2 py-1 text-xs text-fg-muted',
           'transition-colors duration-fast ease-out hover:border-line-strong hover:text-fg',
-          'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
           status === 'copied' && 'border-ok text-ok',
           status === 'failed' && 'border-danger text-danger',
         )}

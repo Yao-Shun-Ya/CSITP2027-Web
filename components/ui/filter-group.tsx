@@ -71,7 +71,6 @@ export function FilterGroup<T extends string>({
             className={cn(
               'relative inline-flex items-center justify-center rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap',
               'transition-colors duration-fast ease-out',
-              'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
               active ? 'text-fg' : 'text-fg-muted hover:text-fg',
             )}
           >

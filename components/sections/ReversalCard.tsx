@@ -112,7 +112,6 @@ export function ReversalCard({
         className={cn(
           'inline-flex items-center gap-1.5 self-start rounded-md px-1 py-0.5 text-sm font-medium text-brand',
           'transition-colors duration-fast ease-out hover:text-fg',
-          'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
         )}
       >
         <ChevronRight

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getNewsList, getSite } from '@/lib/content';
+import { absoluteUrl } from '@/lib/seo/site-url';
 
 type ChangeFrequency = MetadataRoute.Sitemap[number]['changeFrequency'];
 
@@ -31,19 +32,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [site, news] = await Promise.all([getSite(), getNewsList()]);
   const lastModified = new Date(site.updatedAt);
 
+  // sitemap 协议要求 <loc> 是绝对 URL；Next.js 不会用 metadataBase 自动补全。
+  // 所有 url 统一过 absoluteUrl()，域名只由 NEXT_PUBLIC_SITE_URL 决定。
   const statics: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
-    url: route.path,
+    url: absoluteUrl(route.path),
     lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
 
-  const articles: MetadataRoute.Sitemap = news.map((document) => ({
-    url: `/news/${document.slug}`,
-    lastModified: new Date(document.frontmatter.date),
-    changeFrequency: 'monthly',
-    priority: 0.6,
-  }));
+  // 只收录已发布稿件；中英同 slug 的两份稿只出一条 URL（同一页面按语言取稿）。
+  const seenSlugs = new Set<string>();
+  const articles: MetadataRoute.Sitemap = news
+    .filter((document) => document.frontmatter.status === 'published')
+    .filter((document) => {
+      if (seenSlugs.has(document.slug)) {
+        return false;
+      }
+      seenSlugs.add(document.slug);
+      return true;
+    })
+    .map((document) => ({
+      url: absoluteUrl(`/news/${document.slug}`),
+      lastModified: new Date(document.frontmatter.date),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    }));
 
   return [...statics, ...articles];
 }

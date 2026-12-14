@@ -45,6 +45,7 @@ export function FigureCard({
 }: FigureCardProps): ReactNode {
   const [open, setOpen] = useState(false);
   const { t, locale } = useI18n();
+  const sep = locale === 'en' ? ': ' : '：';
   /** 图注里的结构性小标签：有现成字典键就用字典，没有的两条按语言就地取词。 */
   const zoomLabel = locale === 'en' ? `Enlarge: ${title}` : `放大查看：${title}`;
 
@@ -58,10 +59,7 @@ export function FigureCard({
             onClick={() => {
               onOpen?.();
             }}
-            className={cn(
-              'group relative aspect-[16/10] w-full overflow-hidden rounded-md border border-line bg-surface-2',
-              'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
-            )}
+            className="group relative aspect-[16/10] w-full overflow-hidden rounded-md border border-line bg-surface-2"
           >
             <ThemedImage
               src={src}
@@ -124,7 +122,8 @@ export function FigureCard({
             <a
               href={pdfHref}
               download
-              className="inline-flex items-center gap-1.5 text-fg-muted transition-colors duration-fast hover:text-fg"
+              aria-label={`${t('figures.downloadPdf')}${sep}${title}`}
+              className="inline-flex items-center gap-1.5 text-fg-muted transition-colors duration-fast hover:text-fg [@media(pointer:coarse)]:min-h-11"
             >
               <Download className="size-3.5" aria-hidden="true" />
               {t('figures.downloadPdf')}
@@ -133,7 +132,8 @@ export function FigureCard({
           {dataHref === undefined ? null : (
             <a
               href={dataHref}
-              className="inline-flex items-center gap-1.5 text-fg-muted transition-colors duration-fast hover:text-fg"
+              aria-label={`${t('figures.viewData')}${sep}${title}`}
+              className="inline-flex items-center gap-1.5 text-fg-muted transition-colors duration-fast hover:text-fg [@media(pointer:coarse)]:min-h-11"
             >
               <Table className="size-3.5" aria-hidden="true" />
               {t('figures.viewData')}

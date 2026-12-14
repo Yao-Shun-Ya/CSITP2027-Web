@@ -262,7 +262,6 @@ export function LayerComparator({ stems, copy, className }: LayerComparatorProps
               }}
               className={cn(
                 'rounded-md border px-2.5 py-1.5 font-mono text-xs transition-colors duration-fast',
-                'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
                 itemIndex === index
                   ? 'border-brand bg-brand-soft text-brand'
                   : 'border-line bg-surface-2 text-fg-muted hover:text-fg',

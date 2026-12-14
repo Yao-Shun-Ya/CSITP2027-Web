@@ -1,0 +1,48 @@
+---
+title: "MGD pre-registered criteria verdict: C1 fail / C2 pass / C3 fail"
+date: 2026-11-30
+summary: "The three criteria declared before training are adjudicated one by one; the margin-hinge arm fell short of the thresholds, and the conclusion is that H0 is not rejected."
+category: 阴性结果
+lang: en
+status: published
+tags:
+  - negative result
+  - line B
+  - pre-registration
+---
+
+The Line B training intervention declared three criteria before training and hard-coded the thresholds in the code; they were not revised after the results came in. Here is the verdict, criterion by criterion.
+
+## The three criteria
+
+- **C1**: the decision-QWK improvement is Δ ≥ {{claim:prereg.c1_min_delta_qwk}}, and the patient-level paired-bootstrap 95% confidence interval does not include 0.
+- **C2**: the Dice drop is no more than {{claim:prereg.c2_max_dice_drop}}.
+- **C3**: the flip-rate drop is at least {{claim:prereg.c3_min_flip_drop_pp}}.
+
+The bootstrap uses {{claim:prereg.bootstrap_resamples}}.
+
+## Measured results
+
+margin-hinge arm:
+
+- ΔQWK is {{claim:prereg.c1_observed_delta_qwk}}, with confidence interval [{{claim:prereg.c1_ci_lo}}, {{claim:prereg.c1_ci_hi}}]. It does not reach the threshold, and the interval includes 0.
+- The Dice change is {{claim:prereg.c2_observed_dice_delta}}.
+- The flip rate drops by only {{claim:prereg.c3_observed_flip_pp}}, with an in-arm flip rate of {{claim:prereg.c3_observed_flip_rate_pct}}.
+
+## Verdict
+
+**C1 fail / C2 pass / C3 fail. Conclusion: H0 is not rejected.**
+
+## One qualification that must be stated clearly
+
+The QWK gain is significant only on UNet: {{claim:prereg.unet_qwk_gain}}, with confidence interval [{{claim:prereg.unet_qwk_ci_lo}}, {{claim:prereg.unet_qwk_ci_hi}}] and p = {{claim:prereg.unet_qwk_p}}. For SegResNet (point estimate {{claim:prereg.segresnet_qwk_gain}}, p = {{claim:prereg.segresnet_qwk_p}}) and AttentionUNet (point estimate {{claim:prereg.attentionunet_qwk_gain}}, p = {{claim:prereg.attentionunet_qwk_p}}), **no significant gain was detected**; this does not establish equivalence, and the intervention must not be claimed to improve QWK on every architecture.
+
+## Why this negative result matters
+
+Segmentation metrics and clinical-grading correctness are two different things. Even with a perfect mask and a cut-point fitted to its optimum on the same data, the single-scalar-channel QWK ceiling is only {{claim:mgd.qwk_ceiling_image}} at image level and {{claim:mgd.qwk_ceiling_patient}} at patient level, while the human-human agreement ceiling is about {{claim:mgd.human_ceiling}}.
+
+Cross-run Spearman correlations support the same conclusion: Dice correlates with decision QWK at only {{claim:mgd.spearman_dice}}, the weakest of all candidate metrics; dropout-ratio error is {{claim:mgd.spearman_dropout_error}}, ASSD is {{claim:mgd.spearman_assd}} and clDice is {{claim:mgd.spearman_cldice}}.
+
+## Training setup
+
+Patient-level {{claim:mgd.folds}} × {{claim:mgd.seeds}} × {{claim:mgd.architectures}}, {{claim:mgd.independent_runs}} in total; each run trains for {{claim:mgd.epochs}}, with learning rate {{claim:mgd.learning_rate}}, batch size {{claim:mgd.batch_size}}, EMA {{claim:mgd.ema_decay}}, AMP mixed precision, a {{claim:mgd.patch_size}} size, and {{claim:mgd.tta_views}} at inference. All runs used a single {{claim:hardware.gpu_model}}, for {{claim:mgd.total_train_hours}} in total.

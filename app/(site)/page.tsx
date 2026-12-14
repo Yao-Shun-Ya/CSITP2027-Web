@@ -23,6 +23,7 @@ import { getFolios, type FolioPathId } from '@/lib/folio';
 import { formatClaim, getClaim, type ClaimId } from '@/lib/claims';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import type { Locale } from '@/lib/i18n/config';
+import { OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import { DenominatorLens } from './_components/DenominatorLens';
 import { getHomeCopy } from './_components/homeCopy';
 import { pickLocalized } from '@/lib/shared/localized';
@@ -70,6 +71,26 @@ const CATEGORY_KEYS = {
 } as const;
 
 /**
+ * H1 里的「分母」是全站核心词（V-5）：包成不可断行的行内块，避免 1440/1024 下
+ * 被拆成「它的分」/「母还站得住吗？」。只加排版壳，标题文本与语义不变。
+ */
+function renderHeroTitle(title: string): React.ReactNode {
+  const term = '分母';
+  const index = title.indexOf(term);
+  if (index === -1) {
+    return title;
+  }
+
+  return (
+    <>
+      {title.slice(0, index)}
+      <span className="whitespace-nowrap">{term}</span>
+      {title.slice(index + term.length)}
+    </>
+  );
+}
+
+/**
  * formatClaim 把「数字 + 单位」拼成一句；版式上数字要等宽、单位要降一档，
  * 所以这里把同一份口径拆成两段。数字仍然只从 formatClaim 来，不写任何字面量。
  */
@@ -103,10 +124,19 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description: site.description[locale],
     openGraph: {
+      type: 'website',
+      locale: OG_LOCALE[locale],
+      siteName: OG_SITE_NAME[locale],
+      url: '/',
       title,
       description: site.description[locale],
       images: [
-        `/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(site.description[locale])}&kicker=${encodeURIComponent('CSITP2027')}`,
+        ogImagePath({
+          title,
+          subtitle: site.description[locale],
+          kicker: 'CSITP2027',
+          locale,
+        }),
       ],
     },
     twitter: {
@@ -259,7 +289,7 @@ export default async function HomePage(): Promise<React.ReactElement> {
             </p>
 
             <h1 className="font-serif text-4xl leading-[1.25] font-bold text-fg">
-              {t['home.hero.title']}
+              {renderHeroTitle(t['home.hero.title'])}
             </h1>
 
             {/* 怎么读：12 卷组织方式。原来只藏在右栏边注里，现在早于正文出现。 */}

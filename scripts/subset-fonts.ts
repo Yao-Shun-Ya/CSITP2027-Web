@@ -25,6 +25,12 @@ import { join } from 'node:path';
 const ROOT = process.cwd();
 const FONT_DIR = join(ROOT, 'app', 'fonts');
 const CHARSET = join(FONT_DIR, 'charset.txt');
+/**
+ * serif 专用字符集。serif 只渲染标题/引文（约占全站 CJK 字符的一半），
+ * 给它全量字符集等于白带一半用不到的字形（实测 447 KB vs 257 KB）。
+ * 由 scripts/collect-serif-charset.mjs 在真实浏览器里扫全部路由 + 交互态得到。
+ */
+const CHARSET_SERIF = join(FONT_DIR, 'charset-serif.txt');
 
 /** 环境变量 PYTHON_BIN 可覆盖，默认 python（Windows 上通常是 py/python3 之一）。 */
 const PYTHON = process.env.PYTHON_BIN ?? 'python';
@@ -35,6 +41,8 @@ interface Job {
   out: string;
   /** 保留的 OpenType 特性。'*' 表示全保留（更安全，体积略大）。 */
   features: string;
+  /** 这一款字体用哪个字符集文件。缺省用全量 charset.txt。 */
+  charset?: string;
 }
 
 const JOBS: Job[] = [
@@ -49,6 +57,8 @@ const JOBS: Job[] = [
     src: 'C:\\Windows\\Fonts\\NotoSerifSC-VF.ttf',
     out: join(FONT_DIR, 'noto-serif-sc-subset.woff2'),
     features: '*',
+    // 只带标题/引文用到的字（+ 全部非 CJK 字符做标点/拉丁兜底）
+    charset: CHARSET_SERIF,
   },
 ];
 
@@ -63,6 +73,11 @@ function kb(path: string): string {
 function preflight(): void {
   if (!existsSync(CHARSET)) {
     throw new Error(`缺少字符集文件 ${CHARSET}。先跑 scripts/collect-charset.ts。`);
+  }
+  if (!existsSync(CHARSET_SERIF)) {
+    throw new Error(
+      `缺少 serif 字符集 ${CHARSET_SERIF}。先跑 scripts/collect-serif-charset.mjs（需要站点在 3000 端口运行 + Edge 9222）。`,
+    );
   }
   try {
     execFileSync(PYTHON, ['-c', 'import fontTools, brotli'], { stdio: 'pipe' });
@@ -96,7 +111,7 @@ function main(): void {
         '-m',
         'fontTools.subset',
         job.src,
-        `--text-file=${CHARSET}`,
+        `--text-file=${job.charset ?? CHARSET}`,
         '--flavor=woff2',
         `--layout-features=${job.features}`,
         '--no-hinting',

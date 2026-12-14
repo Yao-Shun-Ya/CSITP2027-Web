@@ -580,7 +580,7 @@ const ZH: LinesCopy = {
       criteria: {
         C1: {
           name: '决策 QWK 提升',
-          criterion: '决策 QWK 提升达到预注册阈值，且患者级配对 bootstrap 区间跨过零点',
+          criterion: '决策 QWK 提升达到预注册阈值，且患者级配对 bootstrap 95% 置信区间不跨过零点（不含 0）',
         },
         C2: {
           name: 'Dice 不下降',
@@ -931,7 +931,7 @@ const EN: LinesCopy = {
         C1: {
           name: 'Decision-QWK improvement',
           criterion:
-            'The decision-QWK improvement reaches the pre-registered threshold, and the patient-level paired-bootstrap interval crosses zero',
+            'The decision-QWK improvement reaches the pre-registered threshold, and the patient-level paired-bootstrap 95% confidence interval does not cross zero (excludes 0)',
         },
         C2: {
           name: 'Dice does not drop',

@@ -1,0 +1,52 @@
+---
+title: "Open-source release: cxr-selective-trust v9 archived on Zenodo"
+date: 2026-12-01
+summary: "The CPU-only audit toolkit is released under the MIT license with a version DOI and a concept DOI; the SHA256SUMS manifest matches file by file."
+category: 开源
+lang: en
+status: published
+tags:
+  - open source
+  - artifact
+  - reproducibility
+---
+
+cxr-selective-trust {{claim:release.cxr_version}} has been archived on Zenodo as a software artifact. This is currently the only citable DOI for the project.
+
+## DOI
+
+- Version DOI: {{claim:doi.zenodo_version}}
+- Concept DOI: {{claim:doi.zenodo_concept}}
+
+The license is {{claim:release.cxr_license}}; it was released on 2026-11-24, and the archive size is {{claim:artifact.cxr_zenodo_mb}}.
+
+## Checksums
+
+{{claim:artifact.cxr_sha256_matched}} in the SHA256SUMS manifest, meaning every entry matches the archived files. You can recompute the checksums yourself in this site's verifier.
+
+## Engineering footprint
+
+- {{claim:artifact.cxr_commits}}
+- {{claim:artifact.cxr_controlled_files}}
+- `pytest audit/tests`: {{claim:artifact.cxr_pytest_passed}}
+- {{claim:artifact.cxr_assertions_total}} in total, of which the pytest part is {{claim:artifact.cxr_pytest_assertions}} and the script self-check part is {{claim:artifact.cxr_script_assertions}}
+- {{claim:artifact.cxr_ci_runs}}; the most recent {{claim:artifact.cxr_ci_recent_success}}
+
+## Three open-source projects
+
+| Project | License | Version | DOI |
+|---|---|---|---|
+| cxr-selective-trust | {{claim:release.cxr_license}} | {{claim:release.cxr_version}} | {{claim:doi.zenodo_version}} |
+| MGD_Project | {{claim:release.mgd_license}} | {{claim:release.mgd_version}} | No citable DOI yet |
+| Xian-Er-Yi-Jian-Web | MIT | Next.js 16.2.3 | No citable DOI yet |
+
+The DOI field in MGD_Project's CITATION.cff is still a TODO placeholder, so there is no citable DOI before the paper is accepted.
+
+## Engineering status of MGD_Project
+
+- Tests (2026-11-30 audit snapshot): {{claim:artifact.mgd_tests_passed}}, {{claim:artifact.mgd_tests_skipped}}; the original record lists {{claim:artifact.mgd_tests_collected}}, one short of the sum of passed and skipped, pending review
+- Quality gates: {{claim:artifact.mgd_quality_gates}}
+- CLI entrypoints: {{claim:artifact.mgd_cli_entrypoints}}; WebUI partitions: {{claim:artifact.mgd_webui_partitions}}
+- First-party code: {{claim:artifact.first_party_python_lines}} of Python, plus {{claim:artifact.ts_lines}} of TypeScript/TSX
+
+Note that these are unit tests and do not include end-to-end clinical validation.

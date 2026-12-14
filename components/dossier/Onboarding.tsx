@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useI18n } from '@/lib/i18n/provider';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
@@ -29,6 +29,12 @@ export function Onboarding(): ReactNode {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
+  /**
+   * 导览没有 Dialog.Trigger（由页脚 / 地图 / 边注派发自定义事件打开），Radix 的默认回焦
+   * 找不到 triggerRef，关闭后焦点会掉到 BODY，下一次 Tab 被从页脚拽回页首。
+   * 打开瞬间记下当前焦点元素，关闭时显式还回去。
+   */
+  const openerRef = useRef<HTMLElement | null>(null);
 
   const steps: Step[] = [
     { title: t('onboarding.step1.title'), body: t('onboarding.step1.body') },
@@ -38,6 +44,11 @@ export function Onboarding(): ReactNode {
 
   useEffect(() => {
     const onOpen = (): void => {
+      // click 派发自定义事件时 activeElement 就是触发器；键盘 Enter 同理。
+      openerRef.current =
+        document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+          ? document.activeElement
+          : null;
       setStep(0);
       setOpen(true);
     };
@@ -62,6 +73,13 @@ export function Onboarding(): ReactNode {
         title={t('onboarding.title')}
         description={t('onboarding.subtitle')}
         className="max-w-md"
+        onCloseAutoFocus={(event) => {
+          const opener = openerRef.current;
+          if (opener !== null && opener.isConnected) {
+            event.preventDefault();
+            opener.focus();
+          }
+        }}
       >
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-2">
@@ -83,6 +101,10 @@ export function Onboarding(): ReactNode {
               <p className="text-sm leading-relaxed text-fg-muted">{current.body}</p>
             </div>
           )}
+          {/* 翻步播报：标题/正文换了，但焦点仍在「下一步」上；单独播报步骤号与标题，避免逐字读正文。 */}
+          <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+            {current === undefined ? '' : `${String(step + 1)} / ${String(steps.length)} · ${current.title}`}
+          </p>
 
           <div className="flex items-center gap-2 pt-2">
             <Button

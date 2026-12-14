@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { FolioLayout, Marginalia, MarginalNote, Stamp } from '@/components/dossier';
 import { getFolioByHref } from '@/lib/folio';
+import { OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import { ALineBody } from './_components/ALineBody';
 import { BLineBody } from './_components/BLineBody';
@@ -44,6 +45,17 @@ export function generateStaticParams(): { line: Line }[] {
   return LINES.map((line) => ({ line }));
 }
 
+/**
+ * 只允许 generateStaticParams 里的 a-line / b-line（审查 C-9）。
+ *
+ * 软 404 的根因是根 `app/loading.tsx`：骨架先以 200 流式冲出，页面里的
+ * `notFound()` 晚于响应头，状态码改不回 404（实测 200 + 骨架 + 404 文案）。
+ * 修复分两层：
+ * 1. 根 `app/loading.tsx` 已移除，`notFound()` 现在能在响应提交前返回 404；
+ * 2. 这里再把参数限制在已生成集合内，未知子卷在路由层即被拦下，不进入页面渲染。
+ */
+export const dynamicParams = false;
+
 interface LinePageProps {
   params: Promise<{ line: string }>;
 }
@@ -54,7 +66,8 @@ export async function generateMetadata({ params }: LinePageProps): Promise<Metad
   const copy = getLinesCopy(locale);
 
   if (!isLine(line)) {
-    return { title: copy.common.notFoundTitle };
+    // 不存在的子卷：页面会 notFound()；这里先把 robots 关掉，避免流式响应下被收录。
+    return { title: copy.common.notFoundTitle, robots: { index: false, follow: false } };
   }
 
   const meta = copy[LINE_COPY_KEY[line]];
@@ -63,11 +76,13 @@ export async function generateMetadata({ params }: LinePageProps): Promise<Metad
     title: meta.metaTitle,
     description: meta.description,
     openGraph: {
+      type: 'website',
+      locale: OG_LOCALE[locale],
+      siteName: OG_SITE_NAME[locale],
+      url: `/research/${line}`,
       title: meta.metaTitle,
       description: meta.description,
-      images: [
-        `/api/og?title=${encodeURIComponent(meta.metaTitle)}&subtitle=${encodeURIComponent(meta.description)}&kicker=${encodeURIComponent(meta.kicker)}`,
-      ],
+      images: [ogImagePath({ title: meta.metaTitle, subtitle: meta.description, kicker: meta.kicker, locale })],
     },
     twitter: { card: 'summary_large_image', title: meta.metaTitle, description: meta.description },
     alternates: { canonical: `/research/${line}` },

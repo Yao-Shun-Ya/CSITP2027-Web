@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import ReactMarkdown from 'react-markdown';
 import rehypeSanitize from 'rehype-sanitize';
+import remarkGfm from 'remark-gfm';
+import { MarkdownTable } from '@/components/markdown/MarkdownTable';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Section } from '@/components/layout/Section';
 import { Badge } from '@/components/ui/badge';
 import { getMilestones, getTimeline, type TimelineItem } from '@/lib/content';
 import { expandClaimPlaceholders } from '@/lib/claims';
+import { OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import type { Dictionary } from '@/lib/i18n/dictionary';
 import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/components/dossier';
@@ -14,7 +17,7 @@ import type { Locale } from '@/lib/i18n/config';
 import { MilestoneTrack, type MilestoneNode } from './_components/MilestoneTrack';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getServerDictionary();
+  const [t, locale] = await Promise.all([getServerDictionary(), getLocale()]);
   const title = t['milestones.title'];
   const description = t['milestones.subtitle'];
 
@@ -23,10 +26,13 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     alternates: { canonical: '/milestones' },
     openGraph: {
+      type: 'website',
+      locale: OG_LOCALE[locale],
+      siteName: OG_SITE_NAME[locale],
+      url: '/milestones',
       title,
       description,
-      url: '/milestones',
-      images: [`/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(description)}&kicker=Milestones`],
+      images: [ogImagePath({ title, subtitle: description, kicker: 'Milestones', locale })],
     },
     twitter: { card: 'summary_large_image', title, description },
   };
@@ -350,13 +356,23 @@ export default async function MilestonesPage(): Promise<React.ReactElement> {
                 <h3 className="font-serif text-xl leading-snug font-bold text-fg">{doc.frontmatter.title}</h3>
                 <p className="max-w-3xl text-sm leading-relaxed text-fg-muted">{doc.frontmatter.summary}</p>
               </header>
-              <div className="prose-site max-w-3xl text-sm">
+              {/* 正文 14px 时 prose-site 的行内 code 是 0.9em = 12.6px，脱离八级字号（建议 3）；
+                  只在本页把段落内的行内 code 定为 text-xs（12px），不动全局 prose-site。 */}
+              <div className="prose-site max-w-3xl text-sm [&_p_code]:text-xs">
                 <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
                   rehypePlugins={[rehypeSanitize]}
                   components={{
                     // 文章标题已经是 h3；Markdown 里的 ## 降一级，标题层级不回头。
                     h2: ({ children }: { children?: React.ReactNode }) => <h4>{children}</h4>,
                     h3: ({ children }: { children?: React.ReactNode }) => <h5>{children}</h5>,
+                    table: (props) => (
+                      <MarkdownTable
+                        {...props}
+                        label={locale === 'zh' ? '表格，可横向滚动' : 'Table, scroll horizontally'}
+                        hint={locale === 'zh' ? '← 左右滑动查看完整表格 →' : '← Swipe to see the full table →'}
+                      />
+                    ),
                   }}
                 >
                   {expandClaimPlaceholders(doc.body, locale)}

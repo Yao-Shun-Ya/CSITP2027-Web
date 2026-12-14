@@ -7,13 +7,14 @@ import { Badge } from '@/components/ui/badge';
 import { getFigures, getReversals } from '@/lib/content';
 import { formatClaim, getClaim, type ClaimId } from '@/lib/claims';
 import { getFolioByHref } from '@/lib/folio';
+import { OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import type { Locale } from '@/lib/i18n/config';
 import { ReversalLab, type ReversalScope } from './_components/ReversalLab';
 import { pickLocalized } from '@/lib/shared/localized';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getServerDictionary();
+  const [t, locale] = await Promise.all([getServerDictionary(), getLocale()]);
   const title = t['reversals.title'];
   const description = t['reversals.subtitle'];
 
@@ -22,10 +23,13 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     alternates: { canonical: '/reversals' },
     openGraph: {
+      type: 'website',
+      locale: OG_LOCALE[locale],
+      siteName: OG_SITE_NAME[locale],
+      url: '/reversals',
       title,
       description,
-      url: '/reversals',
-      images: [`/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(description)}&kicker=P1-P4`],
+      images: [ogImagePath({ title, subtitle: description, kicker: 'P1-P4', locale })],
     },
     twitter: { card: 'summary_large_image', title, description },
   };
@@ -211,7 +215,7 @@ export default async function ReversalsPage(): Promise<React.ReactElement> {
           </>
         ) : (
           <>
-            Every number is emitted through <code className="label-num">lib/claims</code> with its source.
+            Key numbers are emitted through <code className="label-num">lib/claims</code> with their basis.
           </>
         )}
       </MarginalNote>

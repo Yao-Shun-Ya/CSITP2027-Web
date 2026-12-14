@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { headers } from 'next/headers';
 // 全局样式必须从根 layout 引入：Next 只允许在根布局里 import 全局 CSS，
 // 放到别处会在构建期报错。缺这一行则全站 Tailwind 失效，页面只剩无样式 HTML。
 import './globals.css';
@@ -11,8 +12,9 @@ import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import { LOCALE_TAGS } from '@/lib/i18n/config';
 import { I18nProvider } from '@/lib/i18n/provider';
 import { THEME_COLORS } from '@/lib/shared/theme-colors';
+import { getSiteUrl, ogImagePath } from '@/lib/seo/site-url';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+const siteUrl = getSiteUrl();
 
 /** 站点短名：长标题做 SEO，导航与页脚用短名，两处都必须稳定可读。 */
 const ORCID_HREF = 'https://orcid.org/0009-0006-1226-8145';
@@ -81,7 +83,14 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: brand.short,
       title: brand.short,
       description: brand.description,
-      images: [`/api/og?title=${encodeURIComponent(brand.short)}`],
+      images: [
+        ogImagePath({
+          title: brand.short,
+          subtitle: brand.description,
+          kicker: 'CSITP2027',
+          locale,
+        }),
+      ],
     },
     twitter: {
       card: 'summary_large_image',
@@ -93,10 +102,9 @@ export async function generateMetadata(): Promise<Metadata> {
         'en-US': '/',
       },
     },
-    robots: {
-      index: true,
-      follow: true,
-    },
+    // 不在这里声明 robots：普通页默认就是 index/follow；而 404 走 Next 的 not-found
+    // 边界时会注入 noindex，若根 layout 再写一份 index, follow，页面就会出现两条互相矛盾的
+    // robots meta。需要 noindex 的页面（/login、动态路由的无效 slug）在自己的 metadata 里声明。
   };
 }
 
@@ -121,7 +129,17 @@ const THEME_INIT = `(function(){try{var t=localStorage.getItem('csitp-theme')||d
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>): Promise<React.ReactElement> {
-  const [site, locale, t] = await Promise.all([getSite(), getLocale(), getServerDictionary()]);
+  // E-10：proxy.ts 为每个页面请求生成 CSP nonce，并通过请求头 `x-nonce` 传进来；
+  // 这里手写的内联脚本（主题初始化 + JSON-LD）必须带上同一个 nonce，否则会被
+  // `script-src 'nonce-…' 'strict-dynamic'` 拦截（主题初始化被拦会导致暗色失效/闪白）。
+  // 读 headers() 会让页面按请求动态渲染；站点页面本来就读 locale cookie（动态），无额外损失。
+  const [site, locale, t, requestHeaders] = await Promise.all([
+    getSite(),
+    getLocale(),
+    getServerDictionary(),
+    headers(),
+  ]);
+  const nonce = requestHeaders.get('x-nonce') ?? undefined;
 
   const website = {
     '@context': 'https://schema.org',
@@ -150,7 +168,7 @@ export default async function RootLayout({
   return (
     <html lang={LOCALE_TAGS[locale]} suppressHydrationWarning className={fontVariables}>
       <body>
-        <script>{THEME_INIT}</script>
+        <script nonce={nonce}>{THEME_INIT}</script>
         <AmbientStage />
         {/*
           跳转链接必须包在一个 landmark 里：它渲染在 <header> 之前，
@@ -165,9 +183,13 @@ export default async function RootLayout({
             {children}
           </I18nProvider>
         </MotionProvider>
-        <script type="application/ld+json">{JSON.stringify(website)}</script>
-        <script type="application/ld+json">{JSON.stringify(organization)}</script>
-        <script type="application/ld+json">{JSON.stringify(person)}</script>
+        {/*
+          JSON-LD 是数据块（不执行），Chromium 实测不会因缺 nonce 触发 CSP 拦截；
+          这里仍统一带上 nonce，保持「本文件所有内联 <script> 都显式声明来源」的口径。
+        */}
+        <script type="application/ld+json" nonce={nonce}>{JSON.stringify(website)}</script>
+        <script type="application/ld+json" nonce={nonce}>{JSON.stringify(organization)}</script>
+        <script type="application/ld+json" nonce={nonce}>{JSON.stringify(person)}</script>
       </body>
     </html>
   );

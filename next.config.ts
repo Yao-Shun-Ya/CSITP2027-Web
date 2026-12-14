@@ -1,21 +1,17 @@
 import type { NextConfig } from 'next';
 
-const CSP = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self' data:",
-  "connect-src 'self'",
-  "worker-src 'self' blob:",
-  "frame-ancestors 'none'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-].join('; ');
-
+/**
+ * 安全响应头（E-10）。
+ *
+ * **CSP 不在这里**：per-request nonce 只能在 `proxy.ts` 里生成——Next 只从**请求头**
+ * `Content-Security-Policy` 中读取 nonce 并加到自己注入的 RSC/flight 脚本上
+ * （`next/dist/server/app-render` 的 `getScriptNonceFromHeader()`），`next.config.ts`
+ * 的 `headers()` 只能写响应头，无法让 Next 给脚本补 nonce。若这里再放一份静态 CSP，
+ * 页面响应会出现两条 CSP（本文件的静态策略会迫使内联脚本继续被允许/或与 nonce 策略
+ * 取交集），因此页面 CSP 统一由 `proxy.ts` 下发；静态资源/API 响应不需要 CSP。
+ * 其余安全头对全部路由生效，保持原口径。
+ */
 const securityHeaders = [
-  { key: 'Content-Security-Policy', value: CSP },
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
@@ -57,16 +53,40 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/(.*)', headers: securityHeaders },
+      /**
+       * 缓存策略（E-11）：`public/figures`、`public/data` 的文件名**不带内容哈希**，
+       * 且约定「文件名不能改」（figures.json/datasets.json 按路径引用），所以不能打
+       * `immutable` / 一年：换图/换清单后老访客一年内看不到更新。
+       *
+       * 改成 `public, max-age=604800`（7 天）：Next 对 public 静态文件会同时返回
+       * `ETag` 与 `Last-Modified`，7 天后浏览器带 `If-None-Match`/`If-Modified-Since`
+       * 重新验证，没变就 304、变了就取新文件。
+       *
+       * `manifest.json` 是「文件清单」，更新频率与内容变更同步，单独给 `no-cache`
+       * （每次都带 ETag 重新验证，命中 304 仍然便宜）。
+       *
+       * ⚠️ 顺序：Next 的 headers 路由按配置顺序依次应用，`resHeaders[key] = value`
+       * 后者覆盖前者（resolve-routes.js 的 handleRoute），所以具体规则必须排在
+       * `/figures/:path+`、`/data/:path+` 泛匹配**之后**。已用 `curl -I` 验证实际响应头。
+       */
       {
-        // ⚠️ 必须是 `:path+`（一个或多个）而不是 `:path*`（零个或多个）：
-        // `:path*` 会连 `/figures` 这个页面路由本身一起命中，
-        // 于是 HTML 被套上 `immutable, max-age=31536000` —— 一年内浏览器都不再回源，
-        // 换了部署之后旧 HTML 会去引用已删除的 chunk，表现就是「页面白屏、刷新也没用」。
-        // 静态资源目录需要长缓存，页面本身不需要。
         source: '/figures/:path+',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }],
       },
       {
+        source: '/figures/manifest.json',
+        headers: [{ key: 'Cache-Control', value: 'no-cache' }],
+      },
+      {
+        source: '/data/:path+',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }],
+      },
+      {
+        source: '/data/manifest.json',
+        headers: [{ key: 'Cache-Control', value: 'no-cache' }],
+      },
+      {
+        // 论文 PDF：内容可能更新，缓存一天；且不让搜索引擎收录。
         source: '/papers/:path+',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=86400' },

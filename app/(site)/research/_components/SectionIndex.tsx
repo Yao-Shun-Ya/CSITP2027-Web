@@ -42,7 +42,6 @@ export function SectionIndex({
               className={cn(
                 'inline-flex items-baseline gap-1.5 rounded-sm text-xs text-fg-muted',
                 'transition-colors duration-fast hover:text-fg',
-                'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
               )}
             >
               <span className="label-num text-fg-subtle">
