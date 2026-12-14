@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import Image from 'next/image';
+import { ThemedImage, darkFigureSrc } from '@/components/media/ThemedImage';
 import { Download, Maximize2, Table } from 'lucide-react';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { cn } from '@/components/ui/cn';
@@ -61,12 +61,13 @@ export function FigurePlate({ figure, copy, labels, onOpenData }: FigurePlatePro
               'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
             )}
           >
-            <Image
+            <ThemedImage
               src={figure.src}
+              darkSrc={darkFigureSrc(figure.src)}
               alt={figure.alt}
               fill
               sizes="(min-width: 1536px) 42vw, (min-width: 1024px) 46vw, 100vw"
-              className="object-contain p-2 dark:brightness-[0.86] dark:contrast-[1.08]"
+              className="object-contain p-2"
             />
             <span
               aria-hidden="true"
@@ -79,12 +80,13 @@ export function FigurePlate({ figure, copy, labels, onOpenData }: FigurePlatePro
 
         <DialogContent title={figure.title} description={figure.caption} className="max-w-4xl">
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-line bg-surface-2">
-            <Image
+            <ThemedImage
                 src={figure.src}
+                darkSrc={darkFigureSrc(figure.src)}
                 alt={figure.alt}
                 fill
                 sizes="90vw"
-                className="object-contain dark:brightness-[0.86] dark:contrast-[1.08]"
+                className="object-contain"
               />
           </div>
         </DialogContent>

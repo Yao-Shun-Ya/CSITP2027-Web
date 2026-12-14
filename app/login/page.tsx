@@ -59,7 +59,7 @@ export default async function LoginPage({ searchParams }: PageProps): Promise<Re
   const text = (entry: CopyEntry): string => entry[locale];
 
   return (
-    <main className="relative flex min-h-dvh items-center justify-center px-4 py-16">
+    <main id="main-content" className="relative flex min-h-dvh items-center justify-center px-4 py-16">
       <GridBackdrop aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-50" />
       <GlowOrb aria-hidden="true" tone="brand" className="pointer-events-none absolute top-1/4 left-1/2 -z-10 -translate-x-1/2" />
 

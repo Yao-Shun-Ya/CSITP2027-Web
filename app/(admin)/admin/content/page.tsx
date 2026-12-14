@@ -22,8 +22,8 @@ interface CopyEntry {
 
 const COPY = {
   subtitle: {
-    zh: '内容来自数据库；站点上由 MDX 与 JSON 驱动的内容不在此处管理。',
-    en: 'This list comes from the database. Content driven by MDX and JSON on the site is not managed here.',
+    zh: '内容来自数据库。前台由 content/ 下的 JSON 与 MDX 文件驱动；此处发布或归档只改数据库记录，不会出现在前台，重新构建也不会——两条数据源目前没有打通。',
+    en: 'This list comes from the database. The public site is driven by JSON and MDX files under content/. Publishing or archiving here only changes the database record: it never reaches the public site, and a rebuild will not change that — the two sources are not bridged yet.',
   },
   listHeading: { zh: '内容清单', en: 'Content list' },
   countLabel: { zh: '共 {count} 条', en: '{count} entries' },

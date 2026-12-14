@@ -42,6 +42,16 @@ const nextConfig: NextConfig = {
   },
   serverExternalPackages: ['better-sqlite3', 'sharp'],
   experimental: {
+    /**
+     * 这些包都发 barrel（`index.js` 里再 export 一堆子模块），没有这一步时
+     * `import { X } from 'pkg'` 会把整个包塞进引用它的那个 chunk：
+     * - `lucide-react`：图标按名 import，不优化会整包进首屏；
+     * - `motion` / `motion/react`：只用到少数 hook 与 AnimatePresence；
+     * - `recharts`：当前未使用，保留以防将来引入时回退。
+     *
+     * ⚠️ 试过把 `radix-ui` 加进这个列表：同一份源码连测两次，首屏 JS 与 chunk 划分完全一致（0 差异），
+     * 说明 Turbopack 对 `import { Dialog } from 'radix-ui'` 已经按需摇树，加了只是多一层转换，故不加。
+     */
     optimizePackageImports: ['lucide-react', 'motion', 'recharts'],
   },
   async headers() {

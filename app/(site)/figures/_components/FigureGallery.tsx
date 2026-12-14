@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import dynamic from 'next/dynamic';
 import { AnimatePresence, motion } from 'motion/react';
 import { Search, Table } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -8,11 +9,26 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { FilterGroup } from '@/components/ui/filter-group';
-import { CsvViewer } from '@/components/viz';
+import { CsvViewerSkeleton } from '@/components/viz/CsvViewerSkeleton';
 import { cn } from '@/components/ui/cn';
 import { FigurePlate } from './FigurePlate';
 import type { FiguresCopy } from './labels';
 import type { FigureGroup, GalleryDataset, GalleryFigure } from './types';
+
+/**
+ * CsvViewer 只在用户展开某张派生表时才出现（含 CSV 解析器 + 整张表渲染），
+ * 不属于首屏必需代码：用 next/dynamic 拆成独立 chunk，展开时才取。
+ * `ssr: false` 它也本来就不在服务端 HTML 里（折叠状态不渲染），不会造成水合差异；
+ * loading 复用 CsvViewer 自己 loading 态的那份骨架，高度一致，展开动画结束后不产生 CLS。
+ * 注意：必须深 import（`@/components/viz/CsvViewer`），走 barrel 会把整个 viz 套件拖进首屏。
+ */
+const CsvViewer = dynamic(
+  () => import('@/components/viz/CsvViewer').then((module) => module.CsvViewer),
+  {
+    ssr: false,
+    loading: () => <CsvViewerSkeleton />,
+  },
+);
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 

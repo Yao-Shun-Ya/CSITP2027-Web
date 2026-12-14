@@ -13,7 +13,9 @@
     "lint": "eslint --max-warnings 0",
     "typegen": "next typegen",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/ts-resolve.mjs --test tests/",
+    "test": "pnpm test:server && pnpm test:components",
+    "test:server": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/ts-resolve.mjs --test tests/",
+    "test:components": "vitest run",
     "db:migrate": "node --env-file-if-exists=.env.local --import ./scripts/ts-resolve.mjs scripts/migrate.ts",
     "db:backup": "node --env-file-if-exists=.env.local --import ./scripts/ts-resolve.mjs scripts/backup-db.ts",
     "db:restore": "node --env-file-if-exists=.env.local --import ./scripts/ts-resolve.mjs scripts/restore-db.ts",
@@ -26,7 +28,7 @@
     "check:content": "node --import ./scripts/ts-resolve.mjs scripts/check-content.ts",
     "check:boot": "node --import ./scripts/ts-resolve.mjs scripts/check-boot.ts",
     "check:fonts": "node --import ./scripts/ts-resolve.mjs scripts/check-fonts.ts",
-    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm check:boot && pnpm check:content && pnpm check:claims && pnpm check:fonts && pnpm assets:check"
+    "verify": "pnpm typecheck && pnpm lint && pnpm test:components && pnpm test:server && pnpm check:boot && pnpm check:content && pnpm check:claims && pnpm check:fonts && pnpm assets:check"
   },
   "dependencies": {
     "better-sqlite3": "^12.9.0",
@@ -49,6 +51,8 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
     "@tailwindcss/postcss": "^4.1.14",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^24.7.0",
     "@types/react": "^19.2.2",
@@ -56,8 +60,10 @@
     "axe-core": "^4.14.1",
     "eslint": "^9.37.0",
     "eslint-config-next": "16.2.3",
+    "jsdom": "^31.2.0",
     "tailwindcss": "^4.1.14",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   },
   "resolutions": {}
 }

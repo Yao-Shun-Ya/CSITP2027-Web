@@ -79,7 +79,7 @@ export function NotFoundView(): ReactNode {
   );
 
   return (
-    <main className="flex min-h-dvh items-center py-24">
+    <main id="main-content" className="flex min-h-dvh items-center py-24">
       <Container size="sm">
         <div className="surface-card flex flex-col gap-7 p-8">
           <div className="flex flex-col gap-2">

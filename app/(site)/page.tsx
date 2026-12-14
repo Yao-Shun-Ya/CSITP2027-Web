@@ -146,6 +146,37 @@ export default async function HomePage(): Promise<React.ReactElement> {
     note: copy.stats.notes[index] ?? '',
   }));
 
+  /**
+   * 分母透视的五个口径：**在服务端**把中英文案与格式化数字算好，再当纯数据传给客户端组件。
+   *
+   * 为什么不在组件里直接 `getClaim`：`lib/claims` 会把 148 KB 的 `content/claims.json`
+   * 与 zod 校验器一起打进浏览器。`DenominatorLens` 是客户端组件，一旦 import 这条链，
+   * 首页首屏就要多下载 123.6 KB（实测占首屏 JS 的 29%）。这里传下去的是可序列化的
+   * 字符串/数字数组，RSC 边界不涉及函数，也不会把 claims 库带进 client bundle。
+   */
+  const denominatorEntries = DENOMINATOR_IDS.map((id) => {
+    const claim = getClaim(id, locale);
+
+    return {
+      id,
+      display: formatClaim(id, locale),
+      label: claim.label[locale],
+      context: claim.context[locale],
+      forbidden: claim.forbidden,
+      source: claim.source,
+      numeric: typeof claim.value === 'number' ? claim.value : 0,
+    };
+  });
+
+  const denominatorLabels = {
+    scale: pick('五个调用口径的刻度尺', 'Scale of five call-count scopes'),
+    scope: pick('当前刻度的精确含义', 'Exact meaning of this tick'),
+    forbiddenPrefix: pick('禁写：', 'Forbidden: '),
+    sourceLabel: pick('出处：', 'Source: '),
+    // 关键词本身是中文原文：英文页要标 lang，中文页不需要。
+    forbiddenLang: locale === 'en' ? ('zh-CN' as const) : null,
+  };
+
   const toCard = (folio: (typeof folios)[number]) => ({
     no: folio.no,
     title: folio.title[locale],
@@ -327,7 +358,7 @@ export default async function HomePage(): Promise<React.ReactElement> {
         title={copy.sections.denominator.title}
         description={copy.sections.denominator.description}
       >
-        <DenominatorLens ids={DENOMINATOR_IDS} locale={locale} />
+        <DenominatorLens entries={denominatorEntries} labels={denominatorLabels} />
       </Section>
 
       {/* 03 四个反转 */}

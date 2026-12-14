@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import Image from 'next/image';
+import { ThemedImage, darkFigureSrc } from '@/components/media/ThemedImage';
 import { Download, Maximize2, Table } from 'lucide-react';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { cn } from '@/components/ui/cn';
@@ -63,14 +63,15 @@ export function FigureCard({
               'focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none',
             )}
           >
-            <Image
+            <ThemedImage
               src={src}
+              darkSrc={darkFigureSrc(src)}
               alt={alt}
               fill
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               placeholder={blurDataURL === undefined ? 'empty' : 'blur'}
               blurDataURL={blurDataURL}
-              className="object-contain transition-transform duration-slow ease-out group-hover:scale-[1.04] dark:brightness-[0.86] dark:contrast-[1.08]"
+              className="object-contain transition-transform duration-slow ease-out group-hover:scale-[1.04]"
             />
             <span
               aria-hidden="true"
@@ -83,7 +84,14 @@ export function FigureCard({
 
         <DialogContent title={title} description={caption} className="max-w-4xl">
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-line bg-surface-2">
-            <Image src={src} alt={alt} fill sizes="90vw" className="object-contain dark:brightness-[0.86] dark:contrast-[1.08]" />
+            <ThemedImage
+              src={src}
+              darkSrc={darkFigureSrc(src)}
+              alt={alt}
+              fill
+              sizes="90vw"
+              className="object-contain"
+            />
           </div>
         </DialogContent>
       </Dialog>

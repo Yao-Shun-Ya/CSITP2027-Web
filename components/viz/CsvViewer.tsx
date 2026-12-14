@@ -2,9 +2,8 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { EmptyState } from '@/components/ui/empty-state';
-import { Skeleton } from '@/components/ui/skeleton';
-import { cn } from '@/components/ui/cn';
 import { DataTable, type DataTableColumn, type DataTableSortLabels } from './DataTable';
+import { CsvViewerSkeleton } from './CsvViewerSkeleton';
 
 export interface CsvViewerProps {
   file: string;
@@ -95,8 +94,6 @@ function toRecords(matrix: string[][]): Record<string, unknown>[] {
   });
 }
 
-const SKELETON_ROWS = [0, 1, 2, 3, 4];
-
 export function CsvViewer({
   file,
   columns,
@@ -137,13 +134,7 @@ export function CsvViewer({
   }, [file]);
 
   if (state.status === 'loading') {
-    return (
-      <div className={cn('flex flex-col gap-2', className)} aria-busy="true" aria-live="polite">
-        {SKELETON_ROWS.map((row) => (
-          <Skeleton key={row} className="h-8 w-full" />
-        ))}
-      </div>
-    );
+    return <CsvViewerSkeleton className={className} />;
   }
 
   if (state.status === 'error') {
