@@ -13,7 +13,7 @@ import { ScatterPlot } from '@/components/viz/ScatterPlot';
 import { Waterfall } from '@/components/viz/Waterfall';
 import type { VizTone } from '@/components/viz/shared';
 import { getFigures, getReversals, type Figure } from '@/lib/content';
-import { formatClaim, getClaim } from '@/lib/claims';
+import { formatClaim, getClaim, type ClaimId } from '@/lib/claims';
 import type { Locale } from '@/lib/i18n/config';
 import { pickLocalized } from '@/lib/shared/localized';
 import { ClaimNumber, ClaimStat, StatCell } from '../../_components/ClaimStat';
@@ -37,10 +37,11 @@ const CHECKPOINTS = [
   { model: 'CheXagent-8B', family: 'CheXagent' },
 ] as const;
 
-const LEDGER_STEPS = [
+const LEDGER_STEPS: readonly { id: ClaimId; deltaFrom?: ClaimId }[] = [
   { id: 'calls.six_model_matrix', deltaFrom: 'calls.six_model_matrix' },
   { id: 'calls.six_plus_seventh', deltaFrom: 'calls.llava_med_seventh' },
-  { id: 'calls.stage41_census', deltaFrom: 'calls.second_inference' },
+  // 普查口径与矩阵口径不可相加（LLaVA-Med 两种计数差 400），所以这一级不给增量。
+  { id: 'calls.stage41_census' },
   { id: 'calls.delivered_cells', deltaFrom: 'calls.delivered_cells' },
   { id: 'calls.known_requests_lower_bound', deltaFrom: 'calls.known_requests_lower_bound' },
 ] as const;
@@ -115,12 +116,15 @@ export async function ALineBody({ locale, copy, common }: ALineBodyProps): Promi
 
   const ledger = LEDGER_STEPS.map((step) => {
     const claim = getClaim(step.id, locale);
-    const delta = getClaim(step.deltaFrom, locale);
+    const delta = step.deltaFrom === undefined ? undefined : getClaim(step.deltaFrom, locale);
 
     return {
       label: claim.label[locale],
       value: typeof claim.value === 'number' ? claim.value : 0,
-      delta: step.id === step.deltaFrom ? undefined : typeof delta.value === 'number' ? delta.value : undefined,
+      delta:
+        delta === undefined || step.id === step.deltaFrom || typeof delta.value !== 'number'
+          ? undefined
+          : delta.value,
       note: claim.context[locale],
       // 台账各级单位并不相同（次 / 次 / 个唯一 cell / 次请求），单位随每一级自己的 claim 走。
       unit: claim.unitLabel[locale],

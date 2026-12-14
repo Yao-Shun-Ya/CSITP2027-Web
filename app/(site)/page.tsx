@@ -199,12 +199,12 @@ export default async function HomePage(): Promise<React.ReactElement> {
       <MarginalNote term={t['common.scope']}>
         {locale === 'en' ? (
           <>
-            Every number on this page is emitted by <code className="label-num">lib/claims</code>{' '}
+            Key numbers are emitted by <code className="label-num">lib/claims</code>{' '}
             together with its scope and its forbidden uses.
           </>
         ) : (
           <>
-            页面上每个数字都经 <code className="label-num">lib/claims</code>{' '}
+            关键数字经 <code className="label-num">lib/claims</code>{' '}
             输出，并带着它的口径与禁止用法。
           </>
         )}

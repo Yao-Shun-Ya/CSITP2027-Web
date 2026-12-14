@@ -185,7 +185,7 @@ const COPY: Record<Locale, ComplianceCopy> = {
       independence: 'This volume stands on its own; no other volume is required.',
       basis: 'Every statement carries a basis and a safe replacement.',
       cite: 'Citations use only project, PI, year and URL; no DOI and no journal.',
-      scope: 'Every number on this site is emitted through lib/claims with its basis.',
+      scope: 'Key numbers are emitted through lib/claims with their basis.',
     },
   },
 };

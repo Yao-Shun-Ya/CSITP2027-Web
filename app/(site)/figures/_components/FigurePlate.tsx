@@ -66,7 +66,7 @@ export function FigurePlate({ figure, copy, labels, onOpenData }: FigurePlatePro
               alt={figure.alt}
               fill
               sizes="(min-width: 1536px) 42vw, (min-width: 1024px) 46vw, 100vw"
-              className="object-contain p-2"
+              className="object-contain p-2 dark:brightness-[0.86] dark:contrast-[1.08]"
             />
             <span
               aria-hidden="true"
@@ -79,7 +79,13 @@ export function FigurePlate({ figure, copy, labels, onOpenData }: FigurePlatePro
 
         <DialogContent title={figure.title} description={figure.caption} className="max-w-4xl">
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-line bg-surface-2">
-            <Image src={figure.src} alt={figure.alt} fill sizes="90vw" className="object-contain" />
+            <Image
+                src={figure.src}
+                alt={figure.alt}
+                fill
+                sizes="90vw"
+                className="object-contain dark:brightness-[0.86] dark:contrast-[1.08]"
+              />
           </div>
         </DialogContent>
       </Dialog>

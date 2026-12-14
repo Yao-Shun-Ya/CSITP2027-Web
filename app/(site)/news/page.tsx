@@ -75,7 +75,7 @@ const COPY: Record<Locale, NewsCopy> = {
     aside: {
       independence: 'This volume stands on its own; no other volume is required.',
       status: 'The three papers are unpublished manuscripts; news entries never describe them as published.',
-      scope: 'Every number on this site is emitted through lib/claims with its basis.',
+      scope: 'Key numbers are emitted through lib/claims with their basis.',
     },
   },
 };

@@ -177,7 +177,7 @@ const COPY: Record<Locale, MilestonesCopy> = {
     aside: {
       independence: 'This volume stands on its own; no other volume is required.',
       midterm: 'The midterm review falls in month 4 of the execution period; recommendation follows only after passing it.',
-      scope: 'Every number on this site is emitted through lib/claims with its basis.',
+      scope: 'Key numbers are emitted through lib/claims with their basis.',
     },
   },
 };

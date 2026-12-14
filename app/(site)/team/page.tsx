@@ -130,7 +130,7 @@ const COPY: Record<Locale, TeamCopy> = {
     aside: {
       independence: 'This volume stands on its own; no other volume is required.',
       structure: 'The work split and disciplinary structure follow the application as-is.',
-      scope: 'Every number on this site is emitted through lib/claims with its basis.',
+      scope: 'Key numbers are emitted through lib/claims with their basis.',
     },
   },
 };

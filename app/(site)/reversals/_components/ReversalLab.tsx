@@ -331,7 +331,7 @@ function LabSlider({
             onClick={() => {
               commitRatio(initialRatio);
             }}
-            className="label-num rounded-xs px-1 text-fg-subtle transition-colors duration-fast hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+            className="label-num inline-flex min-h-6 items-center rounded-xs px-1 text-fg-subtle transition-colors duration-fast hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:px-2"
           >
             {resetLabel}
           </button>
@@ -1224,7 +1224,7 @@ export function R4Lab(props: R4Props): ReactNode {
             onClick={() => {
               setMode('4bit');
             }}
-            className="label-num rounded-xs px-1 text-fg-subtle transition-colors duration-fast hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+            className="label-num inline-flex min-h-6 items-center rounded-xs px-1 text-fg-subtle transition-colors duration-fast hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:px-2"
           >
             {props.resetLabel}
           </button>

@@ -302,7 +302,7 @@ const COPY: Record<Locale, VerifyCopy> = {
     aside: {
       independence: 'This volume stands on its own; no other volume is required.',
       privacy: 'The file never leaves your browser: all computation happens locally.',
-      scope: 'Every number on this site is emitted through lib/claims with its basis.',
+      scope: 'Key numbers are emitted through lib/claims with their basis.',
       keyboard: 'Verification works without a mouse: Tab to "Choose files" and press Enter.',
     },
     labels: {

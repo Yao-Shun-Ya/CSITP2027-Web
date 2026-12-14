@@ -182,7 +182,7 @@ export const ARTIFACTS_COPY: Record<Locale, ArtifactsCopy> = {
     asideTitle: 'Marginalia',
     asideEvidence: 'The checksum results, the package layout and the module inventory are all on this page, so this text never has to be trusted.',
     asideKeyPoint: 'The only citable DOI belongs to the software artifact, not to a paper.',
-    asideScope: 'Every number on this page is emitted through lib/claims with its source.',
+    asideScope: 'Key numbers are emitted through lib/claims with their source.',
 
     stepsHeading: 'Want to reproduce it? Three steps: download → verify → run',
     stepsIntro:
