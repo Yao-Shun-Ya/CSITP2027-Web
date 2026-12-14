@@ -117,6 +117,30 @@ async function checkFigures(figures: FiguresFile): Promise<void> {
       }
     }
 
+    // 暗色版：图在暗色主题下会换成 `*_dark.webp`，缺失时页面不会报错、
+    // 只会静默退回白底 PNG —— 在暗色下变成一块发光白纸，很难靠肉眼评审发现。
+    // 所以这里把它变成构建期硬门禁。
+    const darkRel = figure.src.replace(/\.(png|jpe?g|webp)$/i, '_dark.webp');
+    const darkBuffer = await readOrNull(toPublicPath(darkRel));
+    if (darkBuffer === null) {
+      record('ERROR', darkRel, `${figure.id} 缺暗色版（跑 scripts/build-dark-figures.py）`);
+    } else if (darkBuffer.byteLength === 0) {
+      record('ERROR', darkRel, `${figure.id} 的暗色版为空文件`);
+    } else {
+      try {
+        const darkImage = sharp(darkBuffer, { failOn: 'error' });
+        const darkMeta = await darkImage.metadata();
+        await darkImage.stats();
+        record(
+          'OK',
+          darkRel,
+          `${figure.id} 暗色版可解码 ${darkMeta.width ?? 0}x${darkMeta.height ?? 0}，${darkBuffer.byteLength} 字节`,
+        );
+      } catch (error) {
+        record('ERROR', darkRel, `${figure.id} 的暗色版无法解码：${message(error)}`);
+      }
+    }
+
     if (figure.pdf !== undefined) {
       const pdfBuffer = await readOrNull(toPublicPath(figure.pdf));
       if (pdfBuffer === null) {

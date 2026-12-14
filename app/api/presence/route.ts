@@ -57,6 +57,9 @@ const subscribers = new Set<Subscriber>();
 let ticker: ReturnType<typeof setInterval> | null = null;
 
 /** 最近一次广播出去的帧：新连接先收这一帧，首帧不必等下一次 tick。 */
+// 因背压丢弃的帧数（仅用于诊断；不记日志，避免慢消费者刷屏）。
+let droppedFrames = 0;
+
 let latestFrame: { payload: Uint8Array; computedAt: number } | null = null;
 
 let lastPruneAt = 0;
@@ -129,6 +132,14 @@ function broadcast(): void {
 
   for (const controller of subscribers) {
     try {
+      // 背压：`desiredSize` 为负数说明这个连接的队列已经堆起来了（消费端慢）。
+      // presence 是「只要最新状态」的流，堆帧没有意义——丢帧比排队更正确：
+      // 慢消费者继续丢帧直到追上，快消费者完全不受影响。
+      // 注意 `desiredSize` 在部分实现里可能是 null（流已关闭），那就交给下面的 catch。
+      if (controller.desiredSize !== null && controller.desiredSize < 0) {
+        droppedFrames += 1;
+        continue;
+      }
       controller.enqueue(payload);
     } catch {
       // 控制器已关闭但 abort/cancel 还没回调：这里顺手摘掉，避免永久占用订阅表。
@@ -233,6 +244,8 @@ export async function GET(request: Request): Promise<Response> {
       Connection: 'keep-alive',
       // 反代（nginx/Caddy）默认会缓冲 SSE，必须显式关掉。
       'X-Accel-Buffering': 'no',
+      // 背压丢帧计数：只用于诊断（放响应头，不写日志，避免慢消费者刷屏）。
+      'X-Presence-Dropped-Frames': String(droppedFrames),
     },
   });
 }
