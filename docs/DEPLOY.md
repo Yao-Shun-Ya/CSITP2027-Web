@@ -326,8 +326,8 @@ pm2 flush                      # 清空
 | 路径 | `Cache-Control` | 说明 |
 |---|---|---|
 | `/_next/static/*` | `public, max-age=31536000, immutable` | 构建产物，文件名带内容哈希；Caddy 也保持 `immutable` |
-| `/figures/*`（图片/PDF 等） | `public, max-age=604800` | 7 天 + `ETag`/`Last-Modified` 重新验证；文件名不带内容哈希，**不能 immutable** |
-| `/figures/manifest.json` | `no-cache` | 清单每次带 ETag 重新验证（命中 304） |
+| `/figures/*`（图片/PDF 等） | `public, max-age=604800` | 7 天 + `Last-Modified` 重新验证（实测 Next 只认 `If-Modified-Since`，`If-None-Match` 仍 200）；文件名不带内容哈希，**不能 immutable** |
+| `/figures/manifest.json` | `no-cache` | 清单每次重新验证（未变可 304） |
 | `/data/*` | `public, max-age=604800` | 同 `/figures/*` |
 | `/data/manifest.json` | `no-cache` | 同 `/figures/manifest.json` |
 | `/papers/*` | `public, max-age=86400` + `X-Robots-Tag: noindex` | 论文 PDF |

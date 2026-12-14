@@ -67,6 +67,34 @@ async function walk(dir: string, out: string[]): Promise<void> {
  *   2. 它是 charset.txt 的子集（不可能出现全量字符集里没有的字）。
  * 新增标题文案后请重跑 collect-serif-charset + subset-fonts（docs/FONTS.md 有说明）。
  */
+// 收集 content 下 MDX 标题行里的汉字（.prose-site 的 h2/h3 用 serif 渲染）。
+async function mdxHeadingHan(): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  const walk = async (dir: string): Promise<void> => {
+    if (!existsSync(dir)) return;
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) {
+        await walk(full);
+      } else if (entry.name.endsWith('.mdx')) {
+        const lines = (await readFile(full, 'utf8')).split('\n');
+        for (let i = 0; i < lines.length; i += 1) {
+          const line = lines[i];
+          if (line !== undefined && /^#{1,6}\s/.test(line)) {
+            for (const ch of line) {
+              if (/[\u4e00-\u9fff]/.test(ch) && !out.has(ch)) {
+                out.set(ch, `${relative(ROOT, full)}:${String(i + 1)}`);
+              }
+            }
+          }
+        }
+      }
+    }
+  };
+  await walk(join(ROOT, 'content'));
+  return out;
+}
+
 function checkSerifCharset(covered: Set<string>): void {
   if (!existsSync(CHARSET_SERIF)) {
     console.error(`✗ 缺少 ${relative(ROOT, CHARSET_SERIF)}：serif 会用全量字符集或缺失字形。`);
@@ -81,6 +109,32 @@ function checkSerifCharset(covered: Set<string>): void {
     process.exit(1);
   }
   console.log(`✓ serif 字符集 ${String(serif.size)} 个字符（全量 ${String(covered.size)} 的 ${((serif.size / covered.size) * 100).toFixed(0)}%），是 charset.txt 的子集`);
+}
+
+/**
+ * MDX 标题守卫：`.prose-site` 的 h2/h3 用 serif 渲染，所以**标题行里的汉字必须都在
+ * charset-serif.txt 里**。这是 R4-1 的教训——serif 子集曾漏掉 6 篇新闻标题里的 16 个字，
+ * 页面不报错、只是那些字回退成 SimSun（一句里混两种 serif）。
+ * 运行时的字体回退检测只能靠浏览器；这条静态检查至少能把「标题」这一类固定场景守住。
+ */
+async function checkSerifHeadings(): Promise<void> {
+  if (!existsSync(CHARSET_SERIF)) return;
+  const serif = new Set(readFileSync(CHARSET_SERIF, 'utf8'));
+  const headings = await mdxHeadingHan();
+  const missing: [string, string][] = [];
+  for (const [ch, where] of headings) {
+    if (!serif.has(ch)) missing.push([ch, where]);
+  }
+  if (missing.length === 0) {
+    console.log(`✓ MDX 标题用到的 ${String(headings.size)} 个汉字都在 serif 子集里`);
+    return;
+  }
+  console.error(`✗ 有 ${String(missing.length)} 个 MDX 标题汉字不在 charset-serif.txt 里（会回退成系统 serif）：`);
+  for (const [ch, where] of missing.slice(0, 20)) {
+    console.error(`    ${JSON.stringify(ch)}  ${where}`);
+  }
+  console.error('  修法：pnpm fonts:charset && pnpm fonts:serif && pnpm fonts:subset');
+  process.exit(1);
 }
 
 async function main(): Promise<void> {
@@ -121,6 +175,7 @@ async function main(): Promise<void> {
   if (missing.size === 0) {
     console.log(`✓ 字体字符集已覆盖全部 ${String(files.length)} 个文本文件（charset.txt ${String(covered.size)} 个字符）`);
     checkSerifCharset(covered);
+    await checkSerifHeadings();
     return;
   }
 

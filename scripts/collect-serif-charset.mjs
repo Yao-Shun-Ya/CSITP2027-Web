@@ -21,8 +21,7 @@
  * ⚠️ 新增「标题/引文」类中文文案后要重跑（正文新增不用）。
  * 漏跑不会报错，只会让那些字回退到系统 serif（SimSun/Songti）——字形不一致，不易察觉。
  */
-import { writeFileSync } from 'node:fs';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const PORT = process.env.CDP_PORT ?? '9222';
@@ -52,6 +51,19 @@ const ROUTES = [
   '/admin/feedback',
   '/admin/analytics',
 ];
+
+// 新闻详情页的 h2/h3 由 .prose-site 用 serif 渲染 —— 必须遍历，否则标题里的字会漏。
+// 从 content/news 目录自动派生（去掉 .en 后缀），新增新闻时无需改这里。
+try {
+  const newsDir = join(process.cwd(), 'content', 'news');
+  for (const file of readdirSync(newsDir)) {
+    if (!file.endsWith('.mdx')) continue;
+    const slug = file.replace(/\.en\.mdx$/, '').replace(/\.mdx$/, '');
+    ROUTES.push(`/news/${slug}`);
+  }
+} catch {
+  // 没有 news 目录时忽略
+}
 
 const COLLECT = `(() => {
   let out = '';
@@ -140,28 +152,62 @@ for (const lang of ['zh', 'en']) {
 await send('Network.setCookie', { name: 'csitp-lang', value: 'zh', domain: '127.0.0.1', path: '/' });
 ws.close();
 
-// 合并：全部非 CJK 字符（标点/拉丁/数字，兜底用）+ serif CJK
+// 合并：
+// - 汉字（\u4e00-\u9fff）：只收运行时 serif 实际渲染到的 + 静态种子（MDX 标题）+ 旧文件并集；
+// - 其它一切字符（中文标点 。；、，： + 拉丁 + 数字 + 全角符号）：**全部**带上 ——
+//   标点在任何 serif 句子里都出现，漏一个就是一句里出现 SimSun 的「。」，
+//   之前把标点也算进「CJK」导致 。； 被漏掉（R4-1）。
 const full = readFileSync(FULL, 'utf8');
-const cjk = /[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/;
-const nonCjk = [...full].filter((ch) => !cjk.test(ch));
-// 与已有文件取并集：一次抓取可能因站点在重建/某个交互态没打开而漏字，
-// 并集保证「之前确认是 serif 的字」不会被这次抓取丢掉（多带几个字形无害）。
+const isHan = (ch) => /[\u4e00-\u9fff]/.test(ch);
+const nonHan = [...full].filter((ch) => !isHan(ch));
+
+// 旧文件里的汉字：与已有集合取并集，单次抓取漏掉不会丢。
 let previous = [];
 try {
-  previous = [...readFileSync(OUT, 'utf8')].filter((ch) => cjk.test(ch));
+  previous = [...readFileSync(OUT, 'utf8')].filter(isHan);
 } catch {
   // 首次运行没有旧文件
 }
-const serifCjk = [...new Set([...previous, ...[...serif].filter((ch) => cjk.test(ch))])];
-const missing = serifCjk.filter((ch) => !full.includes(ch));
+
+// 静态种子：content/**/*.mdx 的标题行由 .prose-site 用 serif 渲染。
+// 运行时遍历覆盖不到的状态（草稿、未点击展开的段落）里如果有标题，靠这里兜住。
+const mdxHeadingHan = new Set();
+const contentRoot = join(process.cwd(), 'content');
+const walkMdx = (dir) => {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkMdx(fullPath);
+    } else if (entry.name.endsWith('.mdx')) {
+      const text = readFileSync(fullPath, 'utf8');
+      for (const line of text.split('\n')) {
+        if (/^#{1,6}\s/.test(line)) {
+          for (const ch of line) if (isHan(ch)) mdxHeadingHan.add(ch);
+        }
+      }
+    }
+  }
+};
+try {
+  walkMdx(contentRoot);
+} catch {
+  // 没有 content 目录时忽略
+}
+
+const serifHan = [...new Set([
+  ...previous,
+  ...mdxHeadingHan,
+  ...[...serif].filter(isHan),
+])];
+const seen = [...new Set([...nonHan, ...serifHan])].sort().join('');
+const missing = [...serifHan].filter((ch) => !full.includes(ch));
 if (missing.length > 0) {
   // 运行时出现了字符集里没有的字：说明 charset.txt 过期了，先重跑 collect-charset。
-  console.error(`✗ 有 ${missing.length} 个 serif 字符不在 charset.txt 里：${missing.slice(0, 30).join('')}`);
+  console.error(`✗ 有 ${missing.length} 个 serif 汉字不在 charset.txt 里：${missing.slice(0, 30).join('')}`);
   console.error('  先跑 scripts/collect-charset.ts 再跑本脚本。');
   process.exit(1);
 }
-const merged = [...new Set([...nonCjk, ...serifCjk])].sort().join('');
-writeFileSync(OUT, merged, 'utf8');
-console.log(`✓ serif 字符集：${merged.length} 个字符（非 CJK ${nonCjk.length} + serif CJK ${serifCjk.length}）；全量 ${full.length}`);
+writeFileSync(OUT, seen, 'utf8');
+console.log(`✓ serif 字符集：${seen.length} 个字符（非汉字 ${nonHan.length} + serif 汉字 ${serifHan.length}，其中 MDX 标题种子 ${mdxHeadingHan.size}）；全量 ${full.length}`);
 console.log(`  已写入 ${OUT}`);
 console.log('  下一步：node --import ./scripts/ts-resolve.mjs scripts/subset-fonts.ts');

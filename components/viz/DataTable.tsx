@@ -16,6 +16,15 @@ export interface DataTableColumn {
   sortable?: boolean;
   /** 数值列：排序按数值而不是字典序。 */
   numeric?: boolean;
+  /**
+   * 允许单元格换行。
+   *
+   * 默认全部 `whitespace-nowrap`：数值/清单类短列不换行更好读。
+   * 但「整句说明」类列（如 /compliance 的不可写清单：禁止说法 / 原因 / 可替代说法）
+   * 若强制 nowrap，三列会把表格撑到 2000px+，第三列直接跑到视口外。
+   * 这类列显式开 wrap，并限制每列宽度，让表格在 1440 容器内就能读完。
+   */
+  wrap?: boolean;
 }
 
 export type SortDirection = 'asc' | 'desc';
@@ -262,7 +271,8 @@ export function DataTable({
                 <td
                   key={column.key}
                   className={cn(
-                    'px-3 py-2 whitespace-nowrap text-fg tabular',
+                    'px-3 py-2 text-fg tabular',
+                    column.wrap === true ? 'max-w-[34rem] min-w-[10rem] align-top whitespace-normal' : 'whitespace-nowrap',
                     ALIGN_CLASS[column.align ?? 'left'],
                     column.align === 'right' && 'font-mono',
                   )}

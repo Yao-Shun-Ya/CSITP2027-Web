@@ -59,11 +59,15 @@ const nextConfig: NextConfig = {
        * `immutable` / 一年：换图/换清单后老访客一年内看不到更新。
        *
        * 改成 `public, max-age=604800`（7 天）：Next 对 public 静态文件会同时返回
-       * `ETag` 与 `Last-Modified`，7 天后浏览器带 `If-None-Match`/`If-Modified-Since`
-       * 重新验证，没变就 304、变了就取新文件。
+       * `ETag` 与 `Last-Modified`；7 天后浏览器会带条件请求重新验证。
+       * ⚠️ 实测（R4-2）：Next 对 public 文件的**条件请求只认 `If-Modified-Since`** ——
+       * 只发 `If-None-Match` 仍返回 200（浏览器两者同发时也是 200，因为 Next 优先按
+       * Last-Modified 判定且未命中）。也就是说「7 天后其实是整包重下」而不是 304。
+       * 这个行为无害（7 天才发生一次、文件名不变时内容也不会变），但不要把它写成
+       * 「ETag 命中就 304」。要真正的 304 需要给文件名加内容哈希，不在当前约定内。
        *
        * `manifest.json` 是「文件清单」，更新频率与内容变更同步，单独给 `no-cache`
-       * （每次都带 ETag 重新验证，命中 304 仍然便宜）。
+       * （每次请求都会重新验证；Last-Modified 未变时仍可 304）。
        *
        * ⚠️ 顺序：Next 的 headers 路由按配置顺序依次应用，`resHeaders[key] = value`
        * 后者覆盖前者（resolve-routes.js 的 handleRoute），所以具体规则必须排在

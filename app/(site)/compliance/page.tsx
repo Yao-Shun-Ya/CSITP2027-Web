@@ -224,6 +224,7 @@ export default async function CompliancePage(): Promise<React.ReactElement> {
   const forbiddenColumns: DataTableColumn[] = FORBIDDEN_COLUMN_KEYS.map((key) => ({
     key,
     label: copy.forbiddenColumns[key],
+  wrap: true,
   }));
 
   const grouped = MAIN_CATEGORIES.map((category) => ({

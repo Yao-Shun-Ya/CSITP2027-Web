@@ -5,8 +5,8 @@
 #
 # 缓存口径（E-11）必须与 next.config.ts 一致：
 # - /_next/static/* 文件名带内容哈希 → 一年 immutable；
-# - /figures/*、/data/* 文件名不带内容哈希且约定不能改名 → 7 天，靠 ETag/Last-Modified 重新验证；
-# - /figures/manifest.json、/data/manifest.json → no-cache（每次带 ETag 重新验证）。
+# - /figures/*、/data/* 文件名不带内容哈希且约定不能改名 → 7 天，靠 Last-Modified 重新验证（Next 只认 If-Modified-Since）；
+# - /figures/manifest.json、/data/manifest.json → no-cache（每次重新验证）。
 # 注意：Caddy 的 header 在反代前写入，reverse_proxy 再把上游的同名头 Add 进来，
 # 所以若这里仍给 /figures/* 或 /data/* 打 immutable，会与 Next 的 7 天头叠加，
 # 浏览器/中间缓存可能按一年处理——不要把这两类路径加回 @immutable。
