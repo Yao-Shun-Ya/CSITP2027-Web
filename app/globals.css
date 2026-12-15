@@ -1,4 +1,11 @@
 @import "tailwindcss";
+/*
+ * 字体：sans / serif 按 unicode-range 分块，mono 为单文件；三族都用手动 @font-face
+ * （见 app/fonts/fonts.css，由 scripts/split-fonts.mjs 生成），固定 family 名
+ * "CSITP Sans" / "CSITP Serif" / "CSITP Mono"，fallback 指标沿用旧 next/font 的 Arial + size-adjust。
+ * 必须放在所有规则之前（CSS @import 规范），所以紧跟 tailwindcss。
+ */
+@import "./fonts/fonts.css";
 
 /*
  * 本站在 <html> 上挂 .dark 类切换主题（见 THEME_INIT 与 ThemeToggle），
@@ -115,9 +122,21 @@
   --space-section-md: clamp(4.5rem, 3.75rem + 3vw, 6rem);
   --space-section-lg: clamp(6rem, 5rem + 4vw, 8rem);
 
-  --font-sans: var(--font-noto-sans), ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-serif: var(--font-noto-serif), ui-serif, "Songti SC", "SimSun", serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
+  /*
+   * 字体栈与旧 next/font 生成的两段式完全等价：
+   *   "CSITP Sans"（分块字体）→ "CSITP Sans Fallback"（Arial + size-adjust，CLS 关键）
+   *   → 系统中文兜底 → 系统 sans。serif 同理。
+   * 不要调换顺序，也不要把 Fallback 面删掉：换字时行盒高度靠它对齐（实测 CLS ~0.002）。
+   */
+  --font-sans: "CSITP Sans", "CSITP Sans Fallback", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "CSITP Serif", "CSITP Serif Fallback", "Songti SC", "SimSun", ui-serif, serif;
+  /*
+   * mono：JetBrains Mono（CSITP Mono）→ 加载期兜底 CSITP Mono Fallback(Arial + 131.49%) →
+   * "CSITP Sans" → 系统等宽。JetBrains 只有拉丁，font-mono 元素里夹的汉字（如「270,324 次」的「次」、
+   * 来源行的「出处」）以前会落到系统 NSimSun/雅黑，现在改用正文同款 Noto Sans SC（该页本来就会加载
+   * 对应 sans 块，不增加字节）；箭头等符号仍由 Arial 接住（Mono Fallback 在 CSITP Sans 之前）。
+   */
+  --font-mono: "CSITP Mono", "CSITP Mono Fallback", "CSITP Sans", ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 
 /* ── 亮色 · 灯箱 ─────────────────────────────────────────────────────── */

@@ -2238,7 +2238,7 @@
       "label": { "zh": "UNet 上 QWK 增益", "en": "QWK gain on UNet" },
       "context": {
         "zh": "QWK 增益只在 UNet 上显著：+0.2307 [+0.177, +0.285]，p = 1.95e-03（口径：不得宣称该干预在所有架构上都带来 QWK 提升）",
-        "en": "The QWK gain is significant only on UNet: +0.2307 [+0.177, +0.285], p = 1.95e-03 (scope: it must not be claimed that QWK leads across the board)"
+        "en": "The QWK gain is significant only on UNet: +0.2307 [+0.177, +0.285], p = 1.95e-03 (scope: the intervention must not be claimed to raise QWK on every architecture)"
       },
       "source": "mgd §5.11",
       "forbidden": ["QWK 全面领先", "四架构 QWK 均显著提升", "QWK 在全部架构上显著"]

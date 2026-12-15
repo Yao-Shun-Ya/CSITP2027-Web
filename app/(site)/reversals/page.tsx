@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Section } from '@/components/layout/Section';
-import { CompareFilm, DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/components/dossier';
+import { CompareFilm } from '@/components/dossier/CompareFilm';
+import { DossierCover } from '@/components/dossier/DossierCover';
+import { FolioLayout } from '@/components/dossier/FolioLayout';
+import { Marginalia, MarginalNote } from '@/components/dossier/Marginalia';
 import { FigureCard } from '@/components/sections/FigureCard';
 import { Badge } from '@/components/ui/badge';
 import { getFigures, getReversals } from '@/lib/content';

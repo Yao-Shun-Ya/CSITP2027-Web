@@ -3,7 +3,6 @@ import { headers } from 'next/headers';
 // 全局样式必须从根 layout 引入：Next 只允许在根布局里 import 全局 CSS，
 // 放到别处会在构建期报错。缺这一行则全站 Tailwind 失效，页面只剩无样式 HTML。
 import './globals.css';
-import { fontVariables } from '@/app/fonts';
 import { MotionProvider } from '@/components/motion/MotionProvider';
 import { SkipLink } from '@/components/layout/SkipLink';
 import { AmbientStage } from '@/components/dossier/AmbientStage';
@@ -166,9 +165,13 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang={LOCALE_TAGS[locale]} suppressHydrationWarning className={fontVariables}>
+    <html lang={LOCALE_TAGS[locale]} suppressHydrationWarning>
       <body>
-        <script nonce={nonce}>{THEME_INIT}</script>
+        {/* suppressHydrationWarning：浏览器在 hydration 前会隐藏 nonce 属性（HTML 里仍是有效 nonce），
+            React dev 比对 DOM 与 props 会误报 hydration mismatch；生产构建不受影响。 */}
+        <script nonce={nonce} suppressHydrationWarning>
+          {THEME_INIT}
+        </script>
         <AmbientStage />
         {/*
           跳转链接必须包在一个 landmark 里：它渲染在 <header> 之前，
@@ -187,9 +190,15 @@ export default async function RootLayout({
           JSON-LD 是数据块（不执行），Chromium 实测不会因缺 nonce 触发 CSP 拦截；
           这里仍统一带上 nonce，保持「本文件所有内联 <script> 都显式声明来源」的口径。
         */}
-        <script type="application/ld+json" nonce={nonce}>{JSON.stringify(website)}</script>
-        <script type="application/ld+json" nonce={nonce}>{JSON.stringify(organization)}</script>
-        <script type="application/ld+json" nonce={nonce}>{JSON.stringify(person)}</script>
+        <script type="application/ld+json" nonce={nonce} suppressHydrationWarning>
+          {JSON.stringify(website)}
+        </script>
+        <script type="application/ld+json" nonce={nonce} suppressHydrationWarning>
+          {JSON.stringify(organization)}
+        </script>
+        <script type="application/ld+json" nonce={nonce} suppressHydrationWarning>
+          {JSON.stringify(person)}
+        </script>
       </body>
     </html>
   );

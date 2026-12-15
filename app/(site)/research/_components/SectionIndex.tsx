@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/components/ui/cn';
-import type { FolioTocItem } from '@/components/dossier';
+import type { FolioTocItem } from '@/components/dossier/FolioLayout';
 
 export interface SectionIndexProps {
   items: readonly FolioTocItem[];

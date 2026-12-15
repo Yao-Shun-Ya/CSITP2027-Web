@@ -1,5 +1,5 @@
 // /figures 的数据形状：页面（server）把 content 与 claims 推导好，客户端只负责呈现与筛选。
-import type { DataTableColumn } from '@/components/viz';
+import type { DataTableColumn } from '@/components/viz/DataTable';
 import type { FigureMeta } from './figureMeta';
 
 export type FigureGroup = 'main' | 'bench' | 'stage2' | 'mgd';

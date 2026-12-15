@@ -9,6 +9,9 @@ import { useI18n } from '@/lib/i18n/provider';
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
+/** 事件左栏既可能是具体日期，也可能是「前期工作 / 近期」这种分组名；只有日期才进 <time>。 */
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
 export type PulseTone = 'brand' | 'accent' | 'ok' | 'warn' | 'danger';
 
 export interface PulseEvent {
@@ -101,7 +104,13 @@ export function PulseTimeline({
             />
 
             <div className="flex flex-wrap items-baseline gap-3">
-              <span className="font-mono text-xs whitespace-nowrap text-fg-subtle tabular">{event.at}</span>
+              {ISO_DATE.test(event.at) ? (
+                <time dateTime={event.at} className="font-mono text-xs whitespace-nowrap text-fg-subtle tabular">
+                  {event.at}
+                </time>
+              ) : (
+                <span className="font-mono text-xs whitespace-nowrap text-fg-subtle tabular">{event.at}</span>
+              )}
               <Badge variant={tone === 'brand' ? 'brand' : tone === 'accent' ? 'accent' : tone === 'ok' ? 'ok' : tone === 'warn' ? 'warn' : 'danger'}>
                 {event.tone === undefined ? eventLabel : toneLabels[tone]}
               </Badge>

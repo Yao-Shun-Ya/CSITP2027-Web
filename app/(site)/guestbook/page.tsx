@@ -7,7 +7,9 @@ import { OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import type { GuestbookListItem, ReactionSummary } from '@/lib/shared/types';
 import { GuestbookForm } from './_components/GuestbookForm';
 import { GuestbookWall } from './_components/GuestbookWall';
-import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/components/dossier';
+import { DossierCover } from '@/components/dossier/DossierCover';
+import { FolioLayout } from '@/components/dossier/FolioLayout';
+import { Marginalia, MarginalNote } from '@/components/dossier/Marginalia';
 import { getFolioByHref } from '@/lib/folio';
 
 export const dynamic = 'force-dynamic';

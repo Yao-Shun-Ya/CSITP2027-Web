@@ -2,19 +2,16 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Section } from '@/components/layout/Section';
-import {
-  CompareFilm,
-  FilmStrip,
-  FolioLayout,
-  HeroLightbox,
-  Marginalia,
-  MarginalNote,
-  NegativePlate,
-  OnboardingTrigger,
-  PathFinder,
-  Stamp,
-  type PathGroup,
-} from '@/components/dossier';
+import { CompareFilm } from '@/components/dossier/CompareFilm';
+import { FilmStrip } from '@/components/dossier/FilmStrip';
+import { FolioLayout } from '@/components/dossier/FolioLayout';
+import { HeroLightbox } from '@/components/dossier/HeroLightbox';
+import { Marginalia, MarginalNote } from '@/components/dossier/Marginalia';
+import { NegativePlate } from '@/components/dossier/NegativePlate';
+import { OnboardingTrigger } from '@/components/dossier/OnboardingTrigger';
+import { PathFinder } from '@/components/dossier/PathFinder';
+import { Stamp } from '@/components/dossier/Stamp';
+import type { PathGroup } from '@/components/dossier/PathFinder';
 import { FigureCard } from '@/components/sections/FigureCard';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';

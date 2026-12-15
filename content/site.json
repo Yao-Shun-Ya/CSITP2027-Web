@@ -20,8 +20,8 @@
       "en": "2027-01-01 to 2028-12-31 (24 months)"
     },
     "status": {
-      "zh": "网上申报已于 2026-11-24 提交成功，2026-12-04 17:00 截止；当前处于院系遴选公示阶段",
-      "en": "The online application was submitted on 2026-11-24 ahead of the 2026-12-04 17:00 deadline; the project is currently in the departmental selection and public-notice stage"
+      "zh": "网上申报已于 2026-11-24 提交成功，2026-12-04 17:00 截止；截至 2026-12-07，处于院系遴选公示阶段",
+      "en": "The online application was submitted on 2026-11-24 ahead of the 2026-12-04 17:00 deadline; as of 2026-12-07, the project is in the departmental selection and public-notice stage"
     }
   },
   "lead": {
@@ -134,5 +134,5 @@
     "code": "MIT",
     "fonts": "SIL OFL-1.1"
   },
-  "updatedAt": "2026-12-07"
+  "updatedAt": "2026-12-15"
 }

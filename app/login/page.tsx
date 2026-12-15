@@ -5,6 +5,7 @@ import { GridBackdrop } from '@/components/art/GridBackdrop';
 import { GlowOrb } from '@/components/art/GlowOrb';
 import { requireAdmin } from '@/lib/server/auth';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
+import { sanitizeNext } from '@/lib/security/safe-next';
 import { LoginForm } from './_components/LoginForm';
 
 export const dynamic = 'force-dynamic';
@@ -43,37 +44,6 @@ const COPY = {
 
 interface PageProps {
   searchParams: Promise<{ next?: string }>;
-}
-
-/**
- * 只允许站内相对路径：next 来自 query，直接跳外部就成开放重定向了。
- *
- * ⚠️ 只查 `startsWith('/')` 与 `startsWith('//')` 不够：
- * 浏览器把 `/[反斜杠]evil.example` 当作协议相对 URL（等价于 `//evil.example`），
- * `location = '/\\evil.example'` 会跳去站外。所以反斜杠、控制字符一律拒绝；
- * 再用白名单字符集兜底——路径只该有字母数字与 `-_/`，查询串只该有 `-_=&%.`。
- */
-function sanitizeNext(raw: string | undefined): string {
-  if (raw === undefined || raw.length === 0 || raw.length > 512) {
-    return '/admin';
-  }
-
-  // 控制字符（含换行）与反斜杠：任何解析器差异都可能被拿来做跳板。
-  if (/[\u0000-\u001f\\]/.test(raw)) {
-    return '/admin';
-  }
-
-  // 必须是站内路径：单个 / 开头（// 与 /\ 已在上一步挡掉）。
-  if (!raw.startsWith('/') || raw.startsWith('//')) {
-    return '/admin';
-  }
-
-  // 白名单：路径段 + 可选查询串 + 可选锚点。其它字符（@、:、空格）一律拒绝。
-  if (!/^\/[A-Za-z0-9_\-/]*(\?[A-Za-z0-9_\-=&%.]*)?(#[A-Za-z0-9_\-]*)?$/.test(raw)) {
-    return '/admin';
-  }
-
-  return raw;
 }
 
 export default async function LoginPage({ searchParams }: PageProps): Promise<React.ReactElement> {

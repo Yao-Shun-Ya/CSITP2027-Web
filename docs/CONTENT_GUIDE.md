@@ -1,6 +1,7 @@
 # 内容维护指南
 
-> 站点内容分两层：**文件驱动**（`content/`，改完重新部署即可）与**数据库驱动**（后台 `/admin/content`，页面内即时生效）。
+> 站点内容分两层：**文件驱动**（前台一律由 `content/*.json` 与 `content/**/*.mdx` 驱动，改完重新部署即可）与**数据库驱动**（后台 `/admin/content` 只写 SQLite `contents` 表）。
+> 两者目前**没有桥接**：后台发布/归档不会出现在前台，重新构建也不会；后台页面已如实说明这一点。
 > 两者都不允许在组件里直接写数字——数字只属于 `content/claims.json`。
 
 ---
@@ -15,7 +16,9 @@
 | 图表与数据表元数据 | `content/figures.json` `content/datasets.json` | `lib/content` | 重新部署 |
 | 素材文件 | `public/figures/**` `public/data/**` `public/papers/**` | 浏览器 | `pnpm assets:copy --apply` 后重新部署 |
 | UI 文案 | `messages/{zh,en}.json` | `lib/i18n` | 重新部署 |
-| 后台内容（paper/figure/milestone/news） | SQLite `contents` 表 | `lib/server/repositories/content` | 后台操作，即时生效 |
+| 后台内容（paper/figure/milestone/news） | SQLite `contents` 表 | `lib/server/repositories/content` | 只写数据库；**不驱动前台**，与 `content/` 无桥接 |
+
+> 后台管理页（`/admin/content`）目前只做 SQLite 的读写与版本记录，前台不读 `contents` 表；改前台内容请改 `content/` 并重新部署。
 
 **解耦红线**：`app/` 只在 Server Component / Action 内 import `lib/server/*`；`components/viz` 与 `components/art` 纯 props、零数据源依赖；`content/` 只被 `lib/content` 与 `lib/claims` 读取。
 
@@ -125,8 +128,8 @@ tags:
 ## 八、改完后的检查
 
 ```powershell
-pnpm verify     # typecheck + lint + test + check:content + check:claims + assets:check
-pnpm build      # 24 个路由必须全部编译通过
+pnpm verify     # typecheck + lint + test:components + test:server + check:boot + check:content + check:claims + check:actions + check:fonts + assets:check（十项）
+pnpm build      # 31 个 app path 必须全部编译通过（以 .next/app-path-routes-manifest.json 为准）
 ```
 
 两项都过再提交。

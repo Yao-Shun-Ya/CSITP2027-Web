@@ -105,7 +105,9 @@ export function FilmStrip({ items, labels, className }: FilmStripProps): ReactNo
               )}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="label-num text-film-fg-muted">{item.date}</span>
+                <time dateTime={item.date} className="label-num text-film-fg-muted">
+                  {item.date}
+                </time>
                 <span className="label-num text-film-fg-muted">{String(index + 1).padStart(2, '0')}</span>
               </div>
               <p className="font-serif text-base leading-[1.35] font-semibold text-film-fg">{item.title}</p>

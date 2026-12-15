@@ -15,7 +15,7 @@
  */
 import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { join, extname, basename } from 'node:path';
+import { join, extname, basename, relative } from 'node:path';
 import { stripComments } from './strip-comments';
 
 const ROOT = process.cwd();
@@ -51,6 +51,11 @@ async function walk(dir: string, out: string[], skip: Set<string>): Promise<void
       continue;
     }
     const full = join(dir, entry.name);
+    // app/fonts 下是字体管线自己的产物（charset/route-charset/font-chunks/fonts.css）：
+    // 它们是「字符集数据」而不是站点文案，不能反过来被当成源字符扫进 charset.txt。
+    if (relative(ROOT, full).replace(/\\/g, '/') === 'app/fonts') {
+      continue;
+    }
     if (entry.isDirectory()) {
       await walk(full, out, skip);
     } else if (TEXT_EXT.has(extname(entry.name))) {

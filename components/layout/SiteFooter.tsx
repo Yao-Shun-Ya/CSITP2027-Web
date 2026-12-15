@@ -139,7 +139,8 @@ export async function SiteFooter({ site, folios, disclaimer, className }: Footer
           <div className="flex flex-wrap items-center gap-4">
             <OnboardingTrigger />
             <p className="label-num">
-              {t['footer.updatedAt']} {site.updatedAt}
+              {t['footer.updatedAt']}{' '}
+              <time dateTime={site.updatedAt}>{site.updatedAt}</time>
             </p>
           </div>
         </div>

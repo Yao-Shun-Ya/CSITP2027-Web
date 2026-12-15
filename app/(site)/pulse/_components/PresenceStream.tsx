@@ -6,7 +6,7 @@ import { CountUp } from '@/components/motion/CountUp';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { BarCompare } from '@/components/viz';
+import { BarCompare } from '@/components/viz/BarCompare';
 
 const PRESENCE_STORAGE_KEY = 'csitp-presence-id';
 const HEARTBEAT_MS = 30_000;

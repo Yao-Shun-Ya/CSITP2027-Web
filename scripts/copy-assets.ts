@@ -215,17 +215,14 @@ const PAPER_SPECS: readonly PaperSpec[] = [
   },
 ];
 
-const GITKEEP_DIRS: readonly string[] = [
-  'figures/main',
-  'figures/bench',
-  'figures/stage2',
-  'figures/mgd',
-  'data/csv',
-  'data/images',
-  'data/gland_masks',
-  'data/eyelid_masks',
-  'papers',
-];
+/**
+ * 不再生成 `.gitkeep`。
+ *
+ * 这些目录现在都由真实内容占位；而放在 `public/` 下的 `.gitkeep` 会被 Next 的静态文件
+ * 服务当成资源，访问 `/papers/.gitkeep`、`/data/csv/.gitkeep` 直接 500（审计实测）。
+ * 保留空数组与 `ensurePlaceholders()` 只是为了让「以后真有空目录」时有一个显式落点。
+ */
+const GITKEEP_DIRS: readonly string[] = [];
 
 function message(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -400,10 +397,22 @@ async function applyJob(job: Job): Promise<void> {
   await fs.mkdir(path.dirname(job.target), { recursive: true });
 
   switch (job.kind) {
-    case 'copy':
+    case 'copy': {
       // 图表、掩膜、CSV 与论文 PDF 逐字节复制：论文图要保持原始可下载性，掩膜必须无损。
       await fs.copyFile(job.source, job.target);
+      // 公开数据脱敏：harness_faults.csv 的 note 列含作者本机临时目录绝对路径
+      // （C:\Users\<user>\AppData\Local\Temp\…）。发布前统一替换成 %TEMP%，其余字节不动。
+      // 必须在 copy 之后、buildDataManifest 之前做：清单的 bytes/sha256 要按脱敏后的文件算，
+      // 否则重新跑 assets:copy 会让清单与文件不一致（check:assets 会红）。
+      if (path.basename(job.target) === 'harness_faults.csv') {
+        const text = await fs.readFile(job.target, 'utf8');
+        const sanitized = text.replace(/[A-Za-z]:\\+Users\\+[^\\",\r\n]+\\+AppData\\+Local\\+Temp/gi, '%TEMP%');
+        if (sanitized !== text) {
+          await fs.writeFile(job.target, sanitized, 'utf8');
+        }
+      }
       return;
+    }
     case 'jpg':
       await sharp(job.source).jpeg({ quality: 82, mozjpeg: true }).toFile(job.target);
       return;

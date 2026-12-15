@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { QwkGlyph } from '@/components/art/glyphs';
-import { Stamp } from '@/components/dossier';
+import { Stamp } from '@/components/dossier/Stamp';
 import { Section } from '@/components/layout/Section';
 import { Reveal } from '@/components/motion/Reveal';
 import { Stagger, StaggerItem } from '@/components/motion/Stagger';

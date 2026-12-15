@@ -7,8 +7,9 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { BarCompare } from '@/components/viz';
-import { DataTable, type DataTableColumn } from '@/components/viz';
+import { BarCompare } from '@/components/viz/BarCompare';
+import { DataTable } from '@/components/viz/DataTable';
+import type { DataTableColumn } from '@/components/viz/DataTable';
 import { getAnalyticsAction, exportAnalyticsCsvAction } from '@/app/actions/admin/analytics';
 import type { AnalyticsOverview } from '@/lib/shared/types';
 

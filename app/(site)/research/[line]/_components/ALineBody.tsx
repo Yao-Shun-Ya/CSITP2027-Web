@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { SilentFailureGlyph } from '@/components/art/glyphs';
-import { Stamp } from '@/components/dossier';
+import { Stamp } from '@/components/dossier/Stamp';
 import { Section } from '@/components/layout/Section';
 import { Reveal } from '@/components/motion/Reveal';
 import { Stagger, StaggerItem } from '@/components/motion/Stagger';
@@ -287,10 +287,28 @@ export async function ALineBody({ locale, copy, common }: ALineBodyProps): Promi
         description={copy.silent.description}
       >
         <Reveal>
+          {/*
+            V-8：显式域，与 /figures 的 main-fig03-silent-failure 同口径——
+            x 对数 10⁻¹–10²（marker 触发率 %）、y 0…−20（损伤 pp）、左下阴影 x<1 且 y<−10。
+            数据事实：噪声 (0.46, −17.22) 在阴影内，分辨率 (71.98, −18.77) 在右下；
+            「损伤相当、触发率差两个数量级」与「左下角就是静默失败」两句文案因此成立。
+            不再自动缩放 y：此前 −18.77…−17.22 被拉满整图，看起来像损伤天差地别。
+          */}
           <ScatterPlot
             ariaLabel={copy.silent.chart.ariaLabel}
             xLabel={copy.silent.chart.xLabel}
             yLabel={copy.silent.chart.yLabel}
+            locale={locale}
+            xScale="log"
+            xDomain={[0.1, 100]}
+            yDomain={[-20, 0]}
+            xNote={locale === 'zh' ? '对数刻度' : 'log scale'}
+            quadrant={{
+              xMax: 1,
+              yMax: -10,
+              label: locale === 'zh' ? '静默失败象限' : 'Silent-failure quadrant',
+            }}
+            showPointLabels
             series={[
               {
                 label: copy.silent.chart.series,
@@ -300,11 +318,13 @@ export async function ALineBody({ locale, copy, common }: ALineBodyProps): Promi
                     x: numeric('silent.noise_marker_rate_pct', locale),
                     y: numeric('silent.noise_damage_pp', locale),
                     label: copy.silent.chart.noise,
+                    valueLabel: formatClaim('silent.noise_marker_rate_pct', locale),
                   },
                   {
                     x: numeric('silent.resolution_marker_rate_pct', locale),
                     y: numeric('silent.resolution_damage_pp', locale),
                     label: copy.silent.chart.resolution,
+                    valueLabel: formatClaim('silent.resolution_marker_rate_pct', locale),
                   },
                 ],
               },

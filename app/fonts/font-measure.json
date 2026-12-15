@@ -1,0 +1,3812 @@
+{
+  "generatedAt": "2026-12-15T00:15:01.361Z",
+  "site": "http://127.0.0.1:3100",
+  "throttleMbps": 10,
+  "pages": [
+    {
+      "route": "/",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 325346,
+        "fontCount": 10,
+        "fonts": {
+          "sans-home.0fc0vbdog616w.woff2": 6785,
+          "serif-home.0gz3~u.yxyxoq.woff2": 9205,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 736212,
+        "byType": {
+          "Document": 50364,
+          "Stylesheet": 21962,
+          "Script": 291985,
+          "Image": 0,
+          "Font": 325346,
+          "Ping": 505,
+          "Fetch": 46050
+        }
+      },
+      "full": {
+        "fontBytes": 325346,
+        "fontCount": 10,
+        "fonts": {
+          "sans-home.0fc0vbdog616w.woff2": 6785,
+          "serif-home.0gz3~u.yxyxoq.woff2": 9205,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 898646,
+        "byType": {
+          "Document": 50364,
+          "Stylesheet": 21962,
+          "Script": 291985,
+          "Image": 154310,
+          "Font": 325346,
+          "Ping": 505,
+          "Fetch": 54174
+        }
+      },
+      "cls": 0.0029755345474808135,
+      "clsBeforeInteraction": 0.0017013560019829138,
+      "lcp": 348,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00153,
+          "t": 440,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "."
+          ]
+        },
+        {
+          "value": 0.00015,
+          "t": 465,
+          "sources": [
+            "."
+          ]
+        },
+        {
+          "value": 0,
+          "t": 817,
+          "sources": [
+            "SPAN.label-num text-brand"
+          ]
+        },
+        {
+          "value": 0,
+          "t": 828,
+          "sources": [
+            "SPAN.label-num text-brand"
+          ]
+        },
+        {
+          "value": 0,
+          "t": 843,
+          "sources": [
+            "SPAN.absolute top-1/2 -translate-x-1/2 -translate-y-1/2"
+          ]
+        },
+        {
+          "value": 0.00001,
+          "t": 867,
+          "sources": [
+            "SPAN.absolute top-1/2 -translate-x-1/2 -translate-y-1/2"
+          ]
+        },
+        {
+          "value": 0.00001,
+          "t": 892,
+          "sources": [
+            "SPAN.absolute top-1/2 -translate-x-1/2 -translate-y-1/2"
+          ]
+        },
+        {
+          "value": 0,
+          "t": 900,
+          "sources": [
+            "SPAN.absolute top-1/2 -translate-x-1/2 -translate-y-1/2"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Sans SC": 1602,
+        "JetBrains Mono": 209,
+        "Noto Serif SC": 161,
+        "Arial": 4
+      },
+      "platformAfterInteraction": {
+        "Noto Sans SC": 1589,
+        "JetBrains Mono": 188,
+        "Noto Serif SC": 161,
+        "Arial": 4
+      },
+      "oddPlatformFonts": [
+        {
+          "tag": "DD",
+          "fam": "\"CSITP Mono\", \"CSITP Mono Fallback\", \"CSITP Sans\",",
+          "text": "1,646 → 1,905个",
+          "platform": "Arial",
+          "glyphs": 1
+        },
+        {
+          "tag": "DD",
+          "fam": "\"CSITP Mono\", \"CSITP Mono Fallback\", \"CSITP Sans\",",
+          "text": "0.129 → 0.284",
+          "platform": "Arial",
+          "glyphs": 1
+        },
+        {
+          "tag": "DD",
+          "fam": "\"CSITP Mono\", \"CSITP Mono Fallback\", \"CSITP Sans\",",
+          "text": "0.13% → 99.07%",
+          "platform": "Arial",
+          "glyphs": 1
+        },
+        {
+          "tag": "DD",
+          "fam": "\"CSITP Mono\", \"CSITP Mono Fallback\", \"CSITP Sans\",",
+          "text": "0% → 100%",
+          "platform": "Arial",
+          "glyphs": 1
+        }
+      ],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/research",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 463184,
+        "fontCount": 13,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "serif-research.0dma7cz.bn1pn.woff2": 23766,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-research.01a6e2hfp.hvf.woff2": 8173,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 867233,
+        "byType": {
+          "Document": 37335,
+          "Stylesheet": 21962,
+          "Script": 287301,
+          "Image": 0,
+          "Font": 463184,
+          "Fetch": 56946,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 463184,
+        "fontCount": 13,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "serif-research.0dma7cz.bn1pn.woff2": 23766,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-research.01a6e2hfp.hvf.woff2": 8173,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 867233,
+        "byType": {
+          "Document": 37335,
+          "Stylesheet": 21962,
+          "Script": 287301,
+          "Image": 0,
+          "Font": 463184,
+          "Fetch": 56946,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0017074037582780516,
+      "clsBeforeInteraction": 0.0011036731455219217,
+      "lcp": 296,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.0011,
+          "t": 447,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 295,
+        "Noto Sans SC": 1225,
+        "JetBrains Mono": 93
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 299,
+        "Noto Sans SC": 1250,
+        "JetBrains Mono": 93
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/research/a-line",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 463184,
+        "fontCount": 13,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-research.01a6e2hfp.hvf.woff2": 8173,
+          "serif-research.0dma7cz.bn1pn.woff2": 23766,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 886669,
+        "byType": {
+          "Document": 49171,
+          "Stylesheet": 21962,
+          "Script": 305800,
+          "Image": 0,
+          "Font": 463184,
+          "Ping": 505,
+          "Fetch": 46047
+        }
+      },
+      "full": {
+        "fontBytes": 463184,
+        "fontCount": 13,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-research.01a6e2hfp.hvf.woff2": 8173,
+          "serif-research.0dma7cz.bn1pn.woff2": 23766,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 1222333,
+        "byType": {
+          "Document": 49171,
+          "Stylesheet": 21962,
+          "Script": 305800,
+          "Image": 335664,
+          "Font": 463184,
+          "Ping": 505,
+          "Fetch": 46047
+        }
+      },
+      "cls": 0.013522208207606462,
+      "clsBeforeInteraction": 0.01303706160266819,
+      "lcp": 308,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.01302,
+          "t": 432,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "LI."
+          ]
+        },
+        {
+          "value": 0,
+          "t": 494,
+          "sources": [
+            ".",
+            "SPAN.h-px w-6 bg-rule"
+          ]
+        },
+        {
+          "value": 0.00002,
+          "t": 588,
+          "sources": [
+            "SPAN.seal-stamp seal-stamp-interactive text-brand",
+            ".",
+            "."
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Sans SC": 2236,
+        "Noto Serif SC": 436,
+        "JetBrains Mono": 246
+      },
+      "platformAfterInteraction": {
+        "Noto Sans SC": 1834,
+        "Noto Serif SC": 226,
+        "JetBrains Mono": 202,
+        "Arial": 4
+      },
+      "oddPlatformFonts": [
+        {
+          "tag": "DD",
+          "fam": "\"CSITP Mono\", \"CSITP Mono Fallback\", \"CSITP Sans\",",
+          "text": "1,646 → 1,905个",
+          "platform": "Arial",
+          "glyphs": 1
+        },
+        {
+          "tag": "DD",
+          "fam": "\"CSITP Mono\", \"CSITP Mono Fallback\", \"CSITP Sans\",",
+          "text": "0.129 → 0.284",
+          "platform": "Arial",
+          "glyphs": 1
+        },
+        {
+          "tag": "DD",
+          "fam": "\"CSITP Mono\", \"CSITP Mono Fallback\", \"CSITP Sans\",",
+          "text": "0.13% → 99.07%",
+          "platform": "Arial",
+          "glyphs": 1
+        },
+        {
+          "tag": "DD",
+          "fam": "\"CSITP Mono\", \"CSITP Mono Fallback\", \"CSITP Sans\",",
+          "text": "0% → 100%",
+          "platform": "Arial",
+          "glyphs": 1
+        }
+      ],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/research/b-line",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 463184,
+        "fontCount": 13,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "serif-research.0dma7cz.bn1pn.woff2": 23766,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-research.01a6e2hfp.hvf.woff2": 8173,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 1025510,
+        "byType": {
+          "Document": 45232,
+          "Stylesheet": 21962,
+          "Script": 305800,
+          "Image": 142774,
+          "Font": 463184,
+          "Ping": 505,
+          "Fetch": 46053
+        }
+      },
+      "full": {
+        "fontBytes": 463184,
+        "fontCount": 13,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "serif-research.0dma7cz.bn1pn.woff2": 23766,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-research.01a6e2hfp.hvf.woff2": 8173,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 1436472,
+        "byType": {
+          "Document": 45232,
+          "Stylesheet": 21962,
+          "Script": 305800,
+          "Image": 553736,
+          "Font": 463184,
+          "Ping": 505,
+          "Fetch": 46053
+        }
+      },
+      "cls": 0.0029860944699036853,
+      "clsBeforeInteraction": 0.002744967926693809,
+      "lcp": 256,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00134,
+          "t": 386,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "."
+          ]
+        },
+        {
+          "value": 0.00138,
+          "t": 512,
+          "sources": [
+            "NAV.hidden flex-col gap-2 border-y border-line px-4 py-3 sm:px-5 xl:flex 2xl:hidden",
+            "DIV.group flex flex-col gap-1 border-t border-line pt-3 transition-colors duration-fast first:border-t-0 first:pt-0 hover:border-line-strong",
+            "."
+          ]
+        },
+        {
+          "value": 0.00003,
+          "t": 621,
+          "sources": [
+            "SPAN.seal-stamp seal-stamp-interactive text-brand",
+            "SPAN.seal-stamp seal-stamp-interactive text-accent",
+            "."
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Sans SC": 2273,
+        "Noto Serif SC": 354,
+        "JetBrains Mono": 197
+      },
+      "platformAfterInteraction": {
+        "Noto Sans SC": 2274,
+        "Noto Serif SC": 354,
+        "JetBrains Mono": 197
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/reversals",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 439182,
+        "fontCount": 13,
+        "fonts": {
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-reversals.04i2rk4znpxr0.woff2": 5077,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "serif-reversals.0s027e72i_t0~.woff2": 2860,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 858915,
+        "byType": {
+          "Document": 44772,
+          "Stylesheet": 21962,
+          "Script": 303693,
+          "Image": 0,
+          "Font": 439182,
+          "Fetch": 48801,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 439182,
+        "fontCount": 13,
+        "fonts": {
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-reversals.04i2rk4znpxr0.woff2": 5077,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "serif-reversals.0s027e72i_t0~.woff2": 2860,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 1013225,
+        "byType": {
+          "Document": 44772,
+          "Stylesheet": 21962,
+          "Script": 303693,
+          "Image": 154310,
+          "Font": 439182,
+          "Fetch": 48801,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0015892115201442288,
+      "clsBeforeInteraction": 0.0011982402188914425,
+      "lcp": 292,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.0012,
+          "t": 440,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "."
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 191,
+        "Noto Sans SC": 1371,
+        "JetBrains Mono": 165
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 191,
+        "Noto Sans SC": 1371,
+        "JetBrains Mono": 165
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/figures",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 459325,
+        "fontCount": 13,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-media.11dg1g9bhelqj.woff2": 12178,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-media.0fw5vfxkm8pcv.woff2": 15902,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514
+        },
+        "totalBytes": 937946,
+        "byType": {
+          "Document": 52304,
+          "Stylesheet": 21962,
+          "Script": 295632,
+          "Image": 59470,
+          "Font": 459325,
+          "Fetch": 48748,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 470107,
+        "fontCount": 14,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-media.11dg1g9bhelqj.woff2": 12178,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-media.0fw5vfxkm8pcv.woff2": 15902,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-team.0cecj6ps6js9-.woff2": 10782
+        },
+        "totalBytes": 2223985,
+        "byType": {
+          "Document": 52304,
+          "Stylesheet": 21962,
+          "Script": 299001,
+          "Image": 1330308,
+          "Font": 470107,
+          "Fetch": 49798,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0017555134193796458,
+      "clsBeforeInteraction": 0.0011796175003124304,
+      "lcp": 248,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00118,
+          "t": 406,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 145,
+        "Noto Sans SC": 1897,
+        "JetBrains Mono": 33
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 63,
+        "Noto Sans SC": 1011,
+        "JetBrains Mono": 119
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/artifacts",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 459325,
+        "fontCount": 13,
+        "fonts": {
+          "serif-media.11dg1g9bhelqj.woff2": 12178,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-media.0fw5vfxkm8pcv.woff2": 15902
+        },
+        "totalBytes": 871399,
+        "byType": {
+          "Document": 44889,
+          "Stylesheet": 21962,
+          "Script": 295905,
+          "Image": 0,
+          "Font": 459325,
+          "Fetch": 48813,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 459325,
+        "fontCount": 13,
+        "fonts": {
+          "serif-media.11dg1g9bhelqj.woff2": 12178,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-media.0fw5vfxkm8pcv.woff2": 15902
+        },
+        "totalBytes": 871399,
+        "byType": {
+          "Document": 44889,
+          "Stylesheet": 21962,
+          "Script": 295905,
+          "Image": 0,
+          "Font": 459325,
+          "Fetch": 48813,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0018740446737640923,
+      "clsBeforeInteraction": 0.0010630120292489174,
+      "lcp": 280,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00106,
+          "t": 418,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 295,
+        "Noto Sans SC": 1762,
+        "JetBrains Mono": 139
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 299,
+        "Noto Sans SC": 1779,
+        "JetBrains Mono": 139
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/verify",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 449115,
+        "fontCount": 13,
+        "fonts": {
+          "serif-verify.15s5gouakpr8n.woff2": 10549,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-verify.0s2ijswz2nya9.woff2": 7321,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 844796,
+        "byType": {
+          "Document": 36539,
+          "Stylesheet": 21962,
+          "Script": 287890,
+          "Image": 0,
+          "Font": 449115,
+          "Fetch": 48785,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 449115,
+        "fontCount": 13,
+        "fonts": {
+          "serif-verify.15s5gouakpr8n.woff2": 10549,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-verify.0s2ijswz2nya9.woff2": 7321,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 844796,
+        "byType": {
+          "Document": 36539,
+          "Stylesheet": 21962,
+          "Script": 287890,
+          "Image": 0,
+          "Font": 449115,
+          "Fetch": 48785,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0013606936537217268,
+      "clsBeforeInteraction": 0.0010898705933838281,
+      "lcp": 260,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00106,
+          "t": 426,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        },
+        {
+          "value": 0.00003,
+          "t": 504,
+          "sources": [
+            "DIV.flex flex-col gap-1"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 193,
+        "Noto Sans SC": 1343,
+        "JetBrains Mono": 99
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 197,
+        "Noto Sans SC": 1348,
+        "JetBrains Mono": 102
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/pulse",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 441310,
+        "fontCount": 13,
+        "fonts": {
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-pulse.0wmg-ph4oo8mj.woff2": 4476,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "serif-pulse.0x0r18fcply4-.woff2": 5589,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 842568,
+        "byType": {
+          "Document": 30795,
+          "Stylesheet": 21962,
+          "Image": 0,
+          "Script": 298183,
+          "Font": 441310,
+          "Fetch": 49196,
+          "EventSource": 617,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 441310,
+        "fontCount": 13,
+        "fonts": {
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-pulse.0wmg-ph4oo8mj.woff2": 4476,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "serif-pulse.0x0r18fcply4-.woff2": 5589,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 842568,
+        "byType": {
+          "Document": 30795,
+          "Stylesheet": 21962,
+          "Image": 0,
+          "Script": 298183,
+          "Font": 441310,
+          "Fetch": 49196,
+          "EventSource": 617,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0015839343002582657,
+      "clsBeforeInteraction": 0.0011067890442890442,
+      "lcp": 200,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00111,
+          "t": 382,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "."
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 280,
+        "Noto Sans SC": 916,
+        "JetBrains Mono": 112
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 284,
+        "Noto Sans SC": 1023,
+        "JetBrains Mono": 115
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/compliance",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 445127,
+        "fontCount": 13,
+        "fonts": {
+          "serif-compliance.0ud7y1askjknu.woff2": 6721,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-compliance.0mv2c.yrpv_~q.woff2": 7161,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 856578,
+        "byType": {
+          "Document": 45731,
+          "Stylesheet": 21962,
+          "Script": 294494,
+          "Image": 0,
+          "Font": 445127,
+          "Fetch": 48759,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 445127,
+        "fontCount": 13,
+        "fonts": {
+          "serif-compliance.0ud7y1askjknu.woff2": 6721,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-compliance.0mv2c.yrpv_~q.woff2": 7161,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 856578,
+        "byType": {
+          "Document": 45731,
+          "Stylesheet": 21962,
+          "Script": 294494,
+          "Image": 0,
+          "Font": 445127,
+          "Fetch": 48759,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0012625596889274707,
+      "clsBeforeInteraction": 0.001051375101200276,
+      "lcp": 284,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00105,
+          "t": 414,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 172,
+        "Noto Sans SC": 2785,
+        "JetBrains Mono": 1243
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 172,
+        "Noto Sans SC": 2784,
+        "JetBrains Mono": 1243
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/milestones",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 450276,
+        "fontCount": 13,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-milestones.15vrx434hj1yt.woff2": 10590,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-milestones.0ep3v12jd8smr.woff2": 8441,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 846103,
+        "byType": {
+          "Document": 40121,
+          "Stylesheet": 21962,
+          "Script": 284518,
+          "Image": 0,
+          "Font": 450276,
+          "Fetch": 48721,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 450276,
+        "fontCount": 13,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-milestones.15vrx434hj1yt.woff2": 10590,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-milestones.0ep3v12jd8smr.woff2": 8441,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 846103,
+        "byType": {
+          "Document": 40121,
+          "Stylesheet": 21962,
+          "Script": 284518,
+          "Image": 0,
+          "Font": 450276,
+          "Fetch": 48721,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0016197581379501491,
+      "clsBeforeInteraction": 0.001236956354685403,
+      "lcp": 280,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00124,
+          "t": 427,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 281,
+        "Noto Sans SC": 2094,
+        "JetBrains Mono": 61
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 281,
+        "Noto Sans SC": 2094,
+        "JetBrains Mono": 61
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/team",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 421653,
+        "fontCount": 11,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "serif-team.0klvu2bmiqxgx.woff2": 4012,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-team.0cecj6ps6js9-.woff2": 10782,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 805290,
+        "byType": {
+          "Document": 29681,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 421653,
+          "Fetch": 48676,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 421653,
+        "fontCount": 11,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "serif-team.0klvu2bmiqxgx.woff2": 4012,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-team.0cecj6ps6js9-.woff2": 10782,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 805290,
+        "byType": {
+          "Document": 29681,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 421653,
+          "Fetch": 48676,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0012625596889274707,
+      "clsBeforeInteraction": 0.001051375101200276,
+      "lcp": 264,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00105,
+          "t": 441,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 54,
+        "Noto Sans SC": 867,
+        "JetBrains Mono": 130
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 58,
+        "Noto Sans SC": 879,
+        "JetBrains Mono": 131
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/news",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 437509,
+        "fontCount": 13,
+        "fonts": {
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-news.16n9v._blncmp.woff2": 2728,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "serif-news.0syteyq9lwwpr.woff2": 3536,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 832631,
+        "byType": {
+          "Document": 28858,
+          "Stylesheet": 21962,
+          "Image": 0,
+          "Script": 282813,
+          "Font": 437509,
+          "Fetch": 60984,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 437509,
+        "fontCount": 13,
+        "fonts": {
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-news.16n9v._blncmp.woff2": 2728,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "serif-news.0syteyq9lwwpr.woff2": 3536,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 844770,
+        "byType": {
+          "Document": 28858,
+          "Stylesheet": 21962,
+          "Image": 0,
+          "Script": 282813,
+          "Font": 437509,
+          "Fetch": 73123,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0012656112295828137,
+      "clsBeforeInteraction": 0.001054426641855619,
+      "lcp": 184,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00105,
+          "t": 402,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        },
+        {
+          "value": 0,
+          "t": 605,
+          "sources": [
+            "svg.[object SVGAnimatedString]"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 34,
+        "Noto Sans SC": 761,
+        "JetBrains Mono": 120
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 38,
+        "Noto Sans SC": 753,
+        "JetBrains Mono": 119
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/guestbook",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 409415,
+        "fontCount": 10,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-guestbook.0mufhw6_j4150.woff2": 2556,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 794381,
+        "byType": {
+          "Document": 24613,
+          "Stylesheet": 21962,
+          "Script": 289190,
+          "Image": 0,
+          "Font": 409415,
+          "Fetch": 48696,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 409415,
+        "fontCount": 10,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-guestbook.0mufhw6_j4150.woff2": 2556,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 794381,
+        "byType": {
+          "Document": 24613,
+          "Stylesheet": 21962,
+          "Script": 289190,
+          "Image": 0,
+          "Font": 409415,
+          "Fetch": 48696,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0013619097600587823,
+      "clsBeforeInteraction": 0.001102610287924973,
+      "lcp": 216,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.0011,
+          "t": 399,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "."
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 50,
+        "Noto Sans SC": 616,
+        "JetBrains Mono": 129
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 54,
+        "Noto Sans SC": 622,
+        "JetBrains Mono": 126
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/login",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 270639,
+        "fontCount": 6,
+        "fonts": {
+          "serif-login.0in_-6h6so022.woff2": 4016,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 515953,
+        "byType": {
+          "Document": 10836,
+          "Stylesheet": 21962,
+          "Script": 208424,
+          "Image": 0,
+          "Font": 270639,
+          "Fetch": 4092
+        }
+      },
+      "full": {
+        "fontBytes": 270639,
+        "fontCount": 6,
+        "fonts": {
+          "serif-login.0in_-6h6so022.woff2": 4016,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 515953,
+        "byType": {
+          "Document": 10836,
+          "Stylesheet": 21962,
+          "Script": 208424,
+          "Image": 0,
+          "Font": 270639,
+          "Fetch": 4092
+        }
+      },
+      "cls": 0,
+      "clsBeforeInteraction": 0,
+      "lcp": 240,
+      "shiftsBeforeInteraction": [],
+      "platform": {
+        "Noto Serif SC": 5,
+        "Noto Sans SC": 48
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 5,
+        "Noto Sans SC": 48
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 18
+    },
+    {
+      "route": "/news/2026-11-24-online-submission",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 438329,
+        "fontCount": 13,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "serif-news-2026-11-24-online-submission.13~5tj9frww5y.woff2": 2472,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-news-2026-11-24-online-submission.0j5wvhbdy9tf6.woff2": 4612,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 812884,
+        "byType": {
+          "Document": 23218,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 438329,
+          "Fetch": 46057,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 438329,
+        "fontCount": 13,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "serif-news-2026-11-24-online-submission.13~5tj9frww5y.woff2": 2472,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-news-2026-11-24-online-submission.0j5wvhbdy9tf6.woff2": 4612,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 816982,
+        "byType": {
+          "Document": 23218,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 438329,
+          "Fetch": 50155,
+          "Ping": 505
+        }
+      },
+      "cls": 0.003557794660086812,
+      "clsBeforeInteraction": 0.0012530428596752897,
+      "lcp": 224,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00099,
+          "t": 378,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "A.tick-hover group relative inline-flex h-9 items-center text-sm whitespace-nowrap transition-colors duration-fast ease-out text-fg-muted hover:text-brand"
+          ]
+        },
+        {
+          "value": 0.00026,
+          "t": 534,
+          "sources": [
+            ".",
+            ".",
+            "."
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 103,
+        "Noto Sans SC": 1079,
+        "JetBrains Mono": 125
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 89,
+        "Noto Sans SC": 986,
+        "JetBrains Mono": 124
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/news/2026-11-25-six-model-matrix",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 439406,
+        "fontCount": 13,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-news-2026-11-25-six-model-matrix.0q5t66eaw1a2y.woff2": 5293,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "serif-news-2026-11-25-six-model-matrix.17bt~e2k..06x.woff2": 2868,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 814880,
+        "byType": {
+          "Document": 24139,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 439406,
+          "Fetch": 46055,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 439406,
+        "fontCount": 13,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-news-2026-11-25-six-model-matrix.0q5t66eaw1a2y.woff2": 5293,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "serif-news-2026-11-25-six-model-matrix.17bt~e2k..06x.woff2": 2868,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 822921,
+        "byType": {
+          "Document": 24139,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 439406,
+          "Fetch": 54096,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0032946810145540236,
+      "clsBeforeInteraction": 0.000989929214142501,
+      "lcp": 232,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00099,
+          "t": 380,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "A.tick-hover group relative inline-flex h-9 items-center text-sm whitespace-nowrap transition-colors duration-fast ease-out text-fg-muted hover:text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 114,
+        "Noto Sans SC": 1071,
+        "JetBrains Mono": 117
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 110,
+        "Noto Sans SC": 1033,
+        "JetBrains Mono": 114
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/news/2026-11-26-denominator-census",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 438638,
+        "fontCount": 13,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-news-2026-11-26-denominator-census.0_vvbz7tillgg.woff2": 2572,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "serif-news-2026-11-26-denominator-census.0wpk28tgnc_g2.woff2": 4821,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 813309,
+        "byType": {
+          "Document": 23336,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 438638,
+          "Ping": 505,
+          "Fetch": 46055
+        }
+      },
+      "full": {
+        "fontBytes": 438638,
+        "fontCount": 13,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-news-2026-11-26-denominator-census.0_vvbz7tillgg.woff2": 2572,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "serif-news-2026-11-26-denominator-census.0wpk28tgnc_g2.woff2": 4821,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 821543,
+        "byType": {
+          "Document": 23336,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 438638,
+          "Ping": 505,
+          "Fetch": 54289
+        }
+      },
+      "cls": 0.0032946810145540236,
+      "clsBeforeInteraction": 0.000989929214142501,
+      "lcp": 268,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00099,
+          "t": 446,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "A.tick-hover group relative inline-flex h-9 items-center text-sm whitespace-nowrap transition-colors duration-fast ease-out text-fg-muted hover:text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 196,
+        "Noto Sans SC": 929,
+        "JetBrains Mono": 121
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 163,
+        "Noto Sans SC": 942,
+        "JetBrains Mono": 114
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/news/2026-11-27-negative-selective-trust",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 430093,
+        "fontCount": 12,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "serif-news-2026-11-27-negative-selective-trust.0~2h4gfp-.~06.woff2": 5665,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-news-2026-11-27-negative-selective-trust.0encq.hvvte80.woff2": 2916,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 805247,
+        "byType": {
+          "Document": 23816,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 430093,
+          "Fetch": 46058,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 430093,
+        "fontCount": 12,
+        "fonts": {
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "serif-news-2026-11-27-negative-selective-trust.0~2h4gfp-.~06.woff2": 5665,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "sans-news-2026-11-27-negative-selective-trust.0encq.hvvte80.woff2": 2916,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 813407,
+        "byType": {
+          "Document": 23816,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 430093,
+          "Fetch": 54218,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0032946810145540236,
+      "clsBeforeInteraction": 0.000989929214142501,
+      "lcp": 216,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00099,
+          "t": 385,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "A.tick-hover group relative inline-flex h-9 items-center text-sm whitespace-nowrap transition-colors duration-fast ease-out text-fg-muted hover:text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 152,
+        "Noto Sans SC": 898,
+        "JetBrains Mono": 131
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 219,
+        "Noto Sans SC": 880,
+        "JetBrains Mono": 116
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/news/2026-11-30-mgd-prereg-verdict",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 434509,
+        "fontCount": 12,
+        "fonts": {
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-news-2026-11-30-mgd-prereg-verdict.08_f8rmtlol1t.woff2": 3264,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 810222,
+        "byType": {
+          "Document": 24378,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 434509,
+          "Fetch": 46055,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 434509,
+        "fontCount": 12,
+        "fonts": {
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-core.0mhx958xdq._1.woff2": 74463,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-news-2026-11-30-mgd-prereg-verdict.08_f8rmtlol1t.woff2": 3264,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 818431,
+        "byType": {
+          "Document": 24378,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 434509,
+          "Fetch": 54264,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0032946810145540236,
+      "clsBeforeInteraction": 0.000989929214142501,
+      "lcp": 268,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00099,
+          "t": 439,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "A.tick-hover group relative inline-flex h-9 items-center text-sm whitespace-nowrap transition-colors duration-fast ease-out text-fg-muted hover:text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 162,
+        "Noto Sans SC": 1296,
+        "JetBrains Mono": 117
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 158,
+        "Noto Sans SC": 1117,
+        "JetBrains Mono": 114
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/news/2026-12-01-cxr-selective-trust-zenodo",
+      "lang": "zh",
+      "langAttr": "zh-CN",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 434005,
+        "fontCount": 12,
+        "fonts": {
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-news-2026-12-01-cxr-selective-trust-zenodo.091.u-u_shnp0.woff2": 2760,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696,
+          "serif-core.0mhx958xdq._1.woff2": 74463
+        },
+        "totalBytes": 808821,
+        "byType": {
+          "Document": 23479,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 434005,
+          "Fetch": 46057,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 434005,
+        "fontCount": 12,
+        "fonts": {
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "serif-shared.0fl-9jz1so~bk.woff2": 51426,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-shared.07r92o56xze0x.woff2": 60730,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-news-2026-12-01-cxr-selective-trust-zenodo.091.u-u_shnp0.woff2": 2760,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696,
+          "serif-core.0mhx958xdq._1.woff2": 74463
+        },
+        "totalBytes": 812934,
+        "byType": {
+          "Document": 23479,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 434005,
+          "Fetch": 50170,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0032946810145540236,
+      "clsBeforeInteraction": 0.000989929214142501,
+      "lcp": 240,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00099,
+          "t": 432,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "A.tick-hover group relative inline-flex h-9 items-center text-sm whitespace-nowrap transition-colors duration-fast ease-out text-fg-muted hover:text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 172,
+        "Noto Sans SC": 952,
+        "JetBrains Mono": 135
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 137,
+        "Noto Sans SC": 813,
+        "JetBrains Mono": 132
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 104197,
+        "fontCount": 6,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986
+        },
+        "totalBytes": 510326,
+        "byType": {
+          "Document": 47579,
+          "Stylesheet": 21962,
+          "Script": 291985,
+          "Image": 0,
+          "Font": 104197,
+          "Fetch": 44098,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 104197,
+        "fontCount": 6,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986
+        },
+        "totalBytes": 672418,
+        "byType": {
+          "Document": 47579,
+          "Stylesheet": 21962,
+          "Script": 291985,
+          "Image": 154310,
+          "Font": 104197,
+          "Fetch": 51880,
+          "Ping": 505
+        }
+      },
+      "cls": 0.12540300669118512,
+      "clsBeforeInteraction": 0.0021317961957504545,
+      "lcp": 260,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00099,
+          "t": 373,
+          "sources": [
+            ".",
+            "A.group relative inline-flex shrink-0 items-center justify-center gap-2 overflow-hidden rounded-md font-medium whitespace-nowrap select-none pressable magnetic disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [@media(pointer:coarse)]:min-h-11 sheen border border-line bg-surface text-fg hover:border-brand/60 hover:bg-surface-2 h-11 px-5 text-base",
+            "SPAN.pointer-events-none absolute inset-0 overflow-hidden rounded-md"
+          ]
+        },
+        {
+          "value": 0.00112,
+          "t": 418,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "."
+          ]
+        },
+        {
+          "value": 0,
+          "t": 654,
+          "sources": [
+            "SPAN.label-num text-brand"
+          ]
+        },
+        {
+          "value": 0,
+          "t": 666,
+          "sources": [
+            "SPAN.label-num text-brand"
+          ]
+        },
+        {
+          "value": 0,
+          "t": 686,
+          "sources": [
+            "SPAN.absolute top-1/2 -translate-x-1/2 -translate-y-1/2"
+          ]
+        },
+        {
+          "value": 0,
+          "t": 692,
+          "sources": [
+            "SPAN.absolute top-1/2 -translate-x-1/2 -translate-y-1/2"
+          ]
+        },
+        {
+          "value": 0,
+          "t": 698,
+          "sources": [
+            "SPAN.absolute top-1/2 -translate-x-1/2 -translate-y-1/2"
+          ]
+        },
+        {
+          "value": 0,
+          "t": 709,
+          "sources": [
+            "SPAN.absolute top-1/2 -translate-x-1/2 -translate-y-1/2"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Sans SC": 4546,
+        "JetBrains Mono": 292,
+        "Noto Serif SC": 497,
+        "Arial": 4
+      },
+      "platformAfterInteraction": {
+        "Noto Sans SC": 4533,
+        "JetBrains Mono": 274,
+        "Noto Serif SC": 496,
+        "Arial": 4
+      },
+      "oddPlatformFonts": [
+        {
+          "tag": "DD",
+          "fam": "\"CSITP Mono\", \"CSITP Mono Fallback\", \"CSITP Sans\",",
+          "text": "1,646 → 1,905cases",
+          "platform": "Arial",
+          "glyphs": 1
+        },
+        {
+          "tag": "DD",
+          "fam": "\"CSITP Mono\", \"CSITP Mono Fallback\", \"CSITP Sans\",",
+          "text": "0.129 → 0.284",
+          "platform": "Arial",
+          "glyphs": 1
+        },
+        {
+          "tag": "DD",
+          "fam": "\"CSITP Mono\", \"CSITP Mono Fallback\", \"CSITP Sans\",",
+          "text": "0.13% → 99.07%",
+          "platform": "Arial",
+          "glyphs": 1
+        },
+        {
+          "tag": "DD",
+          "fam": "\"CSITP Mono\", \"CSITP Mono Fallback\", \"CSITP Sans\",",
+          "text": "0% → 100%",
+          "platform": "Arial",
+          "glyphs": 1
+        }
+      ],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/research",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 85727,
+        "fontCount": 5,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986
+        },
+        "totalBytes": 485265,
+        "byType": {
+          "Document": 35302,
+          "Stylesheet": 21962,
+          "Script": 287301,
+          "Image": 0,
+          "Font": 85727,
+          "Fetch": 54468,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 104197,
+        "fontCount": 6,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 503735,
+        "byType": {
+          "Document": 35302,
+          "Stylesheet": 21962,
+          "Script": 287301,
+          "Image": 0,
+          "Font": 104197,
+          "Fetch": 54468,
+          "Ping": 505
+        }
+      },
+      "cls": 0.08687606023872228,
+      "clsBeforeInteraction": 0.0863834631919866,
+      "lcp": 248,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.08527,
+          "t": 378,
+          "sources": [
+            "SECTION.scroll-mt-24 border-t border-line pt-5 mt-8",
+            "DIV.border-l-2 border-brand pl-4 sm:pl-5 mt-6",
+            "NAV.hidden flex-col gap-2 border-y border-line px-4 py-3 sm:px-5 xl:flex 2xl:hidden"
+          ]
+        },
+        {
+          "value": 0.00112,
+          "t": 411,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 895,
+        "Noto Sans SC": 3935,
+        "JetBrains Mono": 108
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 903,
+        "Noto Sans SC": 3982,
+        "JetBrains Mono": 108
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/research/a-line",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 81855,
+        "fontCount": 4,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514
+        },
+        "totalBytes": 501097,
+        "byType": {
+          "Document": 46871,
+          "Stylesheet": 21962,
+          "Script": 305800,
+          "Image": 0,
+          "Font": 81855,
+          "Ping": 505,
+          "Fetch": 44104
+        }
+      },
+      "full": {
+        "fontBytes": 100325,
+        "fontCount": 5,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 855231,
+        "byType": {
+          "Document": 46871,
+          "Stylesheet": 21962,
+          "Script": 305800,
+          "Image": 335664,
+          "Font": 100325,
+          "Ping": 505,
+          "Fetch": 44104
+        }
+      },
+      "cls": 0.010593448794352868,
+      "clsBeforeInteraction": 0.010352322251142992,
+      "lcp": 212,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00913,
+          "t": 331,
+          "sources": [
+            "NAV.hidden flex-col gap-2 border-y border-line px-4 py-3 sm:px-5 xl:flex 2xl:hidden",
+            "DIV.group flex flex-col gap-1 border-t border-line pt-3 transition-colors duration-fast first:border-t-0 first:pt-0 hover:border-line-strong",
+            "DIV.group flex flex-col gap-1 border-t border-line pt-3 transition-colors duration-fast first:border-t-0 first:pt-0 hover:border-line-strong"
+          ]
+        },
+        {
+          "value": 0.00003,
+          "t": 345,
+          "sources": [
+            "SPAN.seal-stamp seal-stamp-interactive text-brand",
+            ".",
+            "."
+          ]
+        },
+        {
+          "value": 0.00119,
+          "t": 396,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Sans SC": 6787,
+        "Noto Serif SC": 1473,
+        "JetBrains Mono": 487
+      },
+      "platformAfterInteraction": {
+        "Noto Sans SC": 5267,
+        "Noto Serif SC": 673,
+        "JetBrains Mono": 315,
+        "Arial": 4
+      },
+      "oddPlatformFonts": [
+        {
+          "tag": "DD",
+          "fam": "\"CSITP Mono\", \"CSITP Mono Fallback\", \"CSITP Sans\",",
+          "text": "1,646 → 1,905cases",
+          "platform": "Arial",
+          "glyphs": 1
+        },
+        {
+          "tag": "DD",
+          "fam": "\"CSITP Mono\", \"CSITP Mono Fallback\", \"CSITP Sans\",",
+          "text": "0.129 → 0.284",
+          "platform": "Arial",
+          "glyphs": 1
+        },
+        {
+          "tag": "DD",
+          "fam": "\"CSITP Mono\", \"CSITP Mono Fallback\", \"CSITP Sans\",",
+          "text": "0.13% → 99.07%",
+          "platform": "Arial",
+          "glyphs": 1
+        },
+        {
+          "tag": "DD",
+          "fam": "\"CSITP Mono\", \"CSITP Mono Fallback\", \"CSITP Sans\",",
+          "text": "0% → 100%",
+          "platform": "Arial",
+          "glyphs": 1
+        }
+      ],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/research/b-line",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 81855,
+        "fontCount": 4,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514
+        },
+        "totalBytes": 639806,
+        "byType": {
+          "Document": 42812,
+          "Stylesheet": 21962,
+          "Script": 305800,
+          "Image": 142774,
+          "Font": 81855,
+          "Ping": 505,
+          "Fetch": 44098
+        }
+      },
+      "full": {
+        "fontBytes": 100325,
+        "fontCount": 5,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 1069238,
+        "byType": {
+          "Document": 42812,
+          "Stylesheet": 21962,
+          "Script": 305800,
+          "Image": 553736,
+          "Font": 100325,
+          "Ping": 505,
+          "Fetch": 44098
+        }
+      },
+      "cls": 0.003104163460067262,
+      "clsBeforeInteraction": 0.002879112019738044,
+      "lcp": 264,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00175,
+          "t": 356,
+          "sources": [
+            "NAV.hidden flex-col gap-2 border-y border-line px-4 py-3 sm:px-5 xl:flex 2xl:hidden",
+            "DIV.group flex flex-col gap-1 border-t border-line pt-3 transition-colors duration-fast first:border-t-0 first:pt-0 hover:border-line-strong",
+            "DIV.group flex flex-col gap-1 border-t border-line pt-3 transition-colors duration-fast first:border-t-0 first:pt-0 hover:border-line-strong"
+          ]
+        },
+        {
+          "value": 0.00113,
+          "t": 393,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Sans SC": 7189,
+        "Noto Serif SC": 1131,
+        "JetBrains Mono": 458
+      },
+      "platformAfterInteraction": {
+        "Noto Sans SC": 7187,
+        "Noto Serif SC": 1131,
+        "JetBrains Mono": 458
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/reversals",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 81855,
+        "fontCount": 4,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986
+        },
+        "totalBytes": 496766,
+        "byType": {
+          "Document": 42072,
+          "Stylesheet": 21962,
+          "Script": 303693,
+          "Image": 0,
+          "Font": 81855,
+          "Fetch": 46679,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 100325,
+        "fontCount": 5,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 669546,
+        "byType": {
+          "Document": 42072,
+          "Stylesheet": 21962,
+          "Script": 303693,
+          "Image": 154310,
+          "Font": 100325,
+          "Fetch": 46679,
+          "Ping": 505
+        }
+      },
+      "cls": 0.061541955589724154,
+      "clsBeforeInteraction": 0.06116915345816551,
+      "lcp": 256,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.06009,
+          "t": 363,
+          "sources": [
+            "SECTION.scroll-mt-24 section-lg",
+            "DIV.flex flex-wrap items-center gap-x-6 gap-y-2",
+            "A.inline-flex items-center gap-1.5 rounded-sm border border-line px-2 py-1 text-xs text-fg-muted transition-colors duration-fast hover:border-line-strong hover:text-fg"
+          ]
+        },
+        {
+          "value": 0.00108,
+          "t": 430,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 537,
+        "Noto Sans SC": 3896,
+        "JetBrains Mono": 316
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 537,
+        "Noto Sans SC": 3895,
+        "JetBrains Mono": 316
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/figures",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 81855,
+        "fontCount": 4,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986
+        },
+        "totalBytes": 553670,
+        "byType": {
+          "Document": 47602,
+          "Stylesheet": 21962,
+          "Script": 295632,
+          "Image": 59470,
+          "Font": 81855,
+          "Ping": 505,
+          "Fetch": 46644
+        }
+      },
+      "full": {
+        "fontBytes": 100325,
+        "fontCount": 5,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 1847397,
+        "byType": {
+          "Document": 47602,
+          "Stylesheet": 21962,
+          "Script": 299001,
+          "Image": 1330308,
+          "Font": 100325,
+          "Ping": 505,
+          "Fetch": 47694
+        }
+      },
+      "cls": 0.002274760239905307,
+      "clsBeforeInteraction": 0.001819459742648791,
+      "lcp": 240,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00064,
+          "t": 344,
+          "sources": [
+            "DIV.flex flex-col gap-3 sm:flex-row sm:items-center",
+            "BUTTON.relative inline-flex items-center justify-center rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors duration-fast ease-out text-fg-muted hover:text-fg",
+            "BUTTON.relative inline-flex items-center justify-center rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors duration-fast ease-out text-fg-muted hover:text-fg"
+          ]
+        },
+        {
+          "value": 0.00118,
+          "t": 405,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "BUTTON.relative inline-flex items-center justify-center rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors duration-fast ease-out text-fg-muted hover:text-fg"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 436,
+        "Noto Sans SC": 4952,
+        "JetBrains Mono": 39
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 279,
+        "Noto Sans SC": 2744,
+        "JetBrains Mono": 133
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/artifacts",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 85727,
+        "fontCount": 5,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986
+        },
+        "totalBytes": 492574,
+        "byType": {
+          "Document": 41792,
+          "Stylesheet": 21962,
+          "Script": 295905,
+          "Image": 0,
+          "Font": 85727,
+          "Fetch": 46683,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 104197,
+        "fontCount": 6,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 511044,
+        "byType": {
+          "Document": 41792,
+          "Stylesheet": 21962,
+          "Script": 295905,
+          "Image": 0,
+          "Font": 104197,
+          "Fetch": 46683,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0019721820736545038,
+      "clsBeforeInteraction": 0.0012129016488431183,
+      "lcp": 236,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00016,
+          "t": 343,
+          "sources": [
+            "A.group flex items-center gap-2 py-0.5",
+            ".",
+            "SPAN."
+          ]
+        },
+        {
+          "value": 0.00105,
+          "t": 391,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 597,
+        "Noto Sans SC": 3945,
+        "JetBrains Mono": 214
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 604,
+        "Noto Sans SC": 3960,
+        "JetBrains Mono": 214
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/verify",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 231021,
+        "fontCount": 6,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 621746,
+        "byType": {
+          "Document": 33704,
+          "Stylesheet": 21962,
+          "Script": 287890,
+          "Image": 0,
+          "Font": 231021,
+          "Fetch": 46664,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 231021,
+        "fontCount": 6,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-en.0a-aln29b6~tj.woff2": 18470,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-core.11_-8v_7qqbe-.woff2": 130696
+        },
+        "totalBytes": 621746,
+        "byType": {
+          "Document": 33704,
+          "Stylesheet": 21962,
+          "Script": 287890,
+          "Image": 0,
+          "Font": 231021,
+          "Fetch": 46664,
+          "Ping": 505
+        }
+      },
+      "cls": 0.002073848795617086,
+      "clsBeforeInteraction": 0.0017877640074869421,
+      "lcp": 248,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00074,
+          "t": 361,
+          "sources": [
+            "DIV.group flex flex-col gap-1 border-t border-line pt-3 transition-colors duration-fast first:border-t-0 first:pt-0 hover:border-line-strong",
+            "DIV.flex flex-col gap-1",
+            "A.group flex items-center gap-2 py-0.5"
+          ]
+        },
+        {
+          "value": 0.00105,
+          "t": 416,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 501,
+        "Noto Sans SC": 3725,
+        "JetBrains Mono": 149
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 509,
+        "Noto Sans SC": 3707,
+        "JetBrains Mono": 145
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/pulse",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 81855,
+        "fontCount": 4,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986
+        },
+        "totalBytes": 478543,
+        "byType": {
+          "Document": 28345,
+          "Stylesheet": 21962,
+          "Script": 298183,
+          "Image": 0,
+          "Font": 81855,
+          "Fetch": 47076,
+          "Ping": 505,
+          "EventSource": 617
+        }
+      },
+      "full": {
+        "fontBytes": 100325,
+        "fontCount": 5,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 497013,
+        "byType": {
+          "Document": 28345,
+          "Stylesheet": 21962,
+          "Script": 298183,
+          "Image": 0,
+          "Font": 100325,
+          "Fetch": 47076,
+          "Ping": 505,
+          "EventSource": 617
+        }
+      },
+      "cls": 0.0016938359460277547,
+      "clsBeforeInteraction": 0.0012166906900585332,
+      "lcp": 248,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00016,
+          "t": 360,
+          "sources": [
+            "A.group flex items-center gap-2 py-0.5",
+            ".",
+            "A.inline-flex items-center gap-1.5 rounded-sm border border-line px-2 py-1 text-xs text-fg-muted transition-colors duration-fast hover:border-line-strong hover:text-fg"
+          ]
+        },
+        {
+          "value": 0.00106,
+          "t": 396,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 710,
+        "Noto Sans SC": 2528,
+        "JetBrains Mono": 143
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 718,
+        "Noto Sans SC": 2740,
+        "JetBrains Mono": 139
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/compliance",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 110058,
+        "fontCount": 6,
+        "fonts": {
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 516756,
+        "byType": {
+          "Document": 43124,
+          "Stylesheet": 21962,
+          "Image": 0,
+          "Script": 294494,
+          "Font": 110058,
+          "Fetch": 46613,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 110058,
+        "fontCount": 6,
+        "fonts": {
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 516756,
+        "byType": {
+          "Document": 43124,
+          "Stylesheet": 21962,
+          "Image": 0,
+          "Script": 294494,
+          "Font": 110058,
+          "Fetch": 46613,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0015954353129103585,
+      "clsBeforeInteraction": 0.0013837573032492217,
+      "lcp": 200,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00035,
+          "t": 312,
+          "sources": [
+            "A.group flex items-center gap-2 py-0.5",
+            ".",
+            "SPAN."
+          ]
+        },
+        {
+          "value": 0.00104,
+          "t": 387,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 633,
+        "Noto Sans SC": 7602,
+        "JetBrains Mono": 1243
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 633,
+        "Noto Sans SC": 7602,
+        "JetBrains Mono": 1243
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/milestones",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 81855,
+        "fontCount": 4,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986
+        },
+        "totalBytes": 473136,
+        "byType": {
+          "Document": 37681,
+          "Stylesheet": 21962,
+          "Script": 284518,
+          "Image": 0,
+          "Font": 81855,
+          "Fetch": 46615,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 100325,
+        "fontCount": 5,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 491606,
+        "byType": {
+          "Document": 37681,
+          "Stylesheet": 21962,
+          "Script": 284518,
+          "Image": 0,
+          "Font": 100325,
+          "Fetch": 46615,
+          "Ping": 505
+        }
+      },
+      "cls": 0.002016725990499005,
+      "clsBeforeInteraction": 0.0016266904109379626,
+      "lcp": 268,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00054,
+          "t": 359,
+          "sources": [
+            "DIV.group flex flex-col gap-1 border-t border-line pt-3 transition-colors duration-fast first:border-t-0 first:pt-0 hover:border-line-strong",
+            "A.group flex items-center gap-2 py-0.5",
+            "."
+          ]
+        },
+        {
+          "value": 0.00109,
+          "t": 413,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 1049,
+        "Noto Sans SC": 6332,
+        "JetBrains Mono": 83
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 1049,
+        "Noto Sans SC": 6332,
+        "JetBrains Mono": 83
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/team",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 110058,
+        "fontCount": 6,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 490230,
+        "byType": {
+          "Document": 28307,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 110058,
+          "Fetch": 46585,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 110058,
+        "fontCount": 6,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "sans-en-extra.0a4lv-9mbiyof.woff2": 9733,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 490230,
+        "byType": {
+          "Document": 28307,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 110058,
+          "Fetch": 46585,
+          "Ping": 505
+        }
+      },
+      "cls": 0.004217352767633013,
+      "clsBeforeInteraction": 0.004006168179905819,
+      "lcp": 232,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00297,
+          "t": 345,
+          "sources": [
+            "DL.grid gap-x-8 gap-y-4 border-t border-line pt-5 sm:grid-cols-[10rem_1fr]",
+            "DIV.group flex flex-col gap-1 border-t border-line pt-3 transition-colors duration-fast first:border-t-0 first:pt-0 hover:border-line-strong",
+            "A.group flex items-center gap-2 py-0.5"
+          ]
+        },
+        {
+          "value": 0.00104,
+          "t": 393,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 200,
+        "Noto Sans SC": 2610,
+        "JetBrains Mono": 145
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 208,
+        "Noto Sans SC": 2617,
+        "JetBrains Mono": 139
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/news",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 80426,
+        "fontCount": 4,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514
+        },
+        "totalBytes": 470928,
+        "byType": {
+          "Document": 26851,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 80426,
+          "Fetch": 58371,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 98896,
+        "fontCount": 5,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-symbols.0_rul9opdywa~.woff2": 3872,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 500977,
+        "byType": {
+          "Document": 26851,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 98896,
+          "Fetch": 69950,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0014515892912763955,
+      "clsBeforeInteraction": 0.0012404047035492007,
+      "lcp": 228,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.0002,
+          "t": 359,
+          "sources": [
+            "A.group flex items-center gap-2 py-0.5",
+            ".",
+            "SPAN."
+          ]
+        },
+        {
+          "value": 0.00104,
+          "t": 375,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 116,
+        "Noto Sans SC": 2135,
+        "JetBrains Mono": 154
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 124,
+        "Noto Sans SC": 2099,
+        "JetBrains Mono": 143
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/guestbook",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 76554,
+        "fontCount": 3,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986
+        },
+        "totalBytes": 458075,
+        "byType": {
+          "Document": 23246,
+          "Stylesheet": 21962,
+          "Script": 289190,
+          "Image": 0,
+          "Font": 76554,
+          "Fetch": 46618,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 95024,
+        "fontCount": 4,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 476545,
+        "byType": {
+          "Document": 23246,
+          "Stylesheet": 21962,
+          "Script": 289190,
+          "Image": 0,
+          "Font": 95024,
+          "Fetch": 46618,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0014343261447190962,
+      "clsBeforeInteraction": 0.001174929861952678,
+      "lcp": 240,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00012,
+          "t": 371,
+          "sources": [
+            "A.group flex items-center gap-2 py-0.5",
+            "A.inline-flex items-center gap-1.5 rounded-sm border border-line px-2 py-1 text-xs text-fg-muted transition-colors duration-fast hover:border-line-strong hover:text-fg",
+            "."
+          ]
+        },
+        {
+          "value": 0.00106,
+          "t": 406,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "SPAN.seal-stamp seal-stamp-interactive text-brand"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 173,
+        "Noto Sans SC": 1632,
+        "JetBrains Mono": 147
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 181,
+        "Noto Sans SC": 1629,
+        "JetBrains Mono": 134
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/login",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 40869,
+        "fontCount": 3,
+        "fonts": {
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301
+        },
+        "totalBytes": 285660,
+        "byType": {
+          "Document": 10560,
+          "Stylesheet": 21962,
+          "Script": 208424,
+          "Image": 0,
+          "Font": 40869,
+          "Fetch": 3845
+        }
+      },
+      "full": {
+        "fontBytes": 40869,
+        "fontCount": 3,
+        "fonts": {
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301
+        },
+        "totalBytes": 285660,
+        "byType": {
+          "Document": 10560,
+          "Stylesheet": 21962,
+          "Script": 208424,
+          "Image": 0,
+          "Font": 40869,
+          "Fetch": 3845
+        }
+      },
+      "cls": 0,
+      "clsBeforeInteraction": 0,
+      "lcp": 224,
+      "shiftsBeforeInteraction": [],
+      "platform": {
+        "Noto Serif SC": 21,
+        "Noto Sans SC": 163
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 21,
+        "Noto Sans SC": 163
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 18
+    },
+    {
+      "route": "/news/2026-11-24-online-submission",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 76554,
+        "fontCount": 3,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514
+        },
+        "totalBytes": 447541,
+        "byType": {
+          "Document": 21611,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 76554,
+          "Ping": 505,
+          "Fetch": 44096
+        }
+      },
+      "full": {
+        "fontBytes": 95024,
+        "fontCount": 4,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 469894,
+        "byType": {
+          "Document": 21611,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 95024,
+          "Ping": 505,
+          "Fetch": 47979
+        }
+      },
+      "cls": 0.004428577318381486,
+      "clsBeforeInteraction": 0.002123825517969963,
+      "lcp": 208,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00115,
+          "t": 384,
+          "sources": [
+            ".",
+            ".",
+            "."
+          ]
+        },
+        {
+          "value": 0.00097,
+          "t": 394,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 301,
+        "Noto Sans SC": 3086,
+        "JetBrains Mono": 140
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 274,
+        "Noto Sans SC": 2773,
+        "JetBrains Mono": 132
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/news/2026-11-25-six-model-matrix",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 81855,
+        "fontCount": 4,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986
+        },
+        "totalBytes": 453934,
+        "byType": {
+          "Document": 22701,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 81855,
+          "Fetch": 44098,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 100325,
+        "fontCount": 5,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 480101,
+        "byType": {
+          "Document": 22701,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 100325,
+          "Fetch": 51795,
+          "Ping": 505
+        }
+      },
+      "cls": 0.0033461807104358384,
+      "clsBeforeInteraction": 0.0010414289100243162,
+      "lcp": 232,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00007,
+          "t": 333,
+          "sources": [
+            "LI.flex items-center gap-1",
+            "A.group flex items-center gap-2 py-0.5",
+            "TIME.label-num text-fg-subtle"
+          ]
+        },
+        {
+          "value": 0.00097,
+          "t": 386,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 340,
+        "Noto Sans SC": 2769,
+        "JetBrains Mono": 132
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 322,
+        "Noto Sans SC": 2671,
+        "JetBrains Mono": 122
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/news/2026-11-26-denominator-census",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 76554,
+        "fontCount": 3,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514
+        },
+        "totalBytes": 447802,
+        "byType": {
+          "Document": 21857,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 76554,
+          "Fetch": 44111,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 95024,
+        "fontCount": 4,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 474060,
+        "byType": {
+          "Document": 21857,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 95024,
+          "Fetch": 51899,
+          "Ping": 505
+        }
+      },
+      "cls": 0.008528495044688188,
+      "clsBeforeInteraction": 0.006223743244276666,
+      "lcp": 212,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00622,
+          "t": 387,
+          "sources": [
+            "DIV.prose-site mt-10",
+            "DIV.flex flex-wrap items-center gap-2",
+            "NAV.hidden min-w-0 flex-1 md:flex"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 556,
+        "Noto Sans SC": 2548,
+        "JetBrains Mono": 136
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 470,
+        "Noto Sans SC": 2551,
+        "JetBrains Mono": 122
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/news/2026-11-27-negative-selective-trust",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 76554,
+        "fontCount": 3,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986
+        },
+        "totalBytes": 447904,
+        "byType": {
+          "Document": 21968,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 76554,
+          "Fetch": 44102,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 95024,
+        "fontCount": 4,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 474183,
+        "byType": {
+          "Document": 21968,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 95024,
+          "Fetch": 51911,
+          "Ping": 505
+        }
+      },
+      "cls": 0.00411706477905004,
+      "clsBeforeInteraction": 0.0018123129786385172,
+      "lcp": 228,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00084,
+          "t": 335,
+          "sources": [
+            "H2.",
+            "LI.flex items-center gap-1",
+            "A.group flex items-center gap-2 py-0.5"
+          ]
+        },
+        {
+          "value": 0.00097,
+          "t": 398,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 429,
+        "Noto Sans SC": 2543,
+        "JetBrains Mono": 146
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 560,
+        "Noto Sans SC": 2459,
+        "JetBrains Mono": 124
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/news/2026-11-30-mgd-prereg-verdict",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 81855,
+        "fontCount": 4,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986
+        },
+        "totalBytes": 454053,
+        "byType": {
+          "Document": 22812,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 81855,
+          "Fetch": 44106,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 100325,
+        "fontCount": 5,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "sans-symbols.03lrv524~23k_.woff2": 5301,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 480354,
+        "byType": {
+          "Document": 22812,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 100325,
+          "Fetch": 51937,
+          "Ping": 505
+        }
+      },
+      "cls": 0.00341142439493795,
+      "clsBeforeInteraction": 0.0011066725945264276,
+      "lcp": 244,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00013,
+          "t": 358,
+          "sources": [
+            "LI.flex items-center gap-1",
+            "A.group flex items-center gap-2 py-0.5",
+            "SPAN.flex items-center gap-2"
+          ]
+        },
+        {
+          "value": 0.00097,
+          "t": 387,
+          "sources": [
+            "NAV.fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex",
+            "NAV.hidden min-w-0 flex-1 md:flex"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 442,
+        "Noto Sans SC": 3041,
+        "JetBrains Mono": 132
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 424,
+        "Noto Sans SC": 2611,
+        "JetBrains Mono": 122
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    },
+    {
+      "route": "/news/2026-12-01-cxr-selective-trust-zenodo",
+      "lang": "en",
+      "langAttr": "en-US",
+      "redirect": false,
+      "initial": {
+        "fontBytes": 76554,
+        "fontCount": 3,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514
+        },
+        "totalBytes": 448004,
+        "byType": {
+          "Document": 22067,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 76554,
+          "Fetch": 44103,
+          "Ping": 505
+        }
+      },
+      "full": {
+        "fontBytes": 95024,
+        "fontCount": 4,
+        "fonts": {
+          "sans-latin.03mpm~4vg7np3.woff2": 15054,
+          "jetbrains-mono-latin.0vxn4~1drecc4.woff2": 40986,
+          "serif-latin.084-1~lpbpqoa.woff2": 20514,
+          "sans-en.0a-aln29b6~tj.woff2": 18470
+        },
+        "totalBytes": 470425,
+        "byType": {
+          "Document": 22067,
+          "Stylesheet": 21962,
+          "Script": 282813,
+          "Image": 0,
+          "Font": 95024,
+          "Fetch": 48054,
+          "Ping": 505
+        }
+      },
+      "cls": 0.002845737233005347,
+      "clsBeforeInteraction": 0.0005409854325938242,
+      "lcp": 228,
+      "shiftsBeforeInteraction": [
+        {
+          "value": 0.00054,
+          "t": 399,
+          "sources": [
+            "NAV.hidden min-w-0 flex-1 md:flex",
+            "LI.flex items-center gap-1",
+            "A.group flex items-center gap-2 py-0.5"
+          ]
+        }
+      ],
+      "platform": {
+        "Noto Serif SC": 396,
+        "Noto Sans SC": 2147,
+        "JetBrains Mono": 150
+      },
+      "platformAfterInteraction": {
+        "Noto Serif SC": 325,
+        "Noto Sans SC": 1800,
+        "JetBrains Mono": 140
+      },
+      "oddPlatformFonts": [],
+      "sampledNodes": 180
+    }
+  ]
+}

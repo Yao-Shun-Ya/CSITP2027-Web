@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { ScrollHint } from '@/components/ui/scroll-hint';
 import type { ManifestScopeCopy } from './labels';
 
 export interface ManifestScopeProps {
@@ -7,6 +8,8 @@ export interface ManifestScopeProps {
   siteEntries: number;
   /** 发布包 SHA256SUMS 的条目数：取自 claims（artifact.cxr_sha256_total），不在组件里写死。 */
   releaseEntries: string;
+  /** 窄屏横滑提示（/artifacts 第三张表：这张两行表 min-w 34rem，390/320 下容器内横滑）。 */
+  scrollHint?: string;
 }
 
 /**
@@ -16,7 +19,7 @@ export interface ManifestScopeProps {
  * /verify 按文件名匹配站内素材（图表 / CSV / 演示掩膜），发布包的 SHA256SUMS 不在其中。
  * 所以这里用一张两行表把「条目数 / 在哪验」并排放，条目数一律由页面从数据算出来。
  */
-export function ManifestScope({ copy, siteEntries, releaseEntries }: ManifestScopeProps): ReactNode {
+export function ManifestScope({ copy, siteEntries, releaseEntries, scrollHint }: ManifestScopeProps): ReactNode {
   return (
     <div className="flex flex-col gap-3 border-t border-line pt-4">
       <h3 className="font-serif text-base leading-snug font-semibold text-fg">{copy.heading}</h3>
@@ -58,6 +61,7 @@ export function ManifestScope({ copy, siteEntries, releaseEntries }: ManifestSco
           </tbody>
         </table>
       </div>
+      {scrollHint === undefined ? null : <ScrollHint>{scrollHint}</ScrollHint>}
     </div>
   );
 }

@@ -11,7 +11,9 @@ import { expandClaimPlaceholders } from '@/lib/claims';
 import { OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import type { Dictionary } from '@/lib/i18n/dictionary';
-import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/components/dossier';
+import { DossierCover } from '@/components/dossier/DossierCover';
+import { FolioLayout } from '@/components/dossier/FolioLayout';
+import { Marginalia, MarginalNote } from '@/components/dossier/Marginalia';
 import { getFolioByHref } from '@/lib/folio';
 import type { Locale } from '@/lib/i18n/config';
 import { MilestoneTrack, type MilestoneNode } from './_components/MilestoneTrack';
@@ -370,7 +372,7 @@ export default async function MilestonesPage(): Promise<React.ReactElement> {
                       <MarkdownTable
                         {...props}
                         label={locale === 'zh' ? '表格，可横向滚动' : 'Table, scroll horizontally'}
-                        hint={locale === 'zh' ? '← 左右滑动查看完整表格 →' : '← Swipe to see the full table →'}
+                        hint={locale === 'zh' ? '← 左右滑动查看完整表格 →' : '← Scroll sideways for the full table →'}
                       />
                     ),
                   }}

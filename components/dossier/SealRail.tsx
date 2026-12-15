@@ -1,12 +1,12 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useCallback, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Map as MapIcon } from 'lucide-react';
 import { useI18n } from '@/lib/i18n/provider';
 import { cn } from '@/components/ui/cn';
-import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { OPEN_ONBOARDING_EVENT } from './Onboarding';
 
 export interface SealRailFolio {
@@ -39,7 +39,24 @@ export function SealRail({ folios, className }: SealRailProps): ReactNode {
   const pathname = usePathname();
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
+  /**
+   * 全站地图只有一个 Dialog（挂在两条 nav 之外），桌面与移动各用自己的按钮打开它。
+   * 没有 Dialog.Trigger 时 Radix 不知道把焦点还给谁，所以打开瞬间记下被点的按钮，关闭时显式还焦。
+   */
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+  /** 两条 nav 各自的触发按钮：若打开后窗口跨过 lg 断点，回焦时要知道另一个按钮是谁。 */
+  const desktopTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const mobileTriggerRef = useRef<HTMLButtonElement | null>(null);
   const current = folios.find((folio) => isActive(pathname, folio.href));
+
+  const openMap = useCallback((event: MouseEvent<HTMLButtonElement>): void => {
+    openerRef.current = event.currentTarget;
+    setOpen(true);
+  }, []);
+
+  const closeMap = useCallback((): void => {
+    setOpen(false);
+  }, []);
 
   return (
     <>
@@ -89,24 +106,17 @@ export function SealRail({ folios, className }: SealRailProps): ReactNode {
           );
         })}
 
-        <Dialog open={open} onOpenChange={setOpen}>
-          <DialogTrigger asChild>
-            <button
-              type="button"
-              aria-label={t('seal.open')}
-              className="pressable border-beam mt-2 inline-flex size-8 items-center justify-center rounded-sm border border-line bg-surface text-fg-muted transition-colors duration-fast hover:border-brand hover:text-brand"
-            >
-              <MapIcon className="size-4" aria-hidden="true" />
-            </button>
-          </DialogTrigger>
-          <DialogContent
-            title={t('seal.map')}
-            description={t('seal.mapDesc')}
-            className="max-w-3xl"
-          >
-            <FolioMap folios={folios} onNavigate={() => { setOpen(false); }} />
-          </DialogContent>
-        </Dialog>
+        <button
+          ref={desktopTriggerRef}
+          type="button"
+          onClick={openMap}
+          aria-label={t('seal.open')}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          className="pressable border-beam mt-2 inline-flex size-8 items-center justify-center rounded-sm border border-line bg-surface text-fg-muted transition-colors duration-fast hover:border-brand hover:text-brand"
+        >
+          <MapIcon className="size-4" aria-hidden="true" />
+        </button>
       </nav>
 
       {/* 移动：底部拇指区 */}
@@ -122,20 +132,17 @@ export function SealRail({ folios, className }: SealRailProps): ReactNode {
             {current === undefined ? '—' : current.no} / {String(folios.length)}
           </span>
           <span className="truncate text-xs text-fg">{current?.title ?? t('seal.map')}</span>
-          <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
-              <button
-                type="button"
-                aria-label={t('seal.open')}
-                className="ml-auto inline-flex size-8 shrink-0 items-center justify-center rounded-sm border border-line bg-surface text-fg-muted [@media(pointer:coarse)]:size-11"
-              >
-                <MapIcon className="size-4" aria-hidden="true" />
-              </button>
-            </DialogTrigger>
-            <DialogContent title={t('seal.map')} description={t('seal.mapDesc')} className="max-w-3xl">
-              <FolioMap folios={folios} onNavigate={() => { setOpen(false); }} />
-            </DialogContent>
-          </Dialog>
+          <button
+            ref={mobileTriggerRef}
+            type="button"
+            onClick={openMap}
+            aria-label={t('seal.open')}
+            aria-haspopup="dialog"
+            aria-expanded={open}
+            className="ml-auto inline-flex size-8 shrink-0 items-center justify-center rounded-sm border border-line bg-surface text-fg-muted [@media(pointer:coarse)]:size-11"
+          >
+            <MapIcon className="size-4" aria-hidden="true" />
+          </button>
         </div>
         {/*
          * 12 卷等分：320 宽时 px-3 + gap-1 只剩 21px/格（低于 24px 触控基准，只靠间距例外擦线）。
@@ -150,12 +157,17 @@ export function SealRail({ folios, className }: SealRailProps): ReactNode {
                   href={folio.href}
                   aria-label={`${t('folio.volume')} ${folio.no} ${folio.title}`}
                   aria-current={active ? 'page' : undefined}
-                  className="block py-1.5 [@media(pointer:coarse)]:py-2.5"
+                  /*
+                   * 触控高度：粗指针下整格热区抬到 44px（min-h-11），横杠仍是 h-1.5 并垂直居中；
+                   * flex 是必要的——横杠必须 w-full 才能保持原来的整格宽度，否则 flex 子项会塌成 0 宽。
+                   * 宽度完全由 12 等分与 gap 决定，单行、不换行、不横向滚动。
+                   */
+                  className="flex items-center justify-center py-1.5 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:py-2.5"
                 >
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'block h-1.5 rounded-sm transition-colors duration-fast',
+                      'block h-1.5 w-full rounded-sm transition-colors duration-fast',
                       active ? 'bg-accent' : 'bg-line-strong',
                     )}
                   />
@@ -165,6 +177,40 @@ export function SealRail({ folios, className }: SealRailProps): ReactNode {
           })}
         </ul>
       </nav>
+
+      {/*
+       * 全站地图只挂一个 Dialog：
+       * 旧写法在桌面/移动两条 nav 里各放一个 <Dialog open={open}>，打开时两个 Portal 同时挂载，
+       * DOM 里会出现两个同名 role=dialog（另一个只靠 aria-hidden 藏起来）。
+       * 现在 Dialog 提到两条 nav 之外，两个断点各用自己的按钮打开同一个对话框；
+       * 不用 Dialog.Trigger 是因为 Radix 只记一个 triggerRef，焦点回焦由 openerRef 显式完成。
+       */}
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent
+          title={t('seal.map')}
+          description={t('seal.mapDesc')}
+          className="max-w-3xl"
+          aria-modal="true"
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            /*
+             * 把焦点还给打开地图的那个按钮。若打开后窗口跨过 lg 断点，原来那个按钮会被 CSS 隐藏，
+             * 对 display:none 元素调 focus() 不会改变 activeElement；此时依次试另一个断点的按钮，
+             * 用「focus 后 activeElement 是否真的落到它身上」判断（jsdom 里首个候选就会成功）。
+             */
+            for (const candidate of [openerRef.current, desktopTriggerRef.current, mobileTriggerRef.current]) {
+              if (candidate !== null && candidate.isConnected) {
+                candidate.focus();
+                if (document.activeElement === candidate) {
+                  break;
+                }
+              }
+            }
+          }}
+        >
+          <FolioMap folios={folios} onNavigate={closeMap} />
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

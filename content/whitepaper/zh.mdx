@@ -23,7 +23,7 @@ tags:
 
 本项目的方法论内核只有一句话：**用可证伪的检验替代不可证伪的自报**。一个结论如果无法被自己的数据推翻，它就不是结论。
 
-本白皮书研究的是临床转化前的评测可信性门槛，不涉及准入与临床结局。研究中没有测量诊断获益或伤害，没有物理标定，也没有随访数据。
+本白皮书研究的是临床转化前的评测可信性门槛，不涉及临床准入与临床结局。研究中没有测量诊断获益或伤害，没有物理标定，也没有随访数据。
 
 ## 2. 四项前置条件
 
@@ -142,7 +142,7 @@ B 线把分割指标与临床分级正确性解耦。做法是受控误差注入
 
 **软件工件。** cxr-selective-trust {{claim:release.cxr_version}} 以 {{claim:release.cxr_license}} 许可归档于 Zenodo，版本 DOI {{claim:doi.zenodo_version}}、概念 DOI {{claim:doi.zenodo_concept}}，体积 {{claim:artifact.cxr_zenodo_mb}}。SHA256SUMS 清单 {{claim:artifact.cxr_sha256_matched}}。仓库 {{claim:artifact.cxr_commits}} 次提交、{{claim:artifact.cxr_controlled_files}} 个受控文件；`pytest audit/tests` 实测 {{claim:artifact.cxr_pytest_passed}}；断言级通过合计 {{claim:artifact.cxr_assertions_total}}；CI 运行 {{claim:artifact.cxr_ci_runs}}，最近 {{claim:artifact.cxr_ci_recent_success}} 成功。
 
-**第二工程。** MGD_Project {{claim:release.mgd_version}}，{{claim:release.mgd_license}} 许可，测试（2026-11-30 审计快照）{{claim:artifact.mgd_tests_passed}}、{{claim:artifact.mgd_tests_skipped}}、{{claim:artifact.mgd_tests_collected}}（原始记录与 541+3 相差 1，待复核）；质量门禁 {{claim:artifact.mgd_quality_gates}}，审计实测 {{claim:artifact.mgd_quality_checks}}。这些测试是单元测试，不含端到端临床验证。
+**第二工程。** MGD_Project {{claim:release.mgd_version}}，{{claim:release.mgd_license}} 许可，测试（2026-11-30 审计快照）{{claim:artifact.mgd_tests_passed}}、{{claim:artifact.mgd_tests_skipped}}、{{claim:artifact.mgd_tests_collected}}（原始记录与 541+3 相差 1，待复核）；质量门禁审计：{{claim:artifact.mgd_quality_checks|context}}。这些测试是单元测试，不含端到端临床验证。
 
 **验证方法。** 任何人可以：①从 Zenodo 取归档并逐文件核对 SHA-256；②用仓库内 CSV 复算患者级划分（{{claim:mgd.split_images}}、{{claim:mgd.split_patients}}）；③用 `artifact_census.csv` 复算分母普查结论（{{claim:bench.census_uniform}}、{{claim:bench.census_non_uniform}}）；④在本站的验证器里直接算文件哈希并与清单比对。
 
@@ -150,7 +150,7 @@ B 线把分割指标与临床分级正确性解耦。做法是受控误差注入
 
 ## 9. 局限与不做的事
 
-**不涉及准入与临床结局。** 本项目研究的是临床转化前的评测可信性门槛。论文明确声明没有临床结局，没有测量诊断获益或伤害，没有物理标定。MGD 部分只有影像与分级，没有泪膜破裂时间、OSDI 或治疗反应等结局指标。
+**不涉及临床准入与临床结局。** 本项目研究的是临床转化前的评测可信性门槛。论文明确声明没有临床结局，没有测量诊断获益或伤害，没有物理标定。MGD 部分只有影像与分级，没有泪膜破裂时间、OSDI 或治疗反应等结局指标。
 
 **伦理状态。** 前期工作全部使用公开去标识数据，无需伦理审批；申报书中涉及的回顾性影像尚未申请伦理审批，将按流程申请。
 

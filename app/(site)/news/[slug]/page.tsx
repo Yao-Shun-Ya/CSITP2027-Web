@@ -232,7 +232,7 @@ export default async function NewsDetailPage({ params }: PageProps): Promise<Rea
                   <MarkdownTable
                     {...props}
                     label={locale === 'zh' ? '表格，可横向滚动' : 'Table, scroll horizontally'}
-                    hint={locale === 'zh' ? '← 左右滑动查看完整表格 →' : '← Swipe to see the full table →'}
+                    hint={locale === 'zh' ? '← 左右滑动查看完整表格 →' : '← Scroll sideways for the full table →'}
                   />
                 ),
               }}

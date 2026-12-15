@@ -19,7 +19,7 @@
         "en": "A four-column flow diagram. Each column has a grey header box reading, in order, P1 Responsiveness '5/6 models are image-blind off-domain', P2 Null model 'Qwen3-VL is strongly grounded (J = 0.09)', P3 Operating point 'contrast raises recall (+4.69 pp)' and P4 Contract & mode '4-bit suppresses reliance 2.21x'; an orange downward arrow labelled 'check' sits in the middle; a light blue conclusion box at the bottom reads '1-20 distinct answers for 1,500 images → reliance is unidentifiable', 'blank reply is a refusal; J(real, real′) = 0.74 → absence detection, not evidence', 'positive rate +4.06 pp, precision −1.38 pp, FP +16% → operating-point shift' and 'marker 0.13% → 99.07% → output-regime switch, not grounding'."
       },
       "source": {
-        "zh": "resolve 主论文 图1",
+        "zh": "resolve 主论文 图 1",
         "en": "resolve main paper Fig. 1"
       },
       "relatedClaims": [
@@ -48,14 +48,10 @@
         "en": "A scatter plot whose vertical axis lists six models from top to bottom, MedGemma-4B, MedGemma-1.5, InternVL3.5, Qwen3-VL, CheXagent and Qwen2.5-VL, and whose horizontal axis is the top-share of the modal reply on real images from 0.0 to 1.0. Blue circles are NIH (1,506), orange squares PadChest (1,500) and green triangles Open-i (947). Each point is annotated with its number of distinct replies, for example MedGemma-4B shows 336 for NIH, 20 for PadChest and 78 for Open-i, while Qwen2.5-VL shows 6 for PadChest and 1 for NIH. An orange vertical dashed line at 0.5 bounds a light orange shaded area labelled 'declared collapse region (top-share ≥ 0.50)'."
       },
       "source": {
-        "zh": "resolve 主论文 图2",
+        "zh": "resolve 主论文 图 2",
         "en": "resolve main paper Fig. 2"
       },
       "relatedClaims": [
-        "reversal.r1_distinct_answers_min",
-        "reversal.r1_distinct_answers_max",
-        "reversal.r1_models_blind",
-        "reversal.r1_models_total",
         "data.nih_chestxray14_studies",
         "data.padchest_studies",
         "data.openi_studies"
@@ -79,7 +75,7 @@
         "en": "A scatter plot with a logarithmic horizontal axis 'noticeability: reasoning-channel rate, severe (%)' from 10^-1 to 10^2 and a vertical axis 'damage: delta positive recall vs clean (pp)' running from about 0 down to -20. Six blue points are labelled contrast (about 0.6, +0.8), brightness (about 0.17, -1.2), blur (about 25, -5), jpeg (about 25, -9), noise (about 0.46, -17.22) and resolution (about 72, -18.77). A light orange shaded block in the lower left is labelled 'silent-failure quadrant' and covers horizontal values below 1 with vertical values below -10."
       },
       "source": {
-        "zh": "resolve 主论文 图3",
+        "zh": "resolve 主论文 图 3",
         "en": "resolve main paper Fig. 3"
       },
       "relatedClaims": [
@@ -108,14 +104,12 @@
         "en": "Two side-by-side dumbbell panels titled (a) cardiomegaly and (b) no_finding. Both share an AUROC horizontal axis from 0.4 to 0.8, and the vertical axis lists MedGemma-4B, MedGemma-1.5, InternVL3.5, Qwen3-VL and Qwen2.5-VL from top to bottom. Blue circles are NIH, orange diamonds are PadChest, and grey horizontal lines join the two points of one model. In the cardiomegaly panel the NIH points sit between 0.60 and 0.69 while the PadChest points cluster around 0.50 to 0.54; in the no_finding panel the NIH points spread wider (InternVL3.5 near 0.78, Qwen3-VL near 0.69) while the PadChest points still cluster near 0.50."
       },
       "source": {
-        "zh": "resolve 主论文 图4",
+        "zh": "resolve 主论文 图 4",
         "en": "resolve main paper Fig. 4"
       },
       "relatedClaims": [
         "data.nih_chestxray14_studies",
-        "data.padchest_studies",
-        "model.clean_macro_auroc_min",
-        "model.clean_macro_auroc_max"
+        "data.padchest_studies"
       ]
     },
     {
@@ -126,7 +120,7 @@
         "en": "Blank contrast versus its real-vs-real null"
       },
       "caption": {
-        "zh": "横轴是 real-vs-real 零模型，纵轴是空白对照。蓝色圆点表示空白回复是先前模板，橙色叉号表示空白回复是拒答模板。只有 Qwen3-VL 与 Qwen2.5-VL 明显偏离对角线，且方向相反。",
+        "zh": "横轴是 real-vs-real 零模型，纵轴是空白对照。蓝色圆点表示空白回复是先验模板，橙色叉号表示空白回复是拒答模板。只有 Qwen3-VL 与 Qwen2.5-VL 明显偏离对角线，且方向相反。",
         "en": "The horizontal axis is the real-vs-real null and the vertical axis is the blank control. Blue circles mean the blank reply is a prior template and orange crosses mean it is a refusal template. Only Qwen3-VL and Qwen2.5-VL depart clearly from the diagonal, and in opposite directions."
       },
       "src": "/figures/main/fig05_blank_null.png",
@@ -136,7 +130,7 @@
         "en": "A scatter plot titled 'Blank contrast vs. its real-vs-real null'. The horizontal axis is 'J(real, another real) - the null' from 0.0 to 0.9 and the vertical axis is 'J(real, blank)' from 0.0 to 0.9. A grey dashed diagonal is labelled 'no separation'. Blue circles are annotated MedGemma-4B (delta-null -0.07, about 0.83/0.90), MedGemma-1.5 (delta-null -0.09, about 0.65/0.73), InternVL3.5 (delta-null +0.11, about 0.68/0.57) and Qwen2.5-VL (delta-null +0.19, about 0.77/0.58); orange crosses are annotated CheXagent (delta-null -0.03, about 0.24/0.28) and Qwen3-VL (delta-null +0.65, about 0.74/0.09)."
       },
       "source": {
-        "zh": "resolve 主论文 图5",
+        "zh": "resolve 主论文 图 5",
         "en": "resolve main paper Fig. 5"
       },
       "relatedClaims": [
@@ -166,7 +160,7 @@
         "en": "Two panels. The left is titled '(a) Usable coverage' with a horizontal axis 'coverage at 5% risk (finding level)' from 0.00 to 0.12 and a vertical axis listing MedGemma-4B, MedGemma-1.5, InternVL3.5, Qwen3-VL, CheXagent and Qwen2.5-VL from top to bottom. Blue horizontal bars show MedGemma-4B near 0.064, MedGemma-1.5 near 0.093, Qwen3-VL near 0.011 and Qwen2.5-VL near 0.006, with no visible bar for InternVL3.5; CheXagent has a grey bar near 0.035 annotated 'CheXagent: contract 18.9% (not comparable)'. The top right is annotated 'all <= 0.093'. The right panel is titled '(b) Error ranking barely moves' with two horizontal categories, confidence and + shift score, and a vertical axis 'error-detection AUROC (finding level)' from 0.55 to 0.78; grey points connect to green points along six nearly horizontal lines labelled Qwen2.5-VL, MedGemma-1.5, MedGemma-4B, Qwen3-VL, InternVL3.5 and CheXagent."
       },
       "source": {
-        "zh": "resolve 主论文 图6",
+        "zh": "resolve 主论文 图 6",
         "en": "resolve main paper Fig. 6"
       },
       "relatedClaims": [
@@ -193,7 +187,7 @@
         "en": "A line chart titled 'Risk-coverage at the finding level (patient-cluster bands)'. The horizontal axis is 'coverage (fraction of findings answered)' from 0.0 to 0.65 and the vertical axis is 'selective risk (error rate among answered)' from 0.00 to 0.35. The legend lists InternVL3.5 (blue), MedGemma-4B (orange), MedGemma-1.5 (green), Qwen3-VL (yellow) and Qwen2.5-VL (pink), each with a matching translucent confidence band. An orange horizontal dashed line at y = 0.05 is labelled '5% risk budget'; every curve sits above that line once coverage exceeds roughly 0.1."
       },
       "source": {
-        "zh": "resolve 主论文 图7",
+        "zh": "resolve 主论文 图 7",
         "en": "resolve main paper Fig. 7"
       },
       "relatedClaims": [
@@ -220,7 +214,7 @@
       },
       "source": {
         "zh": "benchmark（bench_v3）图 1",
-        "en": "benchmark (bench_v3)Fig. 1"
+        "en": "benchmark (bench_v3) Fig. 1"
       },
       "relatedClaims": [
         "calls.bench_harness",
@@ -250,7 +244,7 @@
       },
       "source": {
         "zh": "benchmark（bench_v3）图 2",
-        "en": "benchmark (bench_v3)Fig. 2"
+        "en": "benchmark (bench_v3) Fig. 2"
       },
       "relatedClaims": [
         "contract.schema_v1_compliant",
@@ -278,7 +272,7 @@
       },
       "source": {
         "zh": "benchmark（bench_v3）图 3",
-        "en": "benchmark (bench_v3)Fig. 3"
+        "en": "benchmark (bench_v3) Fig. 3"
       },
       "relatedClaims": [
         "bench.stage_entries",
@@ -333,10 +327,7 @@
         "zh": "stage2 图 2；对应 table01_image_reliance.csv",
         "en": "stage2 Fig. 2; see table01_image_reliance.csv"
       },
-      "relatedClaims": [
-        "reversal.r1_identical_reply_min_pct",
-        "reversal.r1_identical_reply_max_pct"
-      ]
+      "relatedClaims": []
     },
     {
       "id": "stage2-fig03-shift-auroc-severity",
@@ -359,12 +350,7 @@
         "zh": "stage2 图 3；对应 table02_shift_medgemma.csv 与 table03_shift_qwen.csv",
         "en": "stage2 Fig. 3; see table02_shift_medgemma.csv and table03_shift_qwen.csv"
       },
-      "relatedClaims": [
-        "model.clean_macro_auroc_min",
-        "model.clean_macro_auroc_max",
-        "probe.vlm_macro_auroc_lo",
-        "probe.vlm_macro_auroc_hi"
-      ]
+      "relatedClaims": []
     },
     {
       "id": "stage2-fig04-shift-ece-severity",
@@ -387,10 +373,7 @@
         "zh": "stage2 图 4；对应 table02_shift_medgemma.csv 与 table03_shift_qwen.csv",
         "en": "stage2 Fig. 4; see table02_shift_medgemma.csv and table03_shift_qwen.csv"
       },
-      "relatedClaims": [
-        "model.clean_macro_auroc_min",
-        "model.clean_macro_auroc_max"
-      ]
+      "relatedClaims": []
     },
     {
       "id": "stage2-fig05-shift-image-sensitivity",
@@ -413,10 +396,7 @@
         "zh": "stage2 图 5；对应 table02_shift_medgemma.csv 与 table03_shift_qwen.csv",
         "en": "stage2 Fig. 5; see table02_shift_medgemma.csv and table03_shift_qwen.csv"
       },
-      "relatedClaims": [
-        "reversal.r1_identical_reply_min_pct",
-        "reversal.r1_identical_reply_max_pct"
-      ]
+      "relatedClaims": []
     },
     {
       "id": "stage2-fig06-risk-coverage",
@@ -466,8 +446,7 @@
         "en": "stage2 Fig. 7; see table04_rrg_report_errors.csv and table05_rrg_summary.csv"
       },
       "relatedClaims": [
-        "data.openi_studies",
-        "bench.stage_entries"
+        "data.openi_studies"
       ]
     },
     {
@@ -491,12 +470,7 @@
         "zh": "stage2 图 8；对应 table02_shift_medgemma.csv",
         "en": "stage2 Fig. 8; see table02_shift_medgemma.csv"
       },
-      "relatedClaims": [
-        "model.clean_macro_auroc_min",
-        "model.clean_macro_auroc_max",
-        "probe.vlm_macro_auroc_lo",
-        "probe.vlm_macro_auroc_hi"
-      ]
+      "relatedClaims": []
     },
     {
       "id": "stage2-fig09-selective-trust-method",
@@ -529,8 +503,8 @@
       "id": "stage2-fig10-clinical-workflow",
       "group": "stage2",
       "title": {
-        "zh": "选择性临床部署工作流",
-        "en": "Selective clinical deployment workflow"
+        "zh": "选择性人工复核工作流（设想，未部署）",
+        "en": "Selective human-review workflow (proposed, not deployed)"
       },
       "caption": {
         "zh": "设想的工作流：胸片先经过 VLM 风险估计，再按风险分三档处理，低风险自动判读、中风险人机复核、高风险立即人工判读，最终都进入放射科医生工作列表。这是方法学设想，不是已实施的部署。",
@@ -569,7 +543,7 @@
       },
       "source": {
         "zh": "mgd 篇定性图（v3-zh）",
-        "en": "mgd paperqualitative figure (v3-zh)"
+        "en": "mgd paper qualitative figure (v3-zh)"
       },
       "relatedClaims": [
         "mgd.dice_mgdformer",
@@ -597,7 +571,7 @@
       },
       "source": {
         "zh": "mgd 篇翻转率曲线（v3-zh）",
-        "en": "mgd paperflip-rate curve (v3, Chinese)"
+        "en": "mgd paper flip-rate curve (v3, Chinese)"
       },
       "relatedClaims": [
         "prereg.c3_min_flip_drop_pp",

@@ -27,6 +27,11 @@ module.exports = {
       watch: false,
       log_date_format: 'YYYY-MM-DD HH:mm:ss Z',
       merge_logs: true,
+      // 注意：out_file / error_file 相对 cwd（即 release）解析；PM2 7.1.4 实测会在
+      // releases/<ts>/logs/ 下自动建目录并写日志（不是固定 /opt/csitp2027/logs）。
+      // 日志随 current 切换换目录，旧日志随旧 release 一起清理。logrotate 请匹配
+      // /opt/csitp2027/releases/*/logs/pm2-*.log；若需长期留存，改为绝对路径
+      // （如 /var/log/csitp2027/pm2-out.log）并预先建目录与授权（见 docs/DEPLOY.md）。
       out_file: 'logs/pm2-out.log',
       error_file: 'logs/pm2-error.log',
       env: {

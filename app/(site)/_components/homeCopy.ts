@@ -211,7 +211,7 @@ const EN: HomeCopy = {
     title: 'First, what we can and cannot say',
     body: 'None of the three papers is submitted and none has a platform ID; negative results are published as they are. The scope page gives the basis and fallback wording, the artifacts page gives a file-by-file manifest.',
     footnote:
-      'This project is a pre-translation bar for evaluation trustworthiness; it does not cover admission or clinical outcomes.',
+      'This project is a pre-translation bar for evaluation trustworthiness; it does not cover clinical clearance or clinical outcomes.',
   },
 };
 

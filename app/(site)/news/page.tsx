@@ -8,7 +8,9 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { getNewsList } from '@/lib/content';
 import { OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
-import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/components/dossier';
+import { DossierCover } from '@/components/dossier/DossierCover';
+import { FolioLayout } from '@/components/dossier/FolioLayout';
+import { Marginalia, MarginalNote } from '@/components/dossier/Marginalia';
 import { getFolioByHref } from '@/lib/folio';
 import type { Locale } from '@/lib/i18n/config';
 

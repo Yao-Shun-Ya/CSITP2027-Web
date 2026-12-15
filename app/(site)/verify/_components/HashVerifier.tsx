@@ -23,6 +23,8 @@ const MAX_BYTES = 64 * 1024 * 1024;
 /** 拖拽区与文件输入的固定 id：label 靠它拿到可见的关联。 */
 const FILE_INPUT_ID = 'verify-file-input';
 const DROP_HINT_ID = 'verify-drop-hint';
+/** 「清空」按钮会随结果一起卸载；清空前把焦点交给示例按钮，避免掉到 body。 */
+const SAMPLE_BUTTON_ID = 'verify-sample-button';
 
 export interface ManifestEntry {
   path: string;
@@ -123,6 +125,13 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
   const [sampleError, setSampleError] = useState(false);
   const workerRef = useRef<Worker | null>(null);
   const workerBrokenRef = useRef(false);
+  /** 结果摘要：校验完成后把焦点送到这里，而不是让焦点留在「看起来被禁用」的控件上或掉到 body。 */
+  const summaryRef = useRef<HTMLDivElement | null>(null);
+  /** 启动校验时的焦点元素：完成时据此判断焦点是否仍停在触发控件上。 */
+  const runOriginRef = useRef<Element | null>(null);
+  const rememberRunOrigin = useCallback((): void => {
+    runOriginRef.current = document.activeElement;
+  }, []);
 
   useEffect(
     () => () => {
@@ -131,6 +140,27 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
     },
     [],
   );
+
+  useEffect(() => {
+    if (phase !== 'done') {
+      return;
+    }
+
+    /*
+     * 校验中不再用原生 disabled（那会把焦点丢到 body）。正常路径焦点会留在触发控件上，
+     * 浏览器/文件选择器仍可能把焦点落到 body。两种情况下都把焦点送到结果摘要：
+     * 读屏用户直接落在结果上，下一次 Tab 从结果之后继续，而不是「焦点没了」。
+     * 如果用户已经主动把焦点移到别处（例如 Tab 到了「清空」），不抢焦点。
+     */
+    const active = document.activeElement;
+    const origin = runOriginRef.current;
+    const focusLost = active === null || active === document.body;
+    const stillOnTrigger = origin !== null && active === origin;
+    if (focusLost || stillOnTrigger) {
+      summaryRef.current?.focus();
+    }
+    runOriginRef.current = null;
+  }, [phase]);
 
   const ensureWorker = useCallback((): Worker | null => {
     if (workerBrokenRef.current) {
@@ -317,9 +347,10 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
       if (list === null || phase === 'hashing') {
         return;
       }
+      rememberRunOrigin();
       void runFiles(Array.from(list));
     },
-    [phase, runFiles],
+    [phase, rememberRunOrigin, runFiles],
   );
 
   const handleDrop = useCallback(
@@ -339,6 +370,21 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
     },
     [handleFiles],
   );
+
+  const handleReset = useCallback((): void => {
+    // 校验中不接受清空：runFiles / runSample 的循环还在跑，清掉后会被下一轮写回。
+    if (phase === 'hashing') {
+      return;
+    }
+    setRows([]);
+    setPhase('idle');
+    setSampleError(false);
+    /*
+     * 「清空」按钮会随 rows 清空而卸载；在同一次点击里先把焦点交给始终存在的示例按钮，
+     * 否则按钮消失后焦点会掉到 body。先聚焦、再等 React 重渲染，按钮不会丢焦点。
+     */
+    document.getElementById(SAMPLE_BUTTON_ID)?.focus();
+  }, [phase]);
 
   const allPass = phase === 'done' && rows.length > 0 && rows.every((row) => row.status === 'pass');
 
@@ -385,6 +431,7 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
           setDragging(false);
         }}
         onDrop={handleDrop}
+        aria-busy={phase === 'hashing' || undefined}
         className={cn(
           'surface-card relative flex flex-col items-center gap-4 border-2 border-dashed p-8 text-center transition-colors duration-base sm:p-10',
           dragging ? 'border-brand bg-brand-soft' : 'border-line',
@@ -409,7 +456,9 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
               buttonVariants({ variant: 'primary', size: 'md' }),
               'cursor-pointer',
               'has-[:focus-visible]:[outline:2px_solid_var(--brand)] has-[:focus-visible]:[outline-offset:2px]',
-              'has-[:disabled]:pointer-events-none has-[:disabled]:opacity-50',
+              // 校验中不用原生 disabled（焦点会掉到 body）：aria-disabled 保留可聚焦语义，
+              // 视觉与指针拦截在这里按状态给；键盘触发选择器由 input 的 onClick 守卫拦住。
+              phase === 'hashing' && 'pointer-events-none opacity-50',
             )}
           >
             <input
@@ -417,7 +466,13 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
               type="file"
               multiple
               onChange={handleChange}
-              disabled={phase === 'hashing'}
+              onClick={(event) => {
+                if (phase === 'hashing') {
+                  event.preventDefault();
+                }
+              }}
+              aria-disabled={phase === 'hashing' || undefined}
+              aria-busy={phase === 'hashing' || undefined}
               aria-describedby={DROP_HINT_ID}
               className="sr-only"
             />
@@ -425,12 +480,19 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
           </label>
 
           <Button
+            id={SAMPLE_BUTTON_ID}
             type="button"
             variant="secondary"
+            aria-disabled={phase === 'hashing' || undefined}
+            aria-busy={phase === 'hashing' || undefined}
             onClick={() => {
+              // aria-disabled 只拦指针（pointer-events-none）；回车/空格仍会触发 click，这里再守一道。
+              if (phase === 'hashing') {
+                return;
+              }
+              rememberRunOrigin();
               void runSample();
             }}
-            disabled={phase === 'hashing'}
           >
             {labels.sample}
           </Button>
@@ -439,11 +501,8 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
             <Button
               type="button"
               variant="ghost"
-              onClick={() => {
-                setRows([]);
-                setPhase('idle');
-                setSampleError(false);
-              }}
+              aria-disabled={phase === 'hashing' || undefined}
+              onClick={handleReset}
             >
               {labels.reset}
             </Button>
@@ -455,9 +514,16 @@ export function HashVerifier({ entries, labels }: HashVerifierProps): ReactNode 
 
       {/*
         结果摘要的 live region 常驻在 DOM 里：条件渲染的 live region 在部分读屏器里不会被播报。
-        视觉上它就是结果条，没有额外装饰。
+        视觉上它就是结果条，没有额外装饰；tabIndex=-1 让它可被程序化聚焦（校验完成后落焦于此）。
       */}
-      <div role="status" aria-live="polite" aria-atomic="true" className="min-h-6">
+      <div
+        ref={summaryRef}
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        tabIndex={-1}
+        className="min-h-6 rounded-sm"
+      >
         {summary.length > 0 ? (
           <p className="flex flex-wrap items-center gap-2 text-sm text-fg">
             <Stamp label={labels.done} tone={allPass ? 'pass' : 'neutral'} />

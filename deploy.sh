@@ -23,7 +23,8 @@
 # 其它约束：
 #   - `shared/.env.local` 的 DATABASE_PATH / DB_BACKUP_DIR 必须是绝对路径且不在 releases/ 下，
 #     否则拒绝发布（相对路径会让每个 release 各建一个空库，旧数据随旧 release 被清理）。
-#   - 失败的新 release 会改名为 `<release>.failed` 保留现场；它不参与清理与回滚选择。
+#   - 失败的新 release（数据库迁移失败或健康检查失败）会改名为 `<release>.failed` 保留现场；
+#     它不计入保留数量、不被清理，也不会被 `--rollback` 选为回滚目标。
 
 set -euo pipefail
 
@@ -199,6 +200,12 @@ rollback() {
 		dir="${dir%/}"
 		[[ -z "${dir}" ]] && continue
 		base="$(basename "${dir}")"
+		# 失败现场（<release>.failed）不是可运行发布：永远不参与回滚选择。
+		# 仅按「早于当前」过滤不够：发布失败后又成功发布新版时，.failed 会落在
+		# 当前 release 与上一个可用 release 之间，--rollback 会误把它当「上一版」。
+		if [[ "${base}" == *.failed ]]; then
+			continue
+		fi
 		# 只考虑严格早于当前 release 的目录；比当前新的（旧版本/失败残留）不参与回滚。
 		if [[ "${base}" > "${current_base}" || "${base}" == "${current_base}" ]]; then
 			continue
@@ -258,11 +265,21 @@ deploy() {
 	log "迁移数据库（迁移前会自动备份）"
 	if ! pnpm db:migrate; then
 		log "数据库迁移失败；进程尚未重启，仍运行旧 release。回滚软链并中止发布"
+		# 迁移失败的目录同样改名保留现场：否则它会以普通时间戳目录留在 releases/ 里，
+		# 后续 --rollback 可能把从未启动过的它当成「上一版」（与健康检查失败同类陷阱）。
+		if [[ -d "${release}" ]]; then
+			mv "${release}" "${release}.failed" || log "警告：失败发布改名失败，请人工确认 ${release}"
+		fi
 		if [[ -n "${previous}" ]]; then
 			ln -sfn "${previous}" "${CURRENT_LINK}"
 			log "软链已恢复到 ${previous}"
 		else
-			log "没有上一个发布可恢复，请人工检查软链 ${CURRENT_LINK}"
+			if [[ -L "${CURRENT_LINK}" ]]; then
+				rm -f "${CURRENT_LINK}"
+				log "已移除指向失败发布的 current 软链"
+			else
+				log "没有上一个发布可恢复，请人工检查软链 ${CURRENT_LINK}"
+			fi
 		fi
 		exit 1
 	fi
@@ -302,8 +319,10 @@ deploy() {
 		exit 1
 	fi
 
-	log "清理旧发布（保留最近 ${KEEP_RELEASES} 个；不含 *.failed 现场目录）"
-	ls -1dt "${RELEASES_DIR}"/[0-9]*/ 2>/dev/null | tail -n +"$((KEEP_RELEASES + 1))" | xargs -r rm -rf
+	# 注意：glob `[0-9]*/` 也会匹配 `<ts>.failed/`。失败现场既不计入保留数量，也不被清理；
+	# 否则它可能顶掉一个健康的旧 release（实测：保留 2 个时 .failed 挤掉了更早的成功版）。
+	log "清理旧发布（保留最近 ${KEEP_RELEASES} 个成功发布；*.failed 现场不计入也不清理）"
+	ls -1dt "${RELEASES_DIR}"/[0-9]*/ 2>/dev/null | { grep -v '\.failed/$' || true; } | tail -n +"$((KEEP_RELEASES + 1))" | xargs -r rm -rf
 
 	log "发布完成：${release}"
 }

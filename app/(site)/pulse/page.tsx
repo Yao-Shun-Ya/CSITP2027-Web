@@ -4,15 +4,18 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Section } from '@/components/layout/Section';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { BarCompare } from '@/components/viz';
+import { BarCompare } from '@/components/viz/BarCompare';
 import { ProgressRing } from '@/components/ui/progress';
 import { getTimeline } from '@/lib/content';
-import { formatClaim } from '@/lib/claims';
+import { claimContext, formatClaim } from '@/lib/claims';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import { OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import { PresenceStream } from './_components/PresenceStream';
 import { PulseTimeline, type PulseEvent, type PulseTone } from './_components/PulseTimeline';
-import { DossierCover, FolioLayout, Marginalia, MarginalNote, Trace } from '@/components/dossier';
+import { DossierCover } from '@/components/dossier/DossierCover';
+import { FolioLayout } from '@/components/dossier/FolioLayout';
+import { Marginalia, MarginalNote } from '@/components/dossier/Marginalia';
+import { Trace } from '@/components/dossier/Trace';
 import { getFolioByHref } from '@/lib/folio';
 import type { Locale } from '@/lib/i18n/config';
 
@@ -198,10 +201,10 @@ const PULSE_EVENTS_COPY: readonly PulseEventCopy[] = [
   {
     id: 'gates',
     at: { zh: '近期', en: 'Recent' },
-    title: { zh: 'MGD 质量门禁全部通过（{gates}）', en: 'All {gates} pass' },
+    title: { zh: 'MGD 质量门禁审计（{gates}）', en: 'MGD quality-gate audit ({gates})' },
     detail: {
-      zh: '逐项审计 {checks}；单元测试 {testsPassed}、{testsSkipped}。',
-      en: '{checks} audited; unit tests: {testsPassed}, {testsSkipped}.',
+      zh: '{checksContext}；单元测试 {testsPassed}、{testsSkipped}。',
+      en: '{checksContext}; unit tests: {testsPassed}, {testsSkipped}.',
     },
     tone: 'ok',
   },
@@ -301,7 +304,7 @@ export default async function PulsePage(): Promise<ReactElement> {
     crossmodal: formatClaim('calls.crossmodal_local', locale),
     releaseMb: formatClaim('artifact.cxr_zenodo_mb', locale),
     gates: formatClaim('artifact.mgd_quality_gates', locale),
-    checks: formatClaim('artifact.mgd_quality_checks', locale),
+    checksContext: claimContext('artifact.mgd_quality_checks', locale),
     testsPassed: formatClaim('artifact.mgd_tests_passed', locale),
     testsSkipped: formatClaim('artifact.mgd_tests_skipped', locale),
   };
@@ -405,7 +408,9 @@ export default async function PulsePage(): Promise<ReactElement> {
                     /* 日期整串不折行（V-9）；窄屏放不下时日期单独一行、标题在下方，
                        避免日期 min-content 把整张卡片在 320 下撑出视口。 */
                     <li key={item.id} className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-2">
-                      <span className="label-num shrink-0 whitespace-nowrap text-fg-subtle">{item.date}</span>
+                      <time dateTime={item.date} className="label-num shrink-0 whitespace-nowrap text-fg-subtle">
+                        {item.date}
+                      </time>
                       <span className="text-sm text-fg-muted">{item.title[locale]}</span>
                     </li>
                   ))}
@@ -472,7 +477,9 @@ export default async function PulsePage(): Promise<ReactElement> {
           {nextSteps.map((item) => (
             <Card key={item.id}>
               <CardHeader>
-                <span className="label-num whitespace-nowrap text-fg-subtle">{item.date}</span>
+                <time dateTime={item.date} className="label-num whitespace-nowrap text-fg-subtle">
+                  {item.date}
+                </time>
                 <CardTitle className="text-base">{item.title[locale]}</CardTitle>
                 <CardDescription>{item.description[locale]}</CardDescription>
               </CardHeader>

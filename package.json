@@ -24,12 +24,14 @@
     "assets:check": "node --import ./scripts/ts-resolve.mjs scripts/check-assets.ts",
     "fonts:charset": "node --import ./scripts/ts-resolve.mjs scripts/collect-charset.ts",
     "fonts:serif": "node scripts/collect-serif-charset.mjs",
+    "fonts:split": "node --import ./scripts/ts-resolve.mjs scripts/split-fonts.mjs",
     "fonts:subset": "node --import ./scripts/ts-resolve.mjs scripts/subset-fonts.ts",
     "check:claims": "node --import ./scripts/ts-resolve.mjs scripts/check-claims.ts",
+    "check:actions": "node --import ./scripts/ts-resolve.mjs scripts/check-actions.ts",
     "check:content": "node --import ./scripts/ts-resolve.mjs scripts/check-content.ts",
     "check:boot": "node --import ./scripts/ts-resolve.mjs scripts/check-boot.ts",
     "check:fonts": "node --import ./scripts/ts-resolve.mjs scripts/check-fonts.ts",
-    "verify": "pnpm typecheck && pnpm lint && pnpm test:components && pnpm test:server && pnpm check:boot && pnpm check:content && pnpm check:claims && pnpm check:fonts && pnpm assets:check"
+    "verify": "pnpm typecheck && pnpm lint && pnpm test:components && pnpm test:server && pnpm check:boot && pnpm check:content && pnpm check:claims && pnpm check:actions && pnpm check:fonts && pnpm assets:check"
   },
   "dependencies": {
     "better-sqlite3": "^12.9.0",

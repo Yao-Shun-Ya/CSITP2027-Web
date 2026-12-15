@@ -31,10 +31,16 @@ export interface FigureDatasetLink {
   rowCount: number;
 }
 
-/** 少数图的样本量由正文口径点名，但 figure.relatedClaims 没重复登记；这里只做指路，不引入新数字。 */
+/**
+ * 少数图的样本量由正文口径点名，但 figure.relatedClaims 没重复登记；这里只做指路或显式留空，不引入新数字。
+ * 显式登记为空数组表示「这张图不单列 n」——不再回退成派生表行数；试验/文件/stage/调用这类规模量
+ * 只在 claims 里明确登记、且确实就是这个图的样本量时才用。
+ */
 const N_CLAIM_OVERRIDES: Readonly<Record<string, readonly string[]>> = {
   // Qwen3-VL 空白对照的 claim 口径写明「在 Open-i 上」，因此样本量取 Open-i 那一层。
   'main-fig05-blank-null': ['data.openi_studies'],
+  // 吞吐图画的是批大小与每图秒数，不是样本量；bench.frozen_files 是冻结文件数，不能当 n。
+  'bench-fig3-batch': [],
 };
 
 /** 样本量类 claim 的单位优先级：先研究数，再试验/文件/stage/调用。 */
@@ -170,11 +176,7 @@ function buildStatistics(claims: readonly GroupedClaim[]): FigureMetaItem[] {
   return items.slice(0, 3);
 }
 
-function buildN(
-  claims: readonly GroupedClaim[],
-  linkedDataset: FigureDatasetLink | undefined,
-  locale: Locale,
-): FigureMetaItem[] {
+function buildN(claims: readonly GroupedClaim[], locale: Locale): FigureMetaItem[] {
   for (const unit of N_UNIT_ORDER) {
     const matched = claims.filter((claim) => claim.unit === unit && claim.value > 0);
     if (matched.length === 0) {
@@ -195,15 +197,8 @@ function buildN(
     }));
   }
 
-  if (linkedDataset !== undefined && linkedDataset.rowCount > 0) {
-    return [
-      {
-        label: locale === 'zh' ? '派生表行数' : 'derived-table rows',
-        value: locale === 'zh' ? `${linkedDataset.rowCount.toLocaleString('en-US')} 行` : `${linkedDataset.rowCount.toLocaleString('en-US')} rows`,
-      },
-    ];
-  }
-
+  // 取不到样本量就留空（页面显示 labels.sampleSizeMissing），不拿派生表行数冒充 n：
+  // 行数已经显示在数据表卡片上，它既不是样本量，也不是这张图画的量。
   return [];
 }
 
@@ -220,6 +215,7 @@ export function deriveFigureMeta(
   locale: Locale,
   datasets: readonly FigureDatasetLink[],
 ): { meta: FigureMeta; dataset: FigureDatasetLink | undefined } {
+  const hasNOverride = Object.hasOwn(N_CLAIM_OVERRIDES, input.id);
   const overrideIds = N_CLAIM_OVERRIDES[input.id] ?? [];
   const claimIds = [...overrideIds, ...input.relatedClaims];
   const claims = claimIds.map((id) => readClaim(id, locale));
@@ -241,19 +237,21 @@ export function deriveFigureMeta(
   }
 
   const overrideClaims = claims.filter((claim) => overrideIds.includes(claim.id));
-  const n = overrideClaims.length > 0
+  const n = hasNOverride
     ? overrideClaims.map((claim) => ({
         label: shortLabel(claim.label, locale),
         value: `${claim.display} ${claim.unitLabel}`.trim(),
       }))
-    : buildN(datasetLinkedClaims, dataset, locale);
+    : buildN(datasetLinkedClaims, locale);
 
   // 有的图整张图就是计数（stage / 文件 / 调用）：这时统计量就是这些规模量本身。
+  // studies 只作样本量（n），不再重复塞进统计量；否则「只有样本量 claim」的图会把 n 当统计量再列一遍。
+  const scaleClaims = datasetLinkedClaims.filter((claim) => claim.unit !== 'studies');
   const metricStatistics = buildStatistics(metricClaims);
   const statistics =
     metricStatistics.length > 0
       ? metricStatistics
-      : datasetLinkedClaims.slice(0, 3).map((claim) => ({
+      : scaleClaims.slice(0, 3).map((claim) => ({
           label: claim.label,
           value: formatWithUnit(claim),
         }));

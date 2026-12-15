@@ -103,7 +103,7 @@
     },
     {
       "file": "/data/csv/harness_faults.csv",
-      "bytes": 4983,
+      "bytes": 4818,
       "rows": 31,
       "columns": [
         "append_p50_ms",
@@ -123,7 +123,7 @@
         "rows_target",
         "torn_tail"
       ],
-      "sha256": "a28dac443c3e998197490c12bc45dfa7f7f67008dc047f7a445c6df956329f43"
+      "sha256": "5ae614b48a04204f2baa91d679bf2d00618391f1c2142f46df141232f33d4b2f"
     },
     {
       "file": "/data/csv/geometry_summary.csv",

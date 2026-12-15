@@ -9,13 +9,10 @@ import {
 } from '@/components/art/glyphs';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Section } from '@/components/layout/Section';
-import {
-  DossierCover,
-  FolioLayout,
-  Marginalia,
-  MarginalNote,
-  Stamp,
-} from '@/components/dossier';
+import { DossierCover } from '@/components/dossier/DossierCover';
+import { FolioLayout } from '@/components/dossier/FolioLayout';
+import { Marginalia, MarginalNote } from '@/components/dossier/Marginalia';
+import { Stamp } from '@/components/dossier/Stamp';
 import { PreconditionGrid } from '@/components/sections/PreconditionGrid';
 import { Badge } from '@/components/ui/badge';
 import { DataTable } from '@/components/viz/DataTable';

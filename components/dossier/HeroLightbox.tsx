@@ -174,7 +174,6 @@ function buildField(): Float32Array {
 
 interface LightboxCopy {
   plateLabel: string;
-  readoutLabel: string;
   density: string;
   gray: string;
   drawn: string;
@@ -185,7 +184,6 @@ interface LightboxCopy {
 const LIGHTBOX_COPY: Record<'zh' | 'en', LightboxCopy> = {
   zh: {
     plateLabel: '窗宽窗位演示影像：可聚焦，方向键移动十字游标，Shift + 方向键加速',
-    readoutLabel: '游标读数',
     density: '密度',
     gray: '灰阶',
     drawn: '胸腔结构由程序绘出，不是任何真实影像。',
@@ -193,7 +191,6 @@ const LIGHTBOX_COPY: Record<'zh' | 'en', LightboxCopy> = {
   },
   en: {
     plateLabel: 'Window/level demo image: focusable, arrow keys move the crosshair, Shift speeds it up',
-    readoutLabel: 'Cursor',
     density: 'density',
     gray: 'gray',
     drawn: 'The chest anatomy is drawn procedurally; it is not a real image.',
@@ -471,15 +468,14 @@ export function HeroLightbox({ className }: HeroLightboxProps): ReactNode {
           className="scanline-once pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent via-white/20 to-transparent"
         />
 
-        {/* DICOM 风格的角标读数：位置 + 原始密度 + 当前显示灰阶。 */}
+        {/* DICOM 风格的角标读数：只留原始密度与当前显示灰阶。
+            坐标由跟着游标走的标签（X 46.0 · Y 33.0）负责，这里不再写第二遍，
+            避免「角标 X 46 Y 33」与「游标 X 46.0 · Y 33.0」重复且精度不一。 */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-2 left-2 flex flex-col gap-0.5 border border-film-line bg-film/70 px-1.5 py-1"
         >
           <span className="label-num text-film-fg">
-            {copy.readoutLabel} X {cursor.x.toFixed(0)} Y {cursor.y.toFixed(0)}
-          </span>
-          <span className="label-num text-film-fg-muted">
             {copy.density} {cursorSample.density.toFixed(2)} · {copy.gray} {cursorSample.gray}
           </span>
         </div>

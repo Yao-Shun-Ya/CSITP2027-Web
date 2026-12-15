@@ -9,8 +9,12 @@ import { Section } from '@/components/layout/Section';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { DataTable, type DataTableColumn } from '@/components/viz';
-import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/components/dossier';
+import { ScrollHint, scrollHintText } from '@/components/ui/scroll-hint';
+import { DataTable } from '@/components/viz/DataTable';
+import type { DataTableColumn } from '@/components/viz/DataTable';
+import { DossierCover } from '@/components/dossier/DossierCover';
+import { FolioLayout } from '@/components/dossier/FolioLayout';
+import { Marginalia, MarginalNote } from '@/components/dossier/Marginalia';
 import { getSite } from '@/lib/content';
 import { formatClaim, getClaim, type ClaimId } from '@/lib/claims';
 import { getFolioByHref } from '@/lib/folio';
@@ -397,7 +401,7 @@ export default async function ArtifactsPage(): Promise<React.ReactElement> {
   ]);
 
   const copy = ARTIFACTS_COPY[locale];
-  const tableScrollHint = locale === 'zh' ? '← 左右滑动查看完整表格 →' : '← Swipe to see the full table →';
+  const tableScrollHint = scrollHintText('table', locale);
   const num = (id: ClaimId): number => Number(getClaim(id, locale).value);
   const fmt = (id: ClaimId): string => formatClaim(id, locale);
 
@@ -531,7 +535,12 @@ export default async function ArtifactsPage(): Promise<React.ReactElement> {
             );
           })}
         </ol>
-        <ManifestScope copy={copy.manifestScope} siteEntries={siteAssetCounts.total} releaseEntries={totalDisplay} />
+        <ManifestScope
+          copy={copy.manifestScope}
+          siteEntries={siteAssetCounts.total}
+          releaseEntries={totalDisplay}
+          scrollHint={tableScrollHint}
+        />
       </section>
 
       <Section index="01" id="s1" eyebrow={t['artifacts.license']} title={copy.tableTitle}>
@@ -606,9 +615,7 @@ export default async function ArtifactsPage(): Promise<React.ReactElement> {
           </table>
         </div>
         {/* 报告建议 2：390/320 下这张表在卡片内横滑，给一条可见提示（读屏由表格 caption 说明）。 */}
-        <p aria-hidden="true" className="text-xs text-fg-subtle sm:hidden">
-          {tableScrollHint}
-        </p>
+        <ScrollHint>{tableScrollHint}</ScrollHint>
         </div>
       </Section>
 
@@ -780,9 +787,7 @@ export default async function ArtifactsPage(): Promise<React.ReactElement> {
             sortable
             sortLabels={copy.modules.sortLabels}
           />
-          <p aria-hidden="true" className="text-xs text-fg-subtle sm:hidden">
-            {tableScrollHint}
-          </p>
+          <ScrollHint>{tableScrollHint}</ScrollHint>
         </div>
       </Section>
 

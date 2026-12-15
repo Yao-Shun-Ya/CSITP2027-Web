@@ -12,7 +12,7 @@
         "zh": "三篇论文均为未发表手稿：无 DOI、无平台编号、尚未向任何期刊投稿，0 篇已发表或已录用。对外唯一可写的状态是「未发表手稿、尚未投稿、尚无平台编号」。其中两篇已打包为 arXiv 源包并在本地编译通过，但未取得任何标识符；只有拿到平台回执或编号之后，才可以写「已提交、审核中」。",
         "en": "All three papers are unpublished manuscripts: no DOI, no platform identifier, not yet submitted to any journal, and zero papers published or accepted. The only safe external wording is \"unpublished manuscript, not submitted, no platform identifier\". Two of them have been packaged as arXiv source bundles and compile locally, but no identifier has been obtained; the wording \"submitted, under review\" becomes permissible only after a platform receipt or identifier exists. They must not be described as submitted and under review before submission."
       },
-      "basis": "01_Research_Foundation/03_Claim_Audit/01_申报书事实核验表.md F01；CITATION.cff；README.md §1"
+      "basis": "01_Research_Foundation/03_Claim_Audit/01_申报书事实核验表.md F01（申报书事实核验表 / application fact-check table）；CITATION.cff；README.md §1"
     },
     {
       "id": "status.software_doi",
@@ -25,7 +25,7 @@
         "zh": "本项目唯一可引用的 DOI 是 cxr-selective-trust v9 的 Zenodo 归档：版本 DOI 10.5281/zenodo.24483387、概念 DOI 10.5281/zenodo.24483386，MIT 许可，2026-11-24 发布，体积 70.1 MB，SHA256SUMS 清单 218/218 逐文件一致。MGD_Project 的 CITATION.cff 中 DOI 字段仍是 TODO 占位，因此没有可引用的 DOI。",
         "en": "The only citable DOI in this project is the Zenodo archive of cxr-selective-trust v9: version DOI 10.5281/zenodo.24483387 and concept DOI 10.5281/zenodo.24483386, MIT licensed, released on 2026-11-24, 70.1 MB, with a SHA256SUMS manifest matching 218 of 218 files. The DOI field in MGD_Project's CITATION.cff is still a TODO placeholder, so it has no citable DOI."
       },
-      "basis": "CITATION.cff；README.md §9；CITATION.cff"
+      "basis": "cxr-selective-trust 仓库（repo） CITATION.cff；README.md §9；MGD_Project 仓库（repo） CITATION.cff（DOI 为 TODO 占位 / DOI is a TODO placeholder）"
     },
     {
       "id": "status.site_availability",
@@ -38,7 +38,7 @@
         "zh": "早期展示站域名 xianeryijian.icu 在 2026-11-30 实测连续返回 502，因此不得据此声称该平台可用。当前成果展示以本项目的新站点为准。",
         "en": "The earlier showcase domain xianeryijian.icu returned consecutive 502 responses when measured on 2026-11-30, so it must not be used to claim that the platform is available. Results are presented through this project's new site instead."
       },
-      "basis": "01_Research_Foundation/03_Claim_Audit/01_申报书事实核验表.md 附注「无法核验」"
+      "basis": "01_Research_Foundation/03_Claim_Audit/01_申报书事实核验表.md 附注「无法核验」（note: 'could not be verified'）"
     },
     {
       "id": "negative.selective_trust",
@@ -62,9 +62,9 @@
       },
       "body": {
         "zh": "B 线的训练干预在训练前声明了三条判据。margin-hinge 组实测 ΔQWK 为 +0.012（CI [−0.009, +0.032]），flip 率仅下降 1.4 pp，Dice 变化 −0.0019。据此裁决为 C1 未通过、C2 通过、C3 未通过，结论是 H0 不被拒绝。此外 QWK 增益只在 UNet 上显著，对 SegResNet 与 AttentionUNet 未检测到显著增益，因此不得宣称该干预在所有架构上都带来 QWK 提升。",
-        "en": "The line-B training intervention declared three criteria before training. The margin-hinge arm measured a delta QWK of +0.012 (CI [-0.009, +0.032]), a flip-rate drop of only 1.4 pp and a Dice change of -0.0019. The verdict is therefore C1 not met, C2 met, C3 not met, and the conclusion is that H0 is not rejected. Moreover the QWK gain is significant only on UNet and detects no significant gain on SegResNet or AttentionUNet, so it must not be claimed that QWK leads across the board."
+        "en": "The line-B training intervention declared three criteria before training. The margin-hinge arm measured a delta QWK of +0.012 (CI [-0.009, +0.032]), a flip-rate drop of only 1.4 pp and a Dice change of -0.0019. The verdict is therefore C1 not met, C2 met, C3 not met, and the conclusion is that H0 is not rejected. Moreover the QWK gain is significant only on UNet and shows no significant gain on SegResNet or AttentionUNet, so the intervention must not be claimed to raise QWK on every architecture."
       },
-      "basis": "mgd §5.11；tools/eval_dal.py 预注册阈值（尚未入库，暂不可公开核对；公开仓库未包含 tools/，需补入公开树后才能由第三方核对）"
+      "basis": "mgd §5.11；tools/eval_dal.py 预注册阈值 / pre-registered thresholds（尚未入库，暂不可公开核对 / not yet committed, not publicly checkable；公开仓库未包含 tools/，需补入公开树后才能由第三方核对 / the public repo omits tools/, which must be added before third-party verification）"
     },
     {
       "id": "scope.reversal_validation",
@@ -77,7 +77,7 @@
         "zh": "四个反转中，两项在全部六个模型上验证，两项只在部分检查点上验证。操作点反转仅覆盖 2 个模型家族加 1 个 CNN 对照；契约与输出模式反转落在 2–3 个检查点上。跨模态复制只覆盖 4 个检查点（3 个本地加 1 个中继），不是六个。论文自述其余确认性结论仍为单家族。",
         "en": "Of the four reversals, two are validated across all six models and two only on a subset of checkpoints. The operating-point reversal covers only 2 model families plus 1 CNN control; the contract and output-mode reversal lands on 2-3 checkpoints. Cross-modal replication covers only 4 checkpoints (3 local plus 1 relay), not six. The paper states that the remaining confirmatory claims stay single-family."
       },
-      "basis": "resolve 摘要 / §1 / Limitations；01_申报书事实核验表.md F26"
+      "basis": "resolve 摘要（abstract）/ §1 / Limitations；01_申报书事实核验表.md F26（申报书事实核验表 / application fact-check table）"
     },
     {
       "id": "scope.no_imagery_redistribution",
@@ -90,7 +90,7 @@
         "zh": "本站与本项目不分发 MGD-1K 全量影像与模型权重。NIH ChestX-ray14、PadChest、Open-i 等数据均依各自数据使用协议获取，不随仓库分发。MGD 仓库中已入库的 CAMG 公开样例许可仍需核对，本站点不引入这些文件，仅使用旧站已分发的少量演示图。",
         "en": "This site and this project do not distribute the full MGD-1K imagery or model weights. NIH ChestX-ray14, PadChest and Open-i are obtained under their own data-use agreements and are not distributed with the repository. The licence of the CAMG public samples already committed to the MGD repository still needs checking; this site does not import those files and only uses the small set of demo images already distributed by the earlier site."
       },
-      "basis": "NOTICE §1/§3；01_申报书事实核验表.md 不可写清单第 14 条"
+      "basis": "NOTICE §1/§3；01_申报书事实核验表.md 不可写清单第 14 条（do-not-write list, item 14）"
     },
     {
       "id": "scope.software_copyright_completion",
@@ -103,7 +103,7 @@
         "zh": "按《管理办法》第十六条，国家级与省级项目以「论文 2 篇或重要论文 1 篇」结题，且成果第一作者必须是项目负责人并标注基金与项目编号；校级以「论文 1 篇」结题。软件著作权属于成果，但不在结题条件的列举项内，不能单独用于结题，因此论文是结题的硬路径。",
         "en": "Under Article 16 of the management rules, national and provincial projects close with two papers or one important paper, the first author must be the principal investigator and the funding and project number must be acknowledged; university-level projects close with one paper. Software copyrights count as outputs but are not among the listed completion conditions and cannot close a project on their own, so papers are the hard path to closure."
       },
-      "basis": "02_Application/01_Official_Docs/School_Policy_Extract.md §一；01_申报书事实核验表.md F38"
+      "basis": "02_Application/01_Official_Docs/School_Policy_Extract.md §一（Section 1）；01_申报书事实核验表.md F38（申报书事实核验表 / application fact-check table）"
     },
     {
       "id": "ethics.public_data",
@@ -113,10 +113,10 @@
         "en": "Ethics status"
       },
       "body": {
-        "zh": "前期工作全部使用公开去标识数据，无需伦理审批。申报书中涉及的回顾性影像尚未申请伦理审批，将按流程申请。两篇论文均明确声明不涉及临床结局，也没有测量诊断获益或伤害。",
-        "en": "All prior work used public de-identified data and required no ethics approval. The retrospective imagery mentioned in the application has not yet been submitted for ethics review and will be submitted through the proper process. Both papers explicitly state that no clinical outcomes are involved and that no diagnostic benefit or harm is measured."
+        "zh": "前期工作全部使用公开去标识数据，无需伦理审批。申报书中涉及的回顾性影像尚未申请伦理审批，将按流程申请。主论文与 MGD 篇均明确声明不涉及临床结局，也没有测量诊断获益或伤害。",
+        "en": "All prior work used public de-identified data and required no ethics approval. The retrospective imagery mentioned in the application has not yet been submitted for ethics review and will be submitted through the proper process. The main paper and the MGD paper both explicitly state that no clinical outcomes are involved and that no diagnostic benefit or harm is measured."
       },
-      "basis": "01_申报书事实核验表.md 不可写清单第 15 条；resolve Limitations 第 16 条；mgd Limitations 第 5 条"
+      "basis": "01_申报书事实核验表.md 不可写清单第 15 条（do-not-write list, item 15）；resolve Limitations 第 16 条（Limitation 16）；mgd Limitations 第 5 条（Limitation 5）"
     },
     {
       "id": "license.code_and_fonts",
@@ -129,20 +129,20 @@
         "zh": "本站代码以 MIT 许可发布。自托管字体为 Noto Sans SC、Noto Serif SC 与 JetBrains Mono，均为 SIL Open Font License 1.1，允许自托管与子集化；本站不使用任何商业字体，也不引用外部 CDN。",
         "en": "This site's code is released under the MIT license. The self-hosted fonts are Noto Sans SC, Noto Serif SC and JetBrains Mono, all under the SIL Open Font License 1.1, which permits self-hosting and subsetting; the site uses no commercial fonts and no external CDN."
       },
-      "basis": "09_Web/package.json；app/fonts 子集化脚本；SIL OFL-1.1"
+      "basis": "09_Web/package.json；scripts/subset-fonts.ts；app/fonts/*.woff2；SIL OFL-1.1"
     },
     {
       "id": "scope.no_clinical_outcome",
       "category": "scope",
       "title": {
         "zh": "不涉及临床准入与临床结局",
-        "en": "No clinical admission and no clinical outcomes"
+        "en": "No clinical clearance and no clinical outcomes"
       },
       "body": {
         "zh": "本项目研究的是临床转化前的评测可信性门槛，不涉及准入与临床结局。研究中没有测量诊断获益或伤害，没有物理标定，也没有随访数据；MGD 部分只有影像与分级，没有泪膜破裂时间、OSDI、治疗反应等临床终点。",
-        "en": "This project studies the trustworthiness threshold of evaluation before clinical translation and does not involve admission or clinical outcomes. The work measures no diagnostic benefit or harm, performs no physical calibration and has no follow-up data; the MGD part has only imagery and grades, with no tear-film break-up time, OSDI, treatment response or other clinical endpoints."
+        "en": "This project studies the trustworthiness threshold of evaluation before clinical translation and does not involve clinical clearance or clinical outcomes. The work measures no diagnostic benefit or harm, performs no physical calibration and has no follow-up data; the MGD part has only imagery and grades, with no tear-film break-up time, OSDI, treatment response or other clinical endpoints."
       },
-      "basis": "resolve Limitations 第 16 条；mgd Limitations 第 4、5 条"
+      "basis": "resolve Limitations 第 16 条（Limitation 16）；mgd Limitations 第 4、5 条（Limitations 4 and 5）"
     },
     {
       "id": "scope.preregistration",
@@ -155,7 +155,7 @@
         "zh": "只有 MGD 篇做了判据层面的预注册，即训练前在代码中硬编码三条判据阈值；这没有第三方登记。主论文为非预注册的描述性分析，四个反转是带预先声明规则的描述性分析，不是预注册的假设检验。",
         "en": "Only the MGD paper performs criterion-level pre-registration, namely hard-coding three criterion thresholds in code before training; there is no third-party registry entry. The main paper is a non-pre-registered descriptive analysis: the four reversals are descriptive analyses with pre-declared rules, not pre-registered hypothesis tests."
       },
-      "basis": "resolve Limitations 第 18 条；tools/eval_dal.py（尚未入库，暂不可公开核对；公开仓库未包含 tools/，需补入公开树后才能由第三方核对）"
+      "basis": "resolve Limitations 第 18 条（Limitation 18）；tools/eval_dal.py（尚未入库，暂不可公开核对 / not yet committed, not publicly checkable；公开仓库未包含 tools/，需补入公开树后才能由第三方核对 / the public repo omits tools/, which must be added before third-party verification）"
     },
     {
       "id": "scope.hardware",

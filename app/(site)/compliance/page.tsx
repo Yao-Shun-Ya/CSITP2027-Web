@@ -4,11 +4,15 @@ import { Section } from '@/components/layout/Section';
 import { Card, CardContent } from '@/components/ui/card';
 import { CopyButton } from '@/components/ui/copy-button';
 import { Badge } from '@/components/ui/badge';
-import { DataTable, type DataTableColumn } from '@/components/viz';
+import { DataTable } from '@/components/viz/DataTable';
+import type { DataTableColumn } from '@/components/viz/DataTable';
 import { getCompliance, getSite } from '@/lib/content';
 import { claimContext } from '@/lib/claims';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
-import { DossierCover, FolioLayout, Marginalia, MarginalNote, Stamp } from '@/components/dossier';
+import { DossierCover } from '@/components/dossier/DossierCover';
+import { FolioLayout } from '@/components/dossier/FolioLayout';
+import { Marginalia, MarginalNote } from '@/components/dossier/Marginalia';
+import { Stamp } from '@/components/dossier/Stamp';
 import { getFolioByHref } from '@/lib/folio';
 import { getSiteUrl, OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import type { Locale } from '@/lib/i18n/config';
@@ -129,7 +133,7 @@ const COPY: Record<Locale, ComplianceCopy> = {
     categoryCount: '{count} 条',
     negativeCount: '{count} 条按原样公开',
     negativeStamp: '按原样公开',
-    forbiddenDesc: '这些说法目前没有依据，不能出现在对外材料里。左列是禁止写法，右列是可以用的替代写法。',
+    forbiddenDesc: '这些说法目前没有依据，不能出现在对外材料里。左列是禁止写法，中列是原因，最右列是可以用的替代说法。',
     forbiddenCaption: '不可写清单：禁止说法、原因与可替代说法',
     forbiddenCount: '{count} 条',
     forbiddenColumns: { forbidden: '禁止说法', reason: '原因', replacement: '可替代说法' },
@@ -167,7 +171,7 @@ const COPY: Record<Locale, ComplianceCopy> = {
     negativeCount: '{count} published as they are',
     negativeStamp: 'Published as-is',
     forbiddenDesc:
-      'These wordings have no support and must not appear in outward-facing material. The left column is banned; the right column is the safe replacement.',
+      'These wordings have no support and must not appear in outward-facing material. The left column is banned wording, the middle column gives the reason, and the rightmost column is the safe replacement.',
     forbiddenCaption: 'Do-not-write list: banned wording, reason and safe replacement',
     forbiddenCount: '{count} entries',
     forbiddenColumns: { forbidden: 'Banned wording', reason: 'Reason', replacement: 'Safe replacement' },

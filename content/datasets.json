@@ -1088,10 +1088,7 @@
         }
       ],
       "source": "tables/stage2/table01_image_reliance.csv",
-      "relatedClaims": [
-        "reversal.r1_identical_reply_min_pct",
-        "reversal.r1_identical_reply_max_pct"
-      ]
+      "relatedClaims": []
     },
     {
       "id": "stage2-table02",
@@ -1222,12 +1219,7 @@
         }
       ],
       "source": "tables/stage2/table02_shift_medgemma.csv",
-      "relatedClaims": [
-        "selective.risk_budget_pct",
-        "selective.coverage_at_5pct_risk_max_pct",
-        "probe.vlm_macro_auroc_lo",
-        "probe.vlm_macro_auroc_hi"
-      ]
+      "relatedClaims": []
     },
     {
       "id": "stage2-table03",
@@ -1358,11 +1350,7 @@
         }
       ],
       "source": "tables/stage2/table03_shift_qwen.csv",
-      "relatedClaims": [
-        "selective.risk_budget_pct",
-        "probe.vlm_macro_auroc_lo",
-        "probe.vlm_macro_auroc_hi"
-      ]
+      "relatedClaims": []
     },
     {
       "id": "stage2-table04",

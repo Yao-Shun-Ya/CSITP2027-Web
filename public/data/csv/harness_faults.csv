@@ -2,18 +2,18 @@ append_p50_ms,append_p99_ms,baseline,duplicates,fault,file_bytes,lost,note,outco
 nan,nan,B0,0,crash,1050180,10,worker_exit=0,recovered,True,0.008087399997748435,690,1310,700,2000,False
 0.0030999653972685337,0.020600040443241596,B0,0,torn_tail,1065360,1,,recovered,True,0.0073655000305734575,699,1301,700,2000,True
 nan,nan,B0,545,concurrent,1894890,0,"two processes, identical key range, exits=[0, 0]",recovered,True,0.010840700007975101,700,1300,700,2000,False
-0.0030999653972685337,0.020300038158893585,B0,0,readonly_write,1065400,0,PermissionError: [Errno 13] Permission denied: 'C:\\Users\\爻舜\\AppData\\Local\\Temp\\harness_bench_ql9675wn\\B0_readonly_write.jsonl',refused,True,0.008658300037495792,700,1300,700,2000,False
+0.0030999653972685337,0.020300038158893585,B0,0,readonly_write,1065400,0,PermissionError: [Errno 13] Permission denied: '%TEMP%\\harness_bench_ql9675wn\\B0_readonly_write.jsonl',refused,True,0.008658300037495792,700,1300,700,2000,False
 nan,nan,B0,0,enospc,0,0,OSError: [Errno 28] No space left on device (injected),raised,True,6.049999501556158e-05,0,2000,0,2000,False
 nan,nan,B1,0,crash,1065400,0,worker_exit=0,recovered,True,0.007135600026231259,700,1300,700,2000,False
 0.4270999925211072,0.6402999861165881,B1,0,torn_tail,1065360,1,,recovered,True,0.006958300014957786,699,1301,700,2000,True
 nan,nan,B1,700,concurrent,2130800,0,"two processes, identical key range, exits=[0, 0]",recovered,True,0.013177199987694621,700,1300,700,2000,False
-0.450699997600168,0.7442000205628574,B1,0,readonly_write,1065400,0,PermissionError: [Errno 13] Permission denied: 'C:\\Users\\爻舜\\AppData\\Local\\Temp\\harness_bench_ql9675wn\\B1_readonly_write.jsonl',refused,True,0.007776600017677993,700,1300,700,2000,False
+0.450699997600168,0.7442000205628574,B1,0,readonly_write,1065400,0,PermissionError: [Errno 13] Permission denied: '%TEMP%\\harness_bench_ql9675wn\\B1_readonly_write.jsonl',refused,True,0.007776600017677993,700,1300,700,2000,False
 0.8275999571196735,0.8275999571196735,B1,0,fsync_fail,3044,0,OSError: [Errno 5] injected fsync failure,raised,True,0.007181800028774887,2,1998,1,2000,False
 nan,nan,B1,0,enospc,0,0,OSError: [Errno 28] No space left on device (injected),raised,True,5.879998207092285e-05,0,2000,0,2000,False
 nan,nan,B2,0,crash,1065400,0,worker_exit=0,recovered,True,0.006873000005725771,700,1300,700,2000,False
 0.000200001522898674,0.020299979951232672,B2,0,torn_tail,1065360,1,,recovered,True,0.007563399965874851,699,1301,700,2000,True
 nan,nan,B2,0,concurrent,1065400,0,"two processes, identical key range, exits=[1, 0]",worker_raised,True,0.0074411999667063355,700,1300,700,2000,False
-0.000200001522898674,0.021799991372972727,B2,0,readonly_write,1065400,0,PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\爻舜\\AppData\\Local\\Temp\\harness_bench_ql9675wn\\B2_readonly_write.jsonl.tmp' -> 'C:\\Users\\爻舜\\AppData\\Local\\Temp\\harness_bench_ql9675wn\\B2_readonly_write.jsonl',refused,True,0.008084300032351166,700,1300,700,2000,False
+0.000200001522898674,0.021799991372972727,B2,0,readonly_write,1065400,0,PermissionError: [WinError 5] 拒绝访问。: '%TEMP%\\harness_bench_ql9675wn\\B2_readonly_write.jsonl.tmp' -> '%TEMP%\\harness_bench_ql9675wn\\B2_readonly_write.jsonl',refused,True,0.008084300032351166,700,1300,700,2000,False
 0.000200001522898674,0.001200009137392044,B2,0,fsync_fail,304400,0,OSError: [Errno 5] injected fsync failure,raised,True,0.018120600027032197,200,1800,199,2000,False
 0.000200001522898674,0.001100008375942707,B2,0,enospc,152200,0,OSError: [Errno 28] No space left on device (injected),raised,True,0.018180199956987053,100,1900,99,2000,False
 0.000200001522898674,0.001100008375942707,B2,0,rename_fail,152200,0,PermissionError: [Errno 13] injected rename failure,raised,True,0.015119599993340671,100,1900,99,2000,False
@@ -25,7 +25,7 @@ nan,nan,B4,0,crash,1064700,0,worker_exit=0,recovered,True,0.0063293999992311,700
 1.7880999948829412,2.463200013153255,B4,0,sidecar_corrupt,1064700,0,,recovered,True,0.0067888000048696995,700,1300,700,2000,False
 1.8027500482276082,2.445999998599291,B4,0,sidecar_ahead,1064700,0,,recovered,True,0.006060800049453974,700,1300,700,2000,False
 nan,nan,B4,0,concurrent,1064700,0,"two processes, identical key range, exits=[1, 0]",worker_raised,True,0.0066448000143282115,700,1300,700,2000,False
-1.7969500040635467,2.1630999981425703,B4,0,readonly_write,1064700,0,PermissionError: [Errno 13] Permission denied: 'C:\\Users\\爻舜\\AppData\\Local\\Temp\\harness_bench_ql9675wn\\B4_readonly_write.jsonl',refused,True,0.002395500021521002,700,1300,700,2000,False
+1.7969500040635467,2.1630999981425703,B4,0,readonly_write,1064700,0,PermissionError: [Errno 13] Permission denied: '%TEMP%\\harness_bench_ql9675wn\\B4_readonly_write.jsonl',refused,True,0.002395500021521002,700,1300,700,2000,False
 nan,nan,B4,0,fsync_fail,1521,0,OSError: [Errno 5] injected fsync failure,raised,True,0.0005123000009916723,1,1999,0,2000,False
 1.7470000311732292,1.7470000311732292,B4,0,enospc,6084,0,OSError: [Errno 28] No space left on device (injected),raised,True,0.00560779997613281,4,1996,3,2000,False
 nan,nan,B4,0,rename_fail,1521,0,PermissionError: [Errno 13] injected rename failure,raised,True,0.0005151999648660421,1,1999,0,2000,False

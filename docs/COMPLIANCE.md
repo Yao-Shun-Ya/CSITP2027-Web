@@ -27,8 +27,8 @@
 
 ## 二、阴性结果（必须展示，不得只留显著项）
 
-1. **选择性信任框架未通过验证**：复合风险信号对 finding 级误差排序改变甚微；5% 风险预算下可用覆盖率最高仅个位数百分比。
-2. **MGD 预注册判据裁决 C1 FAIL / C2 PASS / C3 FAIL**，H0 不被拒绝。
+1. **选择性信任框架未通过验证**：复合风险信号对 finding 级误差排序改变甚微（AUROC 增益上限 +0.034）；5% 风险预算下可用覆盖率最高仅 9.3%。
+2. **MGD 预注册判据裁决 C1 FAIL / C2 PASS / C3 FAIL**，H0 不被拒绝。架构比较同样按阴性口径写：QWK 增益只在 UNet 上显著（+0.2307，p = 1.95e-03）；SegResNet（+0.0056，p = 1.00）与 AttentionUNet（+0.0168，p = 0.432）只支持「未检测到显著增益」，**不得写成「没有差异」**，也不得宣称该干预在所有架构上都带来 QWK 提升。
 
 > 依据「十条铁律」第 10 条：负性结果与失败模式必须报告。
 
@@ -111,6 +111,8 @@
 2. **强制带口径**：页面与组件不得写数字字面量，只能调 `formatClaim(id, locale)` 或 `getClaim(id, locale)`；`/compliance` 与各页用 `ClaimValue` / `ClaimContext` 渲染。
 3. **构建期拦截**：`scripts/check-claims.ts` 扫描 `content/` `messages/` `lib/` `app/` `components/`，命中禁写词或裸数字即 `exit 1`。
 4. **双向校验**：`lib/claims/ids.ts` 的字面量 id 集合必须与 `claims.json` 完全一致，漏改任一侧在构建期抛错。
-5. **正面声明**：`/compliance` 页把状态、阴性结果、验证范围、伦理、许可与 19 条清单逐条列出，并附依据文件路径。
+5. **正面声明**：`/compliance` 页把状态、阴性结果、验证范围、伦理、许可与 19 条清单逐条列出，并附依据文件路径；依据行以真实文件名为准，描述性文字以中英双语括注，英文页也能读。
+6. **门禁**：`pnpm verify` 十项全绿（typecheck、lint、test:components、test:server、check:boot、check:content、check:claims、check:actions、check:fonts、assets:check）；`check:claims` 拦截裸数字字面量、禁写模式与 claims 的 `forbidden` 关键词（外部预印本 `arXiv:2611.04099` 为唯一白名单）。
+7. **后台数据源**：前台一律由 `content/*.json` 与 `content/**/*.mdx` 驱动；后台 `/admin/content` 只写 SQLite `contents` 表，与 `content/` 没有桥接——后台的发布/归档不会出现在前台，重新构建也不会。
 
 > 口径合规是本项目的最高风险项——它既是申报与答辩的底线，也是这个研究本身的方法论主张（「用可证伪的检验替代不可证伪的自报」）在站点上的兑现。

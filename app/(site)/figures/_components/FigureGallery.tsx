@@ -9,8 +9,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { FilterGroup } from '@/components/ui/filter-group';
+import { ScrollHint, scrollHintText } from '@/components/ui/scroll-hint';
 import { CsvViewerSkeleton } from '@/components/viz/CsvViewerSkeleton';
 import { cn } from '@/components/ui/cn';
+import { useI18n } from '@/lib/i18n/provider';
 import { FigurePlate } from './FigurePlate';
 import type { FiguresCopy } from './labels';
 import type { FigureGroup, GalleryDataset, GalleryFigure } from './types';
@@ -73,6 +75,7 @@ function DatasetCard({
   copy: FiguresCopy;
   labels: FigureGalleryLabels;
 }): ReactNode {
+  const { locale } = useI18n();
   const summary = copy.rowsCols
     .replace('{rows}', String(dataset.rowCount))
     .replace('{cols}', String(dataset.columns.length));
@@ -129,6 +132,8 @@ function DatasetCard({
                 captionHint={`${summary} · ${labels.source} · ${dataset.source} · ${copy.sortHint}`}
                 sortLabels={{ asc: copy.sortAsc, desc: copy.sortDesc, toggle: copy.sortToggle }}
               />
+              {/* 建议 2：展开后的 CSV 表在窄屏容器内横滑（15 列约 2495px），补一行提示。 */}
+              <ScrollHint className="mt-2">{scrollHintText('table', locale)}</ScrollHint>
             </motion.div>
           ) : null}
         </AnimatePresence>

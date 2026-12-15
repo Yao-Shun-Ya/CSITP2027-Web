@@ -20,12 +20,14 @@ const FORBIDDEN_PATTERNS: readonly Pattern[] = [
     regex: /已发表|已录用|已被\s*SCI|见刊/,
     negations: ['尚未', '未', '无', '不', '非', '零', '0 篇'],
   },
-  {
-    id: 'arxiv-submitted',
-    regex: /已提交\s*arXiv|arXiv\s*审核中/,
-    negations: ['无编号', '尚未', '无 arXiv', '无回执'],
-  },
-  { id: 'arxiv-id', regex: /arXiv:\d{4}\.\d{4,5}/ },
+  { id: 'arxiv-submitted', regex: /已提交\s*arXiv|arXiv\s*审核中/, negations: ['无编号', '尚未', '无 arXiv', '无回执'] },
+  /**
+   * 我们的三篇论文没有 arXiv 编号 —— 出现 `arXiv:N` 默认视为「把自家论文写成已上 arXiv」。
+   * 但**引用第三方预印本**是合法且必要的（例如 ms-03 里点名 evaluation contract 方向的
+   * arXiv:2611.04099）。所以只放行这一条已核实的外部 ID；其它任何 arXiv 编号仍然拒绝。
+   * 新增外部引用时请先核实（作者/标题/日期）再加进这个白名单，不要放宽成通配。
+   */
+  { id: 'arxiv-id', regex: /arXiv:(?!2611\.04099\b)\d{4}\.\d{4,5}/ },
   { id: 'wrong-advisor', regex: /魏小琴/ },
   { id: 'clinical-admission', regex: /临床准入(已|已具备|已验证)/ },
   { id: 'nine-fault-classes', regex: /9\s*类故障/ },

@@ -633,7 +633,7 @@ function AnswerGrid({
       className="relative h-56 w-full overflow-hidden rounded-md border border-line bg-surface-2 sm:h-72"
     >
       <canvas ref={canvasRef} aria-hidden="true" className="size-full" />
-      <p className="pointer-events-none absolute inset-x-3 bottom-2 text-[11px] leading-relaxed font-mono text-fg-subtle">
+      <p className="pointer-events-none absolute inset-x-3 bottom-2 text-xs leading-relaxed font-mono text-fg-subtle">
         {caption}
       </p>
     </div>
@@ -737,6 +737,8 @@ const R2_VIEW_WIDTH = 1000;
 const R2_BAR_HEIGHT = 28;
 const R2_LABEL_WIDTH = 150;
 const R2_TICK_COUNT = 4;
+/** 右侧留 24 个用户单位：末刻度「1.00」居中时不被画布裁掉（此前只露出「1.」）。 */
+const R2_VIEW_BOX_WIDTH = R2_VIEW_WIDTH + 24;
 
 type R2Zone = 'below' | 'between' | 'above';
 
@@ -832,7 +834,7 @@ export function R2Lab(props: R2Props): ReactNode {
         <svg
           role="img"
           aria-label={copy.r2Aria(props.blankLabel, props.realLabel)}
-          viewBox={`0 0 ${String(R2_VIEW_WIDTH)} ${String(R2_BAR_HEIGHT * 2 + 64)}`}
+          viewBox={`0 0 ${String(R2_VIEW_BOX_WIDTH)} ${String(R2_BAR_HEIGHT * 2 + 68)}`}
           className="h-auto w-full"
         >
           <title>{copy.r2Title(props.blankLabel, props.realLabel)}</title>
@@ -899,7 +901,7 @@ export function R2Lab(props: R2Props): ReactNode {
                   x={x}
                   y={R2_BAR_HEIGHT * 2 + 46}
                   textAnchor="middle"
-                  className="fill-fg-subtle font-mono text-[11px]"
+                  className="fill-fg-subtle font-mono text-[12px]"
                 >
                   {formatNumber(ratio, 2)}
                 </text>
@@ -910,7 +912,7 @@ export function R2Lab(props: R2Props): ReactNode {
             x={R2_LABEL_WIDTH + (R2_VIEW_WIDTH - R2_LABEL_WIDTH) / 2}
             y={R2_BAR_HEIGHT * 2 + 62}
             textAnchor="middle"
-            className="fill-fg-muted font-mono text-[11px]"
+            className="fill-fg-muted font-mono text-[12px]"
           >
             Jaccard
           </text>
@@ -984,10 +986,16 @@ export interface R3Props {
 }
 
 const R3_VIEW_WIDTH = 1000;
-const R3_PANEL_HEIGHT = 148;
+const R3_PANEL_HEIGHT = 164;
 const R3_PAD = 24;
 const R3_LABEL_GUTTER = 108;
 const R3_X_TICKS = 4;
+/**
+ * 面板底部留给「横轴刻度 + 轴标题」的两行空间（12px 字号）。
+ * 此前 148 高的面板里两行基线只差 9 个单位，轴标题「对比度降低 %」和中间的「50%」
+ * 叠在一起，最下面一行也被 viewBox 裁掉；现在轴标题改到刻度下方 18 个单位。
+ */
+const R3_AXIS_BOTTOM = R3_PANEL_HEIGHT - 44;
 
 /**
  * 召回增益与假阳性各有自己的量纲（pp vs 绝对计数），
@@ -1016,7 +1024,7 @@ function R3Panel({
   copy: (typeof LAB_COPY)[Locale];
 }): ReactNode {
   const plotWidth = R3_VIEW_WIDTH - R3_PAD * 2 - R3_LABEL_GUTTER;
-  const plotHeight = R3_PANEL_HEIGHT - R3_PAD * 2;
+  const plotHeight = R3_AXIS_BOTTOM - R3_PAD;
 
   const originX = R3_PAD + R3_LABEL_GUTTER;
 
@@ -1059,18 +1067,18 @@ function R3Panel({
         <line
           x1={originX}
           x2={R3_VIEW_WIDTH - R3_PAD}
-          y1={R3_PANEL_HEIGHT - R3_PAD}
-          y2={R3_PANEL_HEIGHT - R3_PAD}
+          y1={R3_AXIS_BOTTOM}
+          y2={R3_AXIS_BOTTOM}
           stroke="var(--line-strong)"
           strokeWidth={1}
         />
-        <text x={R3_PAD} y={R3_PAD + 10} className="fill-fg-subtle font-mono text-[11px]">
+        <text x={R3_PAD} y={R3_PAD + 10} className="fill-fg-subtle font-mono text-[12px]">
           {formatNumber(to, decimals)}
         </text>
-        <text x={R3_PAD} y={R3_PANEL_HEIGHT - R3_PAD} className="fill-fg-subtle font-mono text-[11px]">
+        <text x={R3_PAD} y={R3_AXIS_BOTTOM} className="fill-fg-subtle font-mono text-[12px]">
           {formatNumber(from, decimals)}
         </text>
-        {/* 横轴刻度 */}
+        {/* 横轴刻度：基线在轴下方 14 个单位，轴标题再往下 18 个单位，两行不再叠字。 */}
         {Array.from({ length: R3_X_TICKS + 1 }, (_, index) => {
           const ratio = index / R3_X_TICKS;
           const x = toX(ratio);
@@ -1078,9 +1086,9 @@ function R3Panel({
             <text
               key={`r3-tick-${String(index)}`}
               x={x}
-              y={R3_PANEL_HEIGHT - R3_PAD + 14}
+              y={R3_AXIS_BOTTOM + 14}
               textAnchor="middle"
-              className="fill-fg-subtle font-mono text-[10px]"
+              className="fill-fg-subtle font-mono text-[12px]"
             >
               {formatNumber(ratio * 100, 0)}%
             </text>
@@ -1088,9 +1096,9 @@ function R3Panel({
         })}
         <text
           x={originX + plotWidth / 2}
-          y={R3_PANEL_HEIGHT - 1}
+          y={R3_AXIS_BOTTOM + 32}
           textAnchor="middle"
-          className="fill-fg-muted font-mono text-[10px]"
+          className="fill-fg-muted font-mono text-[12px]"
         >
           {xLabel}
         </text>
@@ -1104,7 +1112,7 @@ function R3Panel({
           x1={cursorX}
           x2={cursorX}
           y1={R3_PAD}
-          y2={R3_PANEL_HEIGHT - R3_PAD}
+          y2={R3_AXIS_BOTTOM}
           stroke="var(--brand)"
           strokeWidth={1.5}
         />

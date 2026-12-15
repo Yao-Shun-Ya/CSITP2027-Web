@@ -1,0 +1,699 @@
+{
+  "generatedAt": "2026-12-15T00:12:36.432Z",
+  "features": "ccmp,liga,locl,kern,mark,halt,palt",
+  "families": {
+    "sans": {
+      "cssFamily": "CSITP Sans",
+      "fallbackFamily": "CSITP Sans Fallback",
+      "weight": "100 900",
+      "source": "C:\\Windows\\Fonts\\NotoSansSC-VF.ttf",
+      "fallback": {
+        "src": "Arial",
+        "ascentOverride": "101.39%",
+        "descentOverride": "20.28%",
+        "lineGapOverride": "0%",
+        "sizeAdjust": "98.63%"
+      },
+      "chunks": [
+        {
+          "name": "latin",
+          "kind": "latin",
+          "charset": "chunks/sans-latin.txt",
+          "font": "chunks/sans-latin.woff2",
+          "count": 95,
+          "triggerRoutes": [
+            "/",
+            "/artifacts",
+            "/compliance",
+            "/figures",
+            "/guestbook",
+            "/login",
+            "/milestones",
+            "/news",
+            "/news/2026-11-24-online-submission",
+            "/news/2026-11-25-six-model-matrix",
+            "/news/2026-11-26-denominator-census",
+            "/news/2026-11-27-negative-selective-trust",
+            "/news/2026-11-30-mgd-prereg-verdict",
+            "/news/2026-12-01-cxr-selective-trust-zenodo",
+            "/pulse",
+            "/research",
+            "/research/a-line",
+            "/research/b-line",
+            "/reversals",
+            "/team",
+            "/verify"
+          ]
+        },
+        {
+          "name": "symbols",
+          "kind": "symbols",
+          "charset": "chunks/sans-symbols.txt",
+          "font": "chunks/sans-symbols.woff2",
+          "count": 30,
+          "triggerRoutes": [
+            "/",
+            "/artifacts",
+            "/compliance",
+            "/figures",
+            "/guestbook",
+            "/login",
+            "/milestones",
+            "/news",
+            "/news/2026-11-24-online-submission",
+            "/news/2026-11-25-six-model-matrix",
+            "/news/2026-11-26-denominator-census",
+            "/news/2026-11-27-negative-selective-trust",
+            "/news/2026-11-30-mgd-prereg-verdict",
+            "/news/2026-12-01-cxr-selective-trust-zenodo",
+            "/pulse",
+            "/research",
+            "/research/a-line",
+            "/research/b-line",
+            "/reversals",
+            "/team",
+            "/verify"
+          ]
+        },
+        {
+          "name": "en",
+          "kind": "en",
+          "charset": "chunks/sans-en.txt",
+          "font": "chunks/sans-en.woff2",
+          "count": 64,
+          "triggerRoutes": [
+            "/",
+            "/artifacts",
+            "/compliance",
+            "/figures",
+            "/guestbook",
+            "/login",
+            "/milestones",
+            "/news",
+            "/news/2026-11-24-online-submission",
+            "/news/2026-11-25-six-model-matrix",
+            "/news/2026-11-26-denominator-census",
+            "/news/2026-11-27-negative-selective-trust",
+            "/news/2026-11-30-mgd-prereg-verdict",
+            "/news/2026-12-01-cxr-selective-trust-zenodo",
+            "/pulse",
+            "/research",
+            "/research/a-line",
+            "/research/b-line",
+            "/reversals",
+            "/team",
+            "/verify"
+          ]
+        },
+        {
+          "name": "en-extra",
+          "kind": "en",
+          "charset": "chunks/sans-en-extra.txt",
+          "font": "chunks/sans-en-extra.woff2",
+          "count": 23,
+          "triggerRoutes": [
+            "/artifacts",
+            "/compliance",
+            "/figures",
+            "/milestones",
+            "/news",
+            "/news/2026-11-24-online-submission",
+            "/news/2026-11-25-six-model-matrix",
+            "/news/2026-11-26-denominator-census",
+            "/news/2026-11-30-mgd-prereg-verdict",
+            "/news/2026-12-01-cxr-selective-trust-zenodo",
+            "/pulse",
+            "/research",
+            "/research/a-line",
+            "/research/b-line",
+            "/reversals",
+            "/team",
+            "/verify"
+          ]
+        },
+        {
+          "name": "core",
+          "kind": "core",
+          "charset": "chunks/sans-core.txt",
+          "font": "chunks/sans-core.woff2",
+          "count": 481,
+          "triggerRoutes": [
+            "/",
+            "/artifacts",
+            "/compliance",
+            "/figures",
+            "/guestbook",
+            "/login",
+            "/milestones",
+            "/news",
+            "/news/2026-11-24-online-submission",
+            "/news/2026-11-25-six-model-matrix",
+            "/news/2026-11-26-denominator-census",
+            "/news/2026-11-27-negative-selective-trust",
+            "/news/2026-11-30-mgd-prereg-verdict",
+            "/news/2026-12-01-cxr-selective-trust-zenodo",
+            "/pulse",
+            "/research",
+            "/research/a-line",
+            "/research/b-line",
+            "/reversals",
+            "/team",
+            "/verify"
+          ]
+        },
+        {
+          "name": "home",
+          "kind": "home",
+          "charset": "chunks/sans-home.txt",
+          "font": "chunks/sans-home.woff2",
+          "count": 12,
+          "triggerRoutes": [
+            "/"
+          ]
+        },
+        {
+          "name": "research",
+          "kind": "route",
+          "charset": "chunks/sans-research.txt",
+          "font": "chunks/sans-research.woff2",
+          "count": 17,
+          "triggerRoutes": [
+            "/research",
+            "/research/a-line",
+            "/research/b-line"
+          ]
+        },
+        {
+          "name": "reversals",
+          "kind": "route",
+          "charset": "chunks/sans-reversals.txt",
+          "font": "chunks/sans-reversals.woff2",
+          "count": 9,
+          "triggerRoutes": [
+            "/reversals"
+          ]
+        },
+        {
+          "name": "media",
+          "kind": "route",
+          "charset": "chunks/sans-media.txt",
+          "font": "chunks/sans-media.woff2",
+          "count": 43,
+          "triggerRoutes": [
+            "/artifacts",
+            "/figures"
+          ]
+        },
+        {
+          "name": "verify",
+          "kind": "route",
+          "charset": "chunks/sans-verify.txt",
+          "font": "chunks/sans-verify.woff2",
+          "count": 14,
+          "triggerRoutes": [
+            "/verify"
+          ]
+        },
+        {
+          "name": "pulse",
+          "kind": "route",
+          "charset": "chunks/sans-pulse.txt",
+          "font": "chunks/sans-pulse.woff2",
+          "count": 5,
+          "triggerRoutes": [
+            "/pulse"
+          ]
+        },
+        {
+          "name": "compliance",
+          "kind": "route",
+          "charset": "chunks/sans-compliance.txt",
+          "font": "chunks/sans-compliance.woff2",
+          "count": 13,
+          "triggerRoutes": [
+            "/compliance"
+          ]
+        },
+        {
+          "name": "milestones",
+          "kind": "route",
+          "charset": "chunks/sans-milestones.txt",
+          "font": "chunks/sans-milestones.woff2",
+          "count": 17,
+          "triggerRoutes": [
+            "/milestones"
+          ]
+        },
+        {
+          "name": "team",
+          "kind": "route",
+          "charset": "chunks/sans-team.txt",
+          "font": "chunks/sans-team.woff2",
+          "count": 26,
+          "triggerRoutes": [
+            "/team"
+          ]
+        },
+        {
+          "name": "news",
+          "kind": "route",
+          "charset": "chunks/sans-news.txt",
+          "font": "chunks/sans-news.woff2",
+          "count": 1,
+          "triggerRoutes": [
+            "/news"
+          ]
+        },
+        {
+          "name": "guestbook",
+          "kind": "route",
+          "charset": "chunks/sans-guestbook.txt",
+          "font": "chunks/sans-guestbook.woff2",
+          "count": 1,
+          "triggerRoutes": [
+            "/guestbook"
+          ]
+        },
+        {
+          "name": "news-2026-11-24-online-submission",
+          "kind": "route",
+          "charset": "chunks/sans-news-2026-11-24-online-submission.txt",
+          "font": "chunks/sans-news-2026-11-24-online-submission.woff2",
+          "count": 5,
+          "triggerRoutes": [
+            "/news/2026-11-24-online-submission"
+          ]
+        },
+        {
+          "name": "news-2026-11-25-six-model-matrix",
+          "kind": "route",
+          "charset": "chunks/sans-news-2026-11-25-six-model-matrix.txt",
+          "font": "chunks/sans-news-2026-11-25-six-model-matrix.woff2",
+          "count": 8,
+          "triggerRoutes": [
+            "/news/2026-11-25-six-model-matrix"
+          ]
+        },
+        {
+          "name": "news-2026-11-26-denominator-census",
+          "kind": "route",
+          "charset": "chunks/sans-news-2026-11-26-denominator-census.txt",
+          "font": "chunks/sans-news-2026-11-26-denominator-census.woff2",
+          "count": 1,
+          "triggerRoutes": [
+            "/news/2026-11-26-denominator-census"
+          ]
+        },
+        {
+          "name": "news-2026-11-27-negative-selective-trust",
+          "kind": "route",
+          "charset": "chunks/sans-news-2026-11-27-negative-selective-trust.txt",
+          "font": "chunks/sans-news-2026-11-27-negative-selective-trust.woff2",
+          "count": 2,
+          "triggerRoutes": [
+            "/news/2026-11-27-negative-selective-trust"
+          ]
+        },
+        {
+          "name": "news-2026-11-30-mgd-prereg-verdict",
+          "kind": "route",
+          "charset": "chunks/sans-news-2026-11-30-mgd-prereg-verdict.txt",
+          "font": "chunks/sans-news-2026-11-30-mgd-prereg-verdict.woff2",
+          "count": 2,
+          "triggerRoutes": [
+            "/news/2026-11-30-mgd-prereg-verdict"
+          ]
+        },
+        {
+          "name": "news-2026-12-01-cxr-selective-trust-zenodo",
+          "kind": "route",
+          "charset": "chunks/sans-news-2026-12-01-cxr-selective-trust-zenodo.txt",
+          "font": "chunks/sans-news-2026-12-01-cxr-selective-trust-zenodo.woff2",
+          "count": 1,
+          "triggerRoutes": [
+            "/news/2026-12-01-cxr-selective-trust-zenodo"
+          ]
+        },
+        {
+          "name": "shared",
+          "kind": "shared",
+          "charset": "chunks/sans-shared.txt",
+          "font": "chunks/sans-shared.woff2",
+          "count": 202,
+          "triggerRoutes": [
+            "/artifacts",
+            "/compliance",
+            "/figures",
+            "/guestbook",
+            "/login",
+            "/milestones",
+            "/news",
+            "/news/2026-11-24-online-submission",
+            "/news/2026-11-25-six-model-matrix",
+            "/news/2026-11-26-denominator-census",
+            "/news/2026-11-27-negative-selective-trust",
+            "/news/2026-11-30-mgd-prereg-verdict",
+            "/news/2026-12-01-cxr-selective-trust-zenodo",
+            "/pulse",
+            "/research",
+            "/research/a-line",
+            "/research/b-line",
+            "/reversals",
+            "/team",
+            "/verify"
+          ]
+        },
+        {
+          "name": "admin",
+          "kind": "admin",
+          "charset": "chunks/sans-admin.txt",
+          "font": "chunks/sans-admin.woff2",
+          "count": 8,
+          "triggerRoutes": []
+        },
+        {
+          "name": "rest",
+          "kind": "rest",
+          "charset": "chunks/sans-rest.txt",
+          "font": "chunks/sans-rest.woff2",
+          "count": 285,
+          "triggerRoutes": []
+        }
+      ]
+    },
+    "serif": {
+      "cssFamily": "CSITP Serif",
+      "fallbackFamily": "CSITP Serif Fallback",
+      "weight": "200 900",
+      "source": "C:\\Windows\\Fonts\\NotoSerifSC-VF.ttf",
+      "fallback": {
+        "src": "Arial",
+        "ascentOverride": "105.89%",
+        "descentOverride": "26.31%",
+        "lineGapOverride": "0%",
+        "sizeAdjust": "108.7%"
+      },
+      "chunks": [
+        {
+          "name": "latin",
+          "kind": "latin",
+          "charset": "chunks/serif-latin.txt",
+          "font": "chunks/serif-latin.woff2",
+          "count": 95,
+          "triggerRoutes": [
+            "/",
+            "/artifacts",
+            "/compliance",
+            "/figures",
+            "/guestbook",
+            "/login",
+            "/milestones",
+            "/news",
+            "/news/2026-11-24-online-submission",
+            "/news/2026-11-25-six-model-matrix",
+            "/news/2026-11-26-denominator-census",
+            "/news/2026-11-27-negative-selective-trust",
+            "/news/2026-11-30-mgd-prereg-verdict",
+            "/news/2026-12-01-cxr-selective-trust-zenodo",
+            "/pulse",
+            "/research",
+            "/research/a-line",
+            "/research/b-line",
+            "/reversals",
+            "/team",
+            "/verify"
+          ]
+        },
+        {
+          "name": "symbols",
+          "kind": "symbols",
+          "charset": "chunks/serif-symbols.txt",
+          "font": "chunks/serif-symbols.woff2",
+          "count": 14,
+          "triggerRoutes": [
+            "/",
+            "/artifacts",
+            "/compliance",
+            "/figures",
+            "/milestones",
+            "/news",
+            "/news/2026-11-24-online-submission",
+            "/news/2026-11-25-six-model-matrix",
+            "/news/2026-11-26-denominator-census",
+            "/news/2026-11-27-negative-selective-trust",
+            "/news/2026-11-30-mgd-prereg-verdict",
+            "/news/2026-12-01-cxr-selective-trust-zenodo",
+            "/pulse",
+            "/research",
+            "/research/a-line",
+            "/research/b-line",
+            "/reversals",
+            "/verify"
+          ]
+        },
+        {
+          "name": "core",
+          "kind": "core",
+          "charset": "chunks/serif-core.txt",
+          "font": "chunks/serif-core.woff2",
+          "count": 210,
+          "triggerRoutes": [
+            "/",
+            "/artifacts",
+            "/compliance",
+            "/figures",
+            "/guestbook",
+            "/milestones",
+            "/news",
+            "/news/2026-11-24-online-submission",
+            "/news/2026-11-25-six-model-matrix",
+            "/news/2026-11-26-denominator-census",
+            "/news/2026-11-27-negative-selective-trust",
+            "/news/2026-11-30-mgd-prereg-verdict",
+            "/news/2026-12-01-cxr-selective-trust-zenodo",
+            "/pulse",
+            "/research",
+            "/research/a-line",
+            "/research/b-line",
+            "/reversals",
+            "/team",
+            "/verify"
+          ]
+        },
+        {
+          "name": "home",
+          "kind": "home",
+          "charset": "chunks/serif-home.txt",
+          "font": "chunks/serif-home.woff2",
+          "count": 17,
+          "triggerRoutes": [
+            "/"
+          ]
+        },
+        {
+          "name": "research",
+          "kind": "route",
+          "charset": "chunks/serif-research.txt",
+          "font": "chunks/serif-research.woff2",
+          "count": 52,
+          "triggerRoutes": [
+            "/research",
+            "/research/a-line",
+            "/research/b-line"
+          ]
+        },
+        {
+          "name": "reversals",
+          "kind": "route",
+          "charset": "chunks/serif-reversals.txt",
+          "font": "chunks/serif-reversals.woff2",
+          "count": 1,
+          "triggerRoutes": [
+            "/reversals"
+          ]
+        },
+        {
+          "name": "media",
+          "kind": "route",
+          "charset": "chunks/serif-media.txt",
+          "font": "chunks/serif-media.woff2",
+          "count": 26,
+          "triggerRoutes": [
+            "/artifacts",
+            "/figures"
+          ]
+        },
+        {
+          "name": "verify",
+          "kind": "route",
+          "charset": "chunks/serif-verify.txt",
+          "font": "chunks/serif-verify.woff2",
+          "count": 19,
+          "triggerRoutes": [
+            "/verify"
+          ]
+        },
+        {
+          "name": "pulse",
+          "kind": "route",
+          "charset": "chunks/serif-pulse.txt",
+          "font": "chunks/serif-pulse.woff2",
+          "count": 7,
+          "triggerRoutes": [
+            "/pulse"
+          ]
+        },
+        {
+          "name": "compliance",
+          "kind": "route",
+          "charset": "chunks/serif-compliance.txt",
+          "font": "chunks/serif-compliance.woff2",
+          "count": 11,
+          "triggerRoutes": [
+            "/compliance"
+          ]
+        },
+        {
+          "name": "milestones",
+          "kind": "route",
+          "charset": "chunks/serif-milestones.txt",
+          "font": "chunks/serif-milestones.woff2",
+          "count": 23,
+          "triggerRoutes": [
+            "/milestones"
+          ]
+        },
+        {
+          "name": "team",
+          "kind": "route",
+          "charset": "chunks/serif-team.txt",
+          "font": "chunks/serif-team.woff2",
+          "count": 4,
+          "triggerRoutes": [
+            "/team"
+          ]
+        },
+        {
+          "name": "news",
+          "kind": "route",
+          "charset": "chunks/serif-news.txt",
+          "font": "chunks/serif-news.woff2",
+          "count": 2,
+          "triggerRoutes": [
+            "/news"
+          ]
+        },
+        {
+          "name": "login",
+          "kind": "route",
+          "charset": "chunks/serif-login.txt",
+          "font": "chunks/serif-login.woff2",
+          "count": 3,
+          "triggerRoutes": [
+            "/login"
+          ]
+        },
+        {
+          "name": "news-2026-11-24-online-submission",
+          "kind": "route",
+          "charset": "chunks/serif-news-2026-11-24-online-submission.txt",
+          "font": "chunks/serif-news-2026-11-24-online-submission.woff2",
+          "count": 1,
+          "triggerRoutes": [
+            "/news/2026-11-24-online-submission"
+          ]
+        },
+        {
+          "name": "news-2026-11-25-six-model-matrix",
+          "kind": "route",
+          "charset": "chunks/serif-news-2026-11-25-six-model-matrix.txt",
+          "font": "chunks/serif-news-2026-11-25-six-model-matrix.woff2",
+          "count": 1,
+          "triggerRoutes": [
+            "/news/2026-11-25-six-model-matrix"
+          ]
+        },
+        {
+          "name": "news-2026-11-26-denominator-census",
+          "kind": "route",
+          "charset": "chunks/serif-news-2026-11-26-denominator-census.txt",
+          "font": "chunks/serif-news-2026-11-26-denominator-census.woff2",
+          "count": 5,
+          "triggerRoutes": [
+            "/news/2026-11-26-denominator-census"
+          ]
+        },
+        {
+          "name": "news-2026-11-27-negative-selective-trust",
+          "kind": "route",
+          "charset": "chunks/serif-news-2026-11-27-negative-selective-trust.txt",
+          "font": "chunks/serif-news-2026-11-27-negative-selective-trust.woff2",
+          "count": 7,
+          "triggerRoutes": [
+            "/news/2026-11-27-negative-selective-trust"
+          ]
+        },
+        {
+          "name": "shared",
+          "kind": "shared",
+          "charset": "chunks/serif-shared.txt",
+          "font": "chunks/serif-shared.woff2",
+          "count": 131,
+          "triggerRoutes": [
+            "/artifacts",
+            "/compliance",
+            "/figures",
+            "/guestbook",
+            "/login",
+            "/milestones",
+            "/news",
+            "/news/2026-11-24-online-submission",
+            "/news/2026-11-25-six-model-matrix",
+            "/news/2026-11-26-denominator-census",
+            "/news/2026-11-27-negative-selective-trust",
+            "/news/2026-11-30-mgd-prereg-verdict",
+            "/news/2026-12-01-cxr-selective-trust-zenodo",
+            "/pulse",
+            "/research",
+            "/research/a-line",
+            "/research/b-line",
+            "/reversals",
+            "/team",
+            "/verify"
+          ]
+        },
+        {
+          "name": "heading",
+          "kind": "heading",
+          "charset": "chunks/serif-heading.txt",
+          "font": "chunks/serif-heading.woff2",
+          "count": 127,
+          "triggerRoutes": []
+        },
+        {
+          "name": "rest",
+          "kind": "rest",
+          "charset": "chunks/serif-rest.txt",
+          "font": "chunks/serif-rest.woff2",
+          "count": 214,
+          "triggerRoutes": []
+        }
+      ]
+    },
+    "mono": {
+      "cssFamily": "CSITP Mono",
+      "fallbackFamily": "CSITP Mono Fallback",
+      "weight": "100 800",
+      "staticFile": "jetbrains-mono-latin.woff2",
+      "source": "",
+      "fallback": {
+        "src": "Arial",
+        "ascentOverride": "77.57%",
+        "descentOverride": "22.82%",
+        "lineGapOverride": "0%",
+        "sizeAdjust": "131.49%"
+      },
+      "chunks": []
+    }
+  }
+}

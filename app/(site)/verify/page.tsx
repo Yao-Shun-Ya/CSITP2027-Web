@@ -6,12 +6,15 @@ import { ArrowRight } from 'lucide-react';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Section } from '@/components/layout/Section';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { ScrollHint, scrollHintText } from '@/components/ui/scroll-hint';
 import { formatClaim } from '@/lib/claims';
 import { OG_LOCALE, OG_SITE_NAME, ogImagePath } from '@/lib/seo/site-url';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';
 import type { Locale } from '@/lib/i18n/config';
 import { HashVerifier, type HashVerifierLabels, type ManifestEntry } from './_components/HashVerifier';
-import { DossierCover, FolioLayout, Marginalia, MarginalNote } from '@/components/dossier';
+import { DossierCover } from '@/components/dossier/DossierCover';
+import { FolioLayout } from '@/components/dossier/FolioLayout';
+import { Marginalia, MarginalNote } from '@/components/dossier/Marginalia';
 import { getFolioByHref } from '@/lib/folio';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -177,7 +180,7 @@ const COPY: Record<Locale, VerifyCopy> = {
     localCodeWorker: `new Worker(new URL('./hash-worker.ts', import.meta.url), { type: 'module' })`,
     rulesTitle: '十条铁律',
     rulesDesc: '这些约束比任何一次实验结果都更长期有效。',
-    rulesNote: '以下十条逐字引用自研究规范原文第 8 节，不翻译，以便与原始文档逐句核对。',
+    rulesNote: '以上十条逐字引用自研究规范原文第 8 节，不翻译，以便与原始文档逐句核对。',
     tenRules: [
       '数据、PHI、报告文本、token 与密钥永不入库。',
       '正式结果只能由脚本产生，不能来自 notebook 里的手工路径。',
@@ -286,7 +289,7 @@ const COPY: Record<Locale, VerifyCopy> = {
     rulesTitle: 'Ten rules',
     rulesDesc: 'These constraints outlive any single experimental result.',
     rulesNote:
-      'The ten rules below are translated from section 8 of the research specification; the Chinese original in the Chinese edition is authoritative, so each line can still be checked against the source sentence by sentence.',
+      'The ten rules above are translated from section 8 of the research specification; the Chinese original in the Chinese edition is authoritative, so each line can still be checked against the source sentence by sentence.',
     tenRules: [
       'Data, PHI, report text, tokens and keys never enter the database.',
       'Official results can only be produced by scripts, never by a manual path in a notebook.',
@@ -464,13 +467,22 @@ export default async function VerifyPage(): Promise<React.ReactElement> {
           ))}
         </ol>
 
+        {/* 建议 2：代码块保留横向滚动（pre 可聚焦，键盘也能滚），窄屏下方给一行横滑提示。
+            没有在 <sm 改成 break-all 折行：`import.meta.url` / `SHA-256` 这类 token 被从中间
+            劈开比横滑更难读；提示已明确告知可以左右滑动查看完整代码。 */}
         <div className="mt-8 grid gap-4 lg:grid-cols-2">
-          <pre tabIndex={0} className="overflow-x-auto rounded-md border border-line bg-surface-2 p-4 text-xs leading-relaxed text-fg">
-            <code className="label-num block whitespace-pre">{copy.localCodeDigest}</code>
-          </pre>
-          <pre tabIndex={0} className="overflow-x-auto rounded-md border border-line bg-surface-2 p-4 text-xs leading-relaxed text-fg">
-            <code className="label-num block whitespace-pre">{copy.localCodeWorker}</code>
-          </pre>
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <pre tabIndex={0} className="overflow-x-auto rounded-md border border-line bg-surface-2 p-4 text-xs leading-relaxed text-fg">
+              <code className="label-num block whitespace-pre">{copy.localCodeDigest}</code>
+            </pre>
+            <ScrollHint>{scrollHintText('code', locale)}</ScrollHint>
+          </div>
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <pre tabIndex={0} className="overflow-x-auto rounded-md border border-line bg-surface-2 p-4 text-xs leading-relaxed text-fg">
+              <code className="label-num block whitespace-pre">{copy.localCodeWorker}</code>
+            </pre>
+            <ScrollHint>{scrollHintText('code', locale)}</ScrollHint>
+          </div>
         </div>
 
         <p className="mt-6 max-w-3xl text-sm leading-relaxed text-fg-muted">{copy.localCaveat}</p>

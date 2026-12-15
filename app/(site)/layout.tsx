@@ -1,7 +1,9 @@
 import { SiteFooter, type FooterSite } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
-import { Onboarding, ScrollRuler, SealRail } from '@/components/dossier';
-import { PageTransition } from '@/components/motion';
+import { Onboarding } from '@/components/dossier/Onboarding';
+import { ScrollRuler } from '@/components/dossier/ScrollRuler';
+import { SealRail } from '@/components/dossier/SealRail';
+import { PageTransition } from '@/components/motion/PageTransition';
 import { getFolios } from '@/lib/folio';
 import { getSite } from '@/lib/content';
 import { getLocale, getServerDictionary } from '@/lib/i18n/server';

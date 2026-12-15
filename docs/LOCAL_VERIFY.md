@@ -33,20 +33,22 @@ pnpm db:migrate
 pnpm verify
 ```
 
-`verify` = `typecheck && lint && test && check:boot && check:content && check:claims && check:fonts && assets:check`，**八项全绿**才算过。逐项含义：
+`verify` = `typecheck && lint && test:components && test:server && check:boot && check:content && check:claims && check:actions && check:fonts && assets:check`，**十项全绿**才算过。逐项含义：
 
 | 命令 | 拦什么 |
 |---|---|
 | `typecheck` | 类型错误（含 `noUncheckedIndexedAccess`） |
 | `lint` | 裸色值、`framer-motion`、`dangerouslySetInnerHTML`、未用变量；`--max-warnings 0` |
-| `test` | 数据层 38 个测试（迁移/会话/鉴权/限流/仓储/在线） |
+| `test:components` | 组件测试 40 个、13 个文件（Vitest：复制播报、计数动画、筛选组、reduced-motion、反转卡、SealRail、SkipLink、Waterfall、时间元素、哈希验证器、内容管理台等回归守卫） |
+| `test:server` | 数据层与接口测试 63 个（`node --test`：迁移/会话/鉴权/限流/仓储/在线/内容服务/安全跳转/校验器匹配/Server Action 守卫/质量守卫） |
 | `check:boot` | **启动链**：根布局是否 import `globals.css`、`globals.css` 是否消费 Tailwind 4、构建产物里是否有含 token 的 CSS。漏了全局样式时页面仍返回 200，只有这一项能拦住 |
 | `check:content` | content JSON 的 zod 校验、MDX frontmatter、素材存在性、claim 引用完整性 |
-| `check:claims` | **裸数字字面量**与 19 条禁写词，命中即失败 |
-| `check:fonts` | **字体子集与文案漂移**：内容里出现字符集外的字（会静默回退到系统字体）即失败。见 `docs/FONTS.md` |
+| `check:claims` | **裸数字字面量**、禁写模式（arXiv 编号、临床准入、9 类故障、旧测试数等）与 claims 的 `forbidden` 关键词，命中即失败（已核实的外部预印本 `arXiv:2611.04099` 是唯一例外） |
+| `check:actions` | **`'use server'` 导出约束**：`app/actions/**` 下带该指令的文件只许导出 async 函数与类型，防止「静态门禁全绿、一调用 Server Action 就 500」复发 |
+| `check:fonts` | **字体字符集 / 分块与文案漂移**：内容字符不在 sans 块覆盖内、块归属或 `fonts.css`↔清单↔woff2 不一致、运行时触发兜底块、MDX 标题字符不在 serif 可用块内，均失败。见 `docs/FONTS.md` |
 | `assets:check` | 素材 SHA-256 与 manifest 一致、CSV 表头与声明列匹配、影像三层 stem 对齐 |
 
-> ⚠️ **样式没生效的症状**：`npm run dev` 后页面能看到文字，但布局全丢——导航竖排、卡片没圆角没阴影、图片按原始尺寸撑开。这不是"没渲染"，是全局 CSS 没被引入。先跑 `pnpm check:boot` 定位。
+> ⚠️ **样式没生效的症状**：`pnpm dev` 后页面能看到文字，但布局全丢——导航竖排、卡片没圆角没阴影、图片按原始尺寸撑开。这不是"没渲染"，是全局 CSS 没被引入。先跑 `pnpm check:boot` 定位。
 
 ---
 
@@ -76,7 +78,7 @@ pnpm dev     # http://localhost:3000
 | `/guestbook` | 提交后进入待审核；连续 6 次提交第 6 次应被限流提示；表情回应乐观更新 |
 | `/research/a-line` `/research/b-line` | B 线影像三层叠加对比器的图层滑块与三态切换 |
 | `/compliance` | 19 条禁写清单表格完整 |
-| `/admin` | 未登录跳 `/login`；登录后四个后台页可用；内容发布/归档/版本回溯；留言审核；看板出数 |
+| `/admin` | 未登录跳 `/login`；登录后四个后台页可用；内容发布/归档/版本回溯（只写 SQLite，不与前台 `content/` 桥接）；留言审核；看板出数 |
 
 **还要验**：
 - 亮/暗主题切换（右上角），全站无色块错乱
@@ -92,12 +94,12 @@ pnpm build
 pnpm start    # http://localhost:3000
 ```
 
-预期 `build` 输出 24 个路由全部编译通过。生产模式下额外检查：
+预期 `build` 输出 **31 个 app path** 全部编译通过（以 `.next/app-path-routes-manifest.json` 为准：19 个页面、4 个 API、6 个元数据/图标路由（sitemap / robots / manifest / icon.svg / favicon.ico / apple-icon.png）、2 个错误边界）。生产模式下额外检查：
 
 - `/sitemap.xml`、`/robots.txt`、`/manifest.webmanifest` 可访问
 - `/api/og?title=测试` 返回 1200×630 图片
 - `/api/health` 返回 200 与 `{"status":"ok","db":"ok",...}`
-- 页面源码里 JSON-LD 存在且合法（`ScholarlyArticle` **不含** `datePublished`/DOI/期刊名）
+- 页面源码里 JSON-LD 存在且合法：全站基础块为 `WebSite` / `Organization` / `Person`，子页加 `BreadcrumbList`，`/team` 加 `ItemList`，新闻详情加 `NewsArticle`；不含 `ScholarlyArticle`、`datePublished`/DOI/期刊名
 - Server Actions 正常（留言提交、表情回应、后台操作）
 
 ---
@@ -106,8 +108,8 @@ pnpm start    # http://localhost:3000
 
 | 项 | 说明 |
 |---|---|
-| 中文字体 | 当前用 `next/font/google` 在**构建期**下载 Noto Sans/Serif SC。服务器若不能访问 Google Fonts，构建会失败；此时把 `app/fonts/index.ts` 改为返回空字符串，依赖 `globals.css` 里的系统回退链（`PingFang SC` / `Microsoft YaHei`）。子集化脚本 `pnpm fonts:subset` 需要 `pip install fonttools brotli` |
-| 站点图标 | `public/icons/` 未生成 PNG，因此 `manifest.webmanifest` 的 `icons` 为空数组、`layout.tsx` 不设 `icons`。需要图标时自行放入 `public/icons/` 并更新 `app/manifest.ts` |
+| 中文字体 | 站点用本地字体（`app/fonts/`，构建不依赖外网）：sans / serif 按 `unicode-range` 分块（`scripts/split-fonts.mjs` 生成 `app/fonts/fonts.css` 与块文件），mono 仍走 `next/font/local`。新增中文文案后要重跑字体管线，否则新字会静默回退到系统字体；命令、前置与守卫见 `docs/FONTS.md` |
+| 站点图标 | `app/icon.svg`（Next 注入 `<link rel="icon">` 与 manifest `icons`）、`app/favicon.ico`（16+32 两帧，`/favicon.ico` 200）、`app/apple-icon.png`（180×180）。新增图标路由后 app path 计数 +2（→ 31）。若还要 PNG 图标，放入 `public/icons/` 并同步更新 `app/manifest.ts` |
 | 影像哈希 | `public/data/manifest.json` 里影像的 SHA-256 记录的是**落地文件**（JPG 被重编码），与源文件哈希不同；图表与 CSV 的哈希等于源文件哈希。`/verify` 页已区分标注 |
 | 团队仓库链接 | `Xian-Er-Yi-Jian-Web` 的仓库地址未核实，`site.json` 里 `href` 为 `null`，页面不渲染链接 |
 | 数据库未初始化 | `/pulse`、`/guestbook`、后台各页都会降级为空态而非 500 |
@@ -117,8 +119,8 @@ pnpm start    # http://localhost:3000
 ## 六、上传服务器前的检查
 
 ```powershell
-pnpm verify          # 六项全绿
-pnpm build           # 24 路由编译通过
+pnpm verify          # 十项全绿
+pnpm build           # 31 个 app path 编译通过（以 .next/app-path-routes-manifest.json 为准）
 git status           # 确认没有把 .env.local / *.db 带进提交
 ```
 
