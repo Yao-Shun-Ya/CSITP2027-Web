@@ -503,8 +503,8 @@
       "id": "stage2-fig10-clinical-workflow",
       "group": "stage2",
       "title": {
-        "zh": "选择性人工复核工作流（设想，未部署）",
-        "en": "Selective human-review workflow (proposed, not deployed)"
+        "zh": "选择性临床部署工作流（设想，未部署）",
+        "en": "Selective clinical deployment workflow (proposed, not deployed)"
       },
       "caption": {
         "zh": "设想的工作流：胸片先经过 VLM 风险估计，再按风险分三档处理，低风险自动判读、中风险人机复核、高风险立即人工判读，最终都进入放射科医生工作列表。这是方法学设想，不是已实施的部署。",
@@ -513,8 +513,8 @@
       "src": "/figures/stage2/fig10_clinical_workflow.png",
       "pdf": "/figures/stage2/fig10_clinical_workflow.pdf",
       "alt": {
-        "zh": "流程图，标题「Selective clinical deployment workflow」。左侧绿色框「CXR study」指向黄色框「VLM risk estimation」，后者分出三条支路：上方绿色框「Low risk AI auto-read」、中间黄色框「Intermediate risk AI + human review」、下方粉色框「High risk immediate human read」。三个框都指向右侧紫色框「Radiologist worklist」。底部斜体说明「Low-risk cases are automated; uncertain or high-risk cases are deferred to human readers.」。",
-        "en": "A flow diagram titled 'Selective clinical deployment workflow'. A green box 'CXR study' on the left points to a yellow box 'VLM risk estimation', which branches into three paths: an upper green box 'Low risk AI auto-read', a middle yellow box 'Intermediate risk AI + human review' and a lower pink box 'High risk immediate human read'. All three point to a purple box 'Radiologist worklist' on the right. An italic note reads 'Low-risk cases are automated; uncertain or high-risk cases are deferred to human readers.'"
+        "zh": "设想中的流程图（未部署），图内标题「Selective clinical deployment workflow」。左侧绿色框「CXR study」指向黄色框「VLM risk estimation」，后者分出三条支路：上方绿色框「Low risk AI auto-read」、中间黄色框「Intermediate risk AI + human review」、下方粉色框「High risk immediate human read」。三个框都指向右侧紫色框「Radiologist worklist」。底部斜体说明「Low-risk cases are automated; uncertain or high-risk cases are deferred to human readers.」。",
+        "en": "A proposed, not deployed flow diagram titled 'Selective clinical deployment workflow'. A green box 'CXR study' on the left points to a yellow box 'VLM risk estimation', which branches into three paths: an upper green box 'Low risk AI auto-read', a middle yellow box 'Intermediate risk AI + human review' and a lower pink box 'High risk immediate human read'. All three point to a purple box 'Radiologist worklist' on the right. An italic note reads 'Low-risk cases are automated; uncertain or high-risk cases are deferred to human readers.'"
       },
       "source": {
         "zh": "stage2 图 10",

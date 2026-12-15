@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T00:12:36.432Z",
+  "generatedAt": "2026-12-15T14:43:26.608Z",
   "features": "ccmp,liga,locl,kern,mark,halt,palt",
   "families": {
     "sans": {
@@ -8,11 +8,17 @@
       "weight": "100 900",
       "source": "C:\\Windows\\Fonts\\NotoSansSC-VF.ttf",
       "fallback": {
-        "src": "Arial",
-        "ascentOverride": "101.39%",
-        "descentOverride": "20.28%",
+        "src": [
+          "Calibri",
+          "Segoe UI",
+          "Helvetica Neue",
+          "Arial"
+        ],
+        "ascentOverride": "87.95%",
+        "descentOverride": "17.59%",
         "lineGapOverride": "0%",
-        "sizeAdjust": "98.63%"
+        "sizeAdjust": "113.7%",
+        "note": "Calibri/Segoe UI/Helvetica Neue/Arial + size-adjust 113.7%（按浏览器实测宽度校准；CLS 关键）"
       },
       "chunks": [
         {
@@ -23,6 +29,10 @@
           "count": 95,
           "triggerRoutes": [
             "/",
+            "/admin",
+            "/admin/analytics",
+            "/admin/content",
+            "/admin/feedback",
             "/artifacts",
             "/compliance",
             "/figures",
@@ -53,6 +63,10 @@
           "count": 30,
           "triggerRoutes": [
             "/",
+            "/admin",
+            "/admin/analytics",
+            "/admin/content",
+            "/admin/feedback",
             "/artifacts",
             "/compliance",
             "/figures",
@@ -83,6 +97,10 @@
           "count": 64,
           "triggerRoutes": [
             "/",
+            "/admin",
+            "/admin/analytics",
+            "/admin/content",
+            "/admin/feedback",
             "/artifacts",
             "/compliance",
             "/figures",
@@ -136,9 +154,13 @@
           "kind": "core",
           "charset": "chunks/sans-core.txt",
           "font": "chunks/sans-core.woff2",
-          "count": 481,
+          "count": 479,
           "triggerRoutes": [
             "/",
+            "/admin",
+            "/admin/analytics",
+            "/admin/content",
+            "/admin/feedback",
             "/artifacts",
             "/compliance",
             "/figures",
@@ -275,13 +297,55 @@
           ]
         },
         {
+          "name": "admin-shared",
+          "kind": "route",
+          "charset": "chunks/sans-admin-shared.txt",
+          "font": "chunks/sans-admin-shared.woff2",
+          "count": 1,
+          "triggerRoutes": [
+            "/admin",
+            "/admin/content"
+          ]
+        },
+        {
+          "name": "admin-home",
+          "kind": "route",
+          "charset": "chunks/sans-admin-home.txt",
+          "font": "chunks/sans-admin-home.woff2",
+          "count": 2,
+          "triggerRoutes": [
+            "/admin"
+          ]
+        },
+        {
+          "name": "admin-content",
+          "kind": "route",
+          "charset": "chunks/sans-admin-content.txt",
+          "font": "chunks/sans-admin-content.woff2",
+          "count": 4,
+          "triggerRoutes": [
+            "/admin/content"
+          ]
+        },
+        {
           "name": "news-2026-11-24-online-submission",
           "kind": "route",
           "charset": "chunks/sans-news-2026-11-24-online-submission.txt",
           "font": "chunks/sans-news-2026-11-24-online-submission.woff2",
           "count": 5,
           "triggerRoutes": [
+            "/admin/analytics",
             "/news/2026-11-24-online-submission"
+          ]
+        },
+        {
+          "name": "admin-analytics",
+          "kind": "route",
+          "charset": "chunks/sans-admin-analytics.txt",
+          "font": "chunks/sans-admin-analytics.woff2",
+          "count": 1,
+          "triggerRoutes": [
+            "/admin/analytics"
           ]
         },
         {
@@ -341,6 +405,10 @@
           "font": "chunks/sans-shared.woff2",
           "count": 202,
           "triggerRoutes": [
+            "/admin",
+            "/admin/analytics",
+            "/admin/content",
+            "/admin/feedback",
             "/artifacts",
             "/compliance",
             "/figures",
@@ -368,7 +436,7 @@
           "kind": "admin",
           "charset": "chunks/sans-admin.txt",
           "font": "chunks/sans-admin.woff2",
-          "count": 8,
+          "count": 6,
           "triggerRoutes": []
         },
         {
@@ -376,7 +444,7 @@
           "kind": "rest",
           "charset": "chunks/sans-rest.txt",
           "font": "chunks/sans-rest.woff2",
-          "count": 285,
+          "count": 281,
           "triggerRoutes": []
         }
       ]
@@ -387,11 +455,17 @@
       "weight": "200 900",
       "source": "C:\\Windows\\Fonts\\NotoSerifSC-VF.ttf",
       "fallback": {
-        "src": "Arial",
-        "ascentOverride": "105.89%",
-        "descentOverride": "26.31%",
+        "src": [
+          "Georgia",
+          "Cambria",
+          "Times New Roman",
+          "Arial"
+        ],
+        "ascentOverride": "104.64%",
+        "descentOverride": "26.00%",
         "lineGapOverride": "0%",
-        "sizeAdjust": "108.7%"
+        "sizeAdjust": "110%",
+        "note": "Georgia/Cambria/Times New Roman/Arial + size-adjust 110%（按浏览器实测宽度校准；CLS 关键）"
       },
       "chunks": [
         {
@@ -402,6 +476,10 @@
           "count": 95,
           "triggerRoutes": [
             "/",
+            "/admin",
+            "/admin/analytics",
+            "/admin/content",
+            "/admin/feedback",
             "/artifacts",
             "/compliance",
             "/figures",
@@ -456,9 +534,13 @@
           "kind": "core",
           "charset": "chunks/serif-core.txt",
           "font": "chunks/serif-core.woff2",
-          "count": 210,
+          "count": 201,
           "triggerRoutes": [
             "/",
+            "/admin",
+            "/admin/analytics",
+            "/admin/content",
+            "/admin/feedback",
             "/artifacts",
             "/compliance",
             "/figures",
@@ -487,7 +569,9 @@
           "font": "chunks/serif-home.woff2",
           "count": 17,
           "triggerRoutes": [
-            "/"
+            "/",
+            "/admin/analytics",
+            "/admin/feedback"
           ]
         },
         {
@@ -497,6 +581,8 @@
           "font": "chunks/serif-research.woff2",
           "count": 52,
           "triggerRoutes": [
+            "/admin/analytics",
+            "/admin/feedback",
             "/research",
             "/research/a-line",
             "/research/b-line"
@@ -517,8 +603,11 @@
           "kind": "route",
           "charset": "chunks/serif-media.txt",
           "font": "chunks/serif-media.woff2",
-          "count": 26,
+          "count": 29,
           "triggerRoutes": [
+            "/admin",
+            "/admin/analytics",
+            "/admin/feedback",
             "/artifacts",
             "/figures"
           ]
@@ -540,6 +629,9 @@
           "font": "chunks/serif-pulse.woff2",
           "count": 7,
           "triggerRoutes": [
+            "/admin",
+            "/admin/analytics",
+            "/admin/content",
             "/pulse"
           ]
         },
@@ -548,8 +640,9 @@
           "kind": "route",
           "charset": "chunks/serif-compliance.txt",
           "font": "chunks/serif-compliance.woff2",
-          "count": 11,
+          "count": 12,
           "triggerRoutes": [
+            "/admin/analytics",
             "/compliance"
           ]
         },
@@ -560,6 +653,7 @@
           "font": "chunks/serif-milestones.woff2",
           "count": 23,
           "triggerRoutes": [
+            "/admin/analytics",
             "/milestones"
           ]
         },
@@ -590,7 +684,59 @@
           "font": "chunks/serif-login.woff2",
           "count": 3,
           "triggerRoutes": [
+            "/admin/content",
             "/login"
+          ]
+        },
+        {
+          "name": "news-2026-11-26-denominator-census",
+          "kind": "route",
+          "charset": "chunks/serif-news-2026-11-26-denominator-census.txt",
+          "font": "chunks/serif-news-2026-11-26-denominator-census.woff2",
+          "count": 5,
+          "triggerRoutes": [
+            "/admin",
+            "/news/2026-11-26-denominator-census"
+          ]
+        },
+        {
+          "name": "admin-home",
+          "kind": "route",
+          "charset": "chunks/serif-admin-home.txt",
+          "font": "chunks/serif-admin-home.woff2",
+          "count": 2,
+          "triggerRoutes": [
+            "/admin"
+          ]
+        },
+        {
+          "name": "admin-content",
+          "kind": "route",
+          "charset": "chunks/serif-admin-content.txt",
+          "font": "chunks/serif-admin-content.woff2",
+          "count": 3,
+          "triggerRoutes": [
+            "/admin/content"
+          ]
+        },
+        {
+          "name": "admin-feedback",
+          "kind": "route",
+          "charset": "chunks/serif-admin-feedback.txt",
+          "font": "chunks/serif-admin-feedback.woff2",
+          "count": 1,
+          "triggerRoutes": [
+            "/admin/feedback"
+          ]
+        },
+        {
+          "name": "admin-analytics",
+          "kind": "route",
+          "charset": "chunks/serif-admin-analytics.txt",
+          "font": "chunks/serif-admin-analytics.woff2",
+          "count": 3,
+          "triggerRoutes": [
+            "/admin/analytics"
           ]
         },
         {
@@ -614,16 +760,6 @@
           ]
         },
         {
-          "name": "news-2026-11-26-denominator-census",
-          "kind": "route",
-          "charset": "chunks/serif-news-2026-11-26-denominator-census.txt",
-          "font": "chunks/serif-news-2026-11-26-denominator-census.woff2",
-          "count": 5,
-          "triggerRoutes": [
-            "/news/2026-11-26-denominator-census"
-          ]
-        },
-        {
           "name": "news-2026-11-27-negative-selective-trust",
           "kind": "route",
           "charset": "chunks/serif-news-2026-11-27-negative-selective-trust.txt",
@@ -638,8 +774,12 @@
           "kind": "shared",
           "charset": "chunks/serif-shared.txt",
           "font": "chunks/serif-shared.woff2",
-          "count": 131,
+          "count": 133,
           "triggerRoutes": [
+            "/admin",
+            "/admin/analytics",
+            "/admin/content",
+            "/admin/feedback",
             "/artifacts",
             "/compliance",
             "/figures",
@@ -667,7 +807,7 @@
           "kind": "heading",
           "charset": "chunks/serif-heading.txt",
           "font": "chunks/serif-heading.woff2",
-          "count": 127,
+          "count": 123,
           "triggerRoutes": []
         },
         {
@@ -687,11 +827,17 @@
       "staticFile": "jetbrains-mono-latin.woff2",
       "source": "",
       "fallback": {
-        "src": "Arial",
-        "ascentOverride": "77.57%",
-        "descentOverride": "22.82%",
+        "src": [
+          "Consolas",
+          "Menlo",
+          "DejaVu Sans Mono",
+          "Courier New"
+        ],
+        "ascentOverride": "93.47%",
+        "descentOverride": "27.49%",
         "lineGapOverride": "0%",
-        "sizeAdjust": "131.49%"
+        "sizeAdjust": "109.13%",
+        "note": "mono fallback = 本地等宽字体（Consolas/Menlo/DejaVu/Courier New），不是 Arial"
       },
       "chunks": []
     }

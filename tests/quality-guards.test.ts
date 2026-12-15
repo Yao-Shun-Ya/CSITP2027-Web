@@ -138,7 +138,9 @@ test('质量守卫：字体分块资产齐备，且不再走 next/font', () => {
 
   const chunksDir = path.join(ROOT, 'app/fonts/chunks');
   const chunks = readdirSync(chunksDir).filter((name) => name.endsWith('.woff2'));
-  assert.ok(chunks.length >= 40, `app/fonts/chunks 应有 >=40 个 woff2，实际 ${chunks.length}`);
+  // 2026-12-15（R5-1）：admin 路由纳入采集后重分块：sans 20 + serif 18 = 38 块（此前 46 块）；
+  // 加上顶层 mono = 39 个 woff2。阈值取 35，防止分块被清空/大幅丢失。
+  assert.ok(chunks.length >= 35, `app/fonts/chunks 应有 >=35 个 woff2，实际 ${chunks.length}`);
   for (const name of chunks) {
     const size = readFileSync(path.join(chunksDir, name)).byteLength;
     assert.ok(size > 500 && size < 400_000, `${name} 大小异常：${size}`);

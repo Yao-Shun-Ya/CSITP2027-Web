@@ -108,7 +108,7 @@ pnpm start    # http://localhost:3000
 
 | 项 | 说明 |
 |---|---|
-| 中文字体 | 站点用本地字体（`app/fonts/`，构建不依赖外网）：sans / serif 按 `unicode-range` 分块（`scripts/split-fonts.mjs` 生成 `app/fonts/fonts.css` 与块文件），mono 仍走 `next/font/local`。新增中文文案后要重跑字体管线，否则新字会静默回退到系统字体；命令、前置与守卫见 `docs/FONTS.md` |
+| 中文字体 | 站点用本地字体（`app/fonts/`，构建不依赖外网）：sans / serif 按 `unicode-range` 分块（`scripts/split-fonts.mjs` 生成 `app/fonts/fonts.css` 与块文件）；mono 是单文件拉丁（JetBrains Mono），同样在 `fonts.css` 里手动 `@font-face`（全站已无 `next/font` 调用；三族 fallback 中 sans/serif 用 Arial + size-adjust，mono 用本地等宽 Consolas 等，见 `docs/FONTS.md` §四）。新增中文文案（尤其标题/引文）后要重跑字体管线，否则新字会静默回退到系统字体；命令、前置与守卫见 `docs/FONTS.md` |
 | 站点图标 | `app/icon.svg`（Next 注入 `<link rel="icon">` 与 manifest `icons`）、`app/favicon.ico`（16+32 两帧，`/favicon.ico` 200）、`app/apple-icon.png`（180×180）。新增图标路由后 app path 计数 +2（→ 31）。若还要 PNG 图标，放入 `public/icons/` 并同步更新 `app/manifest.ts` |
 | 影像哈希 | `public/data/manifest.json` 里影像的 SHA-256 记录的是**落地文件**（JPG 被重编码），与源文件哈希不同；图表与 CSV 的哈希等于源文件哈希。`/verify` 页已区分标注 |
 | 团队仓库链接 | `Xian-Er-Yi-Jian-Web` 的仓库地址未核实，`site.json` 里 `href` 为 `null`，页面不渲染链接 |

@@ -16,7 +16,8 @@
  *      MDX 标题里的每个字符都在 serif 的运行块/heading 块里（不在 rest）；
  *      运行时 serif 字符也都不在 rest/heading 里。
  *   F. 运行时数据：route-charset.json 中 sans/serif 字符都落在「已用块」；
- *      admin / rest / heading 块在实测路由上零触发（它们是零成本安全网）；
+ *      rest / heading 块在实测路由上零触发；admin 块只兜「未被采样到的 admin 专属字」
+ *      （admin 路由的隐藏文案可能渲染到它，公开路由不触发）；
  *      清单里的 triggerRoutes 与运行时数据重新模拟的结果一致（改了 route-charset 忘跑 split 会失败）。
  *   G. 全局样式：globals.css 引入 fonts.css，@theme 字体栈引用 CSITP Sans/Serif + Fallback。
  *
@@ -296,8 +297,12 @@ async function main(): Promise<void> {
       problems.push(`${famKey}: ${fam.fallbackFamily} 的 @font-face 应有 1 条，实际 ${String(fb.length)} 条`);
     } else {
       const d = fbFace.decls;
+      // fallback src 可以是字符串（`Arial`）或数组（mono 用本地等宽字体链：Consolas/Menlo/…）。
+      const fallbackSrc = Array.isArray(fam.fallback.src)
+        ? fam.fallback.src.map((name) => `local("${name}")`).join(', ')
+        : `local("${fam.fallback.src}")`;
       const expect: Record<string, string> = {
-        src: `local("${fam.fallback.src}")`,
+        src: fallbackSrc,
         'ascent-override': fam.fallback.ascentOverride,
         'descent-override': fam.fallback.descentOverride,
         'line-gap-override': fam.fallback.lineGapOverride,
@@ -374,10 +379,14 @@ async function main(): Promise<void> {
   console.log(`✓ MDX 标题：${String(headings.size)} 个标题字符都在 serif 的可用块里（不在 rest/heading 之外的兜底）`);
 
   // ── F. 运行时数据：零触发安全网 + triggerRoutes 一致 ───────────────────────
+  // 与 split-fonts.mjs 的 pages 构造保持一致：sans 页字符 = sans ∪ dialogChars ∪ mono
+  // （font-mono 元素里的汉字会落到 CSITP Sans；split 已并入，重算也必须并入，否则 triggerRoutes 误报）。
+  const sansCharsOf = (p: { sans?: string; dialogChars?: string; mono?: string }): Set<string> =>
+    setOf(`${p.sans ?? ''}${p.dialogChars ?? ''}${p.mono ?? ''}`);
   const runtimeSans = new Set<string>();
   const runtimeSerif = new Set<string>();
   for (const p of pages) {
-    for (const ch of `${p.sans ?? ''}${p.dialogChars ?? ''}`) if (!isIgnorable(ch.codePointAt(0) ?? 0)) runtimeSans.add(ch);
+    for (const ch of sansCharsOf(p)) if (!isIgnorable(ch.codePointAt(0) ?? 0)) runtimeSans.add(ch);
     for (const ch of p.serif ?? '') if (!isIgnorable(ch.codePointAt(0) ?? 0)) runtimeSerif.add(ch);
   }
   const specialKinds = new Set(['admin', 'rest', 'heading']);
@@ -393,8 +402,11 @@ async function main(): Promise<void> {
         continue;
       }
       for (const [name, set] of chunkChars[famKey] ?? []) {
-        if (specialKinds.has(chunkKind[famKey]?.get(name) ?? '') && set.has(ch)) {
-          runtimeProblems.push(`运行时 ${label} 字符 ${JSON.stringify(ch)} 落在 ${famKey}/${name}（${chunkKind[famKey]?.get(name) ?? '?'}，实测路由本不该触发）`);
+        // admin 块是「未观测到的 admin 专属字」安全网：admin 路由的隐藏文案（placeholder/条件态）
+        // 可能渲染到它，所以只禁止 rest/heading 被运行时字符触发；admin 块允许由 admin 路由触发。
+        const kind = chunkKind[famKey]?.get(name) ?? '?';
+        if (kind !== 'admin' && specialKinds.has(kind) && set.has(ch)) {
+          runtimeProblems.push(`运行时 ${label} 字符 ${JSON.stringify(ch)} 落在 ${famKey}/${name}（${kind}，实测路由本不该触发）`);
         }
       }
     }
@@ -405,7 +417,7 @@ async function main(): Promise<void> {
       const chars = chunkChars[famKey]?.get(chunk.name) ?? new Set<string>();
       const actual = new Set<string>();
       for (const p of pages) {
-        const pageChars = famKey === 'sans' ? setOf(`${p.sans ?? ''}${p.dialogChars ?? ''}`) : setOf(p.serif ?? '');
+        const pageChars = famKey === 'sans' ? sansCharsOf(p) : setOf(p.serif ?? '');
         for (const ch of chars) if (pageChars.has(ch)) { actual.add(p.route); break; }
       }
       const expect = new Set(chunk.triggerRoutes);
@@ -421,7 +433,9 @@ async function main(): Promise<void> {
       '  修法：pnpm fonts:split（改了 route-charset / 内容后忘跑 split）；若是新字，先 fonts:charset / fonts:serif。',
     ]);
   }
-  console.log(`✓ 运行时一致性：${String(pages.length)} 条路由×语言；sans ${String(runtimeSans.size)} / serif ${String(runtimeSerif.size)} 字全在已用块；admin/rest/heading 零触发`);
+  console.log(
+    `✓ 运行时一致性：${String(pages.length)} 条路由×语言（含 admin）；sans ${String(runtimeSans.size)} / serif ${String(runtimeSerif.size)} 字全在已用块；rest/heading 零触发；admin 块只兜未观测的 admin 专属字`,
+  );
 
   // ── G. globals.css 字体栈 ──────────────────────────────────────────────────
   const globals = readFileSync(GLOBALS, 'utf8');

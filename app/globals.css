@@ -131,10 +131,11 @@
   --font-sans: "CSITP Sans", "CSITP Sans Fallback", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "CSITP Serif", "CSITP Serif Fallback", "Songti SC", "SimSun", ui-serif, serif;
   /*
-   * mono：JetBrains Mono（CSITP Mono）→ 加载期兜底 CSITP Mono Fallback(Arial + 131.49%) →
-   * "CSITP Sans" → 系统等宽。JetBrains 只有拉丁，font-mono 元素里夹的汉字（如「270,324 次」的「次」、
-   * 来源行的「出处」）以前会落到系统 NSimSun/雅黑，现在改用正文同款 Noto Sans SC（该页本来就会加载
-   * 对应 sans 块，不增加字节）；箭头等符号仍由 Arial 接住（Mono Fallback 在 CSITP Sans 之前）。
+   * mono：JetBrains Mono（CSITP Mono）→ 加载期兜底 CSITP Mono Fallback（本地等宽 Consolas/Menlo/
+   * DejaVu/Courier New + size-adjust 109.13%，数字/大写与 JetBrains 的 0.6em 等宽；R5-4 之前是
+   * Arial+131.49%，数字比 JetBrains 宽 22%，导致品牌/卷号/目录编号在换字时位移、a-line CLS 0.013）
+   * → "CSITP Sans" → 系统等宽。JetBrains 只有拉丁，font-mono 元素里夹的汉字（如「270,324 次」的「次」、
+   * 来源行的「出处」）落到正文同款 Noto Sans SC（该页本来就会加载对应 sans 块，不增加字节）。
    */
   --font-mono: "CSITP Mono", "CSITP Mono Fallback", "CSITP Sans", ui-monospace, "Cascadia Mono", Consolas, monospace;
 }

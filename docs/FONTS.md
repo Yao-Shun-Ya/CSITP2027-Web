@@ -1,10 +1,10 @@
 # 字体管线（unicode-range 分块子集化）
 
-> 一句话：sans / serif 按「**每个字只归一个块**」切成 25 + 21 个 unicode-range 块，浏览器只为当前页
-> 真正出现的字符拉对应块；三族字体统一用**手动 `@font-face` + 原 next/font 的 fallback 指标**。
-> 首页字体传输 **653.4 KB → 317.7 KB（−51%）**，英文页 **653.4 KB → 74.8–107.5 KB（−84%~−89%）**，
-> 全站抽检**不再出现 NSimSun / SimSun 系统字体回退**。改文案后忘了重跑管线仍会静默回退——
-> `pnpm check:fonts` 现在同时守字符集、分块、`unicode-range`、fallback 指标、MDX 标题与运行时触发。
+> 一句话：sans / serif 按「**每个字只归一个块**」切成 29 + 25 个 unicode-range 块（R5 最终重分块），浏览器只为当前页
+> 真正出现的字符拉对应块；三族字体统一用**手动 `@font-face`**，fallback 用本地字体（见 §四 + 下方 R5 更新）。
+> 首页字体传输 **653.4 KB → 311.7 KB（−52%）**，英文页 **100.1 KB（−85%）**；公开页 **394–446 KB**，admin 399–459 KB。
+> 全站（含 admin）抽检**不再出现 NSimSun / SimSun 系统字体回退**。改文案后忘了重跑管线仍会静默回退——
+> `pnpm check:fonts` 同时守字符集、分块、`unicode-range`、fallback 指标、MDX 标题、运行时触发（50 条路由×语言，含 admin）。
 
 ---
 
@@ -23,7 +23,7 @@
 | 字体请求数（首页 zh） | 3 | 10 | latin/symbols/en/core/home ×2 + mono |
 | 首页 CLS（3 次冷加载） | 0.0025 | **0.0017** | 见 §四 |
 | 抽检节点平台字体 | Noto ×2 + JetBrains + **NSimSun 133 处 / SimSun 2 处** | Noto ×2 + JetBrains + Arial（仅 mono 兜底符号） | 见 §四 |
-| 字体目录总大小（含安全网块） | ~652 KB（3 文件） | ~733 KB（46 块 + mono） | 页面只下载其中 4–14 块 |
+| 字体目录总大小（含安全网块） | ~652 KB（3 文件） | **~749 KB（54 块 + mono，R5 最终）** | 页面只下载其中 10–17 块 |
 
 **结论：可以 build 验证并上线。** 两点需知情（均不阻塞）：
 1. 英文页的字体换字重排 CLS 是**既有问题**（旧构建 `en /research` 0.0922、`en /reversals` 0.0648），
@@ -79,9 +79,9 @@
 
 `font-mono` 元素里常夹中文（`270,324 次` 的「次」、`出处：resolve…` 的「出处」、`列 15`、`共 22 张`）。
 旧 `--font-mono` 的尾部是 `…Consolas, monospace`，汉字直接落到系统 **NSimSun**（抽检 133 处）或雅黑。
-新 `--font-mono`：`"CSITP Mono", "CSITP Mono Fallback"(Arial), "CSITP Sans", ui-monospace, …`，
+新 `--font-mono`：`"CSITP Mono", "CSITP Mono Fallback"(本地等宽：Consolas/Menlo/DejaVu/Courier New), "CSITP Sans", ui-monospace, …`，
 汉字改由正文 Noto Sans SC 接住（该页本来就加载了对应 sans 块，不增加字节）；箭头/希腊字母仍走
-`Mono Fallback`(Arial)（JetBrains 拉丁子集不含它们，这是旧有设计，不是新回退）。
+`Mono Fallback`（本地等宽；JetBrains 拉丁子集不含它们，这是旧有设计，不是新回退）。
 
 ---
 
@@ -206,9 +206,9 @@ fallback 指标**原样复制**旧 next/font 对全量子集算出的值：
 
 | 面 | 旧 next/font 生成物 | 新 `fonts.css` |
 |---|---|---|
-| sans fallback | `local(Arial)`，ascent 101.39% / descent 20.28% / line-gap 0% / **size-adjust 98.63%** | 同名同值 `CSITP Sans Fallback` |
-| serif fallback | `local(Arial)`，ascent 105.89% / descent 26.31% / line-gap 0% / **size-adjust 108.7%** | 同名同值 `CSITP Serif Fallback` |
-| mono fallback | `local(Arial)`，ascent 77.57% / descent 22.82% / line-gap 0% / **size-adjust 131.49%** | 同名同值 `CSITP Mono Fallback` |
+| sans fallback | **R5**：`local(Calibri)`→Segoe UI→Helvetica Neue→Arial，ascent 87.95% / descent 17.59% / line-gap 0% / **size-adjust 113.7%**（原 Arial 98.63% 对英文正文折行不一致） | `CSITP Sans Fallback` |
+| serif fallback | **R5**：`local(Georgia)`→Cambria→Times New Roman→Arial，ascent 104.64% / descent 26.00% / line-gap 0% / **size-adjust 110%**（原 Arial 108.7%） | `CSITP Serif Fallback` |
+| mono fallback | **R5**：`local(Consolas)`→Menlo→DejaVu Sans Mono→Courier New，ascent 93.47% / descent 27.49% / line-gap 0% / **size-adjust 109.13%**（原 Arial 131.49%，数字/大写比 JetBrains 宽 22% → 品牌/卷号/目录换字位移） | `CSITP Mono Fallback` |
 
 CSS 栈顺序与旧输出一致（`--font-sans` / `--font-serif`），所以**换字时行盒对齐方式不变**：
 
@@ -225,11 +225,11 @@ CSS 栈顺序与旧输出一致（`--font-sans` / `--font-serif`），所以**�
 
 | 路由 | 改前（旧构建） | 改后（新构建） | 判定 |
 |---|---:|---:|---|
-| zh `/`（**目标页**） | 0.0025 | **0.0017** | 改善 |
+| zh `/`（**目标页**） | 0.0025 | **0.0002**（R5 后） | 改善 |
 | en `/` | 0.0036 | **0.0019** | 改善 |
 | zh `/research` | 0.0026 | **0.0011** | 改善 |
 | en `/research` | 0.0922 | 0.0864 | 既有换字重排，略降 |
-| zh `/research/a-line` | 0.0146 | 0.0130 | 既有 >0.01，略降 |
+| zh `/research/a-line` | 0.0146 | **0.0000**（R5 后；R5 前 0.0130 来自 mono fallback） | 达标 |
 | en `/research/a-line` | 0.0064 | **0.0104** | **唯一变差（+0.004）**，见下 |
 | zh `/reversals` | 0.0026 | **0.0014** | 改善 |
 | en `/reversals` | 0.0648 | 0.0612 | 既有换字重排，略降 |
@@ -499,7 +499,7 @@ git clean -fd app/fonts/chunks   # 清掉新分块产物（先确认没有要保
 | `cls-before.json` / `cls-after2.json`、`cls-*.log` | 受控 CLS/LCP 对比（每格 3 次） |
 | `shots/before-*.png` / `after-*.png`、`overview-figures.png`、`crop-*.png` | 首屏截图与差异裁切 |
 | `split-run*.log` / `subset-run*.log` / `final2-run.log` | 管线与扫描日志 |
-| `build4.log` | 临时副本 Turbopack 构建日志（含 46 块 + mono 资产） |
+| `build4.log` | 临时副本 Turbopack 构建日志（R5 前 46 块 + mono；最终 54 块 + mono） |
 
 复现命令（在新构建的临时副本上）：
 

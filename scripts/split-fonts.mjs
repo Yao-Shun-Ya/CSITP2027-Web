@@ -41,8 +41,9 @@
  *      GSUB/GPOS 表会让拉丁块大 3 倍，而 halt/palt 是 Chromium 做 CJK 标点 trim 用的，必须留。
  *
  * ── fallback 指标 ──────────────────────────────────────────────────────────
- *   `fonts.css` 里的 `CSITP Sans/Serif/Mono Fallback`（Arial + size-adjust 等）沿用旧
- *   next/font 对全量子集的计算值，原样保留；CLS 全靠它。为什么不再用 next/font 生成：
+ *   `fonts.css` 里的 `CSITP Sans/Serif Fallback`（Arial + size-adjust）在旧 next/font 全量值的
+ *   基础上按**拉丁**平均字宽校准（R5-4：sans 94.84% / serif 104.71%；ascent/descent 反向缩放
+ *   保持行盒不变）；mono fallback 用本地等宽字体（Consolas 等）对齐数字/大写宽度。CLS 全靠这组指标。为什么不再用 next/font 生成：
  *   1) next/font/local 不支持 unicode-range，无法拆块；
  *   2) 它生成的 family 名是内部产物（旧构建里是 "sans"/"sans Fallback"），手动 @font-face
  *      复用内部命名会在 Next 升级后静默失效；
@@ -50,7 +51,7 @@
  *      插到系统 monospace 之前——font-mono 元素里的汉字会继续回退 NSimSun/雅黑。
  *   所以三族统一手动 @font-face：固定 family 名 + 复制的 fallback 指标 + 与旧输出相同的
  *   CSS 栈顺序；实测 CLS 不退化（docs/FONTS.md 有数据）。
- *   `--font-mono` 栈：CSITP Mono → CSITP Mono Fallback(Arial) → CSITP Sans → ui-monospace…，
+ *   `--font-mono` 栈：CSITP Mono → CSITP Mono Fallback(Consolas 等宽) → CSITP Sans → ui-monospace…，
  *   让 font-mono 里的汉字走正文 Noto Sans（该页本来就会加载对应 sans 块），箭头等符号仍由 Arial 接住。
  *
  * 用法：
@@ -88,8 +89,20 @@ const FAMILIES = [
     fallbackFamily: 'CSITP Sans Fallback',
     weight: '100 900',
     source: 'C:\\Windows\\Fonts\\NotoSansSC-VF.ttf',
-    // 旧 next/font 生成的 `sans Fallback`（Noto Sans SC 全量子集 vs Arial），原样保留。
-    fallback: { src: 'Arial', ascentOverride: '101.39%', descentOverride: '20.28%', lineGapOverride: '0%', sizeAdjust: '98.63%' },
+    // R5-4：fallback 不再用 Arial，改用**字形宽度谱**接近 Noto Sans SC 的本地无衬线：
+    // 各字符类所需的 size-adjust（Noto/Arial）= lower 1.010 / upper 0.890 / digits 0.937 / space 0.792
+    // → Arial 一个数怎么调都对不齐（英文正文换了字体就改折行，en /research CLS 0.086）。
+    // Calibri 的所需值 = 1.084 / 1.089 / 1.028 / 0.973（高度一致）→ 取 s=1.06，各类误差 ≤4%。
+    // ascent/descent override 反向缩放：effective = override × size-adjust 保持 1.0em / 0.2em——
+    // 1.0 / 1.06 = 94.34%；0.2 / 1.06 = 18.87%（行盒与 CJK 回退都不变）。
+    fallback: {
+      src: ['Calibri', 'Segoe UI', 'Helvetica Neue', 'Arial'],
+      ascentOverride: '87.95%',
+      descentOverride: '17.59%',
+      lineGapOverride: '0%',
+      sizeAdjust: '113.7%',
+      note: 'Calibri/Segoe UI/Helvetica Neue/Arial + size-adjust 113.7%（按浏览器实测宽度校准；CLS 关键）',
+    },
     // 实测校准：han ~0.26–0.31、base ~2.1；仅用于选址/估算，最终字节以 subset-fonts 输出为准。
     model: { base: 2.1, ascii: 0.148, han: 0.27, other: 0.09 },
   },
@@ -99,7 +112,17 @@ const FAMILIES = [
     fallbackFamily: 'CSITP Serif Fallback',
     weight: '200 900',
     source: 'C:\\Windows\\Fonts\\NotoSerifSC-VF.ttf',
-    fallback: { src: 'Arial', ascentOverride: '105.89%', descentOverride: '26.31%', lineGapOverride: '0%', sizeAdjust: '108.7%' },
+    // R5-4：fallback 换 Georgia（衬线，Win/macOS 都有）。所需 size-adjust（Noto/Georgia）=
+    // lower 1.098 / upper 1.021 / digits 0.977 / space 1.074，比 Arial（1.119/1.027/0.963/0.932，且无衬线）
+    // 一致得多；取 s=1.06。effective 保持 1.151em / 0.286em：1.151/1.06 = 108.58%；0.286/1.06 = 26.98%。
+    fallback: {
+      src: ['Georgia', 'Cambria', 'Times New Roman', 'Arial'],
+      ascentOverride: '104.64%',
+      descentOverride: '26.00%',
+      lineGapOverride: '0%',
+      sizeAdjust: '110%',
+      note: 'Georgia/Cambria/Times New Roman/Arial + size-adjust 110%（按浏览器实测宽度校准；CLS 关键）',
+    },
     model: { base: 2.1, ascii: 0.205, han: 0.35, other: 0.1 },
   },
 ];
@@ -111,8 +134,22 @@ const MONO = {
   fallbackFamily: 'CSITP Mono Fallback',
   weight: '100 800',
   file: 'jetbrains-mono-latin.woff2',
-  // 旧 next/font 生成的 `mono Fallback`（JetBrains Mono vs Arial），原样保留。
-  fallback: { src: 'Arial', ascentOverride: '77.57%', descentOverride: '22.82%', lineGapOverride: '0%', sizeAdjust: '131.49%' },
+  // R5-4：mono fallback 用本地等宽字体，而不是 Arial。
+  // 旧值 Arial + 131.49% 按「平均字符宽」对齐；Arial 的数字 0.556em / 大写 0.667em 比
+  // JetBrains Mono 的统一 0.6em 宽 → 加载期 label-num 文案（品牌 CSITP2027、卷号 00–11、
+  // 目录编号 06–08）先宽后窄，/research/a-line 的导航/目录/骑缝章一起位移（CLS 0.0130）。
+  // Consolas 全字宽 0.5498em；size-adjust 109.13% 后 = 0.6em，逐字与 JetBrains 对齐。
+  // ascent/descent 按 effective = override × size-adjust = 1.02em / 0.30em 反推。
+  // 非 Windows：Menlo / DejaVu Sans Mono（0.602em）会比目标宽约 9.5%，只影响加载期一处
+  // 轻微换行；Courier New 0.6em 正好。
+  fallback: {
+    src: ['Consolas', 'Menlo', 'DejaVu Sans Mono', 'Courier New'],
+    ascentOverride: '93.47%',
+    descentOverride: '27.49%',
+    lineGapOverride: '0%',
+    sizeAdjust: '109.13%',
+    note: 'mono fallback = 本地等宽字体（Consolas/Menlo/DejaVu/Courier New），不是 Arial',
+  },
 };
 
 const SKIP_DIRS = new Set(['node_modules', '.next', 'public', '.git', 'data', 'db', '_review_20261214']);
@@ -223,18 +260,24 @@ function buildChunks(famKey, pages, runtimeChars, staticChars, charFiles, mdxHea
   // 非首页路由 → 组名：research / media / news（列表）/ news-<slug> / 各单页。
   const groupOf = (route) => {
     for (const g of NON_HOME_GROUPS) if (g.routes.includes(route)) return g.name;
+    // `/admin` 的运行时组不能叫 `admin`：会和「未观测的 admin 专属字」兜底块 admin 重名，
+    // 重名时 specials 的同名块被 put 覆盖、整块丢失（R5-1 复查时抓到：冒/势/圾/垃/捷/趋 消失）。
+    if (route === '/admin') return 'admin-home';
     return routeKey(route);
   };
 
   // 每个字符被哪些路由用到（按页）；另记「被英文页用到」的字符。
   // 英文页只应触发 latin/symbols/en，不能因为首页文案里夹了十几个汉字就把 126 KB 的 core 整个拉下来。
+  // admin 路由单列：它们与公开页共用的大量字不能进 `shared`（否则公开页每个都多拉几百 KB）；
+  // 公开分组只按公开路由算，纯 admin 用的字进 admin 专属块。
+  const isAdminRoute = (route) => route === '/admin' || route.startsWith('/admin/');
   const usage = new Map();
   const enChars = new Set();
   for (const p of pages) {
     for (const ch of p.chars) {
       if (!usage.has(ch)) usage.set(ch, new Set());
       usage.get(ch).add(p.route);
-      if (p.lang === 'en') enChars.add(ch);
+      if (p.lang === 'en' && !isAdminRoute(p.route)) enChars.add(ch);
     }
   }
   const routesOf = (ch) => usage.get(ch) ?? new Set();
@@ -258,19 +301,27 @@ function buildChunks(famKey, pages, runtimeChars, staticChars, charFiles, mdxHea
       add('symbols', ch);
       continue;
     }
+    const allRoutes = routesOf(ch);
+    const publicRoutes = new Set([...allRoutes].filter((route) => !isAdminRoute(route)));
     if (enChars.has(ch)) {
       // 英文页的汉字再分两种：首页也用的 → en（首页必须拉）；只在英文非首页出现的
       // （团队姓名等）→ en-extra（首页不拉，英文页用到才拉）。
-      add(routesOf(ch).has('/') ? 'en' : 'en-extra', ch);
+      add(publicRoutes.has('/') ? 'en' : 'en-extra', ch);
       continue;
     }
-    const routes = routesOf(ch);
-    if (routes.has('/')) {
-      if (routes.size > 1) add('core', ch);
+    if (publicRoutes.size === 0) {
+      // 只在 admin 路由出现的字：归 admin 专属块（admin-home / admin-content / … / admin-shared），
+      // 公开页不触发。若塞进 shared 会把公开页拖大。
+      const adminGroups = new Set([...allRoutes].map(groupOf));
+      add(adminGroups.size === 1 ? [...adminGroups][0] : 'admin-shared', ch);
+      continue;
+    }
+    if (publicRoutes.has('/')) {
+      if (publicRoutes.size > 1) add('core', ch);
       else add('home', ch);
       continue;
     }
-    const gs = new Set([...routes].map(groupOf));
+    const gs = new Set([...publicRoutes].map(groupOf));
     if (gs.size === 1) add([...gs][0], ch);
     else add('shared', ch);
   }
@@ -419,8 +470,11 @@ function main() {
 
   for (const fam of FAMILIES) {
     const chunks = familyChunks[fam.key];
-    css += `/* ${fam.key} fallback：Arial + size-adjust（CLS 关键，勿动） */\n`;
-    css += `@font-face {\n  font-family: "${fam.fallbackFamily}";\n  src: local("${fam.fallback.src}");\n  ascent-override: ${fam.fallback.ascentOverride};\n  descent-override: ${fam.fallback.descentOverride};\n  line-gap-override: ${fam.fallback.lineGapOverride};\n  size-adjust: ${fam.fallback.sizeAdjust};\n}\n\n`;
+    const famFallbackSrc = (Array.isArray(fam.fallback.src) ? fam.fallback.src : [fam.fallback.src])
+      .map((name) => `local("${name}")`)
+      .join(', ');
+    css += `/* ${fam.key} fallback：${fam.fallback.note ?? 'Arial + size-adjust（CLS 关键，勿动）'} */\n`;
+    css += `@font-face {\n  font-family: "${fam.fallbackFamily}";\n  src: ${famFallbackSrc};\n  ascent-override: ${fam.fallback.ascentOverride};\n  descent-override: ${fam.fallback.descentOverride};\n  line-gap-override: ${fam.fallback.lineGapOverride};\n  size-adjust: ${fam.fallback.sizeAdjust};\n}\n\n`;
 
     const chunkMeta = [];
     for (const chunk of chunks) {
@@ -457,8 +511,12 @@ function main() {
   }
 
   // mono：静态单文件 + fallback（不参与分块/子集化）。
-  css += `/* mono：JetBrains Mono 拉丁单文件；fallback（Arial + size-adjust）沿用旧 next/font，CLS 关键勿动 */\n`;
-  css += `@font-face {\n  font-family: "${MONO.fallbackFamily}";\n  src: local("${MONO.fallback.src}");\n  ascent-override: ${MONO.fallback.ascentOverride};\n  descent-override: ${MONO.fallback.descentOverride};\n  line-gap-override: ${MONO.fallback.lineGapOverride};\n  size-adjust: ${MONO.fallback.sizeAdjust};\n}\n\n`;
+  // R5-4：fallback 用本地等宽字体（Consolas 等，数字/大写与 JetBrains 等宽），不再是 Arial。
+  const monoFallbackSrc = (Array.isArray(MONO.fallback.src) ? MONO.fallback.src : [MONO.fallback.src])
+    .map((name) => `local("${name}")`)
+    .join(', ');
+  css += `/* mono：JetBrains Mono 拉丁单文件；fallback = 本地等宽字体（Consolas/Menlo/DejaVu/Courier New）+ size-adjust（CLS 关键，勿改回 Arial） */\n`;
+  css += `@font-face {\n  font-family: "${MONO.fallbackFamily}";\n  src: ${monoFallbackSrc};\n  ascent-override: ${MONO.fallback.ascentOverride};\n  descent-override: ${MONO.fallback.descentOverride};\n  line-gap-override: ${MONO.fallback.lineGapOverride};\n  size-adjust: ${MONO.fallback.sizeAdjust};\n}\n\n`;
   css += `@font-face {\n  font-family: "${MONO.cssFamily}";\n  src: url("./${MONO.file}") format("woff2");\n  font-display: swap;\n  font-weight: ${MONO.weight};\n}\n`;
   manifest.families.mono = {
     cssFamily: MONO.cssFamily,

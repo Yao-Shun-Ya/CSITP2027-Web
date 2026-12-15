@@ -34,7 +34,7 @@
  * ⚠️ 新增/修改「标题/引文」类中文、或新增图注/弹窗内容后要重跑；
  * 正文改动只需 fonts:charset + fonts:split + fonts:subset（新字会进 rest，不会回退，只会多拉一点）。
  */
-import { readdirSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const PORT = process.env.CDP_PORT ?? '9222';
@@ -52,7 +52,12 @@ const METRICS = args.get('metrics') ?? join(ROOT, 'app', 'fonts', 'font-measure.
 const WAIT = Number(args.get('wait') ?? '0');
 const THROTTLE_MBPS = Number(process.env.THROTTLE_MBPS ?? '10');
 
-/** 公开页面路由：与 sitemap 对齐，另加登录页（admin 需要登录，会 307 到 /login）。 */
+/**
+ * 公开页面路由：与 sitemap 对齐，另加登录页。
+ * admin 路由也在扫描内（R5-1）：脚本会用 .env.local 的 ADMIN_PASSWORD 登录一次再访问；
+ * admin 标题用 serif（`快/新/建/待` 等 admin 专属字），不扫就会漏字回退 SimSun，
+ * 而且 admin 的 sans 字会整包落进 rest、/admin 字体字节虚高。
+ */
 const STATIC_ROUTES = [
   '/',
   '/research',
@@ -69,6 +74,10 @@ const STATIC_ROUTES = [
   '/news',
   '/guestbook',
   '/login',
+  '/admin',
+  '/admin/content',
+  '/admin/feedback',
+  '/admin/analytics',
 ];
 const routes = [...STATIC_ROUTES];
 try {
@@ -289,9 +298,72 @@ const routeData = [];
 const measure = [];
 let fontRequestsSeen = 0;
 
+// admin 路由需要会话：读 .env.local 的 ADMIN_PASSWORD（不打印），在真实登录页登录一次。
+// 只用于本地采集；没有配置口令时跳过 admin 路由并提示。
+function readEnvLocal(key) {
+  try {
+    const text = readFileSync(join(ROOT, '.env.local'), 'utf8');
+    for (const line of text.split(/\r?\n/)) {
+      if (line.trim().startsWith('#') || !line.includes('=')) continue;
+      const k = line.slice(0, line.indexOf('=')).trim();
+      if (k === key) return line.slice(line.indexOf('=') + 1).trim();
+    }
+  } catch {
+    // ignore
+  }
+  return '';
+}
+
+const hasAdminRoutes = ROUTES.some((r) => r === '/admin' || r.startsWith('/admin/'));
+let sessionReady = false;
+async function ensureLoggedIn() {
+  if (sessionReady) return;
+  const password = readEnvLocal('ADMIN_PASSWORD');
+  if (!password) {
+    console.warn('⚠ .env.local 没有 ADMIN_PASSWORD：admin 路由将 307 到 /login 并被跳过');
+  } else {
+    let loggedIn = false;
+    for (let attempt = 0; attempt < 3 && !loggedIn; attempt += 1) {
+      await send('Page.navigate', { url: `${SITE}/login` });
+      // 等水合：登录表单是 client component，太早填值+click 会走原生 GET 提交、永远登不进去。
+      for (let i = 0; i < 40; i += 1) {
+        await wait(150);
+        const ready = await evaluate(
+          "!!document.querySelector('input[type=\"password\"]') && !!document.querySelector('button[type=\"submit\"]')",
+        );
+        if (ready) break;
+      }
+      await wait(1200);
+      await evaluate(`(() => {
+        const set = (el, v) => { const d = Object.getOwnPropertyDescriptor(el.constructor.prototype, 'value'); d.set.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
+        const input = document.querySelector('input[type="password"]');
+        if (input) set(input, ${JSON.stringify(password)});
+        document.querySelector('button[type="submit"]')?.click();
+      })()`);
+      for (let i = 0; i < 32; i += 1) {
+        await wait(250);
+        if ((await evaluate('location.pathname')).startsWith('/admin')) { loggedIn = true; break; }
+      }
+      if (!loggedIn) console.warn(`  ⚠ 第 ${attempt + 1} 次登录未成功（path=${await evaluate('location.pathname')}）`);
+    }
+    console.log(loggedIn ? '✓ admin 登录成功，admin 路由纳入采集' : '⚠ admin 登录未成功，admin 路由可能被跳过');
+  }
+  sessionReady = true;
+}
+
+// 注意：登录必须在 /login 被访问之后。ROUTES 里 /login 在 admin 之前，
+// 所以这里惰性登录：第一次遇到 admin 路由时才登录 → /login 不会因已登录被 302 到 /admin 而跳过。
 for (const lang of LANGS) {
   await send('Network.setCookie', { name: 'csitp-lang', value: lang, domain: '127.0.0.1', path: '/' });
   for (const route of ROUTES) {
+    if (route === '/login') {
+      // 已登录时 /login 会 302 到 /admin，采不到登录页；先清 cookie（含可能残留的会话），
+      // 重设语言 cookie；之后遇到 admin 路由会重新惰性登录。
+      await send('Network.clearBrowserCookies');
+      await send('Network.setCookie', { name: 'csitp-lang', value: lang, domain: '127.0.0.1', path: '/' });
+      sessionReady = false;
+    }
+    if (route === '/admin' || route.startsWith('/admin/')) await ensureLoggedIn();
     resetNetwork();
     const url = `${SITE}${route}${route.includes('?') ? '&' : '?'}ff=${Date.now()}`;
     // 交互会让一部分内容消失（例如 /figures 切到「数据」视图会卸载图注），
