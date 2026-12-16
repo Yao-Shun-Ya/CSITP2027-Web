@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you reference this website or its source code, please cite it using the metadata below."
+type: software
+title: "CSITP2027 — Contractual Auditing and Decision Alignment for Medical Imaging AI (project website)"
+abstract: >-
+  Source code and content of the CSITP2027 project website: a bilingual (Chinese / English)
+  dossier that puts the denominator, controls, operating point and output contract of every key
+  evaluation number on the table, and lets visitors verify published assets in the browser.
+  The website itself does not compute any paper conclusion; every key number is rendered from
+  content/claims.json and guarded by static checks.
+authors:
+  - family-names: Huang
+    given-names: Kosun
+    alias: 黄宇普
+    orcid: "https://orcid.org/0009-0006-1226-8145"
+repository-code: "https://github.com/Yao-Shun-Ya/CSITP2027-Web"
+url: "https://github.com/Yao-Shun-Ya/CSITP2027-Web"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-16
+keywords:
+  - medical imaging AI
+  - evaluation audit
+  - denominator scope
+  - reproducibility
+  - next.js
+  - bilingual website

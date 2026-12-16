@@ -5,10 +5,10 @@
 
 ## 0. 环境
 
-- 根目录 `D:\CSITP2027\09_Web`，Windows + PowerShell 5，Node 24.19，pnpm 11.7
-- 依赖已装（含 `better-sqlite3@12.11.1` 原生模块、`sharp@0.34.4`、`motion@12.43.0`、`recharts@3.11.3`、`three@0.184.0`、`@react-three/fiber@9.6.0`、`simplex-noise@4.0.3`、`zod@4.6.7`、`radix-ui@1.8.2`、`lucide-react@1.88.0`、`react-markdown@10.1.0`、`rehype-sanitize@6.0.0`、`gray-matter@4.0.3`）
-- **不要引入任何新依赖**
-- 源仓库 `D:\Paper` 与 `D:\MGDPaper` **只读**
+- 仓库根目录；Node ≥ 24（实测 24.19），pnpm 11.7，Windows 开发 / Linux 生产（PM2 + Caddy）。
+- 运行时依赖（见 `package.json`）：`next@16.2.3`、`react@19.2.4`、`motion`、`better-sqlite3`、`zod`、`radix-ui`、`lucide-react`、`react-markdown` + `remark-gfm` + `rehype-sanitize`、`gray-matter`、`sharp`、`simplex-noise`、`clsx`、`tailwind-merge`、`class-variance-authority`。
+- 字体、图、CSV、PDF 全部在仓库内（`app/fonts/`、`public/`）；构建不访问外网。
+- 源工程（`D:\Paper`、`D:\MGDPaper`）只用于 `assets:copy` 重新复制素材；站点运行不依赖它们。
 
 ## 1. 语义 token（`app/globals.css`，已完成，勿改）
 
@@ -81,7 +81,7 @@ id 形如 `main-fig01-four-reversals`（**不是** `fig01_four_reversals`）。�
   advisors: { name; title; affiliation:{zh,en}; focus:{zh,en} }[];   // 李杨教授、吴艳副教授
   nav: { href: string; label: {zh,en} }[];                            // 12 项
   social: { kind:'github'|'doi'|'orcid'; href: string; label: string }[];
-  repos: { name; license; version; href: string|null; doi: string|null; note:{zh,en} }[];  // 3 个
+  repos: { name; license; version; href: string|null; doi: string|null; note:{zh,en} }[];  // 4 个（三个论文工程 + 本站源码 CSITP2027-Web）
   license: { code:'MIT'; fonts:'SIL OFL-1.1' };
   updatedAt: '2026-12-15' }   // 内容更新时间；项目状态已加「截至 2026-12-07」时点限定
 ```

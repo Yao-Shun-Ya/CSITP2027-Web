@@ -98,7 +98,8 @@
 | 站点代码 | MIT |
 | cxr-selective-trust | MIT（含 Zenodo DOI） |
 | MGD_Project | Apache-2.0（DOI 仍为 TODO 占位） |
-| Xian-Er-Yi-Jian-Web | MIT |
+| Xian-Er-Yi-Jian-Web | MIT（MGD 项目的早期展示站；仓库地址已核实） |
+| CSITP2027-Web（本站源码） | MIT |
 | 字体 | Noto Sans SC / Noto Serif SC / JetBrains Mono，均为 **SIL OFL-1.1**，可自托管与子集化 |
 | MGD-1K 影像 | **不分发全量影像与模型权重**；站内仅使用旧站已分发的 6 例演示图 |
 | CAMG | 公开样例已入库，许可需核对；**不引入 588 个 CAMG 文件** |

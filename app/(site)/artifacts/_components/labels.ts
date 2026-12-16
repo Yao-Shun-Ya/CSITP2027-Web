@@ -130,7 +130,7 @@ export const ARTIFACTS_COPY: Record<Locale, ArtifactsCopy> = {
     },
 
     tableCaption:
-      '本页登记的全部工件：许可、版本与 DOI 状态。第三行是早期展示站工程，仓库地址未核实，因此不给链接。',
+      '本页登记的全部工件：许可、版本与 DOI 状态。前三行是论文的三个开源工程；第四行是本站源码（CSITP2027-Web）。',
     tableTitle: '工件的许可与 DOI 状态',
     tableHeaders: { artifact: '工件', version: '版本', license: '许可', doi: 'DOI', repository: '仓库' },
 
@@ -223,7 +223,7 @@ export const ARTIFACTS_COPY: Record<Locale, ArtifactsCopy> = {
     },
 
     tableCaption:
-      'Every artifact this page registers, with its licence, version and DOI status. The third row is an earlier showcase-site project whose repository URL is unverified, so no link is given.',
+      'Every artifact this page registers, with its licence, version and DOI status. The first three rows are the paper\'s open-source projects; the fourth is the source of this website (CSITP2027-Web).',
     tableTitle: 'Licence and DOI status of each artifact',
     tableHeaders: { artifact: 'Artifact', version: 'Version', license: 'Licence', doi: 'DOI', repository: 'Repository' },
 

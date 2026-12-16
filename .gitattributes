@@ -1,0 +1,40 @@
+# Normalise text files to LF in the repository; check out with the platform default.
+* text=auto eol=lf
+
+# Windows-only scripts / config that intentionally use CRLF are normalised too;
+# keep shell scripts LF (they run on Linux in production).
+*.sh text eol=lf
+Caddyfile text eol=lf
+Dockerfile text eol=lf
+
+# Binary assets — never diff, never convert.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff2 binary
+*.woff binary
+*.ttf binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.db binary
+*.sqlite binary
+*.xlsx binary
+
+# Keep generated font CSS readable in diffs (one @font-face per block).
+app/fonts/fonts.css linguist-generated=true
+app/fonts/font-chunks.json linguist-generated=true
+app/fonts/route-charset.json linguist-generated=true
+app/fonts/font-measure.json linguist-generated=true
+app/fonts/chunks/* linguist-generated=true
+public/figures/**/*.png linguist-generated=true
+public/figures/**/*.webp linguist-generated=true
+public/data/**/*.png binary
+public/data/**/*.jpg binary
+public/data/**/*.webp binary
+# CSVs and the paper/source manifests are plain text; keep them diffable.
+public/data/**/*.csv text eol=lf
+public/figures/**/*.pdf binary
