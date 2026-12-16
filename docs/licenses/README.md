@@ -38,3 +38,10 @@ repository's MIT licence for source code.
 ## This repository
 
 - Website source code: **MIT** — see [`LICENSE`](../../LICENSE).
+- Scope of the MIT licence: it covers the source code of this repository only.
+  It does **not** relicense third-party fonts (SIL OFL 1.1, above) or the research
+  artifacts under `public/` (figures, derived tables, masks, paper PDFs, release
+  manifests), whose terms are described on the website's `/compliance` and
+  `/artifacts` pages and in [`docs/COMPLIANCE.md`](../COMPLIANCE.md). Public
+  datasets referenced or derived from (e.g. NIH ChestX-ray14, PadChest, Open-i,
+  CAMG) remain under their original dataset licences.
